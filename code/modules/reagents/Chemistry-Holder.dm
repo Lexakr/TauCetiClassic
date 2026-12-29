@@ -45,6 +45,16 @@ var/global/const/INGEST = 2
 
 	return the_name
 
+/datum/reagents/proc/get_master_reagent_ru_name(case_id = NOMINATIVE_CASE)
+	var/datum/reagent/master = null
+	var/the_volume = 0
+	for(var/datum/reagent/A in reagent_list)
+		if(A.volume > the_volume)
+			the_volume = A.volume
+			master = A
+
+	return master ? master.get_ru_name(case_id) : null
+
 /datum/reagents/proc/get_master_reagent_id()
 	var/the_id = null
 	var/the_volume = 0

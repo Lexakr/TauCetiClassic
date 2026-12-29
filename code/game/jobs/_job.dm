@@ -1,6 +1,8 @@
 /datum/job
 	// The name of the job, used for preferences, bans and more. Make sure you know what you're doing before changing this.
 	var/title
+	// Localized Russian display title for UI, manifests, ID cards, etc. (does not replace var/title)
+	var/ru_title = null
 	// Departments this job is belongs to
 	var/list/departments
 
@@ -198,3 +200,32 @@
 	if(alt_titles && H.mind.role_alt_title)
 		return skillsets[H.mind.role_alt_title] || skillsets[title]
 	return skillsets[title]
+
+/datum/job/get_ru_name(case_id = NOMINATIVE_CASE)
+	if(case_id >= NOMINATIVE_CASE && length(cases) >= case_id && cases[case_id])
+		return cases[case_id]
+	return ru_title || title || "[src]"
+
+/proc/job_ru_title(title)
+	if(!title)
+		return ""
+	var/datum/job/J
+	if(istext(title))
+		J = SSjob?.name_occupations?[title]
+	if(J)
+		if(J.ru_title)
+			return J.ru_title
+		if(length(J.cases) >= NOMINATIVE_CASE && J.cases[NOMINATIVE_CASE])
+			return capitalize(J.cases[NOMINATIVE_CASE])
+		return J.title || "[title]"
+	return "[title]"
+
+/proc/job_case(title, case_id = NOMINATIVE_CASE)
+	if(!title)
+		return ""
+	var/datum/job/J
+	if(istext(title))
+		J = SSjob?.name_occupations?[title]
+	if(J)
+		return J.get_ru_name(case_id)
+	return "[title]"

@@ -11,6 +11,8 @@
 	var/name = "Reagent"
 	var/id = "reagent"
 	var/description = ""
+	// Russian grammatical gender for localization macros (MALE, FEMALE, NEUTER, PLURAL)
+	var/gender = NEUTER
 	var/datum/reagents/holder = null
 	var/reagent_state = SOLID
 	var/list/data = null
@@ -189,6 +191,11 @@
 		return
 
 	religion.on_holy_reagent_created(src)
+
+/datum/reagent/get_ru_name(case_id = NOMINATIVE_CASE)
+	if(case_id >= NOMINATIVE_CASE && length(cases) >= case_id && cases[case_id])
+		return cases[case_id]
+	return name
 
 /datum/reagent/Destroy() // This should only be called by the holder, so it's already handled clearing its references
 	data = null

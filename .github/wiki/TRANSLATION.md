@@ -11,8 +11,8 @@
 | Тип сущности | Трогать `name` / `id` / `title`? | Как переводить | `gender` |
 | --- | --- | --- | --- |
 | `/atom` (`/obj`, `/mob`, `/turf`, `/area`) | **НЕТ** | `cases = list(...)` (6 форм) + `desc` | **Обязательно** для `/obj`, `/turf`, `/area` по русскому роду (`MALE`, `FEMALE`, `NEUTER`, `PLURAL`). Для `/mob` — биологический пол. |
-| `/datum/reagent` | **НЕТ (`id` и `name`)** | `cases = list(...)` + `description` + `taste_message` | По русскому роду реагента (`MALE`/`FEMALE`/`NEUTER`) |
-| `/datum/job` | **НЕТ (`title`)** | `ru_title` + `cases` (планируется в `WP-0.6`/`WP-1.4`) | `var/gender` на `/datum/job` не заводится — в сообщениях используется `gender` моба-игрока |
+| `/datum/reagent` | **НЕТ (`id` и `name`)** | `cases = list(...)` + `description` + `taste_message` + `get_master_reagent_ru_name()` | `var/gender = NEUTER` по умолчанию; задавать по русскому роду реагента (`MALE`/`FEMALE`/`NEUTER`/`PLURAL`) |
+| `/datum/job`, `/datum/department` | **НЕТ (`title`)** | `ru_title` + `cases` + `job_ru_title()` / `job_case()` / `department_ru_title()` / `department_case()` | `var/gender` не заводится — для профессий используется `gender` моба-игрока |
 | `/datum/role`, `/datum/faction` | **НЕТ (`name`/`id`)** | Отдельные отображаемые поля `ru_name` / `cases` | По контексту |
 | `/datum/design`, `/datum/gene`, `/datum/event_meta`, `/datum/subsystem` | **НЕТ (`id`/`name`)** | Отображаемое поле (`ru_name`/`cases`) или кэшируемый хелпер по `build_path` | По целевому объекту |
 | `/atom/movable/screen/alert`, `/datum/ai_laws`, `/datum/status_effect`, `/datum/spawner_menu` | **ДА (допустимо)** | Прямой перевод `name` и `desc` (проверить, что нет строковых сравнений в коде/сейвфайлах) | При необходимости |
@@ -80,6 +80,20 @@ to_chat(user, "Вы поджигаете [CASE(src, ACCUSATIVE_CASE)] при п�
 
 > [!WARNING]
 > В BYOND DM функция `initial()` **не работает для `list`-переменных** (всегда возвращает `null`). Не пытайтесь сбрасывать склонения через `cases = initial(cases)` — сохраняйте копию списка или обновляйте через `set_ru_cases()` / `append_ru_cases_suffix()`.
+
+### Профессии, отделы и реагенты
+
+Инфраструктура реализована в [code/game/jobs/_job.dm](/code/game/jobs/_job.dm), [code/game/jobs/_departament.dm](/code/game/jobs/_departament.dm), [code/modules/reagents/Chemistry-Reagents.dm](/code/modules/reagents/Chemistry-Reagents.dm) и [code/modules/reagents/Chemistry-Holder.dm](/code/modules/reagents/Chemistry-Holder.dm):
+
+| Сущность / прок | Поведение |
+| --- | --- |
+| `/datum/job`, `/datum/department`: `var/ru_title` | Отображаемое русское название (по умолчанию `null`). Техническое поле `var/title` не меняется (используется в БД, сейвфайлах и банах). |
+| `/datum/job/get_ru_name(case_id)` / `/datum/department/get_ru_name(case_id)` | Возвращает валидный `cases[case_id]`; иначе фоллбек `ru_title || title || "[src]"`. |
+| `job_ru_title(title)` / `department_ru_title(title)` | Безопасный поиск через `SSjob?.name_occupations?[title]` / `SSjob?.name_departments?[title]` (не вызывает `SSjob.GetJob()`). Для пустого `title` возвращает `""`; для найденного датума — `ru_title`, иначе `capitalize(cases[NOMINATIVE_CASE])`, иначе `title`. |
+| `job_case(title, case_id)` / `department_case(title, case_id)` | Безопасный поиск через те же словари `SSjob`; возвращает `get_ru_name(case_id)` или `"[title]"`. |
+| `/datum/reagent`: `var/gender = NEUTER` | Явное объявление рода на `/datum/reagent` (в BYOND `gender` встроен только в `/atom`) для работы макросов родов и местоимений. |
+| `/datum/reagent/get_ru_name(case_id)` | Возвращает валидный `cases[case_id]`; иначе фоллбек на `name` (`id` и `name` не меняются). |
+| `/datum/reagents/proc/get_master_reagent_ru_name(case_id)` | Возвращает `get_ru_name(case_id)` реагента с максимальным `volume` или `null` для пустого холдера. Оригинальный `get_master_reagent_name()` оставлен без изменений. |
 
 ## Род (`gender`), местоимения и глаголы
 

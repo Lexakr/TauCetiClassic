@@ -181,6 +181,215 @@
 	return TRUE
 
 
+/datum/unit_test/translation_jobs_reagents
+	name = "TRANSLATION: jobs, departments, reagents, and holder localization API."
+
+/datum/unit_test/translation_jobs_reagents/proc/assert_eq(list/errors, label, actual, expected)
+	if(actual != expected)
+		errors += "[label]: expected [json_encode(expected)], got [json_encode(actual)]."
+
+/datum/unit_test/translation_jobs_reagents/start_test()
+	var/list/errors = list()
+
+	// --- A. /datum/job, job_ru_title(), job_case() ---
+	var/datum/job/J_empty = new
+	assert_eq(errors, "job empty fallback", J_empty.get_ru_name(NOMINATIVE_CASE), "[J_empty]")
+
+	var/datum/job/J = new
+	J.title = "Test Job"
+	assert_eq(errors, "job title fallback get_ru_name", J.get_ru_name(NOMINATIVE_CASE), "Test Job")
+	assert_eq(errors, "job title fallback CASE", CASE(J, GENITIVE_CASE), "Test Job")
+
+	J.ru_title = "Тестовая должность"
+	assert_eq(errors, "job ru_title fallback NOM", J.get_ru_name(NOMINATIVE_CASE), "Тестовая должность")
+	assert_eq(errors, "job ru_title fallback GEN", J.get_ru_name(GENITIVE_CASE), "Тестовая должность")
+
+	var/list/job_cases = list("инженер", "инженера", "инженеру", "инженера", "инженером", "инженере")
+	J.cases = job_cases
+	for(var/i in NOMINATIVE_CASE to PREPOSITIONAL_CASE)
+		assert_eq(errors, "job get_ru_name([i])", J.get_ru_name(i), job_cases[i])
+		assert_eq(errors, "job CASE([i])", CASE(J, i), job_cases[i])
+
+	assert_eq(errors, "job OOB 0 with ru_title", J.get_ru_name(0), "Тестовая должность")
+	assert_eq(errors, "job OOB 7 with ru_title", J.get_ru_name(7), "Тестовая должность")
+	J.ru_title = null
+	assert_eq(errors, "job OOB 0 without ru_title", J.get_ru_name(0), "Test Job")
+	assert_eq(errors, "job OOB 7 without ru_title", J.get_ru_name(7), "Test Job")
+
+	var/list/short_job_cases = list("инженер", "инженера")
+	J.cases = short_job_cases
+	assert_eq(errors, "job short cases NOM", J.get_ru_name(NOMINATIVE_CASE), "инженер")
+	assert_eq(errors, "job short cases DAT fallback", J.get_ru_name(DATIVE_CASE), "Test Job")
+
+	assert_eq(errors, "job_ru_title(null)", job_ru_title(null), "")
+	assert_eq(errors, "job_ru_title(empty)", job_ru_title(""), "")
+	assert_eq(errors, "job_case(null)", job_case(null, NOMINATIVE_CASE), "")
+	assert_eq(errors, "job_case(empty)", job_case("", GENITIVE_CASE), "")
+	assert_eq(errors, "job_ru_title(unknown)", job_ru_title("Unknown Job"), "Unknown Job")
+	assert_eq(errors, "job_case(unknown)", job_case("Unknown Job", GENITIVE_CASE), "Unknown Job")
+
+	if(SSjob && length(SSjob.all_occupations))
+		var/datum/job/real_job = null
+		for(var/datum/job/candidate as anything in SSjob.all_occupations)
+			if(candidate && candidate.title && SSjob.name_occupations?[candidate.title] == candidate)
+				real_job = candidate
+				break
+		if(real_job)
+			var/orig_ru_title = real_job.ru_title
+			var/list/orig_cases = real_job.cases
+			real_job.ru_title = null
+			real_job.cases = null
+			assert_eq(errors, "real job title fallback ru_title", job_ru_title(real_job.title), real_job.title)
+			assert_eq(errors, "real job title fallback case", job_case(real_job.title, GENITIVE_CASE), real_job.title)
+
+			real_job.cases = job_cases
+			assert_eq(errors, "real job cases capitalize ru_title", job_ru_title(real_job.title), "Инженер")
+			assert_eq(errors, "real job cases NOM", job_case(real_job.title, NOMINATIVE_CASE), "инженер")
+			assert_eq(errors, "real job cases GEN", job_case(real_job.title, GENITIVE_CASE), "инженера")
+			assert_eq(errors, "real job cases OOB 0", job_case(real_job.title, 0), real_job.title)
+
+			real_job.ru_title = "Главный инженер"
+			assert_eq(errors, "real job explicit ru_title", job_ru_title(real_job.title), "Главный инженер")
+			assert_eq(errors, "real job cases DAT with ru_title", job_case(real_job.title, DATIVE_CASE), "инженеру")
+			assert_eq(errors, "real job cases OOB 7 with ru_title", job_case(real_job.title, 7), "Главный инженер")
+
+			real_job.ru_title = orig_ru_title
+			real_job.cases = orig_cases
+
+	// --- B. /datum/department, department_ru_title(), department_case() ---
+	var/datum/department/DEP_empty = new
+	assert_eq(errors, "department empty fallback", DEP_empty.get_ru_name(NOMINATIVE_CASE), "[DEP_empty]")
+
+	var/datum/department/DEP = new
+	DEP.title = "Test Department"
+	assert_eq(errors, "department title fallback NOM", DEP.get_ru_name(NOMINATIVE_CASE), "Test Department")
+	assert_eq(errors, "department title fallback CASE", CASE(DEP, GENITIVE_CASE), "Test Department")
+
+	DEP.ru_title = "Тестовый отдел"
+	assert_eq(errors, "department ru_title fallback NOM", DEP.get_ru_name(NOMINATIVE_CASE), "Тестовый отдел")
+	assert_eq(errors, "department ru_title fallback GEN", DEP.get_ru_name(GENITIVE_CASE), "Тестовый отдел")
+
+	var/list/dep_cases = list("инженерный отдел", "инженерного отдела", "инженерному отделу", "инженерный отдел", "инженерным отделом", "инженерном отделе")
+	DEP.cases = dep_cases
+	for(var/i in NOMINATIVE_CASE to PREPOSITIONAL_CASE)
+		assert_eq(errors, "department get_ru_name([i])", DEP.get_ru_name(i), dep_cases[i])
+		assert_eq(errors, "department CASE([i])", CASE(DEP, i), dep_cases[i])
+
+	assert_eq(errors, "department OOB 0 with ru_title", DEP.get_ru_name(0), "Тестовый отдел")
+	assert_eq(errors, "department OOB 7 with ru_title", DEP.get_ru_name(7), "Тестовый отдел")
+	DEP.ru_title = null
+	assert_eq(errors, "department OOB 0 without ru_title", DEP.get_ru_name(0), "Test Department")
+	assert_eq(errors, "department OOB 7 without ru_title", DEP.get_ru_name(7), "Test Department")
+
+	assert_eq(errors, "department_ru_title(null)", department_ru_title(null), "")
+	assert_eq(errors, "department_ru_title(empty)", department_ru_title(""), "")
+	assert_eq(errors, "department_case(null)", department_case(null, NOMINATIVE_CASE), "")
+	assert_eq(errors, "department_case(empty)", department_case("", GENITIVE_CASE), "")
+	assert_eq(errors, "department_ru_title(unknown)", department_ru_title("Unknown Department"), "Unknown Department")
+	assert_eq(errors, "department_case(unknown)", department_case("Unknown Department", GENITIVE_CASE), "Unknown Department")
+
+	if(SSjob && length(SSjob.departments))
+		var/datum/department/real_dep = null
+		for(var/datum/department/candidate as anything in SSjob.departments)
+			if(candidate && candidate.title && SSjob.name_departments?[candidate.title] == candidate)
+				real_dep = candidate
+				break
+		if(real_dep)
+			var/orig_dep_ru_title = real_dep.ru_title
+			var/list/orig_dep_cases = real_dep.cases
+			real_dep.ru_title = null
+			real_dep.cases = null
+			assert_eq(errors, "real dep title fallback ru_title", department_ru_title(real_dep.title), real_dep.title)
+			assert_eq(errors, "real dep title fallback case", department_case(real_dep.title, GENITIVE_CASE), real_dep.title)
+
+			real_dep.cases = dep_cases
+			assert_eq(errors, "real dep cases capitalize ru_title", department_ru_title(real_dep.title), "Инженерный отдел")
+			assert_eq(errors, "real dep cases GEN", department_case(real_dep.title, GENITIVE_CASE), "инженерного отдела")
+
+			real_dep.ru_title = "Отдел инженерии"
+			assert_eq(errors, "real dep explicit ru_title", department_ru_title(real_dep.title), "Отдел инженерии")
+			assert_eq(errors, "real dep cases ABL with ru_title", department_case(real_dep.title, ABLATIVE_CASE), "инженерным отделом")
+			assert_eq(errors, "real dep cases OOB 7 with ru_title", department_case(real_dep.title, 7), "Отдел инженерии")
+
+			real_dep.ru_title = orig_dep_ru_title
+			real_dep.cases = orig_dep_cases
+
+	// --- C. /datum/reagent ---
+	var/datum/reagent/R = new
+	assert_eq(errors, "reagent default gender", R.gender, NEUTER)
+	assert_eq(errors, "reagent default fallback get_ru_name", R.get_ru_name(NOMINATIVE_CASE), R.name)
+	assert_eq(errors, "reagent default fallback CASE", CASE(R, GENITIVE_CASE), R.name)
+
+	R.name = "Water"
+	assert_eq(errors, "reagent renamed fallback", R.get_ru_name(NOMINATIVE_CASE), "Water")
+
+	var/list/genders = list(MALE, FEMALE, NEUTER, PLURAL)
+	var/list/exp_anymorph = list("жидкий", "жидкая", "жидкое", "жидкие")
+	var/list/exp_they = list("он", "она", "оно", "они")
+	var/list/exp_verb = list("", "а", "о", "и")
+	for(var/gi in 1 to length(genders))
+		R.gender = genders[gi]
+		assert_eq(errors, "reagent ANYMORPH([R.gender])", ANYMORPH(R, "жидкий", "жидкая", "жидкое", "жидкие"), exp_anymorph[gi])
+		assert_eq(errors, "reagent THEY_RU([R.gender])", THEY_RU(R), exp_they[gi])
+		assert_eq(errors, "reagent VERB_RU([R.gender])", VERB_RU(R), exp_verb[gi])
+
+	var/list/reagent_cases = list("вода", "воды", "воде", "воду", "водой", "воде")
+	R.cases = reagent_cases
+	for(var/i in NOMINATIVE_CASE to PREPOSITIONAL_CASE)
+		assert_eq(errors, "reagent get_ru_name([i])", R.get_ru_name(i), reagent_cases[i])
+		assert_eq(errors, "reagent CASE([i])", CASE(R, i), reagent_cases[i])
+	assert_eq(errors, "reagent OOB 0", R.get_ru_name(0), "Water")
+	assert_eq(errors, "reagent OOB 7", R.get_ru_name(7), "Water")
+
+	var/list/short_reagent_cases = list("вода")
+	R.cases = short_reagent_cases
+	assert_eq(errors, "reagent short cases NOM", R.get_ru_name(NOMINATIVE_CASE), "вода")
+	assert_eq(errors, "reagent short cases GEN fallback", R.get_ru_name(GENITIVE_CASE), "Water")
+
+	// --- D. /datum/reagents/get_master_reagent_ru_name() ---
+	var/datum/reagents/holder = new(100)
+	assert_eq(errors, "holder empty NOM", holder.get_master_reagent_ru_name(), null)
+	assert_eq(errors, "holder empty GEN", holder.get_master_reagent_ru_name(GENITIVE_CASE), null)
+
+	var/datum/reagent/R1 = new
+	R1.name = "Plain Reagent"
+	R1.volume = 10
+	holder.reagent_list += R1
+	assert_eq(errors, "holder single no cases NOM", holder.get_master_reagent_ru_name(), "Plain Reagent")
+	assert_eq(errors, "holder single no cases GEN", holder.get_master_reagent_ru_name(GENITIVE_CASE), "Plain Reagent")
+
+	var/list/r1_cases = list("спирт", "спирта", "спирту", "спирт", "спиртом", "спирте")
+	R1.cases = r1_cases
+	assert_eq(errors, "holder single with cases NOM", holder.get_master_reagent_ru_name(NOMINATIVE_CASE), "спирт")
+	assert_eq(errors, "holder single with cases GEN", holder.get_master_reagent_ru_name(GENITIVE_CASE), "спирта")
+
+	var/datum/reagent/R2 = new
+	R2.name = "Major Reagent"
+	var/list/r2_cases = list("кислота", "кислоты", "кислоте", "кислоту", "кислотой", "кислоте")
+	R2.cases = r2_cases
+	R2.volume = 25
+	holder.reagent_list += R2
+	assert_eq(errors, "holder multi picks R2 NOM", holder.get_master_reagent_ru_name(NOMINATIVE_CASE), "кислота")
+	assert_eq(errors, "holder multi picks R2 GEN", holder.get_master_reagent_ru_name(GENITIVE_CASE), "кислоты")
+
+	R1.volume = 40
+	assert_eq(errors, "holder multi picks R1 NOM", holder.get_master_reagent_ru_name(NOMINATIVE_CASE), "спирт")
+	assert_eq(errors, "holder multi picks R1 GEN", holder.get_master_reagent_ru_name(GENITIVE_CASE), "спирта")
+
+	qdel(J)
+	qdel(J_empty)
+	qdel(DEP)
+	qdel(DEP_empty)
+	qdel(R)
+	qdel(holder)
+
+	if(length(errors))
+		fail("\n" + jointext(errors, "\n"))
+		return FALSE
+	pass("All job, department, reagent, and holder localization checks passed.")
+	return TRUE
+
+
 /datum/unit_test/translation_registries
 	name = "TRANSLATION: instantiated registries cases integrity."
 
@@ -221,6 +430,12 @@
 				continue
 			checked++
 			if(check_datum_cases(errors, J, "job [J.title] ([J.type])"))
+				localized++
+		for(var/datum/department/D as anything in SSjob.departments)
+			if(!D)
+				continue
+			checked++
+			if(check_datum_cases(errors, D, "department [D.title] ([D.type])"))
 				localized++
 
 	for(var/area/A as anything in global.all_areas)

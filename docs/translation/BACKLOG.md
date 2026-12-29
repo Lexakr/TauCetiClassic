@@ -65,7 +65,7 @@
   - Новый `code/unit_tests/translation_tests.dm` — рантайм-тесты хелперов/макросов и проверка уже инстанцированных реестров (`global.chemical_reagents_list`, `SSjob.all_occupations`, `all_areas`)
 - **DoD:** CI-линтер и юнит-тест проходят на `localization` зелёными.
 
-### `[ ]` `WP-0.6` — Инфраструктура для профессий, отделов и реагентов
+### `[x]` `WP-0.6` — Инфраструктура для профессий, отделов и реагентов
 - **Приоритет:** P1 | **Зависимости:** `WP-0.2`
 - **Файлы:** [\_job.dm](../../code/game/jobs/_job.dm), [\_departament.dm](../../code/game/jobs/_departament.dm), [Chemistry-Reagents.dm](../../code/modules/reagents/Chemistry-Reagents.dm), [Chemistry-Holder.dm](../../code/modules/reagents/Chemistry-Holder.dm).
 - **Задачи:**
