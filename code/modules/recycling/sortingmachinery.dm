@@ -289,7 +289,7 @@
 
 	src.amount -= 3
 
-	H.log_combat(user, "завёрнут в [CASE(src, ACCUSATIVE_CASE)]")
+	H.log_combat(user, "wrapped in [src]")
 
 	if(amount <= 0)
 		new /obj/item/weapon/c_tube(loc)

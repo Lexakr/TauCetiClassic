@@ -2655,6 +2655,7 @@
 #include "code\unit_tests\subsystem_tests.dm"
 #include "code\unit_tests\suit_storage_tests.dm"
 #include "code\unit_tests\surgery_radial_tests.dm"
+#include "code\unit_tests\translation_tests.dm"
 #include "code\unit_tests\unit_test.dm"
 #include "code\unit_tests\validator_tests.dm"
 #include "interface\fonts.dm"

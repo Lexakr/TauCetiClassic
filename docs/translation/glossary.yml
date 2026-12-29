@@ -1,0 +1,211 @@
+# Машиночитаемый глоссарий и правила локализации TauCetiClassic (v2.0)
+# Источник истины для людей, ИИ-агентов и scripts/translation-lint.py.
+# Синтаксис: валидный YAML 1.2 в простой структурированной форме (парсится stdlib Python без PyYAML).
+
+version: "2.0"
+description: "Каноничный глоссарий, правила стиля, запрещённые варианты и allowlist для локализации TauCetiClassic."
+
+style_rules:
+  address: "вы"
+  address_note: "Строго «Вы» (со строчной в середине фразы: «вы», «ваш», «вам») в системных, UI- и экшен-сообщениях. «Ты» допустимо только в репликах NPC, художественных текстах религии, галлюцинациях и разговорных описаниях квирков."
+  tense: "настоящее время"
+  tense_note: "Использовать настоящее время: «Вы открываете...», «[user] вставляет...»."
+  yo_letter: "обязательно"
+  yo_letter_note: "Всегда писать букву «ё» (в т.ч. «ещё», «всё», «лёгкий», «приём», «мёртвый»)."
+  line_breaks:
+    html_and_chat: "<br>"
+    plain_text: "\\n"
+    note: "<br> использовать в HTML и to_chat(); \\n — только в plain-text (tgui_alert, input, текстовые поля без HTML-рендера)."
+  cases_casing: "Строчная буква в начале всех форм cases (кроме имён собственных и аббревиатур); в начале предложения всегда использовать C_CASE()."
+
+terms:
+  - en: "CentComm / Central Command"
+    ru: "Центком / Центральное Командование"
+    abbr: "ЦК"
+    note: "Запретить «ЦентКом»."
+  - en: "NanoTrasen"
+    ru: "НаноТрейзен"
+    note: "Запретить «Нанотрейзен», «нанотрейзен», «НаноТрайзен», «Нанотрайзен», «Нанотрасен», а также NanoTrasen/Nanotrasen в RU-тексте."
+  - en: "PDA"
+    ru: "КПК"
+    note: "Запретить «ПДА» и PDA в RU-тексте."
+  - en: "Bluespace"
+    ru: "блюспейс"
+  - en: "Phoron"
+    ru: "форон"
+    note: "Минерал/газ; не путать с плазмой ксеноморфов."
+  - en: "Plasma"
+    ru: "плазма"
+    note: "Только применительно к ксеноморфам; не путать с фороном."
+  - en: "Plating"
+    ru: "обшивка"
+    note: "Базовая обшивка пола; напольная плитка поверх обшивки в floor.dm — «покрытие»/«плитка»."
+  - en: "Catwalk"
+    ru: "помост"
+  - en: "Rods"
+    ru: "стержни"
+  - en: "Airlock"
+    ru: "шлюз"
+  - en: "APC"
+    ru: "электрощит"
+    note: "Унифицировано с apc.dm и Apc.js."
+  - en: "Units"
+    ru: "юниты"
+    note: "Единицы объёма реагентов; использовать PLUR_UNITS(), не «единицы»."
+  - en: "Brute"
+    ru: "механические"
+    note: "Тип повреждений (соответствует сканеру тела)."
+  - en: "Burn"
+    ru: "термические"
+    note: "Тип повреждений (соответствует сканеру тела)."
+  - en: "Tox"
+    ru: "интоксикация"
+    note: "Тип повреждений (соответствует сканеру тела)."
+  - en: "Oxy"
+    ru: "асфиксия"
+    note: "Тип повреждений (соответствует сканеру тела)."
+  - en: "Changeling"
+    ru: "генокрад"
+  - en: "Blob"
+    ru: "блоб"
+  - en: "Shadowling"
+    ru: "шедоулинг"
+  - en: "Captain"
+    ru: "Капитан"
+  - en: "Head of Personnel (HoP)"
+    ru: "Глава Персонала"
+    abbr: "ГП"
+  - en: "Head of Security (HoS)"
+    ru: "Глава Службы Безопасности"
+    abbr: "ГСБ"
+    note: "Не использовать «ХоС» в системных текстах."
+  - en: "Research Director (RD)"
+    ru: "Научный руководитель"
+    abbr: "НР / ДИР"
+    note: "Не использовать «РД» в системных текстах."
+  - en: "Chief Medical Officer (CMO)"
+    ru: "Главный врач"
+    abbr: "ГВ"
+    note: "Не использовать «СМО» в системных текстах."
+  - en: "Chief Engineer (CE)"
+    ru: "Главный инженер"
+    abbr: "ГИ"
+  - en: "AI"
+    ru: "ИИ"
+  - en: "Cyborg"
+    ru: "киборг"
+  - en: "pAI"
+    ru: "пИИ"
+  - en: "Quartermaster (QM)"
+    ru: "квартирмейстер"
+    abbr: "КМ"
+  - en: "Internal Affairs Agent (IAA)"
+    ru: "агент внутренних дел"
+    abbr: "АВД"
+  - en: "Blueshield"
+    ru: "офицер Blueshield"
+
+forbidden_terms:
+  - term: "ЦентКом"
+    replacement: "Центком"
+    case_sensitive: true
+    word_boundary: false
+  - term: "ПДА"
+    replacement: "КПК"
+    case_sensitive: true
+    word_boundary: true
+  - term: "Нанотрейзен"
+    replacement: "НаноТрейзен"
+    case_sensitive: true
+    word_boundary: false
+  - term: "нанотрейзен"
+    replacement: "НаноТрейзен"
+    case_sensitive: true
+    word_boundary: false
+  - term: "НаноТрайзен"
+    replacement: "НаноТрейзен"
+    case_sensitive: true
+    word_boundary: false
+  - term: "Нанотрайзен"
+    replacement: "НаноТрейзен"
+    case_sensitive: true
+    word_boundary: false
+  - term: "Нанотрасен"
+    replacement: "НаноТрейзен"
+    case_sensitive: true
+    word_boundary: false
+  - term: "Возгарание"
+    replacement: "Возгорание"
+    case_sensitive: false
+    word_boundary: false
+  - term: "сначало"
+    replacement: "сначала"
+    case_sensitive: false
+    word_boundary: true
+  - term: "Коммандования"
+    replacement: "Командования"
+    case_sensitive: false
+    word_boundary: false
+  - term: "чуствуете"
+    replacement: "чувствуете"
+    case_sensitive: false
+    word_boundary: false
+  - term: "Эксперементальная"
+    replacement: "Экспериментальная"
+    case_sensitive: false
+    word_boundary: false
+  - term: "серебрянной"
+    replacement: "серебряной"
+    case_sensitive: false
+    word_boundary: false
+  - term: "доджностных"
+    replacement: "должностных"
+    case_sensitive: false
+    word_boundary: false
+  - term: "проишествия"
+    replacement: "происшествия"
+    case_sensitive: false
+    word_boundary: false
+
+forbidden_en_in_ru:
+  - term: "NanoTrasen"
+    replacement: "НаноТрейзен"
+    case_sensitive: false
+    word_boundary: false
+  - term: "PDA"
+    replacement: "КПК"
+    case_sensitive: true
+    word_boundary: true
+
+allowlist:
+  homoglyphs:
+    files:
+      - "code/__DEFINES/language.dm"
+      - "code/modules/mob/language.dm"
+      - "code/datums/qualities/negativeish.dm"
+    entries:
+      - file: "code/controllers/admin.dm"
+        line: 68
+        word: "Дa"
+        reason: "Анти-мисклик ловушка для админов"
+      - file: "code/datums/announcements/events.dm"
+        line: 155
+        word: "МКаaдж"
+        reason: "Намеренные радиопомехи ионного шторма"
+      - file: "code/datums/announcements/gamemode.dm"
+        line: 105
+        word: "енiя"
+        reason: "Намеренные глитч-помехи взлома ИИ"
+      - file: "code/game/objects/structures/tables_racks.dm"
+        pattern: "ХHНН"
+        reason: "Намеренный крик при опрокидывании стола"
+  glossary:
+    substrings:
+      - "NanotrasenHub"
+      - "NanoTrasen Employee Adaptation Program"
+    entries:
+      - file: "code/datums/components/gamemodes/syndicate.dm"
+        line: 77
+        term: "PDA"
+        substring: "\\\"PDA\\\""
+        reason: "Ссылка на английское название пункта меню Setup -> Roles"
