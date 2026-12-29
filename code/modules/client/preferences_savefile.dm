@@ -543,12 +543,12 @@ SAVEFILE UPDATING/VERSIONING - 'Simplified', or rather, more coder-friendly ~Car
 		addtimer(CALLBACK(src, PROC_REF(announce_conflict), notadded), 5 SECONDS)
 
 /datum/preferences/proc/announce_conflict(list/notadded)
-	to_chat(parent, "<span class='userdanger'>KEYBINDING CONFLICT!!!\n\
-	There are new keybindings that have defaults bound to keys you already set, They will default to Unbound. You can bind them in Setup Character or Game Preferences\n\
-	<a href='byond://?_src_=prefs;preference=tab;tab=3'>Or you can click here to go straight to the keybindings page</a></span>")
+	to_chat(parent, "<span class='userdanger'>КОНФЛИКТ НАЗНАЧЕНИЯ КЛАВИШ!!!<br>\
+	Появились новые действия с клавишами по умолчанию, которые уже заняты вашими настройками. Они останутся неназначенными — вы можете настроить их в меню настройки персонажа или в настройках игры.<br>\
+	<a href='byond://?_src_=prefs;preference=tab;tab=3'>Или нажмите здесь, чтобы сразу перейти на вкладку клавиш</a></span>")
 	for(var/item in notadded)
 		var/datum/keybinding/conflicted = item
-		to_chat(parent, "<span class='userdanger'>[conflicted.category]: [conflicted.full_name] needs updating</span>")
+		to_chat(parent, "<span class='userdanger'>[conflicted.category]: «[conflicted.full_name]» требует обновления</span>")
 		LAZYADD(key_bindings["None"], conflicted.name) // set it to unbound to prevent this from opening up again in the future
 
 /datum/preferences/proc/load_path(ckey, filename = "preferences.sav")

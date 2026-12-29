@@ -5,16 +5,16 @@
 
 	switch(alternate_option)
 		if(GET_RANDOM_JOB)
-			. += "<u><a href='byond://?_src_=prefs;preference=job;task=random'><font color=green>\[Get random job if preferences unavailable\]</font></a></u>"
+			. += "<u><a href='byond://?_src_=prefs;preference=job;task=random'><font color=green>\[Случайная профессия, если выбранные недоступны\]</font></a></u>"
 		if(BE_ASSISTANT)
-			. += "<u><a href='byond://?_src_=prefs;preference=job;task=random'><font color=red>\[Be assistant if preference unavailable\]</font></a></u>"
+			. += "<u><a href='byond://?_src_=prefs;preference=job;task=random'><font color=red>\[Стать ассистентом, если выбранные недоступны\]</font></a></u>"
 		if(RETURN_TO_LOBBY)
-			. += "<u><a href='byond://?_src_=prefs;preference=job;task=random'><font color=purple>\[Return to lobby if preference unavailable\]</font></a></u>"
+			. += "<u><a href='byond://?_src_=prefs;preference=job;task=random'><font color=purple>\[Вернуться в лобби, если выбранные недоступны\]</font></a></u>"
 
-	. += "<br><a href='byond://?_src_=prefs;preference=job;task=reset'>\[Reset\]</a>"
+	. += "<br><a href='byond://?_src_=prefs;preference=job;task=reset'>\[Сбросить\]</a>"
 
 	if(config.use_ingame_minutes_restriction_for_jobs && config.add_player_age_value && (isnum(user.client.player_ingame_age) && user.client.player_ingame_age < config.add_player_age_value))
-		. += "<br><span style='color: red; font-style: italic; font-size: 12px;'>If you are experienced SS13 player, you can ask admins about the possibility of skipping minutes restriction for jobs.</span>"
+		. += "<br><span style='color: red; font-style: italic; font-size: 12px;'>Если вы опытный игрок SS13, вы можете попросить администраторов снять ограничение по минутам для профессий.</span>"
 
 	. += "<table width='100%' cellpadding='1' cellspacing='0' style='margin-top:10px'><tr><td width='20%'>" // Table within a table for alignment, also allows you to easily add more colomns.
 	. += "<div width='100%' style='column-count: 2'>"
@@ -32,30 +32,31 @@
 
 			. += "<div width='50%' style='background-color: [job.selection_color]; padding: 2px 0; display: flow-root;'>"
 			var/rank = job.title
+			var/display_rank = job_ru_title(rank)
 			if(!job.map_check())
-				. += "<del>[rank]</del><b> \[DISABLED]</b></div>"
+				. += "<del>[display_rank]</del><b> \[ОТКЛЮЧЕНО]</b></div>"
 				continue
 			if(jobban_isbanned(user, rank))
-				. += "<del>[rank]</del><b><a href='byond://?_src_=prefs;preference=open_jobban_info;position=[rank]'> \[BANNED]</a></b></div>"
+				. += "<del>[display_rank]</del><b><a href='byond://?_src_=prefs;preference=open_jobban_info;position=[rank]'> \[ЗАБАНЕНО]</a></b></div>"
 				continue
 			if(!job.player_old_enough(user.client))
 				if(config.use_ingame_minutes_restriction_for_jobs)
 					var/available_in_minutes = job.available_in_real_minutes(user.client)
-					. += "<del>[rank]</del> \[IN [(available_in_minutes)] MINUTES]</div>"
+					. += "<del>[display_rank]</del> \[Через [available_in_minutes] [PLUR_MINUTES_IN(available_in_minutes)]]</div>"
 				else
 					var/available_in_days = job.available_in_days(user.client)
-					. += "<del>[rank]</del> \[IN [(available_in_days)] DAYS]</div>"
+					. += "<del>[display_rank]</del> \[Через [available_in_days] [pluralize_russian(available_in_days, "день", "дня", "дней")]]</div>"
 				continue
 			if(!job.is_species_permitted(user.client.prefs.species))
-				. += "<del>[rank]</del><b> \[SPECIES RESTRICTED]</b></div>"
+				. += "<del>[display_rank]</del><b> \[НЕДОСТУПНО ДЛЯ РАСЫ]</b></div>"
 				continue
 			if(job_preferences["Assistant"] == JP_LOW && (rank != "Assistant"))
-				. += "<font color=orange>[rank]</font></div>"
+				. += "<font color=orange>[display_rank]</font></div>"
 				continue
 			if((rank in SSjob.heads_positions) || (rank == JOB_AI))//Bold head jobs
-				. += "<b>[rank]</b>"
+				. += "<b>[display_rank]</b>"
 			else
-				. += "[rank]"
+				. += "[display_rank]"
 
 			if(job.alt_titles)
 				. += " (<a href=\"byond://?src=\ref[user];preference=job;task=alt_title;job=\ref[job]\">[GetPlayerAltTitle(job)]</a>)"
@@ -64,21 +65,21 @@
 
 			if(rank =="Assistant")//Assistant is special
 				if(job_preferences["Assistant"])
-					. += "<font color=green size=2>Yes</font>"
+					. += "<font color=green size=2>Да</font>"
 				else
-					. += "<font color=red size=2>No</font>"
+					. += "<font color=red size=2>Нет</font>"
 				. += "</a>"
 				. += "</div>"
 				continue
 
 			if(job_preferences[job.title] == JP_HIGH)
-				. += "<font color=blue size=2>High</font>"
+				. += "<font color=blue size=2>Высокий</font>"
 			else if(job_preferences[job.title] == JP_MEDIUM)
-				. += "<font color=green size=2>Medium</font>"
+				. += "<font color=green size=2>Средний</font>"
 			else if(job_preferences[job.title] == JP_LOW)
-				. += "<font color=orange size=2>Low</font>"
+				. += "<font color=orange size=2>Низкий</font>"
 			else
-				. += "<font color=red size=2>NEVER</font>"
+				. += "<font color=red size=2>НИКОГДА</font>"
 			. += "</a>"
 			. += "</div>"
 		
@@ -104,7 +105,7 @@
 				var/datum/job/job = locate(href_list["job"])
 				if (job)
 					var/choices = list(job.title) + job.alt_titles
-					var/choice = input("Pick a title for [job.title].", "Character Generation", GetPlayerAltTitle(job)) as anything in choices | null
+					var/choice = input("Выберите должность для «[job_ru_title(job.title)]».", "Создание персонажа", GetPlayerAltTitle(job)) as anything in choices | null
 					if(choice)
 						SetPlayerAltTitle(job, choice)
 			if("setJobLevel")

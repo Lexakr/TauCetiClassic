@@ -1,27 +1,27 @@
 /datum/preferences/proc/ShowQuirks(mob/user)
 	if(!SSquirks)
-		to_chat(user, "<span class='danger'>The quirk subsystem is still initializing! Try again in a minute.</span>")
+		to_chat(user, "<span class='danger'>Подсистема квирков ещё инициализируется! Попробуйте снова через минуту.</span>")
 		return
 
 	if(!SSquirks.initialized)
-		to_chat(user, "The quirk subsystem hasn't finished initializing, please hold...")
+		to_chat(user, "Подсистема квирков ещё не завершила инициализацию, пожалуйста, подождите...")
 		return
 
-	. += "<center><b>Choose quirk setup</b></center>"
-	. += "<div align='center'>Left-click to add or remove quirks. You need one negative quirk for every positive quirk.<br>"
-	. += "Quirks are applied at roundstart and cannot normally be removed.</div>"
+	. += "<center><b>Выбор квирков</b></center>"
+	. += "<div align='center'>Нажмите ЛКМ, чтобы добавить или убрать квирк. Для каждого положительного квирка требуется отрицательный.<br>"
+	. += "Квирки применяются в начале раунда и обычно не могут быть удалены.</div>"
 	. += "<hr>"
-	. += "<center><b>Current quirks:</b> [all_quirks.len ? all_quirks.Join(", ") : "None"]</center>"
-	. += "<center>[all_quirks.len] / [MAX_QUIRKS] max quirks<br>"
-	. += "<b>Quirk balance remaining:</b> [GetQuirkBalance()]<br>"
-	. += "<a href='byond://?_src_=prefs;preference=quirk;task=reset'>Reset Quirks</a></center>"
+	. += "<center><b>Текущие квирки:</b> [all_quirks.len ? all_quirks.Join(", ") : "Нет"]</center>"
+	. += "<center>[all_quirks.len] / [MAX_QUIRKS] макс. квирков<br>"
+	. += "<b>Остаток баланса квирков:</b> [GetQuirkBalance()]<br>"
+	. += "<a href='byond://?_src_=prefs;preference=quirk;task=reset'>Сбросить квирки</a></center>"
 	. += "<table bgcolor='#ffeef0' align='center' width='570px' cellspacing='0'>"
 	for(var/Q in allowed_quirks)
 		var/datum/quirk/T = SSquirks.quirks[Q]
 		var/quirk_name = initial(T.name)
 		var/has_quirk
 		var/quirk_cost = initial(T.value) * -1
-		var/lock_reason = "This quirk is unavailable."
+		var/lock_reason = "Этот квирк недоступен."
 		var/quirk_conflict = FALSE
 
 		for(var/_V in all_quirks)
@@ -41,11 +41,11 @@
 			font_color = initial(T.value) > 0 ? "#007400" : "#690000"
 		if(quirk_conflict)
 			. += "<tr style='vertical-align:top'><td width=15%><b>[quirk_name]</b></td>"
-			. += "<td nowrap style='vertical-align:top'><font color='red'><b>LOCKED</b></font></td>"
+			. += "<td nowrap style='vertical-align:top'><font color='red'><b>ЗАБЛОКИРОВАНО</b></font></td>"
 			. += "<td><font size=2><font color='red'>[lock_reason]</font></font></td>"
 		else
 			. += "<tr style='vertical-align:top'><td width=15%><a href='byond://?_src_=prefs;preference=quirk;task=update;quirk=[quirk_name]' style='color: [has_quirk ? "silver" : font_color];'><b>[quirk_name]</b></a></td>"
-			. += "<td nowrap style='vertical-align:top'>[quirk_cost] pts.</a></td>"
+			. += "<td nowrap style='vertical-align:top'>[quirk_cost] очк.</a></td>"
 			. += "<td><font size=2><i>[initial(T.desc)]</i></font></td>"
 			. += "</tr>"
 	. += "</table>"
@@ -63,12 +63,12 @@
 /datum/preferences/proc/CanHaveQuirk(mob/user, quirk_name, show_warning = TRUE)
 	if(!SSquirks)
 		if(show_warning)
-			to_chat(user, "<span class='danger'>The quirk subsystem is still initializing! Try again in a minute.</span>")
+			to_chat(user, "<span class='danger'>Подсистема квирков ещё инициализируется! Попробуйте снова через минуту.</span>")
 		return FALSE
 
 	if(!SSquirks.initialized)
 		if(show_warning)
-			to_chat(user, "The quirk subsystem hasn't finished initializing, please hold...")
+			to_chat(user, "Подсистема квирков ещё не завершила инициализацию, пожалуйста, подождите...")
 		return FALSE
 
 	if(!SSquirks.quirks[quirk_name])
@@ -80,7 +80,7 @@
 			//two quirks have lined up in the list of the list of quirks that conflict with each other, so return (see quirks.dm for more details)
 			if((quirk_name in L) && (Q in L) && !(Q == quirk_name))
 				if(user && show_warning)
-					to_chat(user, "<span class='danger'>[quirk_name] is incompatible with [Q].</span>")
+					to_chat(user, "<span class='danger'>Квирк «[quirk_name]» несовместим с «[Q]».</span>")
 				return FALSE
 
 	// If the quirk isn't even hypothetically allowed, pref can't have it.
@@ -129,7 +129,7 @@
 					all_quirks -= quirk
 				else
 					if(all_quirks.len >= MAX_QUIRKS)
-						to_chat(user, "<span class='warning'>You can't have more than [MAX_QUIRKS] quirks!</span>")
+						to_chat(user, "<span class='warning'>Вы не можете выбрать больше [MAX_QUIRKS] квирков!</span>")
 						return
 					neutral_quirks += quirk
 					all_quirks += quirk
@@ -140,22 +140,22 @@
 					all_quirks -= quirk
 				else if(quirk in negative_quirks)
 					if(balance + value < 0)
-						to_chat(user, "<span class='warning'>Refunding this would cause you to go below your balance!</span>")
+						to_chat(user, "<span class='warning'>Удаление этого квирка приведёт к отрицательному балансу!</span>")
 						return
 					negative_quirks -= quirk
 					all_quirks -= quirk
 				else if(value > 0)
 					if(all_quirks.len >= MAX_QUIRKS)
-						to_chat(user, "<span class='warning'>You can't have more than [MAX_QUIRKS] quirks!</span>")
+						to_chat(user, "<span class='warning'>Вы не можете выбрать больше [MAX_QUIRKS] квирков!</span>")
 						return
 					if(balance - value < 0)
-						to_chat(user, "<span class='warning'>You don't have enough balance to gain this quirk!</span>")
+						to_chat(user, "<span class='warning'>У вас недостаточно баланса для выбора этого квирка!</span>")
 						return
 					positive_quirks += quirk
 					all_quirks += quirk
 				else
 					if(all_quirks.len >= MAX_QUIRKS)
-						to_chat(user, "<span class='warning'>You can't have more than [MAX_QUIRKS] quirks!</span>")
+						to_chat(user, "<span class='warning'>Вы не можете выбрать больше [MAX_QUIRKS] квирков!</span>")
 						return
 					negative_quirks += quirk
 					all_quirks += quirk

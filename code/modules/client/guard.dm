@@ -310,10 +310,10 @@ var/global/list/guard_blacklist = list("IP" = list(), "ISP" = list())
 	ban_unban_log_save("Tau Kitty has permabanned [holder.ckey]. - Reason: [reason] - This is a permanent ban.")
 
 
-	to_chat(holder, "<span class='danger'><BIG><B>You have been banned by Tau Kitty.\nReason: [reason].</B></BIG></span>")
-	to_chat(holder, "<span class='red'>This is a permanent ban.</span>")
+	to_chat(holder, "<span class='danger'><BIG><B>Вы были забанены Tau Kitty.<br>Причина: [reason].</B></BIG></span>")
+	to_chat(holder, "<span class='red'>Это бессрочный бан.</span>")
 	if(config.banappeals)
-		to_chat(holder, "<span class='red'>To try to resolve this matter head to [config.banappeals]</span>")
+		to_chat(holder, "<span class='red'>Чтобы попытаться обжаловать решение, обратитесь сюда: [config.banappeals]</span>")
 
 	log_admin("GUARD: Tau Kitty has banned [holder.ckey].\nReason: [reason]\nThis is a permanent ban.")
 	message_admins("GUARD: Tau Kitty has banned [holder.ckey].\nReason: [reason]\nThis is a permanent ban.")

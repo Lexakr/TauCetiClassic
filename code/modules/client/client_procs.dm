@@ -49,10 +49,10 @@ var/global/list/blacklisted_builds
 			topiclimiter[MINUTE_COUNT] = 0
 		topiclimiter[MINUTE_COUNT] += 1
 		if (topiclimiter[MINUTE_COUNT] > config.minutetopiclimit)
-			var/msg = "Your previous action was ignored because you've done too many in a minute."
+			var/msg = "Ваше предыдущее действие было проигнорировано, так как вы совершили слишком много действий за минуту."
 			if (minute != topiclimiter[ADMINSWARNED_AT]) //only one admin message per-minute. (if they spam the admins can just boot/ban them)
 				topiclimiter[ADMINSWARNED_AT] = minute
-				msg += " Administrators have been informed."
+				msg += " Администраторы уведомлены."
 				log_game("[key_name(src)] Has hit the per-minute topic limit of [config.minutetopiclimit] topic calls in a given game minute.")
 				message_admins("[ADMIN_LOOKUPFLW(usr)] [ADMIN_KICK(usr)] Has hit the per-minute topic limit of [config.minutetopiclimit] topic calls in a given game minute.")
 			to_chat(src, "<span class='danger'>[msg]</span>")
@@ -67,7 +67,7 @@ var/global/list/blacklisted_builds
 			topiclimiter[SECOND_COUNT] = 0
 		topiclimiter[SECOND_COUNT] += 1
 		if (topiclimiter[SECOND_COUNT] > config.secondtopiclimit)
-			to_chat(src, "<span class='danger'>Your previous action was ignored because you've done too many in a second.</span>")
+			to_chat(src, "<span class='danger'>Ваше предыдущее действие было проигнорировано, так как вы совершили слишком много действий за секунду.</span>")
 			return
 
 	//search the href for script injection
@@ -93,7 +93,7 @@ var/global/list/blacklisted_builds
 
 	//byond bug ID:2256651
 	if(asset_cache_job && (asset_cache_job in completed_asset_jobs))
-		to_chat(src, "<span class='danger'>An error has been detected in how your client is receiving resources. Attempting to correct.... (If you keep seeing these messages you might want to close byond and reconnect)</span>")
+		to_chat(src, "<span class='danger'>Обнаружена ошибка получения ресурсов вашим клиентом. Попытка исправления... (Если вы продолжите видеть это сообщение, закройте BYOND и переподключитесь.)</span>")
 		src << browse("...", "window=asset_cache_browser")
 		return
 	if(href_list["asset_cache_preload_data"])
@@ -163,13 +163,14 @@ var/global/list/blacklisted_builds
 //This stops files larger than UPLOAD_LIMIT being sent from client to server via input(), client.Import() etc.
 /client/AllowUpload(filename, filelength)
 	if(filelength > UPLOAD_LIMIT)
-		to_chat(src, "<font color='red'>Error: AllowUpload(): File Upload too large. Upload Limit: [UPLOAD_LIMIT/1024]KiB.</font>")
+		to_chat(src, "<font color='red'>Ошибка загрузки: файл слишком большой. Ограничение на загрузку: [UPLOAD_LIMIT/1024] КиБ.</font>")
 		return 0
 /*	//Don't need this at the moment. But it's here if it's needed later.
 	//Helps prevent multiple files being uploaded at once. Or right after eachother.
 	var/time_to_wait = fileaccess_timer - world.time
 	if(time_to_wait > 0)
-		to_chat(src, "<font color='red'>Error: AllowUpload(): Spam prevention. Please wait [round(time_to_wait/10)] seconds.</font>")
+		var/seconds_to_wait = round(time_to_wait/10)
+		to_chat(src, "<font color='red'>Ошибка загрузки: защита от спама. Пожалуйста, подождите [seconds_to_wait] [PLUR_SECONDS_IN(seconds_to_wait)].</font>")
 		return 0
 	fileaccess_timer = world.time + FTPDELAY	*/
 	return 1
@@ -180,11 +181,11 @@ var/global/list/blacklisted_builds
 	if(config.automute_on && !holder && src.last_message == message)
 		src.last_message_count++
 		if(src.last_message_count >= SPAM_TRIGGER_AUTOMUTE)
-			to_chat(src, "<span class='warning'>You have exceeded the spam filter limit for identical messages. An auto-mute will be applied.</span>")
+			to_chat(src, "<span class='warning'>Вы превысили лимит спам-фильтра для одинаковых сообщений. Будет применён автомут.</span>")
 			set_admin_cooldown(mob, type, 20 MINUTES, "ANTI-SPAM")
 			return 1
 		if(src.last_message_count >= SPAM_TRIGGER_WARNING)
-			to_chat(src, "<span class='warning'>You are nearing the spam filter limit for identical messages.</span>")
+			to_chat(src, "<span class='warning'>Вы приближаетесь к лимиту спам-фильтра для одинаковых сообщений.</span>")
 			return 0
 	else
 		last_message_time = world.time
@@ -244,7 +245,7 @@ var/global/list/blacklisted_builds
 		src.preload_rsc = pick(config.resource_urls)
 	else src.preload_rsc = 1 // If config.resource_urls is not set, preload like normal.
 
-	to_chat(src, "<span class='warning'>If the title screen is black, resources are still downloading. Please be patient until the title screen appears.</span>")
+	to_chat(src, "<span class='warning'>Если стартовый экран чёрный, ресурсы ещё загружаются. Пожалуйста, подождите появления заставки.</span>")
 
 	clients += src
 	directory[ckey] = src
@@ -341,7 +342,7 @@ var/global/list/blacklisted_builds
 				to_chat(src, "<span class='alert bold'>На [library_count] [pluralize_russian(library_count, "книгу", "книги", "книг")] библиотеки поступили жалобы. Проверьте в панели 'Library: Recycle bin'</span>")
 
 	if (supporter)
-		to_chat(src, "<span class='info bold'>Hello [key]! Thanks for supporting [(ckey in donators) ? "us" : "Byond"]! You are awesome! You have access to all the additional supporters-only features this month.</span>")
+		to_chat(src, "<span class='info bold'>Здравствуйте, [key]! Спасибо за поддержку [(ckey in donators) ? "нашего проекта" : "BYOND"]! Вы великолепны! В этом месяце вам доступны все дополнительные возможности для поддержавших.</span>")
 
 	log_client_to_db()
 
@@ -363,7 +364,7 @@ var/global/list/blacklisted_builds
 		winset(src, "lobbybrowser", "is-disabled=true;is-visible=false")
 
 	if(prefs.lastchangelog != changelog_hash) // Bolds the changelog button on the interface so we know there are updates.
-		to_chat(src, "<span class='info'>You have unread updates in the changelog.</span>")
+		to_chat(src, "<span class='info'>В списке изменений есть непрочитанные обновления.</span>")
 		winset(src, "rpane.changelog", "font-style=bold")
 
 		//This is down here because of the browse() calls in tooltip/New()
@@ -380,9 +381,9 @@ var/global/list/blacklisted_builds
 		media = new(src)
 
 	if(!winexists(src, "asset_cache_browser")) // The client is using a custom skin, tell them.
-		to_chat(src, "<span class='warning'>Unable to access asset cache browser, \
-		if you are using a custom skin file, please allow DS to download the updated version, if you are not, then make a bug report. \
-		This is not a critical issue but can cause issues with resource downloading, as it is impossible to know when extra resources arrived to you.</span>")
+		to_chat(src, "<span class='warning'>Не удалось получить доступ к браузеру кэша ресурсов. \
+		Если вы используете пользовательский файл скина, разрешите Dream Seeker загрузить обновлённую версию; в противном случае сообщите об ошибке. \
+		Это не критическая проблема, но она может вызвать сбои при загрузке ресурсов, поскольку невозможно определить момент доставки дополнительных файлов.</span>")
 
 	handle_connect()
 	is_initialized = TRUE
@@ -443,38 +444,38 @@ var/global/list/blacklisted_builds
 
 			if(blocked_by_bunker)
 				if (config.client_limit_panic_bunker_link)
-					to_chat(src, "<span class='notice'>Player limit is enabled. You are redirected to [config.client_limit_panic_bunker_link].</span>")
+					to_chat(src, "<span class='notice'>Включено ограничение на количество игроков. Вы перенаправлены на [config.client_limit_panic_bunker_link].</span>")
 					SEND_LINK(src, config.client_limit_panic_bunker_link)
 					log_access("Failed Login: [key] [computer_id] [address] - redirected by limit bunker to [config.client_limit_panic_bunker_link]")
 				else
 					log_access("Failed Login: [key] [computer_id] [address] - blocked by panic bunker")
-					force_disconnect("Sorry, player limit is enabled. Try to connect later.")
+					force_disconnect("Извините, включено ограничение на количество игроков. Попробуйте подключиться позже.")
 				return TRUE
 
 	if(config.registration_panic_bunker_age)
 		if(!(ckey in admin_datums) && !(src in mentors) && is_blocked_by_regisration_panic_bunker())
 			message_admins("<span class='adminnotice'>[key_name(src)] has been blocked by panic bunker. Connection rejected.</span>")
 			log_access("Failed Login: [key] [computer_id] [address] - blocked by panic bunker")
-			force_disconnect("Sorry, but server is currently not accepting new players. Try to connect later.")
+			force_disconnect("Извините, но сервер сейчас не принимает новых игроков. Попробуйте подключиться позже.")
 			return TRUE
 
 	if(config.byond_version_min && byond_version < config.byond_version_min)
-		popup(src, "Your version of Byond is too old. Update to the [config.byond_version_min] or later for playing on our server.", "Byond Verion")
-		to_chat(src, "<span class='warning bold'>Your version of Byond is too old. Update to the [config.byond_version_min] or later for playing on our server.</span>")
+		popup(src, "Ваша версия BYOND слишком старая. Обновитесь до версии [config.byond_version_min] или новее, чтобы играть на нашем сервере.", "Версия BYOND")
+		to_chat(src, "<span class='warning bold'>Ваша версия BYOND слишком старая. Обновитесь до версии [config.byond_version_min] или новее, чтобы играть на нашем сервере.</span>")
 		log_access("Failed Login: [key] [computer_id] [address] - byond version less that minimal required: [byond_version].[byond_build])")
 		if(!holder)
-			force_disconnect("You will be disconnected soon.")
+			force_disconnect("Вы скоро будете отключены.")
 			return TRUE
 
 	if(config.byond_version_recommend && byond_version < config.byond_version_recommend)
-		to_chat(src, "<span class='warning bold'>Your version of Byond is less that recommended. Update to the [config.byond_version_recommend] for better experiense.</span>")
+		to_chat(src, "<span class='warning bold'>Ваша версия BYOND ниже рекомендуемой. Обновитесь до версии [config.byond_version_recommend] для лучшей работы клиента.</span>")
 
 	if(num2text(byond_build) in blacklisted_builds)
-		to_chat(src, "<span class='warning bold'>You are using the inappropriate Byond version. Update to the latest Byond version or install another from http://www.byond.com/download/build/ for playing on our server.</span>")
+		to_chat(src, "<span class='warning bold'>Вы используете неподходящую версию BYOND. Обновитесь до последней версии BYOND или установите другую с http://www.byond.com/download/build/ для игры на нашем сервере.</span>")
 		message_admins("<span class='adminnotice'>[key_name(src)] has been detected as using a inappropriate byond version: [byond_version].[byond_build]. Connection rejected.</span>")
 		log_access("Failed Login: [key] [computer_id] [address] - inappropriate byond version: [byond_version].[byond_build])")
 		if(!holder)
-			force_disconnect("You will be disconnected soon.")
+			force_disconnect("Вы скоро будете отключены.")
 			return TRUE
 
 

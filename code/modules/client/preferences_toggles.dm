@@ -2,86 +2,86 @@
 /client/verb/toggle_ghost_ears()
 	set name = "Show/Hide GhostEars"
 	set category = "Preferences"
-	set desc = ".Toggle Between seeing all mob speech, and only speech of nearby mobs."
+	set desc = "Переключить отображение речи всех существ или только ближайших."
 	prefs.chat_toggles ^= CHAT_GHOSTEARS
-	to_chat(src, "As a ghost, you will now [(prefs.chat_toggles & CHAT_GHOSTEARS) ? "see all speech in the world" : "only see speech from nearby mobs"].")
+	to_chat(src, "Будучи призраком, вы теперь [(prefs.chat_toggles & CHAT_GHOSTEARS) ? "видите речь всех существ в мире" : "видите речь только ближайших существ"].")
 	prefs.save_preferences()
 	feedback_add_details("admin_verb","TGE") //If you are copy-pasting this, ensure the 2nd parameter is unique to the new proc!
 
 /client/verb/toggle_ghost_npc()
 	set name = "Show/Hide GhostNPCsSpeech"
 	set category = "Preferences"
-	set desc = ".Toggle Between seeing all non-player mobs speech, and only speech of nearby non-player mobs."
+	set desc = "Переключить отображение речи всех NPC или только ближайших."
 	prefs.chat_toggles ^= CHAT_GHOSTNPC
-	to_chat(src, "As a ghost, you will now [(prefs.chat_toggles & CHAT_GHOSTNPC) ? "see all non-player mobs speech in the world" : "only see speech from nearby non-player mobs"].")
+	to_chat(src, "Будучи призраком, вы теперь [(prefs.chat_toggles & CHAT_GHOSTNPC) ? "видите речь всех NPC в мире" : "видите речь только ближайших NPC"].")
 	prefs.save_preferences()
 	feedback_add_details("admin_verb","TGN")
 
 /client/verb/toggle_ghost_radio()
 	set name = "Enable/Disable GhostRadio"
 	set category = "Preferences"
-	set desc = ".Toggle between hearing all radio chatter, or only from nearby speakers."
+	set desc = "Переключить прослушивание всего радиоэфира или только ближайших динамиков."
 	prefs.chat_toggles ^= CHAT_GHOSTRADIO
-	to_chat(src, "As a ghost, you will now [(prefs.chat_toggles & CHAT_GHOSTRADIO) ? "hear all radio chat in the world" : "only hear from nearby speakers"].")
+	to_chat(src, "Будучи призраком, вы теперь [(prefs.chat_toggles & CHAT_GHOSTRADIO) ? "слышите весь радиоэфир в мире" : "слышите только ближайшие динамики"].")
 	prefs.save_preferences()
 	feedback_add_details("admin_verb","TGR")
 
 /client/proc/toggle_hear_radio()
 	set name = "Show/Hide RadioChatter"
 	set category = "Preferences"
-	set desc = "Toggle seeing radiochatter from radios and speakers."
+	set desc = "Переключить отображение сообщений от радио и динамиков."
 	if(!holder) return
 	prefs.chat_toggles ^= CHAT_RADIO
 	prefs.save_preferences()
-	to_chat(usr, "You will [(prefs.chat_toggles & CHAT_RADIO) ? "now" : "no longer"] see radio chatter from radios or speakers")
+	to_chat(usr, "Вы [(prefs.chat_toggles & CHAT_RADIO) ? "теперь" : "больше не"] видите сообщения от радио и динамиков.")
 	feedback_add_details("admin_verb","THR") //If you are copy-pasting this, ensure the 2nd parameter is unique to the new proc!
 
 /client/verb/deadchat() // Deadchat toggle is usable by anyone.
 	set name = "Show/Hide Deadchat"
 	set category = "Preferences"
-	set desc ="Toggles seeing deadchat."
+	set desc = "Переключить отображение чата мёртвых."
 	prefs.chat_toggles ^= CHAT_DEAD
 	prefs.save_preferences()
 
 	if(src.holder)
-		to_chat(src, "You will [(prefs.chat_toggles & CHAT_DEAD) ? "now" : "no longer"] see deadchat.")
+		to_chat(src, "Вы [(prefs.chat_toggles & CHAT_DEAD) ? "теперь" : "больше не"] видите чат мёртвых.")
 	else
-		to_chat(src, "As a ghost, you will [(prefs.chat_toggles & CHAT_DEAD) ? "now" : "no longer"] see deadchat.")
+		to_chat(src, "Будучи призраком, вы [(prefs.chat_toggles & CHAT_DEAD) ? "теперь" : "больше не"] видите чат мёртвых.")
 
 	feedback_add_details("admin_verb","TDV") //If you are copy-pasting this, ensure the 2nd parameter is unique to the new proc!
 
 /client/proc/toggleprayers()
 	set name = "Show/Hide Prayers"
 	set category = "Preferences"
-	set desc = "Toggles seeing prayers."
+	set desc = "Переключить отображение молитв."
 	prefs.chat_toggles ^= CHAT_PRAYER
 	prefs.save_preferences()
-	to_chat(src, "You will [(prefs.chat_toggles & CHAT_PRAYER) ? "now" : "no longer"] see prayerchat.")
+	to_chat(src, "Вы [(prefs.chat_toggles & CHAT_PRAYER) ? "теперь" : "больше не"] видите молитвы.")
 	feedback_add_details("admin_verb","TP") //If you are copy-pasting this, ensure the 2nd parameter is unique to the new proc!
 
 /client/verb/listen_ooc()
 	set name = "Show/Hide OOC"
 	set category = "Preferences"
-	set desc = "Toggles seeing OutOfCharacter chat."
+	set desc = "Переключить отображение OOC-чата."
 	prefs.chat_toggles ^= CHAT_OOC
 	prefs.save_preferences()
-	to_chat(src, "You will [(prefs.chat_toggles & CHAT_OOC) ? "now" : "no longer"] see messages on the OOC channel.")
+	to_chat(src, "Вы [(prefs.chat_toggles & CHAT_OOC) ? "теперь" : "больше не"] видите сообщения в канале OOC.")
 	feedback_add_details("admin_verb","TOOC") //If you are copy-pasting this, ensure the 2nd parameter is unique to the new proc!
 
 /client/verb/listen_looc()
 	set name = "Show/Hide LOOC"
 	set category = "Preferences"
-	set desc = "Toggles seeing Local OutOfCharacter chat."
+	set desc = "Переключить отображение LOOC-чата."
 	prefs.chat_toggles ^= CHAT_LOOC
 	prefs.save_preferences()
 
-	to_chat(src, "You will [(prefs.chat_toggles & CHAT_LOOC) ? "now" : "no longer"] see messages on the LOOC channel.")
+	to_chat(src, "Вы [(prefs.chat_toggles & CHAT_LOOC) ? "теперь" : "больше не"] видите сообщения в канале LOOC.")
 	feedback_add_details("admin_verb","TLOOC") //If you are copy-pasting this, ensure the 2nd parameter is unique to the new proc!
 
 /client/verb/toggle_be_role(role in special_roles)
 	set name = "Toggle SpecialRole Candidacy"
 	set category = "Preferences"
-	set desc = "Toggles which special roles you would like to be a candidate for, during events."
+	set desc = "Выбрать особые роли, на которые вы хотите претендовать во время раунда."
 	var/role_type = role
 	if(!role_type)	return
 	if(role_type in prefs.be_role)
@@ -89,39 +89,39 @@
 	else
 		prefs.be_role += role_type
 	prefs.save_preferences()
-	to_chat(src, "You will [(role_type in prefs.be_role) ? "now" : "no longer"] be considered for [role] events (where possible).")
+	to_chat(src, "Вы [(role_type in prefs.be_role) ? "теперь" : "больше не"] рассматриваетесь на роль «[role]» (где это возможно).")
 	feedback_add_details("admin_verb","TBeSpecial") //If you are copy-pasting this, ensure the 2nd parameter is unique to the new proc!
 
 /client/verb/toggle_ignored_role()
 	set name = "Toggle Ignore Roles"
 	set category = "Preferences"
-	set desc = "Toggles ignore questions"
+	set desc = "Сбросить игнорирование опросов для ролей."
 
-	var/role = input(usr, "Ignored Qustions for Roles in current Round:") as null|anything in prefs.ignore_question
+	var/role = input(usr, "Проигнорированные опросы для ролей в текущем раунде:") as null|anything in prefs.ignore_question
 	if(!role)
 		return
 	prefs.ignore_question -= role
-	to_chat(src, "You will receive requests for \"[role]\" again")
+	to_chat(src, "Вы снова будете получать приглашения для роли «[role]».")
 	feedback_add_details("admin_verb","TBeSpecialIgnore") //If you are copy-pasting this, ensure the 2nd parameter is unique to the new proc!
 
 /client/verb/change_ui()
 	set name = "Change UI"
 	set category = "Preferences"
-	set desc = "Configure your user interface."
+	set desc = "Настроить пользовательский интерфейс."
 
 	if(!ishuman(usr))
-		to_chat(usr, "This only for human")
+		to_chat(usr, "Эта настройка доступна только для людей.")
 		return
 
-	var/UI_style_new = input(usr, "Select a style, we recommend White for customization") as null|anything in sortList(global.available_ui_styles)
+	var/UI_style_new = input(usr, "Выберите стиль (для настройки цвета рекомендуется White):") as null|anything in sortList(global.available_ui_styles)
 	if(!UI_style_new)
 		return
 
-	var/UI_alpha_new = input(usr, "Select a new alpha(transparence) parametr for UI, between 50 and 255") as num
+	var/UI_alpha_new = input(usr, "Укажите новое значение прозрачности (Alpha) интерфейса от 50 до 255:") as num
 	if(!UI_alpha_new || !(UI_alpha_new <= 255 && UI_alpha_new >= 50))
 		return
 
-	var/UI_color_new = input(usr, "Choose your UI color, dark colors are not recommended!") as color|null
+	var/UI_color_new = input(usr, "Выберите цвет интерфейса (тёмные цвета не рекомендуются):") as color|null
 	if(!UI_color_new)
 		return
 
@@ -144,12 +144,12 @@
 		if(screen.alpha && (screen.icon_state in icon_states))
 			screen.update_by_hud(hud)
 
-	if(tgui_alert(usr, "Like it? Save changes?",, list("Yes", "No")) == "Yes")
+	if(tgui_alert(usr, "Нравится результат? Сохранить изменения?",, list("Да", "Нет")) == "Да")
 		prefs.UI_style = UI_style_new
 		prefs.UI_style_alpha = UI_alpha_new
 		prefs.UI_style_color = UI_color_new
 		prefs.save_preferences()
-		to_chat(usr, "UI was saved")
+		to_chat(usr, "Настройки интерфейса сохранены.")
 		return
 
 	hud.ui_style = ui_style2icon(prefs.UI_style)
@@ -163,51 +163,51 @@
 /client/verb/toggle_lobby_animation()
 	set name = "Toggle Lobby Animation"
 	set category = "Preferences"
-	set desc = "Toggles lobby animations."
+	set desc = "Переключить анимацию в лобби."
 	prefs.lobbyanimation = !prefs.lobbyanimation
 	prefs.save_preferences()
 	if(isnewplayer(mob))
 		var/mob/dead/new_player/M = mob
 		M.show_titlescreen()
 	if(prefs.lobbyanimation)
-		to_chat(src, "You have enabled lobby animation.")
+		to_chat(src, "Анимация в лобби включена.")
 	else
-		to_chat(src, "You have disabled lobby animation.")
+		to_chat(src, "Анимация в лобби выключена.")
 
 /client/verb/toggle_anim_attacks()
 	set name = "Show/Hide Melee Animations"
 	set category = "Preferences"
-	set desc = "Toggles seeing melee attack animations."
+	set desc = "Переключить отображение анимаций ближнего боя."
 	prefs.toggles ^= SHOW_ANIMATIONS
 	prefs.save_preferences()
-	to_chat(src, "You will [(prefs.toggles & SHOW_ANIMATIONS) ? "now" : "no longer"] see melee attack animations.")
+	to_chat(src, "Вы [(prefs.toggles & SHOW_ANIMATIONS) ? "теперь" : "больше не"] видите анимации ближнего боя.")
 	feedback_add_details("admin_verb","MAA") //If you are copy-pasting this, ensure the 2nd parameter is unique to the new proc!
 
 /client/verb/toggle_progress_bar()
 	set name = "Show/Hide Progress Bar"
 	set category = "Preferences"
-	set desc = "Toggles visibility of progress bars."
+	set desc = "Переключить отображение индикатора прогресса."
 	prefs.toggles ^= SHOW_PROGBAR
 	prefs.save_preferences()
-	to_chat(src, "You will [(prefs.toggles & SHOW_PROGBAR) ? "now" : "no longer"] see progress bars.")
+	to_chat(src, "Вы [(prefs.toggles & SHOW_PROGBAR) ? "теперь" : "больше не"] видите индикаторы прогресса.")
 	feedback_add_details("admin_verb","PRB") //If you are copy-pasting this, ensure the 2nd parameter is unique to the new proc!
 
 /client/verb/set_ckey_show()
 	set name = "Show/Hide Ckey"
-	set desc = "Toggle between showing your Ckey in LOOC and dead chat."
+	set desc = "Переключить отображение вашего сикея в LOOC и чате мёртвых."
 	set category = "Preferences"
 	prefs.chat_toggles ^= CHAT_CKEY
 	prefs.save_preferences()
-	to_chat(src, "You will [(prefs.chat_toggles & CHAT_CKEY) ? "now" : "no longer"] show your ckey in LOOC and deadchat.")
+	to_chat(src, "Вы [(prefs.chat_toggles & CHAT_CKEY) ? "теперь" : "больше не"] показываете свой сикей в LOOC и чате мёртвых.")
 	feedback_add_details("admin_verb","SC") //If you are copy-pasting this, ensure the 2nd parameter is unique to the new proc!
 
 /client/verb/toggle_ambient_occlusion()
 	set name = "Toggle Ambient Occlusion"
 	set category = "Preferences"
-	set desc = "Toggle ambient occlusion."
+	set desc = "Переключить затенение (AO)."
 
 	prefs.ambientocclusion = !prefs.ambientocclusion
-	to_chat(src, "Ambient Occlusion: [prefs.ambientocclusion ? "Enabled" : "Disabled"].")
+	to_chat(src, "Затенение (AO): [prefs.ambientocclusion ? "Включено" : "Выключено"].")
 	prefs.save_preferences()
 	update_plane_masters(/atom/movable/screen/plane_master/game_world)
 	feedback_add_details("admin_verb","TAC")
@@ -215,10 +215,10 @@
 /client/verb/toggle_emissive_lighting()
 	set name = "Lighting: Emissive Lighting"
 	set category = "Preferences"
-	set desc = "Toggle glowing screens and indicators."
+	set desc = "Переключить свечение экранов и индикаторов."
 
 	prefs.emissive_lighting = !prefs.emissive_lighting
-	to_chat(src, "Emissive lighting: [prefs.emissive_lighting ? "Enabled" : "Disabled"].")
+	to_chat(src, "Свечение экранов: [prefs.emissive_lighting ? "Включено" : "Выключено"].")
 	prefs.save_preferences()
 	update_plane_masters(/atom/movable/screen/plane_master/emissive_mask)
 	update_plane_masters(/atom/movable/screen/plane_master/emissive_visibility)
@@ -229,21 +229,21 @@
 	set name = "Lighting: Glow Level"
 	set category = "Preferences"
 
-	var/new_setting = input(src, "Set glow level of light sources:") as null|anything in list("Disable", "Low", "Medium (Default)", "High")
+	var/new_setting = input(src, "Выберите уровень свечения источников света:") as null|anything in list("Выключено", "Низкий", "Средний (по умолчанию)", "Высокий")
 	if(!new_setting)
 		return
 
 	switch(new_setting)
-		if("Disable")
+		if("Выключено")
 			prefs.glowlevel = GLOW_DISABLE
-		if("Low")
+		if("Низкий")
 			prefs.glowlevel = GLOW_LOW
-		if("Medium (Default)")
+		if("Средний (по умолчанию)")
 			prefs.glowlevel = GLOW_MED
-		if("High")
+		if("Высокий")
 			prefs.glowlevel = GLOW_HIGH
 
-	to_chat(src, "Glow level: [new_setting].")
+	to_chat(src, "Уровень свечения: [new_setting].")
 	prefs.save_preferences()
 	update_plane_masters(/atom/movable/screen/plane_master/lamps_selfglow)
 	feedback_add_details("admin_verb","LGL")
@@ -253,7 +253,7 @@
 	set category = "Preferences"
 
 	prefs.lampsexposure = !prefs.lampsexposure
-	to_chat(src, "Lamp exposure: [prefs.lampsexposure ? "Enabled" : "Disabled"].")
+	to_chat(src, "Экспозиция ламп: [prefs.lampsexposure ? "Включена" : "Выключена"].")
 	prefs.save_preferences()
 	update_plane_masters(/atom/movable/screen/plane_master/exposure)
 	feedback_add_details("admin_verb","LEXP")
@@ -263,7 +263,7 @@
 	set category = "Preferences"
 
 	prefs.lampsglare = !prefs.lampsglare
-	to_chat(src, "Glare: [prefs.lampsglare ? "Enabled" : "Disabled"].")
+	to_chat(src, "Блики ламп: [prefs.lampsglare ? "Включены" : "Выключены"].")
 	prefs.save_preferences()
 	update_plane_masters(/atom/movable/screen/plane_master/lamps_glare)
 	feedback_add_details("admin_verb","GLR")
@@ -273,7 +273,7 @@
 	set category = "Preferences"
 
 	prefs.eye_blur_effect = !prefs.eye_blur_effect
-	to_chat(src, "Blur effect: [prefs.eye_blur_effect ? "Enabled" : "Old design"].")
+	to_chat(src, "Эффект размытия: [prefs.eye_blur_effect ? "Включён" : "Старый вариант"].")
 	prefs.save_preferences()
 	update_plane_masters(/atom/movable/screen/plane_master/game_world)
 	feedback_add_details("admin_verb","EBE")
@@ -281,25 +281,25 @@
 /client/verb/set_parallax_quality()
 	set name = "Set Parallax Quality"
 	set category = "Preferences"
-	set desc = "Set space parallax quality."
+	set desc = "Выбрать качество параллакса космоса."
 
-	var/new_setting = input(src, "Parallax quality:") as null|anything in list("Disable", "Low", "Medium", "High", "Insane")
+	var/new_setting = input(src, "Качество параллакса:") as null|anything in list("Выключен", "Низкий", "Средний", "Высокий", "Безумный")
 	if(!new_setting)
 		return
 
 	switch(new_setting)
-		if("Disable")
+		if("Выключен")
 			prefs.parallax = PARALLAX_DISABLE
-		if("Low")
+		if("Низкий")
 			prefs.parallax = PARALLAX_LOW
-		if("Medium")
+		if("Средний")
 			prefs.parallax = PARALLAX_MED
-		if("High")
+		if("Высокий")
 			prefs.parallax = PARALLAX_HIGH
-		if("Insane")
+		if("Безумный")
 			prefs.parallax = PARALLAX_INSANE
 
-	to_chat(src, "Parallax (Fancy Space): [new_setting].")
+	to_chat(src, "Параллакс (космос): [new_setting].")
 	prefs.save_preferences()
 	feedback_add_details("admin_verb","TPX")
 
@@ -309,21 +309,21 @@
 /client/verb/toggle_ghost_sight()
 	set name = "Change Ghost Sight Options"
 	set category = "Preferences"
-	set desc = "Toggle between seeing all mob emotes, all manual-only emotes and only emotes of nearby mobs."
+	set desc = "Переключить отображение эмоций всех существ, только ручных эмоций или только эмоций ближайших существ."
 
-	var/new_setting = input(src, "Ghost Sight Options:") as null|anything in list("Absolutely all emotes", "All manual-only", "Only emotes of nearby mobs")
+	var/new_setting = input(src, "Параметры зрения призрака:") as null|anything in list("Абсолютно все эмоции", "Только ручные эмоции", "Только эмоции ближайших существ")
 	if(!new_setting)
 		return
 
 	switch(new_setting)
-		if("Absolutely all emotes")
-			to_chat(src, "As a ghost, you will now see absolutely all emotes in the world.")
+		if("Абсолютно все эмоции")
+			to_chat(src, "Будучи призраком, вы теперь видите абсолютно все эмоции в мире.")
 			prefs.chat_ghostsight = CHAT_GHOSTSIGHT_ALL
-		if("All manual-only")
-			to_chat(src, "As a ghost, you will now see all manual-only(me, *emote, etc) emotes in the world.")
+		if("Только ручные эмоции")
+			to_chat(src, "Будучи призраком, вы теперь видите только ручные эмоции (me, *emote и т. п.) во всём мире.")
 			prefs.chat_ghostsight = CHAT_GHOSTSIGHT_ALLMANUAL
-		if("Only emotes of nearby mobs")
-			to_chat(src, "As a ghost, you will now see only see emotes from nearby mobs")
+		if("Только эмоции ближайших существ")
+			to_chat(src, "Будучи призраком, вы теперь видите эмоции только ближайших существ.")
 			prefs.chat_ghostsight = CHAT_GHOSTSIGHT_NEARBYMOBS
 
 	prefs.save_preferences()
@@ -332,7 +332,7 @@
 /client/verb/toggle_fancy_tgui()
 	set name = "Toggle Fancy TGUI"
 	set category = "Preferences"
-	set desc = "Toggle Fancy TGUI"
+	set desc = "Переключить улучшенный режим окон TGUI."
 
 	prefs.tgui_fancy = !prefs.tgui_fancy
 	prefs.save_preferences()
@@ -341,7 +341,7 @@
 /client/verb/toggle_tooltip()
 	set name = "Tooltip: Show/Hide"
 	set category = "Preferences"
-	set desc = "Toggle Name of Items"
+	set desc = "Переключить подсказки с названиями предметов."
 
 	prefs.tooltip = !prefs.tooltip
 
@@ -351,20 +351,20 @@
 		tooltip.set_state(FALSE)
 
 	prefs.save_preferences()
-	to_chat(src, "Name of items [prefs.tooltip ? "enabled" : "disabled"].")
+	to_chat(src, "Подсказки предметов [prefs.tooltip ? "включены" : "выключены"].")
 	feedback_add_details("admin_verb", "TTIP")
 
 /client/verb/change_font_tooltip()
 	set name = "Tooltip: Change Font"
 	set category = "Preferences"
-	set desc = "Toggle Font of Names of Items"
+	set desc = "Изменить шрифт подсказок предметов."
 
-	var/list/fonts = list("System", "Fixedsys", "Small Fonts", "Times New Roman", "Serif", "Verdana", "Custom Font")
+	var/list/fonts = list("System", "Fixedsys", "Small Fonts", "Times New Roman", "Serif", "Verdana", "Свой шрифт")
 
-	var/font = input(usr, "Font of Names of Items:", "Font", prefs.tooltip_font) as null|anything in fonts | prefs.tooltip_font
+	var/font = input(usr, "Шрифт подсказок предметов:", "Шрифт", prefs.tooltip_font) as null|anything in fonts | prefs.tooltip_font
 
-	if(font == "Custom Font")
-		font = sanitize(input("Enter the font that you have on your computer:", "Font") as null|text)
+	if(font == "Свой шрифт")
+		font = sanitize(input("Введите название шрифта, установленного на вашем компьютере:", "Шрифт") as null|text)
 
 	if(!font)
 		return
@@ -377,9 +377,9 @@
 /client/verb/change_size_tooltip()
 	set name = "Tooltip: Change Size"
 	set category = "Preferences"
-	set desc = "Change Size of Names of Items"
+	set desc = "Изменить размер шрифта подсказок предметов."
 
-	prefs.tooltip_size = input(usr, "Введите размер Названий Предметов") as num
+	prefs.tooltip_size = input(usr, "Введите размер шрифта подсказок предметов:") as num
 
 	tooltip.font_size = prefs.tooltip_size
 	prefs.save_preferences()
@@ -388,34 +388,34 @@
 /client/verb/toggle_outline()
 	set name = "Toggle Outline"
 	set category = "Preferences"
-	set desc = "Toggle Outline"
+	set desc = "Переключить обводку объектов."
 
 	prefs.outline_enabled = !prefs.outline_enabled
 	prefs.save_preferences()
-	to_chat(src, "Outline is [prefs.outline_enabled ? "enabled" : "disabled"].")
+	to_chat(src, "Обводка [prefs.outline_enabled ? "включена" : "выключена"].")
 	feedback_add_details("admin_verb", "TO")
 
 /client/verb/change_outline_color()
 	set name = "Change Outline Color"
 	set category = "Preferences"
-	set desc = "Change Outline Color"
+	set desc = "Изменить цвет обводки объектов."
 
-	var/pickedOutlineColor = input(usr, "Choose your outline color.", "General Preference", prefs.outline_color) as color|null
+	var/pickedOutlineColor = input(usr, "Выберите цвет обводки.", "Общие настройки", prefs.outline_color) as color|null
 	if(!pickedOutlineColor)
 		return
 	prefs.outline_color = pickedOutlineColor
 	prefs.save_preferences()
-	to_chat(src, "Outline color changed.")
+	to_chat(src, "Цвет обводки изменён.")
 	feedback_add_details("admin_verb", "COC")
 
 /client/verb/toggle_eorg()
 	set name = "Toggle End of Round Deathmatch"
 	set category = "Preferences"
-	set desc = "At the end of the round you will be teleported to thunderdome to freely bash your fellow colleagues."
+	set desc = "В конце раунда вы будете телепортированы на арену Громового купола, чтобы свободно сразиться с коллегами."
 
 	prefs.eorg_enabled = !prefs.eorg_enabled
 	prefs.save_preferences()
-	to_chat(src, "You [prefs.eorg_enabled ? "will be" : "won't be"] teleported to Thunderdome at round end.")
+	to_chat(src, "В конце раунда вы [prefs.eorg_enabled ? "будете" : "не будете"] телепортированы на Громовой купол.")
 	feedback_add_details("admin_verb", "ED")
 
 /client/verb/toggle_runechat()
@@ -423,7 +423,7 @@
 	set category = "Preferences"
 	prefs.show_runechat = !prefs.show_runechat
 
-	to_chat(src, "Runechat is [prefs.show_runechat ? "enabled" : "disabled"].")
+	to_chat(src, "Чат над головой [prefs.show_runechat ? "включён" : "выключен"].")
 	feedback_add_details("admin_verb", "TRC")
 
 /client/verb/toggle_hotkeys_mode()
@@ -432,9 +432,9 @@
 
 	prefs.toggle_hotkeys_mode()
 	if(prefs.hotkeys)
-		to_chat(src, "Режим хоткеев переключен: при клике в окно игры фокус будет переключен на окно игры")
+		to_chat(src, "Режим горячих клавиш переключён: при клике в окно игры фокус будет переключён на окно игры.")
 	else
-		to_chat(src, "Режим хоткеев переключен: при клике в окно игры фокус останется на чате.")
+		to_chat(src, "Режим горячих клавиш переключён: при клике в окно игры фокус останется на чате.")
 	feedback_add_details("admin_verb", "thm")
 
 /client/verb/edit_emote_panel()

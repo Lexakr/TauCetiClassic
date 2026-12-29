@@ -16,7 +16,7 @@
 	if(total_cost < max_cost)
 		fcolor = "#e67300"
 	. += "<table align='center' width='570px'>"
-	. += "<tr><td colspan=3><center><b><font color='[fcolor]'>[total_cost]/[max_cost]</font> loadout points spent.</b> \[<a href='byond://?_src_=prefs;preference=loadout;clear_loadout=1'>Clear Loadout</a>\]</center></td></tr>"
+	. += "<tr><td colspan=3><center><b>Потрачено очков снаряжения: <font color='[fcolor]'>[total_cost]/[max_cost]</font>.</b> \[<a href='byond://?_src_=prefs;preference=loadout;clear_loadout=1'>Очистить снаряжение</a>\]</center></td></tr>"
 	. += "<tr><td colspan=3><center><b>"
 
 	var/firstcat = 1
@@ -25,10 +25,11 @@
 			firstcat = 0
 		else
 			. += " |"
+		var/category_label = (category == "Custom items") ? "Кастомные предметы" : category
 		if(category == gear_tab)
-			. += " <b>[category]</b> "
+			. += " <b>[category_label]</b> "
 		else
-			. += " <a href='byond://?_src_=prefs;preference=loadout;select_category=[category]'>[category]</a> "
+			. += " <a href='byond://?_src_=prefs;preference=loadout;select_category=[category]'>[category_label]</a> "
 	. += "</b></center></td></tr>"
 	if(gear_tab == "Custom items")
 		. += FluffLoadout(user)
@@ -46,7 +47,7 @@
 		. += "<td><font size=2><i>[G.description]</i></font></td>"
 		. += "</tr>"
 		if(G.allowed_roles)
-			. += "<tr><td colspan=3><font size=2>Restrictions: "
+			. += "<tr><td colspan=3><font size=2>Ограничения: "
 			var/aroles
 			for(var/role in G.allowed_roles)
 				if(!aroles)
@@ -57,7 +58,7 @@
 			. += "</font></td></tr>"
 
 		if(G.whitelisted)
-			. += "<tr><td colspan=3><font size=2>Species: [G.whitelisted]</font></td></tr>"
+			. += "<tr><td colspan=3><font size=2>Расы: [G.whitelisted]</font></td></tr>"
 
 		if(ticked)
 			. += "<tr><td colspan=3>"

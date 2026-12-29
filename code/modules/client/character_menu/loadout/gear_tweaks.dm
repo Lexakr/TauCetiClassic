@@ -27,15 +27,15 @@ var/global/datum/gear_tweak/color/gear_tweak_free_color_choice = new()
 	..()
 
 /datum/gear_tweak/color/get_contents(metadata)
-	return "Color: <font color='[metadata]'>&#9899;</font>"
+	return "Цвет: <font color='[metadata]'>&#9899;</font>"
 
 /datum/gear_tweak/color/get_default()
 	return valid_colors ? valid_colors[1] : COLOR_GRAY
 
 /datum/gear_tweak/color/get_metadata(user, metadata)
 	if(valid_colors)
-		return input(user, "Choose an item color.", "Character Preference", metadata) as null|anything in valid_colors
-	return input(user, "Choose an item color.", "Global Preference", metadata) as color|null
+		return input(user, "Выберите цвет предмета.", "Настройки персонажа", metadata) as null|anything in valid_colors
+	return input(user, "Выберите цвет предмета.", "Глобальные настройки", metadata) as color|null
 
 /datum/gear_tweak/color/tweak_item(obj/item/I, metadata)
 	if(valid_colors && !(metadata in valid_colors))
@@ -54,13 +54,13 @@ var/global/datum/gear_tweak/color/gear_tweak_free_color_choice = new()
 	..()
 
 /datum/gear_tweak/path/get_contents(metadata)
-	return "Type: [metadata]"
+	return "Тип: [metadata]"
 
 /datum/gear_tweak/path/get_default()
 	return valid_paths[1]
 
 /datum/gear_tweak/path/get_metadata(user, metadata)
-	return input(user, "Choose a type.", "Character Preference", metadata) as null|anything in valid_paths
+	return input(user, "Выберите тип.", "Настройки персонажа", metadata) as null|anything in valid_paths
 
 /datum/gear_tweak/path/tweak_gear_data(metadata, datum/gear_data/gear_data)
 	if(!(metadata in valid_paths))
@@ -79,7 +79,7 @@ var/global/datum/gear_tweak/color/gear_tweak_free_color_choice = new()
 	..()
 
 /datum/gear_tweak/contents/get_contents(metadata)
-	return "Contents: [get_english_list(metadata, and_text = ", ")]"
+	return "Содержимое: [get_english_list(metadata, and_text = ", ")]"
 
 /datum/gear_tweak/contents/get_default()
 	. = list()
@@ -91,7 +91,7 @@ var/global/datum/gear_tweak/color/gear_tweak_free_color_choice = new()
 	for(var/i = metadata.len to valid_contents.len)
 		metadata += "Random"
 	for(var/i = 1 to valid_contents.len)
-		var/entry = input(user, "Choose an entry.", "Character Preference", metadata[i]) as null|anything in (valid_contents[i] + list("Random", "None"))
+		var/entry = input(user, "Выберите элемент.", "Настройки персонажа", metadata[i]) as null|anything in (valid_contents[i] + list("Random", "None"))
 		if(entry)
 			. += entry
 		else

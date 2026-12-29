@@ -36,7 +36,7 @@
 			if(token)
 				C.invalidate_access_tokens(token)
 
-			if(tgui_alert(C, "Выйти со всех систем?", "Logout", list("Да", "Нет")) == "Да")
+			if(tgui_alert(C, "Выйти со всех систем?", "Выход", list("Да", "Нет")) == "Да")
 				C.invalidate_access_tokens()
 
 			C.handle_storage_access_token(remove_token = TRUE)

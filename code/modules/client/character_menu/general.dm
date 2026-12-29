@@ -1,5 +1,29 @@
 /datum/preferences/proc/ShowGeneral(mob/user)
 	var/datum/species/specie_obj = all_species[species]
+	var/height_label = height
+	switch(height)
+		if(HUMANHEIGHT_SHORTEST)
+			height_label = "Очень низкий"
+		if(HUMANHEIGHT_SHORT)
+			height_label = "Низкий"
+		if(HUMANHEIGHT_MEDIUM)
+			height_label = "Средний"
+		if(HUMANHEIGHT_TALL)
+			height_label = "Высокий"
+		if(HUMANHEIGHT_TALLEST)
+			height_label = "Очень высокий"
+	var/nt_relation_label = nanotrasen_relation
+	switch(nanotrasen_relation)
+		if("Loyal")
+			nt_relation_label = "Лояльное"
+		if("Supportive")
+			nt_relation_label = "Благосклонное"
+		if("Neutral")
+			nt_relation_label = "Нейтральное"
+		if("Skeptical")
+			nt_relation_label = "Скептическое"
+		if("Opposed")
+			nt_relation_label = "Враждебное"
 	. =  "<table cellspacing='0' width='100%'>"	//Main body table start
 	. += 	"<tr>"
 	. += 		"<td width='340px' height='320px' style='padding-left:25px'>"
@@ -8,19 +32,19 @@
 	. += 			"<table width='100%' cellpadding='5' cellspacing='0'>"	//General table start
 	. += 				"<tr valign='top'>"
 	. += 					"<td colspan='2'>"
-	. += 						"<b>Name:</b> "
+	. += 						"<b>Имя:</b> "
 	. += 						"<a href='byond://?_src_=prefs;preference=name;task=input'><b>[real_name]</b></a>"
-	. += 						"<br>(<a href='byond://?_src_=prefs;preference=name;task=random'>Random Name</a>)"
-	. += 						"(<a href='byond://?_src_=prefs;preference=name'>Always Random Name: [be_random_name ? "Yes" : "No"]</a>)"
-	. += 						"<br><b>Age:</b> <a href='byond://?_src_=prefs;preference=age;task=input'>[age]</a>"
+	. += 						"<br>(<a href='byond://?_src_=prefs;preference=name;task=random'>Случайное имя</a>)"
+	. += 						"(<a href='byond://?_src_=prefs;preference=name'>Всегда случайное имя: [be_random_name ? "Да" : "Нет"]</a>)"
+	. += 						"<br><b>Возраст:</b> <a href='byond://?_src_=prefs;preference=age;task=input'>[age]</a>"
 	if(!specie_obj.flags[NO_GENDERS])
-		. += 					"<br><b>Gender:</b> <a href='byond://?_src_=prefs;preference=gender'><b>[gender == MALE ? "Male" : "Female"]</b></a>"
+		. += 					"<br><b>Пол:</b> <a href='byond://?_src_=prefs;preference=gender'><b>[gender == MALE ? "Мужской" : "Женский"]</b></a>"
 	if(species == IPC)  // only ipc can change their voice at this moment
-		. += 					"<br><b>Voice:</b> <a href='byond://?_src_=prefs;preference=gendervoice'><b>[neuter_gender_voice == MALE ? "Male" : "Female"]</b></a>"
+		. += 					"<br><b>Голос:</b> <a href='byond://?_src_=prefs;preference=gendervoice'><b>[neuter_gender_voice == MALE ? "Мужской" : "Женский"]</b></a>"
 	if(specie_obj.flags[HAS_BODYTYPE_SELECTION] && (gender == FEMALE))
-		. += 					"<br><b>Bodytype:</b> <a href='byond://?_src_=prefs;preference=bodytype'><b>[bodytype_name == AVERAGE_BODYTYPE ? "Average" : "Slim"]</b></a>"
-	. += 						"<br><b>Height:</b> <a href='byond://?_src_=prefs;preference=height;task=input'>[height]</a>"
-	. += 						"<br><b>Randomized Character Slot:</b> <a href='byond://?_src_=prefs;preference=randomslot'><b>[randomslot ? "Yes" : "No"]</b></a>"
+		. += 					"<br><b>Телосложение:</b> <a href='byond://?_src_=prefs;preference=bodytype'><b>[bodytype_name == AVERAGE_BODYTYPE ? "Обычное" : "Стройное"]</b></a>"
+	. += 						"<br><b>Рост:</b> <a href='byond://?_src_=prefs;preference=height;task=input'>[height_label]</a>"
+	. += 						"<br><b>Случайный слот персонажа:</b> <a href='byond://?_src_=prefs;preference=randomslot'><b>[randomslot ? "Да" : "Нет"]</b></a>"
 	. += 						"<hr>"
 	. += 					"</td>"
 	. += 				"</tr>"
@@ -29,12 +53,12 @@
 	. += 				"<tr>"
 	. += 					"<td>"
 	. += 						"<center>"
-	. += 						"<b>Character setup</b>"
+	. += 						"<b>Настройка персонажа</b>"
 	. += 						"<br>"
-	. += 						"[submenu_type=="body"?"<b>Body</b>":"<a href=\"byond://?src=\ref[user];preference=body\">Body</a>"] - "
-	. += 						"[submenu_type=="organs"?"<b>Organs</b>":"<a href=\"byond://?src=\ref[user];preference=organs\">Organs</a>"] - "
-	. += 						"[submenu_type=="appearance"?"<b>Appearance</b>":"<a href=\"byond://?src=\ref[user];preference=appearance\">Appearance</a>"] - "
-	. += 						"[submenu_type=="gear"?"<b>Gear</b>":"<a href=\"byond://?src=\ref[user];preference=gear\">Gear</a>"]"
+	. += 						"[submenu_type=="body"?"<b>Тело</b>":"<a href=\"byond://?src=\ref[user];preference=body\">Тело</a>"] - "
+	. += 						"[submenu_type=="organs"?"<b>Органы</b>":"<a href=\"byond://?src=\ref[user];preference=organs\">Органы</a>"] - "
+	. += 						"[submenu_type=="appearance"?"<b>Внешность</b>":"<a href=\"byond://?src=\ref[user];preference=appearance\">Внешность</a>"] - "
+	. += 						"[submenu_type=="gear"?"<b>Экипировка</b>":"<a href=\"byond://?src=\ref[user];preference=gear\">Экипировка</a>"]"
 	. += 						"</center>"
 	. += 						"<br>"
 	. += 						"<table border width='100%' background='opacity7.png' bordercolor='5A6E7D' cellspacing='0'>"	//Submenu table start
@@ -44,104 +68,121 @@
 	switch(submenu_type)	//Submenu
 		//Body
 		if("body")
-			. += "Body: <a href='byond://?_src_=prefs;preference=all;task=random'>&reg;</a>"
-			. += "<br>Species: <a href='byond://?src=\ref[user];preference=species;task=input'>[species]</a>"
-			. += "<br>Secondary Language: <a href='byond://?src=\ref[user];preference=language;task=input'>[language]</a>"
-			. += "<br>Insurance: <a href='byond://?src=\ref[user];preference=insurance;task=input'>[insurance]</a>"
+			. += "Тело: <a href='byond://?_src_=prefs;preference=all;task=random'>&reg;</a>"
+			. += "<br>Раса: <a href='byond://?src=\ref[user];preference=species;task=input'>[species]</a>"
+			. += "<br>Дополнительный язык: <a href='byond://?src=\ref[user];preference=language;task=input'>[language]</a>"
+			. += "<br>Страховка: <a href='byond://?src=\ref[user];preference=insurance;task=input'>[insurance]</a>"
 			if(specie_obj.flags[HAS_SKIN_TONE])
 				var/datum/skin_tone/tone = global.skin_tones_by_name[s_tone]
-				. += "<br>Skin Tone: <a href='byond://?_src_=prefs;preference=s_tone;task=input'>[CASE(tone, NOMINATIVE_CASE)]</a>"
+				. += "<br>Оттенок кожи: <a href='byond://?_src_=prefs;preference=s_tone;task=input'>[CASE(tone, NOMINATIVE_CASE)]</a>"
 
 		//Organs
 		if("organs")
-			. += "Limbs & Internal Organs: <a href='byond://?src=\ref[user];preference=organs;task=input'>Adjust</a>"
+			. += "Конечности и внутренние органы: <a href='byond://?src=\ref[user];preference=organs;task=input'>Настроить</a>"
 
 			//(display limbs below)
 			var/ind = 0
 			for(var/name in organ_data)
 				//world << "[ind] \ [organ_data.len]"
 				var/status = organ_data[name]
-				var/organ_name = parse_zone(name)
-				switch(name)
-					if(BP_L_ARM)
-						organ_name = "left arm"
-					if(BP_R_ARM)
-						organ_name = "right arm"
-					if(BP_L_LEG)
-						organ_name = "left leg"
-					if(BP_R_LEG)
-						organ_name = "right leg"
-					if(O_HEART)
-						organ_name = "heart"
-					if(O_EYES)
-						organ_name = "eyes"
-
 				if(status == "cyborg")
 					++ind
-					. += "<li>Mechanical [organ_name] prothesis</li>"
+					switch(name)
+						if(BP_L_ARM)
+							. += "<li>Механический протез левой руки</li>"
+						if(BP_R_ARM)
+							. += "<li>Механический протез правой руки</li>"
+						if(BP_L_LEG)
+							. += "<li>Механический протез левой ноги</li>"
+						if(BP_R_LEG)
+							. += "<li>Механический протез правой ноги</li>"
+						else
+							. += "<li>Механический протез ([parse_zone(name)])</li>"
 				else if(status == "amputated")
 					++ind
-					. += "<li>Amputated [organ_name]</li>"
+					switch(name)
+						if(BP_L_ARM)
+							. += "<li>Ампутирована левая рука</li>"
+						if(BP_R_ARM)
+							. += "<li>Ампутирована правая рука</li>"
+						if(BP_L_LEG)
+							. += "<li>Ампутирована левая нога</li>"
+						if(BP_R_LEG)
+							. += "<li>Ампутирована правая нога</li>"
+						else
+							. += "<li>Ампутировано ([parse_zone(name)])</li>"
 				else if(status == "cybernetic")
 					++ind
-					. += "<li>Cybernetical [organ_name]</li>"
+					switch(name)
+						if(O_HEART)
+							. += "<li>Кибернетическое сердце</li>"
+						if(O_EYES)
+							. += "<li>Кибернетические глаза</li>"
+						if(O_LUNGS)
+							. += "<li>Кибернетические лёгкие</li>"
+						if(O_LIVER)
+							. += "<li>Кибернетическая печень</li>"
+						if(O_KIDNEYS)
+							. += "<li>Кибернетические почки</li>"
+						else
+							. += "<li>Кибернетический орган ([parse_zone(name)])</li>"
 			if(species == IPC)
-				. += "<br>Head: <a href='byond://?src=\ref[user];preference=ipc_head;task=input'>[ipc_head]</a>"
+				. += "<br>Голова: <a href='byond://?src=\ref[user];preference=ipc_head;task=input'>[ipc_head]</a>"
 
 			if(!ind)
 				. += "<br>\[...\]"
 		//Appearance
 		if("appearance")
 			if(species == IPC)
-				. += "<b>IPC screen</b>"
+				. += "<b>Экран IPC</b>"
 			else
-				. += "<b>Hair</b>"
+				. += "<b>Волосы</b>"
 			. += "<br>"
 			if(specie_obj.flags[HAS_HAIR_COLOR])
-				. += "<a href='byond://?_src_=prefs;preference=hair;task=input'>Change Color</a> [color_square(r_hair, g_hair, b_hair)]"
-				. += " Style: <a class='white' href='byond://?_src_=prefs;preference=h_style_left;task=input'><</a> <a class='white' href='byond://?_src_=prefs;preference=h_style_right;task=input'>></a> <a href='byond://?_src_=prefs;preference=h_style;task=input'>[h_style]</a><br>"
-				. += "<b>Gradient</b>"
-				. += "<br><a href='byond://?_src_=prefs;preference=grad_color;task=input'>Change Color</a> [color_square(r_grad, g_grad, b_grad)] "
-				. += " Style: <a class='white' href='byond://?_src_=prefs;preference=grad_style_left;task=input'><</a> <a class='white' href='byond://?_src_=prefs;preference=grad_style_right;task=input'>></a> <a href='byond://?_src_=prefs;preference=grad_style;task=input'>[grad_style]</a><br>"
+				. += "<a href='byond://?_src_=prefs;preference=hair;task=input'>Изменить цвет</a> [color_square(r_hair, g_hair, b_hair)]"
+				. += " Стиль: <a class='white' href='byond://?_src_=prefs;preference=h_style_left;task=input'><</a> <a class='white' href='byond://?_src_=prefs;preference=h_style_right;task=input'>></a> <a href='byond://?_src_=prefs;preference=h_style;task=input'>[h_style]</a><br>"
+				. += "<b>Градиент</b>"
+				. += "<br><a href='byond://?_src_=prefs;preference=grad_color;task=input'>Изменить цвет</a> [color_square(r_grad, g_grad, b_grad)] "
+				. += " Стиль: <a class='white' href='byond://?_src_=prefs;preference=grad_style_left;task=input'><</a> <a class='white' href='byond://?_src_=prefs;preference=grad_style_right;task=input'>></a> <a href='byond://?_src_=prefs;preference=grad_style;task=input'>[grad_style]</a><br>"
 			else
-				. += " Style: <a class='white' href='byond://?_src_=prefs;preference=h_style_left;task=input'><</a> <a class='white' href='byond://?_src_=prefs;preference=h_style_right;task=input'>></a> <a href='byond://?_src_=prefs;preference=h_style;task=input'>[h_style]</a><br>"
-			. += "<b>Facial</b>"
-			. += "<br><a href='byond://?_src_=prefs;preference=facial;task=input'>Change Color</a> [color_square(r_facial, g_facial, b_facial)]"
-			. += " Style: <a class='white' href='byond://?_src_=prefs;preference=f_style_left;task=input'><</a> <a class='white' href='byond://?_src_=prefs;preference=f_style_right;task=input'>></a> <a href='byond://?_src_=prefs;preference=f_style;task=input'>[f_style]</a><br>"
-			. += "<b>Eyes</b>"
-			. += "<br><a href='byond://?_src_=prefs;preference=eyes;task=input'>Change Color</a> [color_square(r_eyes, g_eyes, b_eyes)]<br>"
+				. += " Стиль: <a class='white' href='byond://?_src_=prefs;preference=h_style_left;task=input'><</a> <a class='white' href='byond://?_src_=prefs;preference=h_style_right;task=input'>></a> <a href='byond://?_src_=prefs;preference=h_style;task=input'>[h_style]</a><br>"
+			. += "<b>Борода и усы</b>"
+			. += "<br><a href='byond://?_src_=prefs;preference=facial;task=input'>Изменить цвет</a> [color_square(r_facial, g_facial, b_facial)]"
+			. += " Стиль: <a class='white' href='byond://?_src_=prefs;preference=f_style_left;task=input'><</a> <a class='white' href='byond://?_src_=prefs;preference=f_style_right;task=input'>></a> <a href='byond://?_src_=prefs;preference=f_style;task=input'>[f_style]</a><br>"
+			. += "<b>Глаза</b>"
+			. += "<br><a href='byond://?_src_=prefs;preference=eyes;task=input'>Изменить цвет</a> [color_square(r_eyes, g_eyes, b_eyes)]<br>"
 
 			if(specie_obj.flags[HAS_SKIN_COLOR])
-				. += "<b>Body Color</b>"
-				. += "<br><a href='byond://?_src_=prefs;preference=skin;task=input'>Change Color</a> [color_square(r_skin, g_skin, b_skin)]<br>"
+				. += "<b>Цвет тела</b>"
+				. += "<br><a href='byond://?_src_=prefs;preference=skin;task=input'>Изменить цвет</a> [color_square(r_skin, g_skin, b_skin)]<br>"
 			if(species == UNATHI)
-				. += "<b>Belly & Jaw Color</b>"
-				. += "<br><a href='byond://?_src_=prefs;preference=belly;task=input'>Change Color</a> [color_square(r_belly, g_belly, b_belly)]"
+				. += "<b>Цвет живота и челюсти</b>"
+				. += "<br><a href='byond://?_src_=prefs;preference=belly;task=input'>Изменить цвет</a> [color_square(r_belly, g_belly, b_belly)]"
 
 		//Gear
 		if("gear")
-			. += "<b>Gear:</b><br>"
+			. += "<b>Экипировка:</b><br>"
 			if(specie_obj.flags[HAS_UNDERWEAR])
-				. += "Underwear: <a href ='byond://?_src_=prefs;preference=underwear;task=input'>[underwear ? underwear_t[underwear] : "None"]</a><br>"
-				. += "Undershirt: <a href='byond://?_src_=prefs;preference=undershirt;task=input'>[undershirt ? undershirt_t[undershirt] : "None"]</a><br>"
+				. += "Нижнее бельё: <a href ='byond://?_src_=prefs;preference=underwear;task=input'>[underwear ? underwear_t[underwear] : "Нет"]</a><br>"
+				. += "Майка: <a href='byond://?_src_=prefs;preference=undershirt;task=input'>[undershirt ? undershirt_t[undershirt] : "Нет"]</a><br>"
 				if(undershirt)
-					. += "Undershirt print: <a href='byond://?_src_=prefs;preference=undershirt_print;task=input'>[undershirt_print ? undershirt_print : "None"]</a><br>"
-				. += "Socks: <a href='byond://?_src_=prefs;preference=socks;task=input'>[socks ? socks_t[socks] : "None"]</a><br>"
-			. += "Backpack Type: <a href ='byond://?_src_=prefs;preference=bag;task=input'>[backbaglist[backbag]]</a><br>"
-			. += "Using skirt uniform: <a href ='byond://?_src_=prefs;preference=use_skirt;task=input'>[use_skirt ? "Yes" : "No"]</a><br>"
-			. += "Jumpsuit Style: <a href='byond://?_src_=prefs;preference=jumpsuit_style;task=input'>[poly_style_name(jumpsuit_style)]</a><br>"
+					. += "Принт на майке: <a href='byond://?_src_=prefs;preference=undershirt_print;task=input'>[undershirt_print ? undershirt_print : "Нет"]</a><br>"
+				. += "Носки: <a href='byond://?_src_=prefs;preference=socks;task=input'>[socks ? socks_t[socks] : "Нет"]</a><br>"
+			. += "Тип рюкзака: <a href ='byond://?_src_=prefs;preference=bag;task=input'>[backbaglist[backbag]]</a><br>"
+			. += "Униформа с юбкой: <a href ='byond://?_src_=prefs;preference=use_skirt;task=input'>[use_skirt ? "Да" : "Нет"]</a><br>"
+			. += "Стиль комбинезона: <a href='byond://?_src_=prefs;preference=jumpsuit_style;task=input'>[jumpsuit_style == POLY_STYLE_JOB ? "По профессии" : poly_style_name(jumpsuit_style)]</a><br>"
 			if(jumpsuit_style != POLY_STYLE_JOB)
 				. += "<table style='margin-left:8px;border-spacing:0 2px'>"
 				if(species != VOX)
 					if(is_poly_white_base(jumpsuit_style))
-						. += "<tr><td>Base:&nbsp;</td><td><a href='byond://?_src_=prefs;preference=jumpsuit_base_color;task=input'><font color='[jumpsuit_base_color]'>&#9608;&#9608;</font></a></td></tr>"
+						. += "<tr><td>Основа:&nbsp;</td><td><a href='byond://?_src_=prefs;preference=jumpsuit_base_color;task=input'><font color='[jumpsuit_base_color]'>&#9608;&#9608;</font></a></td></tr>"
 					if(jumpsuit_style != POLY_STYLE_TURT)
-						. += "<tr><td>Pattern:&nbsp;</td><td><a href='byond://?_src_=prefs;preference=jumpsuit_pattern;task=input'>[jumpsuit_pattern ? (poly_pattern_display[jumpsuit_pattern] || jumpsuit_pattern) : "None"]</a></td></tr>"
+						. += "<tr><td>Узор:&nbsp;</td><td><a href='byond://?_src_=prefs;preference=jumpsuit_pattern;task=input'>[jumpsuit_pattern ? (poly_pattern_display[jumpsuit_pattern] || jumpsuit_pattern) : "Нет"]</a></td></tr>"
 				else
-					. += "<tr><td>Base:&nbsp;</td><td><a href='byond://?_src_=prefs;preference=jumpsuit_base_color;task=input'><font color='[jumpsuit_base_color]'>&#9608;&#9608;</font></a></td></tr>"
-				. += "<tr><td>Accent:&nbsp;</td><td><a href='byond://?_src_=prefs;preference=jumpsuit_color;task=input'><font color='[jumpsuit_color]'>&#9608;&#9608;</font></a></td></tr>"
+					. += "<tr><td>Основа:&nbsp;</td><td><a href='byond://?_src_=prefs;preference=jumpsuit_base_color;task=input'><font color='[jumpsuit_base_color]'>&#9608;&#9608;</font></a></td></tr>"
+				. += "<tr><td>Акцент:&nbsp;</td><td><a href='byond://?_src_=prefs;preference=jumpsuit_color;task=input'><font color='[jumpsuit_color]'>&#9608;&#9608;</font></a></td></tr>"
 				. += "</table>"
-			. += "PDA Ringtone: <a href ='byond://?_src_=prefs;preference=ringtone;task=input'>[chosen_ringtone]</a>"
+			. += "Рингтон КПК: <a href ='byond://?_src_=prefs;preference=ringtone;task=input'>[chosen_ringtone]</a>"
 
 	. += 								"</td>"
 	. += 							"</tr>"
@@ -158,30 +199,30 @@
 	. += 					"<td>"
 
 	//Backstory
-	. += 						"<b>Background information:</b>"
-	. += 						"<br>Nanotrasen Relation: <a href ='byond://?_src_=prefs;preference=nt_relation;task=input'>[nanotrasen_relation]</a>"
-	. += 						"<br>Home system: <a href='byond://?src=\ref[user];preference=home_system;task=input'>[home_system]</a>"
-	. += 						"<br>Citizenship: <a href='byond://?src=\ref[user];preference=citizenship;task=input'>[citizenship]</a>"
-	. += 						"<br>Faction: <a href='byond://?src=\ref[user];preference=faction;task=input'>[faction]</a>"
-	. += 						"<br>Religion: <a href='byond://?src=\ref[user];preference=religion;task=input'>[religion]</a>"
+	. += 						"<b>Биография:</b>"
+	. += 						"<br>Отношение к НаноТрейзен: <a href ='byond://?_src_=prefs;preference=nt_relation;task=input'>[nt_relation_label]</a>"
+	. += 						"<br>Родная система: <a href='byond://?src=\ref[user];preference=home_system;task=input'>[home_system]</a>"
+	. += 						"<br>Гражданство: <a href='byond://?src=\ref[user];preference=citizenship;task=input'>[citizenship]</a>"
+	. += 						"<br>Фракция: <a href='byond://?src=\ref[user];preference=faction;task=input'>[faction]</a>"
+	. += 						"<br>Религия: <a href='byond://?src=\ref[user];preference=religion;task=input'>[religion]</a>"
 	if(species == VOX)
-		. += 						"<br>Rank: <a href='byond://?src=\ref[user];preference=vox_rank;task=input'>[vox_rank]</a>"
+		. += 						"<br>Ранг: <a href='byond://?src=\ref[user];preference=vox_rank;task=input'>[vox_rank]</a>"
 	. += 						"<br>"
 
 	if(jobban_isbanned(user, "Records"))
-		. += 					"<br><b>You are banned from using character records.</b><br>"
+		. += 					"<br><b>Вам запрещено использовать записи персонажа.</b><br>"
 	else
-		. += 					"<br><b>Records:</b>"
-		. += 					"<br>Medical Records:"
+		. += 					"<br><b>Записи:</b>"
+		. += 					"<br>Медицинские записи:"
 		. += 					" <a href=\"byond://?src=\ref[user];preference=records;task=med_record\">[length(med_record)>0?"[copytext_char(med_record, 1, 3)]...":"\[...\]"]</a>"
-		. += 					"<br>Security Records:"
+		. += 					"<br>Записи службы безопасности:"
 		. += 					" <a href=\"byond://?src=\ref[user];preference=records;task=sec_record\">[length(sec_record)>0?"[copytext_char(sec_record, 1, 3)]...":"\[...\]"]</a>"
-		. += 					"<br>Employment Records:"
+		. += 					"<br>Записи о трудоустройстве:"
 		. += 					" <a href=\"byond://?src=\ref[user];preference=records;task=gen_record\">[length(gen_record)>0?"[copytext_char(gen_record, 1, 3)]...":"\[...\]"]</a>"
 
 	. += 						"<br><br>"
 
-	. += 						"<b>Flavor:</b>"
+	. += 						"<b>Описание внешности:</b>"
 	. += 						" <a href='byond://?src=\ref[user];preference=flavor_text;task=input'>[length(flavor_text)>0?"[copytext_char(flavor_text, 1, 3)]...":"\[...\]"]</a>"
 	. += 					"</td>"
 	. += 				"</tr>"
@@ -199,19 +240,19 @@
 		if("records")
 			switch(href_list["task"])
 				if("med_record")
-					var/medmsg = sanitize(input(usr,"Set your medical notes here.","Medical Records",input_default(med_record)) as message, MAX_PAPER_MESSAGE_LEN, extra = FALSE)
+					var/medmsg = sanitize(input(usr,"Введите ваши медицинские записи здесь.","Медицинские записи",input_default(med_record)) as message, MAX_PAPER_MESSAGE_LEN, extra = FALSE)
 
 					if(medmsg != null)
 						med_record = medmsg
 
 				if("sec_record")
-					var/secmsg = sanitize(input(usr,"Set your security notes here.","Security Records",input_default(sec_record)) as message, MAX_PAPER_MESSAGE_LEN, extra = FALSE)
+					var/secmsg = sanitize(input(usr,"Введите записи службы безопасности здесь.","Записи службы безопасности",input_default(sec_record)) as message, MAX_PAPER_MESSAGE_LEN, extra = FALSE)
 
 					if(secmsg != null)
 						sec_record = secmsg
 
 				if("gen_record")
-					var/genmsg = sanitize(input(usr,"Set your employment notes here.","Employment Records",input_default(gen_record)) as message, MAX_PAPER_MESSAGE_LEN, extra = FALSE)
+					var/genmsg = sanitize(input(usr,"Введите записи о трудоустройстве здесь.","Записи о трудоустройстве",input_default(gen_record)) as message, MAX_PAPER_MESSAGE_LEN, extra = FALSE)
 
 					if(genmsg != null)
 						gen_record = genmsg
@@ -268,21 +309,33 @@
 		if("input")
 			switch(href_list["preference"])
 				if("name")
-					var/new_name = sanitize_name(input(user, "Choose your character's name:", "Character Name", real_name) as text|null)
+					var/new_name = sanitize_name(input(user, "Выберите имя персонажа:", "Имя персонажа", real_name) as text|null)
 					if(new_name)
 						real_name = new_name
 					else
-						to_chat(user, "<font color='red'>Invalid name. Your name should be at least 2 and at most [MAX_NAME_LEN] characters long. It may only contain the characters A-Z, a-z, -, ' and .</font>")
+						to_chat(user, "<font color='red'>Недопустимое имя. Имя должно содержать от 2 до [MAX_NAME_LEN] символов и состоять только из латинских букв A-Z, a-z, а также символов -, ' и .</font>")
 
 				if("age")
-					var/new_age = input(user, "Choose your character's age:\n([specie_obj.min_age]-[specie_obj.max_age])", "Character Age", age) as num|null
+					var/new_age = input(user, "Выберите возраст персонажа:\n([specie_obj.min_age]-[specie_obj.max_age])", "Возраст персонажа", age) as num|null
 					if(new_age)
 						age = max(min( round(text2num(new_age)), specie_obj.max_age), specie_obj.min_age)
 
 				if("height")
-					var/new_height = input(user, "Choose your character's height:", "Character Height", height) as null|anything in heights_list
+					var/list/height_choices = list(
+						"Очень низкий" = HUMANHEIGHT_SHORTEST,
+						"Низкий" = HUMANHEIGHT_SHORT,
+						"Средний" = HUMANHEIGHT_MEDIUM,
+						"Высокий" = HUMANHEIGHT_TALL,
+						"Очень высокий" = HUMANHEIGHT_TALLEST
+					)
+					var/current_height_label = "Средний"
+					for(var/label in height_choices)
+						if(height_choices[label] == height)
+							current_height_label = label
+							break
+					var/new_height = input(user, "Выберите рост персонажа:", "Рост персонажа", current_height_label) as null|anything in height_choices
 					if(new_height)
-						height = new_height
+						height = height_choices[new_height]
 
 				if("species")
 					var/list/new_species = list(HUMAN)
@@ -295,11 +348,11 @@
 								new_species += S
 								whitelisted = 1
 						if(!whitelisted)
-							tgui_alert(user, "You cannot change your species as you need to be whitelisted. If you wish to be whitelisted check our forum.")
+							tgui_alert(user, "Вы не можете сменить расу, так как для этого требуется вайтлист. Если вы хотите попасть в вайтлист, загляните на наш форум.")
 					else //Not using the whitelist? Aliens for everyone!
 						new_species = whitelisted_species
 
-					species = input("Please select a species", "Character Generation", prev_species) in new_species
+					species = input("Выберите расу:", "Создание персонажа", prev_species) in new_species
 					specie_obj = all_species[species]
 
 					if(prev_species != species)
@@ -330,16 +383,16 @@
 						if(!(lang.flags & RESTRICTED) && (S.name in lang.allowed_speak))
 							new_languages += lang.name
 
-					language = input("Please select a secondary language", "Character Generation", language) in new_languages
+					language = input("Выберите дополнительный язык:", "Создание персонажа", language) in new_languages
 
 
 				if("insurance")
-					insurance = input("Please select an insurance level", "Character Generation", insurance) in SSeconomy.insurance_prices
+					insurance = input("Выберите уровень страховки:", "Создание персонажа", insurance) in SSeconomy.insurance_prices
 
 				if("hair")
 					if(!specie_obj.flags[HAS_HAIR_COLOR])
 						return
-					var/new_hair = input(user, "Choose your character's hair colour:", "Character Hair Colour", rgb(r_hair, g_hair, b_hair)) as color|null
+					var/new_hair = input(user, "Выберите цвет волос персонажа:", "Цвет волос персонажа", rgb(r_hair, g_hair, b_hair)) as color|null
 					if(new_hair)
 						r_hair = hex2num(copytext(new_hair, 2, 4))
 						g_hair = hex2num(copytext(new_hair, 4, 6))
@@ -349,7 +402,7 @@
 					var/list/valid_hairstyles = get_valid_styles_from_cache(hairs_cache)
 					if(!length(valid_hairstyles))
 						return
-					var/new_h_style = input(user, "Choose your character's hair style:", "Character Hair Style", h_style) as null|anything in valid_hairstyles
+					var/new_h_style = input(user, "Выберите причёску персонажа:", "Причёска персонажа", h_style) as null|anything in valid_hairstyles
 					if(new_h_style)
 						h_style = new_h_style
 
@@ -368,7 +421,7 @@
 				if("grad_color")
 					if(!specie_obj.flags[HAS_HAIR_COLOR])
 						return
-					var/new_grad = input(user, "Choose your character's secondary hair color:", "Character Gradient Color", rgb(r_grad, g_grad, b_grad)) as color|null
+					var/new_grad = input(user, "Выберите дополнительный цвет волос персонажа:", "Цвет градиента", rgb(r_grad, g_grad, b_grad)) as color|null
 					if(new_grad)
 						r_grad = hex2num(copytext(new_grad, 2, 4))
 						g_grad = hex2num(copytext(new_grad, 4, 6))
@@ -376,7 +429,7 @@
 
 				if("grad_style")
 					var/list/valid_gradients = hair_gradients
-					var/new_grad_style = input(user, "Choose a color pattern for your hair:", "Character Gradient Style", grad_style) as null|anything in valid_gradients
+					var/new_grad_style = input(user, "Выберите стиль градиента волос:", "Стиль градиента", grad_style) as null|anything in valid_gradients
 					if(new_grad_style)
 						grad_style = new_grad_style
 
@@ -391,7 +444,7 @@
 					grad_style = valid_gradients[grad_style_num]
 
 				if("facial")
-					var/new_facial = input(user, "Choose your character's facial-hair colour:", "Character facial-hair colour", rgb(r_facial, g_facial, b_facial)) as color|null
+					var/new_facial = input(user, "Выберите цвет бороды и усов персонажа:", "Цвет бороды и усов", rgb(r_facial, g_facial, b_facial)) as color|null
 					if(new_facial)
 						r_facial = hex2num(copytext(new_facial, 2, 4))
 						g_facial = hex2num(copytext(new_facial, 4, 6))
@@ -401,7 +454,7 @@
 					var/list/valid_facialhairstyles = get_valid_styles_from_cache(facial_hairs_cache)
 					if(!length(valid_facialhairstyles))
 						return
-					var/new_f_style = input(user, "Choose your character's facial-hair style:", "Character facial-hair style", f_style) as null|anything in valid_facialhairstyles
+					var/new_f_style = input(user, "Выберите стиль бороды и усов персонажа:", "Стиль бороды и усов", f_style) as null|anything in valid_facialhairstyles
 					if(new_f_style)
 						f_style = new_f_style
 
@@ -420,39 +473,39 @@
 				if("underwear")
 					if(!specie_obj.flags[HAS_UNDERWEAR])
 						return
-					var/new_underwear = input(user, "Choose your character's underwear:", "Character Preference", underwear ? underwear_t[underwear] : "None") as null|anything in list("None") + underwear_t
+					var/new_underwear = input(user, "Выберите нижнее бельё персонажа:", "Настройки персонажа", underwear ? underwear_t[underwear] : "Нет") as null|anything in list("Нет") + underwear_t
 					if(new_underwear)
-						if(new_underwear == "None")
+						if(new_underwear == "Нет")
 							underwear = 0
 						else
 							underwear = underwear_t.Find(new_underwear)
 
 				if("undershirt")
-					var/new_undershirt = input(user, "Choose your character's undershirt:", "Character Preference", undershirt ? undershirt_t[undershirt] : "None") as null|anything in list("None") + undershirt_t
+					var/new_undershirt = input(user, "Выберите майку персонажа:", "Настройки персонажа", undershirt ? undershirt_t[undershirt] : "Нет") as null|anything in list("Нет") + undershirt_t
 					if (new_undershirt)
-						if(new_undershirt == "None")
+						if(new_undershirt == "Нет")
 							undershirt = 0
 						else
 							undershirt = undershirt_t.Find(new_undershirt)
 
 				if("undershirt_print")
-					var/new_undershirt_print = input(user, "Choose your undershirt print:", "Character Preference", undershirt_print ? undershirt_print : "None") as null|anything in list("None") + undershirt_prints_t
+					var/new_undershirt_print = input(user, "Выберите принт на майке:", "Настройки персонажа", undershirt_print ? undershirt_print : "Нет") as null|anything in list("Нет") + undershirt_prints_t
 					if (new_undershirt_print)
-						if(new_undershirt_print == "None")
+						if(new_undershirt_print == "Нет")
 							undershirt_print = null
 						else
 							undershirt_print = new_undershirt_print
 
 				if("socks")
-					var/new_socks = input(user, "Choose your character's socks:", "Character Preference", socks ? socks_t[socks] : "None") as null|anything in list("None") + socks_t
+					var/new_socks = input(user, "Выберите носки персонажа:", "Настройки персонажа", socks ? socks_t[socks] : "Нет") as null|anything in list("Нет") + socks_t
 					if(new_socks)
-						if(new_socks == "None")
+						if(new_socks == "Нет")
 							socks = 0
 						else
 							socks = socks_t.Find(new_socks)
 
 				if("eyes")
-					var/new_eyes = input(user, "Choose your character's eye colour:", "Character Preference", rgb(r_eyes, g_eyes, b_eyes)) as color|null
+					var/new_eyes = input(user, "Выберите цвет глаз персонажа:", "Настройки персонажа", rgb(r_eyes, g_eyes, b_eyes)) as color|null
 					if(new_eyes)
 						r_eyes = hex2num(copytext(new_eyes, 2, 4))
 						g_eyes = hex2num(copytext(new_eyes, 4, 6))
@@ -461,34 +514,34 @@
 				if("s_tone")
 					if(!specie_obj.flags[HAS_SKIN_TONE])
 						return
-					var/new_tone = input("Выберите цвет кожи", "Character Preference") in global.skin_tones_by_ru_name
+					var/new_tone = input("Выберите оттенок кожи:", "Настройки персонажа") in global.skin_tones_by_ru_name
 					var/datum/skin_tone/T = global.skin_tones_by_ru_name[new_tone]
 					s_tone = T.name
 
 				if("skin")
 					if(!specie_obj.flags[HAS_SKIN_COLOR])
 						return
-					var/new_skin = input(user, "Choose your character's skin colour: ", "Character Preference", rgb(r_skin, g_skin, b_skin)) as color|null
+					var/new_skin = input(user, "Выберите цвет кожи персонажа:", "Настройки персонажа", rgb(r_skin, g_skin, b_skin)) as color|null
 					if(new_skin)
 						r_skin = hex2num(copytext(new_skin, 2, 4))
 						g_skin = hex2num(copytext(new_skin, 4, 6))
 						b_skin = hex2num(copytext(new_skin, 6, 8))
 
 				if("belly")
-					var/new_belly = input(user, "Choose your character's belly colour: ", "Character Preference", rgb(r_belly, g_belly, b_belly)) as color|null
+					var/new_belly = input(user, "Выберите цвет живота персонажа:", "Настройки персонажа", rgb(r_belly, g_belly, b_belly)) as color|null
 					if(new_belly)
 						r_belly = hex2num(copytext(new_belly, 2, 4))
 						g_belly = hex2num(copytext(new_belly, 4, 6))
 						b_belly = hex2num(copytext(new_belly, 6, 8))
 
 				if("bag")
-					var/new_backbag = input(user, "Choose your character's style of bag:", "Character Preference", backbaglist[backbag]) as null|anything in backbaglist
+					var/new_backbag = input(user, "Выберите тип рюкзака персонажа:", "Настройки персонажа", backbaglist[backbag]) as null|anything in backbaglist
 					if(new_backbag)
 						backbag = backbaglist.Find(new_backbag)
 
 				if("ringtone")
 					var/list/pref_ringtones = global.ringtones_by_names + CUSTOM_RINGTONE_NAME
-					var/Tone = input(user, "Выберите рингтон:", "Character Preference", chosen_ringtone) as null|anything in pref_ringtones
+					var/Tone = input(user, "Выберите рингтон:", "Настройки персонажа", chosen_ringtone) as null|anything in pref_ringtones
 					if(!Tone)
 						return
 					if(Tone == CUSTOM_RINGTONE_NAME)
@@ -504,168 +557,180 @@
 
 				if("jumpsuit_style")
 					// Vox has no belt/turt sprites, so offer them only the white-base styles.
-					var/list/style_choices = list("Job Default" = POLY_STYLE_JOB)
+					var/list/style_choices = list("По профессии" = POLY_STYLE_JOB)
 					for(var/key in global.poly_styles_by_key)
 						if(species == VOX && (key == POLY_STYLE_BELT || key == POLY_STYLE_TURT))
 							continue
 						var/datum/poly_style/S = global.poly_styles_by_key[key]
 						style_choices[S.display_name] = key
-					var/choice = input(user, "Choose jumpsuit style:", "Character Preference") as null|anything in style_choices
+					var/choice = input(user, "Выберите стиль комбинезона:", "Настройки персонажа") as null|anything in style_choices
 					if(choice)
 						jumpsuit_style = style_choices[choice]
 
 				if("jumpsuit_pattern")
 					// turt is applied automatically by the turt_w style, so it isn't user-selectable here.
-					var/list/patterns = list("None" = null)
+					var/list/patterns = list("Нет" = null)
 					for(var/key in poly_pattern_display)
 						if(key != POLY_PATTERN_TURT)
 							patterns[poly_pattern_display[key]] = key
-					var/choice = input(user, "Choose jumpsuit pattern:", "Character Preference") as null|anything in patterns
+					var/choice = input(user, "Выберите узор комбинезона:", "Настройки персонажа") as null|anything in patterns
 					if(!isnull(choice))
 						jumpsuit_pattern = patterns[choice]
 
 				if("jumpsuit_color")
 					var/list/choices = global.poly_color_palette
-					var/choice = input(user, "Choose accent color:", "Character Preference") as null|anything in choices
+					var/choice = input(user, "Выберите акцентный цвет:", "Настройки персонажа") as null|anything in choices
 					if(choice)
 						jumpsuit_color = global.poly_color_palette[choice]
 
 				if("jumpsuit_base_color")
 					var/list/base_choices = global.poly_color_palette
-					var/base_choice = input(user, "Choose base color:", "Character Preference") as null|anything in base_choices
+					var/base_choice = input(user, "Выберите основной цвет:", "Настройки персонажа") as null|anything in base_choices
 					if(base_choice)
 						jumpsuit_base_color = global.poly_color_palette[base_choice]
 
 				if("nt_relation")
-					var/new_relation = input(user, "Choose your relation to NT. Note that this represents what others can find out about your character by researching your background, not what your character actually thinks.", "Nanotrasen Relation", nanotrasen_relation) as null|anything in list("Loyal", "Supportive", "Neutral", "Skeptical", "Opposed")
+					var/list/relation_choices = list(
+						"Лояльное" = "Loyal",
+						"Благосклонное" = "Supportive",
+						"Нейтральное" = "Neutral",
+						"Скептическое" = "Skeptical",
+						"Враждебное" = "Opposed"
+					)
+					var/current_relation_label = "Нейтральное"
+					for(var/label in relation_choices)
+						if(relation_choices[label] == nanotrasen_relation)
+							current_relation_label = label
+							break
+					var/new_relation = input(user, "Выберите отношение к НаноТрейзен. Учтите, что это отражает информацию, которую другие могут узнать из вашего досье, а не истинные взгляды персонажа.", "Отношение к НаноТрейзен", current_relation_label) as null|anything in relation_choices
 					if(new_relation)
-						nanotrasen_relation = new_relation
+						nanotrasen_relation = relation_choices[new_relation]
 
 				if("home_system")
-					var/choice = input(user, "Please choose a home system.", "Home System", home_system) as null|anything in home_system_choices + list("None","Other") + home_system
+					var/choice = input(user, "Выберите родную систему.", "Родная система", home_system) as null|anything in home_system_choices + list("None","Другое") + home_system
 					if(!choice)
 						return
-					if(choice == "Other")
-						var/raw_choice = sanitize_name(input(user, "Please enter a home system.", "Home System", home_system) as text|null)
+					if(choice == "Другое")
+						var/raw_choice = sanitize_name(input(user, "Введите родную систему.", "Родная система", home_system) as text|null)
 						if(raw_choice)
 							home_system = raw_choice
 						else
-							to_chat(user, "<font color='red'>Invalid name. Your name should be at least 2 and at most [MAX_NAME_LEN] characters long. It may only contain the characters A-Z, a-z, -, ' and .</font>")
+							to_chat(user, "<font color='red'>Недопустимое название. Название должно содержать от 2 до [MAX_NAME_LEN] символов и состоять только из латинских букв A-Z, a-z, а также символов -, ' и .</font>")
 						return
 					home_system = choice
 
 				if("citizenship")
-					var/choice = input(user, "Please choose your current citizenship.", "Citizenship", citizenship) as null|anything in citizenship_choices + list("None","Other") + citizenship
+					var/choice = input(user, "Выберите ваше текущее гражданство.", "Гражданство", citizenship) as null|anything in citizenship_choices + list("None","Другое") + citizenship
 					if(!choice)
 						return
-					if(choice == "Other")
-						var/raw_choice = sanitize_name(input(user, "Please enter your current citizenship.", "Citizenship", citizenship) as text|null)
+					if(choice == "Другое")
+						var/raw_choice = sanitize_name(input(user, "Введите ваше текущее гражданство.", "Гражданство", citizenship) as text|null)
 						if(raw_choice)
 							citizenship = raw_choice
 						else
-							to_chat(user, "<font color='red'>Invalid name. Your name should be at least 2 and at most [MAX_NAME_LEN] characters long. It may only contain the characters A-Z, a-z, -, ' and .</font>")
+							to_chat(user, "<font color='red'>Недопустимое название. Название должно содержать от 2 до [MAX_NAME_LEN] символов и состоять только из латинских букв A-Z, a-z, а также символов -, ' и .</font>")
 						return
 					citizenship = choice
 
 				if("faction")
-					var/choice = input(user, "Please choose a faction to work for.", "Faction", faction) as null|anything in faction_choices + list("None","Other") + faction
+					var/choice = input(user, "Выберите фракцию, на которую вы работаете.", "Фракция", faction) as null|anything in faction_choices + list("None","Другое") + faction
 					if(!choice)
 						return
-					if(choice == "Other")
-						var/raw_choice = sanitize_name(input(user, "Please enter a faction.", "Faction", faction) as text|null)
+					if(choice == "Другое")
+						var/raw_choice = sanitize_name(input(user, "Введите название фракции.", "Фракция", faction) as text|null)
 						if(raw_choice)
 							faction = raw_choice
 						else
-							to_chat(user, "<font color='red'>Invalid name. Your name should be at least 2 and at most [MAX_NAME_LEN] characters long. It may only contain the characters A-Z, a-z, -, ' and .</font>")
+							to_chat(user, "<font color='red'>Недопустимое название. Название должно содержать от 2 до [MAX_NAME_LEN] символов и состоять только из латинских букв A-Z, a-z, а также символов -, ' и .</font>")
 						return
 					faction = choice
 
 				if("religion")
-					var/choice = input(user, "Please choose a religion.", "Religion", religion) as null|anything in religion_choices + list("None","Other") + religion
+					var/choice = input(user, "Выберите религию.", "Религия", religion) as null|anything in religion_choices + list("None","Другое") + religion
 					if(!choice)
 						return
-					if(choice == "Other")
-						var/raw_choice = sanitize_name(input(user, "Please enter a religion.", "Religion", religion) as text|null)
+					if(choice == "Другое")
+						var/raw_choice = sanitize_name(input(user, "Введите название религии.", "Религия", religion) as text|null)
 						if(raw_choice)
 							religion = raw_choice
 						else
-							to_chat(user, "<font color='red'>Invalid name. Your name should be at least 2 and at most [MAX_NAME_LEN] characters long. It may only contain the characters A-Z, a-z, -, ' and .</font>")
+							to_chat(user, "<font color='red'>Недопустимое название. Название должно содержать от 2 до [MAX_NAME_LEN] символов и состоять только из латинских букв A-Z, a-z, а также символов -, ' и .</font>")
 						return
 					religion = choice
 
 				if("vox_rank")
-					var/choice = input(user, "Please choose a vox rank.", "Rank", vox_rank) as null|anything in rank_choices
+					var/choice = input(user, "Выберите ранг вокса.", "Ранг", vox_rank) as null|anything in rank_choices
 					if(!choice)
 						return
 					vox_rank = choice
 
 				if("flavor_text")
-					var/msg = sanitize(input(usr,"Set the flavor text in your 'examine' verb.","Flavor Text", input_default(flavor_text)) as message)
+					var/msg = sanitize(input(usr,"Задайте описание внешности персонажа (отображается при осмотре).","Описание внешности", input_default(flavor_text)) as message)
 
 					if(msg != null)
 						flavor_text = msg
 
 				if("organs")
-					var/menu_type = input(user, "Menu") as null|anything in list("Limbs", "Organs")
+					var/menu_type = input(user, "Меню") as null|anything in list("Конечности", "Органы")
 					if(!menu_type) return
 
 					switch(menu_type)
-						if("Limbs")
-							var/limb_name = input(user, "Which limb do you want to change?") as null|anything in list("Left Leg","Right Leg","Left Arm","Right Arm")
+						if("Конечности")
+							var/limb_name = input(user, "Какую конечность вы хотите изменить?") as null|anything in list("Левая нога", "Правая нога", "Левая рука", "Правая рука")
 							if(!limb_name) return
 
 							var/limb = null
 							switch(limb_name)
-								if("Left Leg")
+								if("Левая нога")
 									limb = BP_L_LEG
-								if("Right Leg")
+								if("Правая нога")
 									limb = BP_R_LEG
-								if("Left Arm")
+								if("Левая рука")
 									limb = BP_L_ARM
-								if("Right Arm")
+								if("Правая рука")
 									limb = BP_R_ARM
 
-							var/new_state = input(user, "What state do you wish the limb to be in?") as null|anything in list("Normal","Amputated","Prothesis")
+							var/new_state = input(user, "Какое состояние конечности вы хотите выбрать?") as null|anything in list("Нормальная", "Ампутирована", "Протез")
 							if(!new_state) return
 
 							switch(new_state)
-								if("Normal")
+								if("Нормальная")
 									organ_data[limb] = null
-								if("Amputated")
+								if("Ампутирована")
 									organ_data[limb] = "amputated"
-								if("Prothesis")
+								if("Протез")
 									organ_data[limb] = "cyborg"
 
-						if("Organs")
-							var/organ_name = input(user, "Which internal function do you want to change?") as null|anything in list("Heart", "Eyes", "Lungs", "Liver", "Kidneys")
+						if("Органы")
+							var/organ_name = input(user, "Какой внутренний орган вы хотите изменить?") as null|anything in list("Сердце", "Глаза", "Лёгкие", "Печень", "Почки")
 							if(!organ_name) return
 
 							var/organ = null
 							switch(organ_name)
-								if("Heart")
+								if("Сердце")
 									organ = O_HEART
-								if("Eyes")
+								if("Глаза")
 									organ = O_EYES
-								if("Lungs")
+								if("Лёгкие")
 									organ = O_LUNGS
-								if("Liver")
+								if("Печень")
 									organ = O_LIVER
-								if("Kidneys")
+								if("Почки")
 									organ = O_KIDNEYS
 
-							var/new_state = input(user, "What state do you wish the organ to be in?") as null|anything in list("Normal","Cybernetic")
+							var/new_state = input(user, "Какое состояние органа вы хотите выбрать?") as null|anything in list("Нормальный", "Кибернетический")
 
 							if(!new_state) return
 
 							switch(new_state)
-								if("Normal")
+								if("Нормальный")
 									organ_data[organ] = null
-								if("Cybernetic")
+								if("Кибернетический")
 									organ_data[organ] = "cybernetic"
 				// Choosing a head for an IPC
 				if("ipc_head")
 					var/list/ipc_heads = list("Default", "Cobalt", "Cathod", "Thorax", "Axon")
-					ipc_head = input("Please select a head type", "Character Generation", null) in ipc_heads
+					ipc_head = input("Выберите тип головы:", "Создание персонажа", null) in ipc_heads
 					h_style = random_hair_style(gender, species, ipc_head)
 
 		else

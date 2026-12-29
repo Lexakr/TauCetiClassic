@@ -259,24 +259,24 @@ var/global/list/datum/preferences/preferences_datums = list()
 	dat += "<div class='main_menu'>"
 
 	if(path)
-		dat += "Slot: <b>[real_name]</b> - "
-		dat += "[menu_type=="load_slot"?"<b>Load slot</b>":"<a href=\"byond://?src=\ref[user];preference=load_slot\">Load slot</a>"] - "
-		dat += "<a href=\"byond://?src=\ref[user];preference=save\">Save slot</a> - "
-		dat += "<a href=\"byond://?src=\ref[user];preference=reload\">Reload slot</a>"
+		dat += "Слот: <b>[real_name]</b> - "
+		dat += "[menu_type=="load_slot"?"<b>Загрузить слот</b>":"<a href=\"byond://?src=\ref[user];preference=load_slot\">Загрузить слот</a>"] - "
+		dat += "<a href=\"byond://?src=\ref[user];preference=save\">Сохранить слот</a> - "
+		dat += "<a href=\"byond://?src=\ref[user];preference=reload\">Перезагрузить слот</a>"
 	else
-		dat += "<span color='#FF4444'>Please create an account if you want to save your preferences.</span>"
+		dat += "<span color='#FF4444'>Пожалуйста, создайте аккаунт, если хотите сохранять настройки.</span>"
 
 	dat += "<br>"
 
-	dat += "[menu_type=="general"?"<b>General</b>":"<a href=\"byond://?src=\ref[user];preference=general\">General</a>"] - "
-	dat += "[menu_type=="occupation"?"<b>Occupation</b>":"<a href=\"byond://?src=\ref[user];preference=occupation\">Occupation</a>"] - "
-	dat += "[menu_type=="roles"?"<b>Roles</b>":"<a href=\"byond://?src=\ref[user];preference=roles\">Roles</a>"] - "
-	dat += "[menu_type=="glob"?"<b>Global</b>":"<a href=\"byond://?src=\ref[user];preference=glob\">Global</a>"] - "
-	dat += "[menu_type=="loadout"?"<b>Loadout</b>":"<a href=\"byond://?src=\ref[user];preference=loadout\">Loadout</a>"] - "
-	dat += "[menu_type=="quirks"?"<b>Quirks</b>":"<a href=\"byond://?src=\ref[user];preference=quirks\">Quirks</a>"] - "
-	dat += "[menu_type=="fluff"?"<b>Fluff</b>":"<a href=\"byond://?src=\ref[user];preference=fluff\">Fluff</a>"] - "
-	dat += "[menu_type=="custom_keybindings"?"<b>Custom Keybindings</b>":"<a href=\"byond://?src=\ref[user];preference=custom_keybindings\">Custom Keybindings</a>"]"
-	dat += "<br><a href='byond://?src=\ref[user];preference=close\'><b><font color='#FF4444'>Close</font></b></a>"
+	dat += "[menu_type=="general"?"<b>Общее</b>":"<a href=\"byond://?src=\ref[user];preference=general\">Общее</a>"] - "
+	dat += "[menu_type=="occupation"?"<b>Профессии</b>":"<a href=\"byond://?src=\ref[user];preference=occupation\">Профессии</a>"] - "
+	dat += "[menu_type=="roles"?"<b>Роли</b>":"<a href=\"byond://?src=\ref[user];preference=roles\">Роли</a>"] - "
+	dat += "[menu_type=="glob"?"<b>Глобальные</b>":"<a href=\"byond://?src=\ref[user];preference=glob\">Глобальные</a>"] - "
+	dat += "[menu_type=="loadout"?"<b>Снаряжение</b>":"<a href=\"byond://?src=\ref[user];preference=loadout\">Снаряжение</a>"] - "
+	dat += "[menu_type=="quirks"?"<b>Квирки</b>":"<a href=\"byond://?src=\ref[user];preference=quirks\">Квирки</a>"] - "
+	dat += "[menu_type=="fluff"?"<b>Флафф</b>":"<a href=\"byond://?src=\ref[user];preference=fluff\">Флафф</a>"] - "
+	dat += "[menu_type=="custom_keybindings"?"<b>Клавиши</b>":"<a href=\"byond://?src=\ref[user];preference=custom_keybindings\">Клавиши</a>"]"
+	dat += "<br><a href='byond://?src=\ref[user];preference=close\'><b><font color='#FF4444'>Закрыть</font></b></a>"
 	dat += "</div>"
 
 	dat += "</center><hr width='535'>"

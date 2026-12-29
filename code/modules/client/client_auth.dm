@@ -20,12 +20,12 @@
 	if(!establish_db_connection("erro_password", "erro_auth_token") || !fexists(CLIENT_PASSWORD_KEY_FILE))
 		return
 
-	var/password = input("Введите пароль для вашего аккаунта.\nЭто позволит вам получить доступ к аккаунту в случае недоступности Byond хаба.\nМинимум 8 символов, используйте уникальные и сложные пароли!", "Set Password") as null|text
+	var/password = input("Введите пароль для вашего аккаунта.\nЭто позволит вам получить доступ к аккаунту в случае недоступности BYOND-хаба.\nМинимум 8 символов, используйте уникальные и сложные пароли!", "Установка пароля") as null|text
 
 	password = copytext_char(trim(password), 1, 1024)
 
 	if(!password || length(password) < 8 || length(replacetext(password, regex(@"[0-9]", "g"), "")) == 0)
-		to_chat(src, "<span class='warning'>Ваш пароль слишком простой. Попробуйте еще раз.</span>")
+		to_chat(src, "<span class='warning'>Ваш пароль слишком простой. Попробуйте ещё раз.</span>")
 		return
 
 	// app side - pepper
@@ -53,7 +53,7 @@
 		return
 
 	log_access("Authorization: [ckey] has updated their password.")
-	to_chat(src, "<span class='warning'>Ваш пароль успешно обновлен.</span>")
+	to_chat(src, "<span class='warning'>Ваш пароль успешно обновлён.</span>")
 
 /client/proc/authenticate_with_password()
 
@@ -67,12 +67,12 @@
 		to_chat(src, "<span class='warning'>Вы уже авторизованы.</span>")
 		return
 
-	var/account_ckey = ckey(input("Введите имя byond-аккаунта.", "Key") as null|text)
+	var/account_ckey = ckey(input("Введите имя BYOND-аккаунта.", "Аккаунт") as null|text)
 
 	if(!length(account_ckey))
 		return
 
-	var/password = input("Введите пароль для [account_ckey].", "Password") as null|text
+	var/password = input("Введите пароль для [account_ckey].", "Пароль") as null|text
 
 	password = copytext_char(trim(password), 1, 1024)
 
@@ -120,7 +120,7 @@
 	else
 		log_access("Authorization: [ckey] failed login attempt to [account_ckey] using a password.")
 
-		to_chat(src, "<span class='warning'>Юзер не найден, или не верный пароль.</span>")
+		to_chat(src, "<span class='warning'>Пользователь не найден или неверный пароль.</span>")
 		bad_password_attempts++
 		if(bad_password_attempts >= 5)
 			force_disconnect("Слишком много неудачных попыток, вы будете отключены от сервера.")

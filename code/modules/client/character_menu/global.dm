@@ -3,18 +3,18 @@
 	. += 	"<tr valign='top'>"
 	. += 		"<td width='50%'>"
 	. += 			"<table width='100%'>"
-	. += 				"<tr><td><b>UI Style:</b> <a href='byond://?_src_=prefs;preference=ui'><b>[UI_style]</b></a></td></tr>"
-	. += 				"<tr><td><b>Custom UI</b>(recommended for White UI):<td></tr>"
-	. += 				"<tr><td><a href='byond://?_src_=prefs;preference=UIcolor'><b>Change color</b></a> <table border cellspacing='0' style='display:inline;' bgcolor='[UI_style_color]'><tr><td width='20' height='15'></td></tr></table></td></tr>"
-	. += 				"<tr><td>Alpha(transparency): <a href='byond://?_src_=prefs;preference=UIalpha'><b>[UI_style_alpha]</b></a></td></tr>"
-	. += 				"<tr><td colspan='3'><a href='byond://?_src_=prefs;task=reset'>Reset custom UI</a></td></tr>"
-	. +=				"<tr><td>TGUI Window Mode:</b> <a href='byond://?_src_=prefs;preference=tgui_fancy'><b>[tgui_fancy ? "Fancy (default)" : "Compatible (slower)"]</a></td></tr>"
-	. += 				"<tr><td>TGUI Window Placement:</b> <a href='byond://?_src_=prefs;preference=tgui_lock'><b>[tgui_lock ? "Primary Monitor" : "Free (default)"]</a></td></tr>"
-	. += 				"<tr><td>Browser Scaling:</b> <a href='byond://?_src_=prefs;preference=window_scale'><b>[window_scale ? "Larger windows (default)" : "Smaller zoom"]</a></td></tr>"
-	. += 				"<tr><td>Outline: <a href='byond://?_src_=prefs;preference=outline_enabled'>[outline_enabled ? "Enabled" : "Disabled"]</a><br>"
-	. += 				"<tr><td>Outline Color: <span style='border:1px solid #161616; background-color: [outline_color];'>&nbsp;&nbsp;&nbsp;</span> <a href='byond://?_src_=prefs;preference=outline_color'>Change</a><BR>"
+	. += 				"<tr><td><b>Стиль интерфейса:</b> <a href='byond://?_src_=prefs;preference=ui'><b>[UI_style]</b></a></td></tr>"
+	. += 				"<tr><td><b>Настройка интерфейса</b> (рекомендуется для White UI):</td></tr>"
+	. += 				"<tr><td><a href='byond://?_src_=prefs;preference=UIcolor'><b>Изменить цвет</b></a> <table border cellspacing='0' style='display:inline;' bgcolor='[UI_style_color]'><tr><td width='20' height='15'></td></tr></table></td></tr>"
+	. += 				"<tr><td>Прозрачность (Alpha): <a href='byond://?_src_=prefs;preference=UIalpha'><b>[UI_style_alpha]</b></a></td></tr>"
+	. += 				"<tr><td colspan='3'><a href='byond://?_src_=prefs;task=reset'>Сбросить настройки интерфейса</a></td></tr>"
+	. +=				"<tr><td>Режим окна TGUI: <a href='byond://?_src_=prefs;preference=tgui_fancy'><b>[tgui_fancy ? "Улучшенный (по умолчанию)" : "Совместимый (медленнее)"]</b></a></td></tr>"
+	. += 				"<tr><td>Размещение окон TGUI: <a href='byond://?_src_=prefs;preference=tgui_lock'><b>[tgui_lock ? "Основной монитор" : "Свободное (по умолчанию)"]</b></a></td></tr>"
+	. += 				"<tr><td>Масштаб браузера: <a href='byond://?_src_=prefs;preference=window_scale'><b>[window_scale ? "Крупнее (по умолчанию)" : "Мельче"]</b></a></td></tr>"
+	. += 				"<tr><td>Обводка: <a href='byond://?_src_=prefs;preference=outline_enabled'>[outline_enabled ? "Включена" : "Выключена"]</a></td></tr>"
+	. += 				"<tr><td>Цвет обводки: <span style='border:1px solid #161616; background-color: [outline_color];'>&nbsp;&nbsp;&nbsp;</span> <a href='byond://?_src_=prefs;preference=outline_color'>Изменить</a></td></tr>"
 	. += 				"<tr><td>FPS: <a href='byond://?_src_=prefs;preference=change_fps'>[clientfps]</a></td></tr>"
-	. +=			"<tr><td><br><b>OOC Notes: </b><a href='byond://?_src_=prefs;preference=metadata;task=input'>[length(metadata)>0?"[copytext_char(metadata, 1, 3)]...":"\[...\]"]</a></td></tr>"
+	. +=			"<tr><td><br><b>OOC-заметки: </b><a href='byond://?_src_=prefs;preference=metadata;task=input'>[length(metadata)>0?"[copytext_char(metadata, 1, 3)]...":"\[...\]"]</a></td></tr>"
 	//if(user.client) TG
 	//	if(user.client.holder)
 	//		. += "<b>Announce Login:</b> <a href='byond://?_src_=prefs;preference=announce_login'>[(toggles & ANNOUNCE_LOGIN)?"On":"Off"]</a><br>"
@@ -29,81 +29,81 @@
 	. += 		"</td>"
 	. += 		"<td>"
 	. += 			"<table width='100%'>"
-	. += 				"<tr><td colspan='2'><b>Preferences:</b></td></tr>"
+	. += 				"<tr><td colspan='2'><b>Настройки:</b></td></tr>"
 	. += 				"<tr>"
-	. += 					"<td width='45%'>Ghost ears:</td>"
-	. += 					"<td><a href='byond://?_src_=prefs;preference=ghost_ears'><b>[(chat_toggles & CHAT_GHOSTEARS) ? "All Speech" : "Nearest Creatures"]</b></a></td>"
+	. += 					"<td width='45%'>Слух призрака:</td>"
+	. += 					"<td><a href='byond://?_src_=prefs;preference=ghost_ears'><b>[(chat_toggles & CHAT_GHOSTEARS) ? "Вся речь" : "Ближайшие существа"]</b></a></td>"
 	. += 				"</tr>"
 	. +=				"<tr>"
-	. += 					"<td width='45%'>Ghost hear NPCs:</td>"
-	. += 					"<td><a href='byond://?_src_=prefs;preference=npc_ghost_ears'><b>[(chat_toggles & CHAT_GHOSTNPC) ? "All Speech" : "Nearest Creatures"]</b></a></td>"
+	. += 					"<td width='45%'>Слух призрака (NPC):</td>"
+	. += 					"<td><a href='byond://?_src_=prefs;preference=npc_ghost_ears'><b>[(chat_toggles & CHAT_GHOSTNPC) ? "Вся речь" : "Ближайшие существа"]</b></a></td>"
 	. += 				"</tr>"
 	. += 				"<tr>"
-	. += 					"<td width='45%'>Ghost sight:</td>"
-	. += 					"<td><a href='byond://?_src_=prefs;preference=ghost_sight'><b>[(chat_ghostsight == CHAT_GHOSTSIGHT_ALL) ? "All Emotes" : ((chat_ghostsight == CHAT_GHOSTSIGHT_ALLMANUAL) ? "All manual-only emotes" : "Nearest Creatures")]</b></a></td>"
+	. += 					"<td width='45%'>Зрение призрака:</td>"
+	. += 					"<td><a href='byond://?_src_=prefs;preference=ghost_sight'><b>[(chat_ghostsight == CHAT_GHOSTSIGHT_ALL) ? "Все эмоции" : ((chat_ghostsight == CHAT_GHOSTSIGHT_ALLMANUAL) ? "Только ручные эмоции" : "Ближайшие существа")]</b></a></td>"
 	. += 				"</tr>"
 	. += 				"<tr>"
-	. += 					"<td width='45%'>Ghost radio:</td>"
-	. += 					"<td><a href='byond://?_src_=prefs;preference=ghost_radio'><b>[(chat_toggles & CHAT_GHOSTRADIO) ? "All Chatter" : "Nearest Speakers"]</b></a></td>"
+	. += 					"<td width='45%'>Радио для призрака:</td>"
+	. += 					"<td><a href='byond://?_src_=prefs;preference=ghost_radio'><b>[(chat_toggles & CHAT_GHOSTRADIO) ? "Весь радиоэфир" : "Ближайшие динамики"]</b></a></td>"
 	. += 				"</tr>"
 	. += 				"<tr>"
 	. += 					"<td width='45%'>OOC:</td>"
-	. += 					"<td><a href='byond://?_src_=prefs;preference=see_ooc'><b>[(chat_toggles & CHAT_OOC) ? "Shown" : "Hidden"]</b></a></td>"
+	. += 					"<td><a href='byond://?_src_=prefs;preference=see_ooc'><b>[(chat_toggles & CHAT_OOC) ? "Показан" : "Скрыт"]</b></a></td>"
 	. += 				"</tr>"
 	. += 				"<tr>"
 	. += 					"<td width='45%'>LOOC:</td>"
-	. += 					"<td><a href='byond://?_src_=prefs;preference=see_looc'><b>[(chat_toggles & CHAT_LOOC) ? "Shown" : "Hidden"]</b></a></td>"
+	. += 					"<td><a href='byond://?_src_=prefs;preference=see_looc'><b>[(chat_toggles & CHAT_LOOC) ? "Показан" : "Скрыт"]</b></a></td>"
 	. += 				"</tr>"
 	. += 				"<tr>"
-	. += 					"<td width='45%'>Parallax (Fancy Space)</td>"
+	. += 					"<td width='45%'>Параллакс (космос):</td>"
 	. += 					"<td><b><a href='byond://?_src_=prefs;preference=parallaxdown' oncontextmenu='window.location.href=\"byond://?_src_=prefs;preference=parallaxup\";return false;'>"
 	switch (parallax)
 		if (PARALLAX_LOW)
-			. += "Low"
+			. += "Низкий"
 		if (PARALLAX_MED)
-			. += "Medium"
+			. += "Средний"
 		if (PARALLAX_INSANE)
-			. += "Insane"
+			. += "Безумный"
 		if (PARALLAX_DISABLE)
-			. += "Disabled"
+			. += "Выключен"
 		else
-			. += "High"
+			. += "Высокий"
 	. += 					"</a></b></td>"
 	. += 				"</tr>"
 	. += 				"<tr>"
-	. += 					"<td width='45%'>Lobby Animation:</td>"
-	. += 					"<td><a href='byond://?_src_=prefs;preference=lobbyanimation'><b>[lobbyanimation ? "Enabled" : "Disabled"]</b></a></td>"
+	. += 					"<td width='45%'>Анимация в лобби:</td>"
+	. += 					"<td><a href='byond://?_src_=prefs;preference=lobbyanimation'><b>[lobbyanimation ? "Включена" : "Выключена"]</b></a></td>"
 	. += 				"</tr>"
 	. += 				"<tr>"
-	. += 					"<td width='45%'>Ambient Occlusion:</td>"
-	. += 					"<td><a href='byond://?_src_=prefs;preference=ambientocclusion'><b>[ambientocclusion ? "Enabled" : "Disabled"]</b></a></td>"
+	. += 					"<td width='45%'>Затенение (AO):</td>"
+	. += 					"<td><a href='byond://?_src_=prefs;preference=ambientocclusion'><b>[ambientocclusion ? "Включено" : "Выключено"]</b></a></td>"
 	. += 				"</tr>"
 	. += 				"<tr>"
-	. += 					"<td width='45%'>Emissive Lighting:</td>"
-	. += 					"<td><a href='byond://?_src_=prefs;preference=emissive_lighting'><b>[emissive_lighting ? "Enabled" : "Disabled"]</b></a></td>"
+	. += 					"<td width='45%'>Свечение экранов:</td>"
+	. += 					"<td><a href='byond://?_src_=prefs;preference=emissive_lighting'><b>[emissive_lighting ? "Включено" : "Выключено"]</b></a></td>"
 	. += 				"</tr>"
 	. += 				"<tr>"
-	. += 					"<td width='45%'>Fit Viewport:</td>"
-	. += 					"<td><a href='byond://?_src_=prefs;preference=auto_fit_viewport'><b>[auto_fit_viewport ? "Auto" : "Manual"]</b></a></td>"
+	. += 					"<td width='45%'>Подгонка экрана:</td>"
+	. += 					"<td><a href='byond://?_src_=prefs;preference=auto_fit_viewport'><b>[auto_fit_viewport ? "Авто" : "Вручную"]</b></a></td>"
 	. += 				"</tr>"
 	. += 				"<tr>"
-	. += 					"<td width='45%'>Melee Animations:</td>"
-	. += 					"<td><a href='byond://?_src_=prefs;preference=see_animations'><b>[(toggles & SHOW_ANIMATIONS) ? "Yes" : "No"]</b></a></td>"
+	. += 					"<td width='45%'>Анимация ближнего боя:</td>"
+	. += 					"<td><a href='byond://?_src_=prefs;preference=see_animations'><b>[(toggles & SHOW_ANIMATIONS) ? "Да" : "Нет"]</b></a></td>"
 	. += 				"</tr>"
 	. += 				"<tr>"
-	. += 					"<td width='45%'>Progress Bar:</td>"
-	. += 					"<td><a href='byond://?_src_=prefs;preference=see_progbar'><b>[(toggles & SHOW_PROGBAR) ? "Yes" : "No"]</b></a></td>"
+	. += 					"<td width='45%'>Индикатор прогресса:</td>"
+	. += 					"<td><a href='byond://?_src_=prefs;preference=see_progbar'><b>[(toggles & SHOW_PROGBAR) ? "Да" : "Нет"]</b></a></td>"
 	. += 				"</tr>"
 	. +=				"<tr>"
-	. += 					"<td width='45%'>Name of Items:</td>"
-	. +=					"<td><a href='byond://?_src_=prefs;preference=tooltip_show'><b>[tooltip ? "Hide" : "Show"]</b></a></td>"
+	. += 					"<td width='45%'>Подсказки предметов:</td>"
+	. +=					"<td><a href='byond://?_src_=prefs;preference=tooltip_show'><b>[tooltip ? "Скрыть" : "Показать"]</b></a></td>"
 	. += 				"</tr>"
 	. +=				"<tr>"
-	. += 					"<td width='45%'>Change Font of Names of Items:</td>"
-	. +=					"<td><a href='byond://?_src_=prefs;preference=change_font_tooltip'><b>Change</b></a></td>"
+	. += 					"<td width='45%'>Шрифт подсказок предметов:</td>"
+	. +=					"<td><a href='byond://?_src_=prefs;preference=change_font_tooltip'><b>Изменить</b></a></td>"
 	. += 				"</tr>"
 	. +=				"<tr>"
-	. += 					"<td width='45%'>Change Names Size:</td>"
+	. += 					"<td width='45%'>Размер подсказок предметов:</td>"
 	. +=					"<td><a href='byond://?_src_=prefs;preference=change_size_tooltip'><b>[tooltip_size]</b></a></td>"
 	. += 				"</tr>"
 	. += 			"</table>"
@@ -115,7 +115,7 @@
 	switch(href_list["task"])
 		if("input")
 			if(href_list["preference"] == "metadata")
-				var/new_metadata = sanitize(input(user, "Enter any OOC information you'd like others to see:", "Game Preference", input_default(metadata)) as message|null)
+				var/new_metadata = sanitize(input(user, "Введите OOC-информацию, которую вы хотите показать другим игрокам:", "Настройки игры", input_default(metadata)) as message|null)
 				if(new_metadata)
 					metadata = new_metadata
 
@@ -126,17 +126,17 @@
 	switch(href_list["preference"])
 
 		if("UIcolor")
-			var/UI_style_color_new = input(user, "Choose your UI color, dark colors are not recommended!") as color|null
+			var/UI_style_color_new = input(user, "Выберите цвет интерфейса (тёмные цвета не рекомендуются):") as color|null
 			if(!UI_style_color_new) return
 			UI_style_color = UI_style_color_new
 
 		if("UIalpha")
-			var/UI_style_alpha_new = input(user, "Select a new alpha(transparence) parametr for UI, between 50 and 255") as num|null
+			var/UI_style_alpha_new = input(user, "Укажите новое значение прозрачности (Alpha) интерфейса от 50 до 255:") as num|null
 			if(!UI_style_alpha_new || !(UI_style_alpha_new <= 255 && UI_style_alpha_new >= 50)) return
 			UI_style_alpha = UI_style_alpha_new
 
 		if("ui")
-			var/pickedui = input(user, "Choose your UI style.", "Character Preference", UI_style) as null|anything in sortList(global.available_ui_styles)
+			var/pickedui = input(user, "Выберите стиль интерфейса.", "Настройки персонажа", UI_style) as null|anything in sortList(global.available_ui_styles)
 			if(pickedui)
 				UI_style = pickedui
 
@@ -162,12 +162,12 @@
 			outline_enabled = !outline_enabled
 
 		if("outline_color")
-			var/pickedOutlineColor = input(user, "Choose your outline color.", "General Preference", outline_color) as color|null
+			var/pickedOutlineColor = input(user, "Выберите цвет обводки.", "Общие настройки", outline_color) as color|null
 			if(pickedOutlineColor)
 				outline_color = pickedOutlineColor
 
 		if("change_fps")
-			var/desiredfps = input(user, "Choose your desired fps.\n-1 means recommended value (currently:[RECOMMENDED_FPS])\n0 means world fps (currently:[world.fps])", "Character Preference", clientfps)  as null|num
+			var/desiredfps = input(user, "Укажите желаемый FPS.\n-1 — рекомендуемое значение (сейчас: [RECOMMENDED_FPS])\n0 — FPS сервера (сейчас: [world.fps])", "Настройки персонажа", clientfps)  as null|num
 			if (!isnull(desiredfps))
 				clientfps = sanitize_integer(desiredfps, -1, 1000, clientfps)
 				parent.fps = (clientfps < 0) ? RECOMMENDED_FPS : clientfps
