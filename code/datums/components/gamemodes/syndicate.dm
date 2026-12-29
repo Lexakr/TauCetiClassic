@@ -192,7 +192,7 @@
 	// Tell them about people they might want to contact.
 	var/mob/living/carbon/human/M = get_nt_opposed()
 	if(M && M != traitor_mob)
-		to_chat(traitor_mob, "Надежные источники сообщают, что [M.real_name], возможно, захочет помочь вам достигнуть целей. Если вам нужна помощь, то можете обратится к данному сотруднику.")
+		to_chat(traitor_mob, "Надежные источники сообщают, что [M.real_name], возможно, захочет помочь вам достигнуть целей. Если вам нужна помощь, то можете обратиться к данному сотруднику.")
 		traitor_mob.mind.store_memory("<b>Потенциальный соратник</b>: [M.real_name]")
 
 /datum/component/gamemode/syndicate/proc/take_uplink()

@@ -84,7 +84,7 @@
 			S.build(src)
 			return
 		else
-			to_chat(user, "<span class='warning'>Для покрытия нужна опора.</span>")
+			to_chat(user, "<span class='warning'>Для обшивки нужна опора.</span>")
 
 /turf/environment/space/attackby(obj/item/C, mob/user)
 	build_floor_support(C, user)

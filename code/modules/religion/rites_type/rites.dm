@@ -10,7 +10,7 @@
 	var/desc
 	/// Rite of this religion
 	var/datum/religion/religion
-	// Ritе only for a certain religion
+	// Rite only for a certain religion
 	var/religion_type
 	/// Just unique tip when examine altar
 	var/list/tips = list()

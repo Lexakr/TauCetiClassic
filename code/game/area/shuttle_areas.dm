@@ -46,7 +46,7 @@
 
 /area/shuttle/officer/centcom
 	name = "Centcomm"
-	cases = list("ЦентКом", "ЦентКома", "ЦентКому", "ЦентКом", "ЦентКомом", "ЦентКоме")
+	cases = list("Центком", "Центкома", "Центкому", "Центком", "Центкомом", "Центкоме")
 	gender = MALE
 	icon_state = "shuttle"
 

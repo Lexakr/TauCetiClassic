@@ -9,7 +9,7 @@
 
 /datum/announcement/centcomm/access_override
 	name = "Secret: Egalitarian"
-	message = "ЦентКом перегрузил контроль доступа шлюзов. Воспользуйтесь этим временем для знакомства с вашими коллегами."
+	message = "Центком перегрузил контроль доступа шлюзов. Воспользуйтесь этим временем для знакомства с вашими коллегами."
 	sound = "access_override"
 
 /datum/announcement/centcomm/anomaly/radstorm
@@ -208,7 +208,7 @@
 /datum/announcement/centcomm/irod
 	name = "Event: Immovable Rod"
 	subtitle = "Общая Тревога"
-	message = "Цитирую вопрос из ЦентКома. Какого хрена это было?!"
+	message = "Цитирую вопрос из Центкома. Какого хрена это было?!"
 	sound = "irod"
 
 /datum/announcement/centcomm/infestation

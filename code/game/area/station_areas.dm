@@ -159,7 +159,7 @@ ADD_TO_GLOBAL_LIST(/area/station, the_station_areas)
 
 /area/station/construction/assembly_line //Derelict Assembly Line
 	name = "Assembly Line"
-	cases = list("cборочная линия", "cборочной линии", "сборочной линии", "сборочную линию", "сборочной линией", "сборочной линии")
+	cases = list("сборочная линия", "сборочной линии", "сборочной линии", "сборочную линию", "сборочной линией", "сборочной линии")
 	gender = FEMALE
 	icon_state = "ass_line"
 	power_equip = 0
@@ -344,7 +344,7 @@ ADD_TO_GLOBAL_LIST(/area/station, the_station_areas)
 
 /area/station/bridge/server
 	name = "PDA Server Room"
-	cases = list("серверная ПДА", "серверной ПДА", "серверной ПДА", "серверную ПДА", "серверной ПДА", "серверной ПДА")
+	cases = list("серверная КПК", "серверной КПК", "серверной КПК", "серверную КПК", "серверной КПК", "серверной КПК")
 	gender = FEMALE
 	icon_state = "server"
 	is_force_ambience = TRUE

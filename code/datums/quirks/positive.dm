@@ -51,7 +51,7 @@
 	desc = "Вы едины с природой. Животные не будут атаковать вас, если вы разденетесь догола."
 	value = 2
 	mob_trait = TRAIT_NATURECHILD
-	gain_text = "<span class='notice'>Вы чуствуете единство с природой.</span>"
+	gain_text = "<span class='notice'>Вы чувствуете единство с природой.</span>"
 	lose_text = "<span class='danger'>Ваша связь с природой нарушена.</span>"
 
 	req_species_flags = list(

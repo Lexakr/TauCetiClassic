@@ -7,7 +7,7 @@
 
 /turf/simulated/wall/mineral/uranium
 	name = "uranium wall"
-	desc = "Стена с урановым покрытием. Наверное, это плохая идея."
+	desc = "Стена с урановой обшивкой. Наверное, это плохая идея."
 	icon = 'icons/turf/walls/has_false_walls/uranium_wall.dmi'
 	mineral = "uranium"
 	sheet_type = /obj/item/stack/sheet/mineral/uranium
@@ -40,7 +40,7 @@
 
 /turf/simulated/wall/mineral/gold
 	name = "gold wall"
-	desc = "Стена с золотой обшивкой. Оу-eeee!"
+	desc = "Стена с золотой обшивкой. Оу-ееее!"
 	icon = 'icons/turf/walls/has_false_walls/gold_wall.dmi'
 	mineral = "gold"
 	sheet_type = /obj/item/stack/sheet/mineral/gold
@@ -48,7 +48,7 @@
 
 /turf/simulated/wall/mineral/silver
 	name = "silver wall"
-	desc = "Стена с серебрянной обшивкой. Блестит!"
+	desc = "Стена с серебряной обшивкой. Блестит!"
 	icon = 'icons/turf/walls/has_false_walls/silver_wall.dmi'
 	mineral = "silver"
 	sheet_type = /obj/item/stack/sheet/mineral/silver

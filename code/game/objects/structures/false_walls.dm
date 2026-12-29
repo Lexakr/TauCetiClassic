@@ -322,7 +322,7 @@
 
 /obj/structure/falsewall/silver
 	name = "silver wall"
-	desc = "Стена с серебрянной обшивкой. Блестит."
+	desc = "Стена с серебряной обшивкой. Блестит."
 	icon = 'icons/turf/walls/has_false_walls/silver_wall.dmi'
 	walltype = /turf/simulated/wall/mineral/silver
 	canSmoothWith = list(/obj/structure/falsewall/silver, /turf/simulated/wall/mineral/silver)

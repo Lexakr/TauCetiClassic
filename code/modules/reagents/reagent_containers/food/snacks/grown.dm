@@ -1295,7 +1295,7 @@
 	qdel(src)
 
 /obj/item/weapon/reagent_containers/food/snacks/grown/chureech_nut
-	name = "Сhur'eech nut"
+	name = "Chur'eech nut"
 	cases = list("орех Чур'их", "ореха Чур'их", "ореху Чур'их", "орех Чур'их", "орехом Чур'их", "орехе Чур'их")
 	gender = MALE
 	icon_state = "chureechnut"

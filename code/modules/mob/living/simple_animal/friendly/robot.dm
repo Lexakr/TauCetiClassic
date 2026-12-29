@@ -148,7 +148,7 @@ ADD_TO_GLOBAL_LIST(/mob/living/simple_animal/det5, chief_animal_list)
 				commandtrigger = 0
 		if("Взрыв (с датчиком движения)")
 			if(emagged == 1)
-				to_chat(user, "<span class='bold'>[src]</span> пищит <span class='userdanger'>П#ото@ол сам!ун$что%ен&я c це%ью а-а-акт%вир?вн</span>")
+				to_chat(user, "<span class='bold'>[src]</span> пищит <span class='userdanger'>П#ото@ол сам!ун$что%ен&я с це%ью а-а-акт%вир?вн</span>")
 				if(!proximity_monitor)
 					proximity_monitor = new(src, 1)
 				commandtrigger = 0

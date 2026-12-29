@@ -48,7 +48,7 @@
   - `[x]` `WP-0.3b`: **192 не-`/area`** (`185` `/obj/item` включая `disks.dm`, `cult_items.dm`; `3` `/obj/structure` — `table/abductor`, `picture_frame/{wooden,metal}`; `3` `/obj/effect/ebeam/tape/{police,engineering,science}`; `1` `/obj/machinery/computer/communications/evac`) + проставление `gender` для всех `732` типов с `cases`, у которых он ещё не задан.
 - **DoD:** `0` shadowing-ошибок по всей базе; у всех существующих `cases` корректный `gender`.
 
-### `[ ]` `WP-0.4` — Чистка гомоглифов, опечаток и нарушений глоссария
+### `[x]` `WP-0.4` — Чистка гомоглифов, опечаток и нарушений глоссария
 - **Приоритет:** P2 | **Зависимости:** нет
 - **Файлы:**
   - Гомоглифы: [_implantcase.dm](../../code/game/objects/items/weapons/implants/_implantcase.dm#L3), [station_areas.dm](../../code/game/area/station_areas.dm#L141), [traitors.dm](../../code/game/gamemodes/modes_declares/traitors.dm#L12), [wizard.dm](../../code/game/gamemodes/modes_declares/wizard.dm#L16), [narsie.dm](../../code/game/gamemodes/modes_gameplays/cult/narsie.dm#L45), [newscaster.dm](../../code/game/machinery/newscaster.dm#L1126), [adminhelp.dm](../../code/modules/admin/verbs/adminhelp.dm#L447), [drone.dm](../../code/modules/mob/living/simple_animal/hostile/retaliate/drone.dm#L4), [grown.dm](../../code/modules/reagents/reagent_containers/food/snacks/grown.dm#L1247). *(НЕ трогать анти-мисклик ловушку `'Дa'` в [admin.dm](../../code/controllers/admin.dm#L68)!)*

@@ -444,7 +444,7 @@ var/global/datum/admin_help_tickets/ahelp_tickets
 	log_admin(msg)
 	world.send2bridge(
 		type = list(BRIDGE_ADMINLOG),
-		attachment_title = "**Тикет #[id]** раcсматривает: **[key_name(usr)]**",
+		attachment_title = "**Тикет #[id]** рассматривает: **[key_name(usr)]**",
 		attachment_color = BRIDGE_COLOR_ADMINLOG,
 
 	)

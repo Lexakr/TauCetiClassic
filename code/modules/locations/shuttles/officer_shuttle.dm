@@ -82,7 +82,7 @@
 			Готов лететь[max(lastMove + OFFICER_SHUTTLE_COOLDOWN - world.time, 0) ? " через [seconds] [seconds_word]" : ": сейчас"]<br>
 		<a href='byond://?src=\ref[src];velocity=1'>Велосити Док 42</a> |
 		<a href='byond://?src=\ref[src];station=1'>[station_name_ru()]</a> |
-		<a href='byond://?src=\ref[src];centcomm=1'>ЦентКом</a><br>"}
+		<a href='byond://?src=\ref[src];centcomm=1'>Центком</a><br>"}
 
 	var/datum/browser/popup = new(user, "computer", "[capitalize(CASE(src, NOMINATIVE_CASE))]", 575, 450)
 	popup.set_content(dat)

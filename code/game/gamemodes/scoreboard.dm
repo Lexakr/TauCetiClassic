@@ -209,7 +209,7 @@
 		if(1000 to 4999) SSStatistics.score.rating = "Повышение для всех!"
 		if(5000 to 9999) SSStatistics.score.rating = "Послы научных открытий"
 		if(10000 to 49999) SSStatistics.score.rating = "Гордость самой науки"
-		if(50000 to INFINITY) SSStatistics.score.rating = "Самые лучшие в НаноТрайзен!"
+		if(50000 to INFINITY) SSStatistics.score.rating = "Самые лучшие в НаноТрейзен!"
 	dat += "<B><U>Рейтинг:</U></B> [SSStatistics.score.rating]"
 	dat += "</div>"
 

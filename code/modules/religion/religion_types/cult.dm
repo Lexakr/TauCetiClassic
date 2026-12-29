@@ -65,7 +65,7 @@
 	// Instead of storing links to turfs
 	var/list/coord_started_anomalies = list()
 
-	// Used for ritеs
+	// Used for rites
 	var/list/obj/machinery/optable/torture_table/torture_tables = list()
 
 	// Are they dead or not yet? Maybe separate it somehow and put it in /datum/religion
