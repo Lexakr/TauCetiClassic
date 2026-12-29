@@ -337,9 +337,13 @@ ADD_TO_GLOBAL_LIST(/area/station, the_station_areas)
 
 /area/station/civilian/dormitories/male
 	name = "Male Dorm"
+	cases = list("мужской дормиторий", "мужского дормитория", "мужскому дормиторию", "мужской дормиторий", "мужским дормиторием", "мужском дормитории")
+	gender = MALE
 
 /area/station/civilian/dormitories/female
 	name = "Female Dorm"
+	cases = list("женский дормиторий", "женского дормитория", "женскому дормиторию", "женский дормиторий", "женским дормиторием", "женском дормитории")
+	gender = MALE
 
 /area/station/civilian/locker
 	name = "Locker Room"
@@ -464,63 +468,101 @@ ADD_TO_GLOBAL_LIST(/area/station, the_station_areas)
 
 /area/station/civilian/holodeck/alphadeck
 	name = "Holodeck Alpha"
+	cases = list("голодек Альфа", "голодека Альфа", "голодеку Альфа", "голодек Альфа", "голодеком Альфа", "голодеке Альфа")
+	gender = MALE
 
 /area/station/civilian/holodeck/source_plating
 	name = "Holodeck - Off"
+	cases = list("голодек (выключен)", "голодека (выключен)", "голодеку (выключен)", "голодек (выключен)", "голодеком (выключен)", "голодеке (выключен)")
+	gender = MALE
 	icon_state = "Holodeck"
 
 /area/station/civilian/holodeck/source_emptycourt
 	name = "Holodeck - Empty Court"
+	cases = list("голодек (пустая площадка)", "голодека (пустая площадка)", "голодеку (пустая площадка)", "голодек (пустая площадка)", "голодеком (пустая площадка)", "голодеке (пустая площадка)")
+	gender = MALE
 
 /area/station/civilian/holodeck/source_basketball
 	name = "Holodeck - Basketball Court"
+	cases = list("голодек (баскетбольная площадка)", "голодека (баскетбольная площадка)", "голодеку (баскетбольная площадка)", "голодек (баскетбольная площадка)", "голодеком (баскетбольная площадка)", "голодеке (баскетбольная площадка)")
+	gender = MALE
 
 /area/station/civilian/holodeck/source_boxingcourt
 	name = "Holodeck - Boxing Court"
+	cases = list("голодек (боксёрский ринг)", "голодека (боксёрский ринг)", "голодеку (боксёрский ринг)", "голодек (боксёрский ринг)", "голодеком (боксёрский ринг)", "голодеке (боксёрский ринг)")
+	gender = MALE
 
 /area/station/civilian/holodeck/source_thunderdomecourt
 	name = "Holodeck - Thunderdome Court"
+	cases = list("голодек (арена тандердома)", "голодека (арена тандердома)", "голодеку (арена тандердома)", "голодек (арена тандердома)", "голодеком (арена тандердома)", "голодеке (арена тандердома)")
+	gender = MALE
 
 /area/station/civilian/holodeck/source_burntest
 	name = "Holodeck - Burn test"
+	cases = list("голодек (тест горения)", "голодека (тест горения)", "голодеку (тест горения)", "голодек (тест горения)", "голодеком (тест горения)", "голодеке (тест горения)")
+	gender = MALE
 
 /area/station/civilian/holodeck/source_courtroom
 	name = "Holodeck - Courtroom"
+	cases = list("голодек (зал суда)", "голодека (зал суда)", "голодеку (зал суда)", "голодек (зал суда)", "голодеком (зал суда)", "голодеке (зал суда)")
+	gender = MALE
 	icon_state = "Holodeck"
 
 /area/station/civilian/holodeck/source_beach
 	name = "Holodeck - Beach"
+	cases = list("голодек (пляж)", "голодека (пляж)", "голодеку (пляж)", "голодек (пляж)", "голодеком (пляж)", "голодеке (пляж)")
+	gender = MALE
 	icon_state = "Holodeck" // Lazy.
 
 /area/station/civilian/holodeck/source_school
 	name = "Holodeck - Anime School"
+	cases = list("голодек (аниме-школа)", "голодека (аниме-школа)", "голодеку (аниме-школа)", "голодек (аниме-школа)", "голодеком (аниме-школа)", "голодеке (аниме-школа)")
+	gender = MALE
 
 /area/station/civilian/holodeck/source_spacechess
 	name = "Holodeck - Space Chess"
+	cases = list("голодек (космические шахматы)", "голодека (космические шахматы)", "голодеку (космические шахматы)", "голодек (космические шахматы)", "голодеком (космические шахматы)", "голодеке (космические шахматы)")
+	gender = MALE
 
 /area/station/civilian/holodeck/source_firingrange
 	name = "Holodeck - Firing Range"
+	cases = list("голодек (стрельбище)", "голодека (стрельбище)", "голодеку (стрельбище)", "голодек (стрельбище)", "голодеком (стрельбище)", "голодеке (стрельбище)")
+	gender = MALE
 
 /area/station/civilian/holodeck/source_wildlife
 	name = "Holodeck - Wildlife Simulation"
+	cases = list("голодек (симуляция дикой природы)", "голодека (симуляция дикой природы)", "голодеку (симуляция дикой природы)", "голодек (симуляция дикой природы)", "голодеком (симуляция дикой природы)", "голодеке (симуляция дикой природы)")
+	gender = MALE
 
 /area/station/civilian/holodeck/source_meetinghall
 	name = "Holodeck - Meeting Hall"
+	cases = list("голодек (зал собраний)", "голодека (зал собраний)", "голодеку (зал собраний)", "голодек (зал собраний)", "голодеком (зал собраний)", "голодеке (зал собраний)")
+	gender = MALE
 
 /area/station/civilian/holodeck/source_theatre
 	name = "Holodeck - Theatre"
+	cases = list("голодек (театр)", "голодека (театр)", "голодеку (театр)", "голодек (театр)", "голодеком (театр)", "голодеке (театр)")
+	gender = MALE
 
 /area/station/civilian/holodeck/source_picnicarea
 	name = "Holodeck - Picnic Area"
+	cases = list("голодек (зона пикника)", "голодека (зона пикника)", "голодеку (зона пикника)", "голодек (зона пикника)", "голодеком (зона пикника)", "голодеке (зона пикника)")
+	gender = MALE
 
 /area/station/civilian/holodeck/source_snowfield
 	name = "Holodeck - Snow Field"
+	cases = list("голодек (снежное поле)", "голодека (снежное поле)", "голодеку (снежное поле)", "голодек (снежное поле)", "голодеком (снежное поле)", "голодеке (снежное поле)")
+	gender = MALE
 
 /area/station/civilian/holodeck/source_desert
 	name = "Holodeck - Desert"
+	cases = list("голодек (пустыня)", "голодека (пустыня)", "голодеку (пустыня)", "голодек (пустыня)", "голодеком (пустыня)", "голодеке (пустыня)")
+	gender = MALE
 
 /area/station/civilian/holodeck/source_space
 	name = "Holodeck - Space"
+	cases = list("голодек (космос)", "голодека (космос)", "голодеку (космос)", "голодек (космос)", "голодеком (космос)", "голодеке (космос)")
+	gender = MALE
 
 //Gateway
 
@@ -758,6 +800,8 @@ ADD_TO_GLOBAL_LIST(/area/station, the_station_areas)
 
 /area/station/cargo/office
 	name = "Cargo Office"
+	cases = list("офис отдела снабжения", "офиса отдела снабжения", "офису отдела снабжения", "офис отдела снабжения", "офисом отдела снабжения", "офисе отдела снабжения")
+	gender = MALE
 	icon_state = "quartoffice"
 	sound_environment = SOUND_AREA_STATION_HALLWAY
 
@@ -807,10 +851,14 @@ ADD_TO_GLOBAL_LIST(/area/station, the_station_areas)
 
 /area/station/rnd/lab
 	name = "Research and Development"
+	cases = list("лаборатория ОИР", "лаборатории ОИР", "лаборатории ОИР", "лабораторию ОИР", "лабораторией ОИР", "лаборатории ОИР")
+	gender = FEMALE
 	icon_state = "scilab"
 
 /area/station/rnd/hallway
 	name = "Research Division"
+	cases = list("коридор ОИР", "коридора ОИР", "коридору ОИР", "коридор ОИР", "коридором ОИР", "коридоре ОИР")
+	gender = MALE
 	icon_state = "research"
 	sound_environment = SOUND_AREA_STATION_HALLWAY
 
@@ -978,11 +1026,15 @@ ADD_TO_GLOBAL_LIST(/area/station, the_station_areas)
 
 /area/station/tcommsat/chamber
 	name = "Telecoms Central Compartment"
+	cases = list("центральный отсек телекоммуникаций", "центрального отсека телекоммуникаций", "центральному отсеку телекоммуникаций", "центральный отсек телекоммуникаций", "центральным отсеком телекоммуникаций", "центральном отсеке телекоммуникаций")
+	gender = MALE
 	icon_state = "tcomsatcham"
 	sound_environment = SOUND_AREA_LARGE_METALLIC
 
 /area/station/tcommsat/computer
 	name = "Telecoms Control Room"
+	cases = list("комната управления телекоммуникациями", "комнаты управления телекоммуникациями", "комнате управления телекоммуникациями", "комнату управления телекоммуникациями", "комнатой управления телекоммуникациями", "комнате управления телекоммуникациями")
+	gender = FEMALE
 	icon_state = "tcomsatcomp"
 	sound_environment = SOUND_AREA_DEFAULT
 

@@ -10,6 +10,8 @@
 
 /area/station/engineering/rust
 	name = "Tokamak Core"
+	cases = list("ядро токамака", "ядра токамака", "ядру токамака", "ядро токамака", "ядром токамака", "ядре токамака")
+	gender = NEUTER
 	icon_state = "engine_smes"
 	ambience = list('sound/ambience/engine_1.ogg', 'sound/ambience/engine_2.ogg', 'sound/ambience/engine_3.ogg', 'sound/ambience/engine_4.ogg')
 
@@ -19,6 +21,8 @@
 
 /area/station/hallway/primary/bridgehall
 	name = "Bridge Primary Hallway"
+	cases = list("главный коридор мостика", "главного коридора мостика", "главному коридору мостика", "главный коридор мостика", "главным коридором мостика", "главном коридоре мостика")
+	gender = MALE
 	icon_state = "hallC"
 
 /area/station/civilian/dormitories/dormone
@@ -106,6 +110,8 @@
 
 /area/station/security/seclunch
 	name = "Security Lunch Room"
+	cases = list("столовая службы безопасности", "столовой службы безопасности", "столовой службы безопасности", "столовую службы безопасности", "столовой службы безопасности", "столовой службы безопасности")
+	gender = FEMALE
 	icon_state = "brig"
 
 /area/station/rnd/hallway/florahall

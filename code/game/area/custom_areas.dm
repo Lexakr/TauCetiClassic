@@ -63,6 +63,8 @@
 
 /area/custom/syndicate_mothership/elite_squad
 	name = "Syndicate Elite Squad"
+	cases = list("отсек элитного отряда Синдиката", "отсека элитного отряда Синдиката", "отсеку элитного отряда Синдиката", "отсек элитного отряда Синдиката", "отсеком элитного отряда Синдиката", "отсеке элитного отряда Синдиката")
+	gender = MALE
 	icon_state = "syndie-elite"
 
 /area/custom/syndicate_mothership/armory

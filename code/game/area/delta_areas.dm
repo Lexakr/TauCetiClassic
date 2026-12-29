@@ -13,10 +13,14 @@
 
 /area/station/engineering/atmos/distribution
 	name = "Distribution Loop"
+	cases = list("распределительный контур", "распределительного контура", "распределительному контуру", "распределительный контур", "распределительным контуром", "распределительном контуре")
+	gender = MALE
 	ambience = null
 
 /area/station/engineering/atmos/atmos_office
 	name = "Atmospheric Office"
+	cases = list("офис атмосферного отдела", "офиса атмосферного отдела", "офису атмосферного отдела", "офис атмосферного отдела", "офисом атмосферного отдела", "офисе атмосферного отдела")
+	gender = MALE
 	ambience = null
 
 /area/station/engineering/minisat_secure_area
@@ -30,14 +34,20 @@
 
 /area/station/rnd/hallway/lobby
 	name = "RnD Lobby"
+	cases = list("приёмная ОИР", "приёмной ОИР", "приёмной ОИР", "приёмную ОИР", "приёмной ОИР", "приёмной ОИР")
+	gender = FEMALE
 	ambience = null
 	sound_environment = SOUND_AREA_STATION_HALLWAY
 
 /area/station/security/brig/equipment
 	name = "Brig Equipment"
+	cases = list("комната снаряжения брига", "комнаты снаряжения брига", "комнате снаряжения брига", "комнату снаряжения брига", "комнатой снаряжения брига", "комнате снаряжения брига")
+	gender = FEMALE
 
 /area/station/security/brig/storage
 	name = "Brig Storage"
+	cases = list("склад брига", "склада брига", "складу брига", "склад брига", "складом брига", "складе брига")
+	gender = MALE
 
 /area/station/civilian/dormitories/service_bedrooms
 	name = "Service Bedrooms"
@@ -57,6 +67,8 @@
 
 /area/station/security/checkpoint/escape_custom_desk
 	name = "Custom Escape Desk"
+	cases = list("таможенный пункт отбытия", "таможенного пункта отбытия", "таможенному пункту отбытия", "таможенный пункт отбытия", "таможенным пунктом отбытия", "таможенном пункте отбытия")
+	gender = MALE
 
 /area/station/security/checkpoint/cargo
 	name = "Security Cargo Checkpoint"

@@ -92,15 +92,21 @@
 
 /area/shuttle/escape/station
 	name = "Emergency Shuttle Station"
+	cases = list("шаттл эвакуации (станция)", "шаттла эвакуации (станция)", "шаттлу эвакуации (станция)", "шаттл эвакуации (станция)", "шаттлом эвакуации (станция)", "шаттле эвакуации (станция)")
+	gender = MALE
 	icon_state = "shuttle2"
 	looped_ambience = 'sound/ambience/loop_space.ogg'
 
 /area/shuttle/escape/centcom
 	name = "Emergency Shuttle Centcom"
+	cases = list("шаттл эвакуации (Центком)", "шаттла эвакуации (Центком)", "шаттлу эвакуации (Центком)", "шаттл эвакуации (Центком)", "шаттлом эвакуации (Центком)", "шаттле эвакуации (Центком)")
+	gender = MALE
 	icon_state = "shuttle"
 
 /area/shuttle/escape/transit // the area to pass through for 3 minute transit
 	name = "Emergency Shuttle Transit"
+	cases = list("шаттл эвакуации (транзит)", "шаттла эвакуации (транзит)", "шаттлу эвакуации (транзит)", "шаттл эвакуации (транзит)", "шаттлом эвакуации (транзит)", "шаттле эвакуации (транзит)")
+	gender = MALE
 	icon_state = "shuttle"
 	parallax_movedir = NORTH
 
@@ -231,11 +237,15 @@
 /area/shuttle/alien/base
 	icon_state = "shuttle"
 	name = "Alien Shuttle Base"
+	cases = list("шаттл чужих (база)", "шаттла чужих (база)", "шаттлу чужих (база)", "шаттл чужих (база)", "шаттлом чужих (база)", "шаттле чужих (база)")
+	gender = MALE
 	requires_power = 1
 
 /area/shuttle/alien/mine
 	icon_state = "shuttle"
 	name = "Alien Shuttle Mine"
+	cases = list("шаттл чужих (шахта)", "шаттла чужих (шахта)", "шаттлу чужих (шахта)", "шаттл чужих (шахта)", "шаттлом чужих (шахта)", "шаттле чужих (шахта)")
+	gender = MALE
 	requires_power = 1
 
 //Special Ops Shuttle
@@ -270,10 +280,14 @@
 
 /area/shuttle/trader/station
 	name = "Trader Shuttle Station"
+	cases = list("торговый шаттл (станция)", "торгового шаттла (станция)", "торговому шаттлу (станция)", "торговый шаттл (станция)", "торговым шаттлом (станция)", "торговом шаттле (станция)")
+	gender = MALE
 	ambience = 'sound/ambience/space_traders.ogg'
 
 /area/shuttle/trader/space
 	name = "Trader Shuttle Space"
+	cases = list("торговый шаттл (космос)", "торгового шаттла (космос)", "торговому шаттлу (космос)", "торговый шаттл (космос)", "торговым шаттлом (космос)", "торговом шаттле (космос)")
+	gender = MALE
 	icon_state = "shuttlered2"
 
 //Vox shuttle

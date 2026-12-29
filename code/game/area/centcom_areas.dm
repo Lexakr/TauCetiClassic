@@ -68,18 +68,26 @@
 
 /area/centcom/tdome/tdome1
 	name = "Thunderdome (Team 1)"
+	cases = list("тандердом (команда 1)", "тандердома (команда 1)", "тандердому (команда 1)", "тандердом (команда 1)", "тандердомом (команда 1)", "тандердоме (команда 1)")
+	gender = MALE
 	icon_state = "green"
 
 /area/centcom/tdome/tdome2
 	name = "Thunderdome (Team 2)"
+	cases = list("тандердом (команда 2)", "тандердома (команда 2)", "тандердому (команда 2)", "тандердом (команда 2)", "тандердомом (команда 2)", "тандердоме (команда 2)")
+	gender = MALE
 	icon_state = "yellow"
 
 /area/centcom/tdome/tdomeadmin
 	name = "Thunderdome (Admin.)"
+	cases = list("тандердом (администрация)", "тандердома (администрация)", "тандердому (администрация)", "тандердом (администрация)", "тандердомом (администрация)", "тандердоме (администрация)")
+	gender = MALE
 	icon_state = "purple"
 
 /area/centcom/tdome/tdomeobserve
 	name = "Thunderdome (Observer.)"
+	cases = list("тандердом (наблюдатели)", "тандердома (наблюдатели)", "тандердому (наблюдатели)", "тандердом (наблюдатели)", "тандердомом (наблюдатели)", "тандердоме (наблюдатели)")
+	gender = MALE
 	icon_state = "purple"
 
 // CENTCOM AREA LIST
