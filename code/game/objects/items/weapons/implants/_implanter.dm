@@ -25,7 +25,7 @@
 		return
 
 	name = "[initial(name)] - \"[implant.name]\""
-	desc = "Содержит [CASE(implant, NOMINATIVE_CASE)]. [implant.desc]"
+	desc = "Содержит [CASE(implant, ACCUSATIVE_CASE)]. [implant.desc]"
 
 /obj/item/weapon/implanter/update_icon()
 	if (implant)

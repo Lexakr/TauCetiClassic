@@ -816,7 +816,7 @@ ADD_TO_GLOBAL_LIST(/area/station, the_station_areas)
 
 /area/station/rnd/xenobiology
 	name = "Xenobiology Lab"
-	cases = list("ксенобиологии", "ксенобиологии", "ксенобиология", "ксенобиологией", "ксенобиологии")
+	cases = list("ксенобиология", "ксенобиологии", "ксенобиологии", "ксенобиологию", "ксенобиологией", "ксенобиологии")
 	icon_state = "scixeno"
 
 /area/station/rnd/storage

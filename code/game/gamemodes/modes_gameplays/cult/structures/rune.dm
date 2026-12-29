@@ -72,7 +72,8 @@
 		qdel(src)
 		return FALSE
 	if(istype(I, /obj/item/weapon/nullrod) && user.mind.holy_role == HOLY_ROLE_HIGHPRIEST)
-		to_chat(user, "<span class='notice'>Вы разрушаете мерзкую магию силой [I].</span>")
+		var/obj/item/weapon/nullrod/N = I
+		to_chat(user, "<span class='notice'>Вы разрушаете мерзкую магию силой [CASE(N, GENITIVE_CASE)].</span>")
 		qdel(src)
 		return FALSE
 

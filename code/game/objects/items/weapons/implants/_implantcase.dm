@@ -1,6 +1,6 @@
 /obj/item/weapon/implantcase
 	name = "Glass Case"
-	cases = list("cтеклянный футляр", "cтеклянного футляра", "cтеклянному футляру", "cтеклянный футляр", "cтеклянным футляром", "cтеклянном футляре")
+	cases = list("стеклянный футляр", "стеклянного футляра", "стеклянному футляру", "стеклянный футляр", "стеклянным футляром", "стеклянном футляре")
 	desc = "Футляр для имплантов."
 	gender = MALE
 	icon = 'icons/obj/items.dmi'
@@ -27,7 +27,7 @@
 		return
 
 	name = "[initial(name)] - \"[implant.name]\""
-	desc = "[initial(desc)] Содержит [CASE(implant, NOMINATIVE_CASE)]. [implant.desc]"
+	desc = "[initial(desc)] Содержит [CASE(implant, ACCUSATIVE_CASE)]. [implant.desc]"
 
 /obj/item/weapon/implantcase/update_icon()
 	if (implant)
@@ -54,7 +54,7 @@
 			to_chat(user, "<span class='warning'>[C_CASE(src, NOMINATIVE_CASE)] [(ANYMORPH(src, "полон", "полна", "полно", "полны"))]</span>")
 		else
 			var/transfer_amount = I.reagents.trans_to(implant, 5)
-			to_chat(user, "<span class='notice'>Вы вводите [transfer_amount] единиц раствора. Теперь в шприце содержится [I.reagents.total_volume] [PLUR_UNITS(I.reagents.total_volume)].</span>")
+			to_chat(user, "<span class='notice'>Вы вводите [transfer_amount] [PLUR_UNITS(transfer_amount)] раствора. Теперь в шприце содержится [I.reagents.total_volume] [PLUR_UNITS(I.reagents.total_volume)].</span>")
 
 	else if(istype(I, /obj/item/weapon/implanter))
 		var/obj/item/weapon/implanter/IMP = I

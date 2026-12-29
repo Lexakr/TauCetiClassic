@@ -34,4 +34,5 @@
 	subtitle = "Центральное Командование"
 	sound = "portal"
 /datum/announcement/centcomm/narsie_summon/New(mob/user)
-	message = "Зафиксирована блюспейс аномалия в [CASE((get_area(user)), PREPOSITIONAL_CASE)], возможно раскрытие неизвестного портала."
+	var/area/A = get_area(user)
+	message = "Зафиксирована блюспейс аномалия в [CASE(A, PREPOSITIONAL_CASE)], возможно раскрытие неизвестного портала."
