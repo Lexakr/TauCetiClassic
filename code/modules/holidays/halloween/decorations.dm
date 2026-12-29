@@ -89,6 +89,7 @@
 /obj/item/taperoll/tinsel/halloween
 	name = "halloween tinsel"
 	cases = list("моток хеллоуинской гирлянды", "мотка хеллоуинской гирлянды", "мотку хеллоуинской гирлянды", "моток хеллоуинской гирлянды", "мотком хеллоуинской гирлянды", "мотке хеллоуинской гирлянды")
+	gender = MALE
 	desc = "Покричим, порычим! В королевстве Хеллоуин!"
 	icon = 'icons/holidays/halloween/decorations.dmi'
 	tape_type = /obj/effect/ebeam/tinsel/halloween
@@ -97,6 +98,7 @@
 	name = "halloween tinsel"
 	icon_state = "tinsel"
 	cases = list("хеллоуинская гирлянда", "хеллоуинской гирлянды", "хеллоуинской гирлянде", "хеллоуинскую гирлянду", "хеллоуинской гирляндой", "хеллоуинской гирлянде")
+	gender = FEMALE
 
 	taperoll = /obj/item/taperoll/tinsel/halloween
 	decoration_icon = 'icons/holidays/halloween/tinsel.dmi'

@@ -874,6 +874,7 @@ Note that amputating the affected organ does in fact remove the infection from t
 /obj/item/organ/external/chest
 	name = "chest"
 	cases = list("грудь", "груди", "груди", "грудь", "грудью", "груди")
+	gender = FEMALE
 	artery_name = "aorta"
 
 	temp_coeff = 1.08
@@ -895,6 +896,7 @@ Note that amputating the affected organ does in fact remove the infection from t
 /obj/item/organ/external/groin
 	name = "groin"
 	cases = list("пах", "паха", "паху", "пах", "пахом", "пахе")
+	gender = MALE
 	artery_name = "iliac artery"
 
 	temp_coeff = 1.06
@@ -915,6 +917,7 @@ Note that amputating the affected organ does in fact remove the infection from t
 /obj/item/organ/external/tail
 	name = "tail"
 	cases = list("хвост", "хвоста", "хвосту", "хвост", "хвостом", "хвосте")
+	gender = MALE
 
 	icon_state = "tail"
 	default_icon_layer = BODY_INFRONT_LAYER // todo: we can make it two layers with BODY_BEHIND_LAYER like wings
@@ -960,6 +963,7 @@ Note that amputating the affected organ does in fact remove the infection from t
 /obj/item/organ/external/ears
 	name = "ears"
 	cases = list("ухо", "уха", "уху", "уши", "ушами", "ушах")
+	gender = NEUTER
 
 	icon_state = "ears"
 	default_icon_layer = HEAD_LAYER
@@ -977,6 +981,7 @@ Note that amputating the affected organ does in fact remove the infection from t
 /obj/item/organ/external/wings
 	name = "wings"
 	cases = list("крылья", "крыльев", "крыльям", "крылья", "крыльями", "крыльях")
+	gender = PLURAL
 
 	icon_state = "wings"
 	default_icon_layer = BODY_INFRONT_LAYER
@@ -1023,6 +1028,7 @@ Note that amputating the affected organ does in fact remove the infection from t
 /obj/item/organ/external/head
 	name = "head"
 	cases = list("голова", "головы", "голове", "голову", "головой", "голове")
+	gender = FEMALE
 	desc = "This one will be silent forever. Isn't it beautiful?"
 	force = 5
 	throwforce = 10
@@ -1321,6 +1327,7 @@ Note that amputating the affected organ does in fact remove the infection from t
 /obj/item/organ/external/l_arm
 	name = "left arm"
 	cases = list("левая рука", "левой руки", "левой руке", "левую руку", "левой рукой", "левой руке")
+	gender = FEMALE
 	desc = "Need a hand?"
 	force = 7
 
@@ -1357,6 +1364,7 @@ Note that amputating the affected organ does in fact remove the infection from t
 /obj/item/organ/external/l_arm/diona
 	name = "left upper tendril"
 	cases = list("левый верхний отросток", "левого верхнего отростка", "левому верхнему отростку", "левый верхний отросток", "левым верхним отростком", "левом верхнем отростком")
+	gender = MALE
 	vital = FALSE
 	controller_type = /datum/bodypart_controller/nymph
 
@@ -1366,6 +1374,7 @@ Note that amputating the affected organ does in fact remove the infection from t
 /obj/item/organ/external/r_arm
 	name = "right arm"
 	cases = list("правая рука", "правой руки", "правой руке", "правую руку", "правой рукой", "правой руке")
+	gender = FEMALE
 	desc = "A right hand for the job."
 	force = 7
 	artery_name = "basilic vein"
@@ -1401,6 +1410,7 @@ Note that amputating the affected organ does in fact remove the infection from t
 /obj/item/organ/external/r_arm/diona
 	name = "right upper tendril"
 	cases = list("правый верхний отросток", "правого верхнего отростка", "правому верхнему отростку", "правый верхний отросток", "правым верхним отростком", "правым верхнем отростком")
+	gender = MALE
 	vital = FALSE
 	controller_type = /datum/bodypart_controller/nymph
 
@@ -1410,6 +1420,7 @@ Note that amputating the affected organ does in fact remove the infection from t
 /obj/item/organ/external/l_leg
 	name = "left leg"
 	cases = list("левая нога", "левой ноги", "левой ноге", "левую ногу", "левой ногой", "левой ноге")
+	gender = FEMALE
 	desc = "Break a leg! Somebody else's leg. With this leg."
 	force = 9
 	artery_name = "femoral artery"
@@ -1433,6 +1444,7 @@ Note that amputating the affected organ does in fact remove the infection from t
 /obj/item/organ/external/l_leg/diona
 	name = "left lower tendril"
 	cases = list("левый нижний отросток", "левого нижнего отростка", "левому нижнему отростку", "левый нижний отросток", "левым нижним отростком", "левом нижнем отростком")
+	gender = MALE
 	vital = FALSE
 	controller_type = /datum/bodypart_controller/nymph
 
@@ -1442,6 +1454,7 @@ Note that amputating the affected organ does in fact remove the infection from t
 /obj/item/organ/external/r_leg
 	name = "right leg"
 	cases = list("правая нога", "правой ноги", "правой ноге", "правую ногу", "правой ногой", "правой ноге")
+	gender = FEMALE
 	desc = "The infamous third leg."
 	force = 9
 
@@ -1466,6 +1479,7 @@ Note that amputating the affected organ does in fact remove the infection from t
 /obj/item/organ/external/r_leg/diona
 	name = "right lower tendril"
 	cases = list("правый нижний отросток", "правого нижнего отростка", "правому нижнему отростку", "правый нижний отросток", "правым нижним отростком", "правым нижнем отростком")
+	gender = MALE
 	vital = FALSE
 	controller_type = /datum/bodypart_controller/nymph
 

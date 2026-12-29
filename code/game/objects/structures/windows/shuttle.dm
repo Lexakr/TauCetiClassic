@@ -5,6 +5,7 @@
 /obj/structure/window/shuttle
 	name = "shuttle window"
 	cases = list("окно шаттла", "окна шаттла", "окну шаттлу", "окно шаттла", "окном шаттла", "окне шаттла")
+	gender = NEUTER
 	desc = "Оно выглядит довольно прочным. Потребуется несколько сильных ударов, чтобы разбить его."
 	icon = 'icons/obj/podwindows.dmi'
 	icon_state = "window"

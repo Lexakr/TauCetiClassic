@@ -13,6 +13,7 @@ var/global/syndicate_elite_shuttle_timeleft = 0
 /obj/machinery/computer/syndicate_elite_shuttle
 	name = "Elite Syndicate Squad Shuttle Console"
 	cases = list("консоль управления шаттлом элитного отряда Синдиката", "консоли управления шаттлом элитного отряда Синдиката", "консоли управления шаттлом элитного отряда Синдиката", "консоль управления шаттлом элитного отряда Синдиката", "консолью управления шаттлом элитного отряда Синдиката", "консоли управления шаттлом элитного отряда Синдиката")
+	gender = FEMALE
 	icon = 'icons/obj/computer.dmi'
 	icon_state = "syndishuttle"
 	state_broken_preset = "tcbossb"

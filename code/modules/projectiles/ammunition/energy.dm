@@ -1,5 +1,7 @@
 /obj/item/ammo_casing/energy
 	name = "energy weapon lens"
+	cases = list("линза энергетического оружия", "линзы энергетического оружия", "линзе энергетического оружия", "линзу энергетического оружия", "линзой энергетического оружия", "линзе энергетического оружия")
+	gender = FEMALE
 	desc = "Часть оружия, из которой выстреливает лазер."
 	caliber = "energy"
 	projectile_type = /obj/item/projectile/energy

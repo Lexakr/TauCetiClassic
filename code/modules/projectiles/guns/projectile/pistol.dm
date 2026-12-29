@@ -136,6 +136,7 @@
 	name = "Peashooter"
 	desc = "Горохострел. Стреляет горохом."
 	cases = list("горохострел", "горохострела", "горохострелу", "горохострел", "горохострелом", "горохостреле")
+	gender = MALE
 	icon_state = "peashooter"
 	item_state = "peashooter"
 	origin_tech = "combat=1;materials=1"
@@ -164,6 +165,7 @@
 	name = "Peashooter"
 	desc = "Горохострел. Стреляет горохом. У самого кончика стручка закреплена горящая зажигалка."
 	cases = list("горохострел", "горохострела", "горохострелу", "горохострел", "горохострелом", "горохостреле")
+	gender = MALE
 	icon_state = "peashooter_in_fire"
 	item_state = "peashooter_in_fire"
 	origin_tech = "combat=1;materials=1"
@@ -181,6 +183,7 @@
 	name = "Virus Peashooter"
 	desc = "Горохострел Гиббингтоский. Стреляет особо большим горохом. У самого кончика стручка закреплена горящая зажигалка."
 	cases = list("горохострел", "горохострела", "горохострелу", "горохострел", "горохострелом", "горохостреле")
+	gender = MALE
 	icon_state = "peashooter_virus"
 	item_state = "peashooter_virus"
 	origin_tech = "combat=1;materials=1"
@@ -201,6 +204,7 @@
 	name = "Virus Peashooter"
 	desc = "Горохострел Гиббингтоский. Стреляет особо большим горохом."
 	cases = list("горохострел", "горохострела", "горохострелу", "горохострел", "горохострелом", "горохостреле")
+	gender = MALE
 	icon_state = "peashooter_virus_in_fire"
 	item_state = "peashooter_virus_in_fire"
 	origin_tech = "combat=1;materials=1"

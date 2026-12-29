@@ -827,6 +827,7 @@ ADD_TO_GLOBAL_LIST(/obj/structure/toilet, toilet_list)
 /obj/structure/sink/drinking_fountain
 	name = "drinking fountain"
 	cases = list("питьевой фонтанчик", "питьевого фонтанчика", "питьевому фонтанчику", "питьевой фонтанчик", "питьевым фонтанчиком", "питьевом фонтанчике")
+	gender = MALE
 	desc = "Питьевой фонтанчик с чистой водой."
 	icon_state = "drinking_fountain"
 

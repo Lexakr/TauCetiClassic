@@ -2,6 +2,7 @@
 /obj/item/taperoll
 	name = "tape roll"
 	cases = list("рулон оградительной ленты", "рулона оградительной ленты", "рулону оградительной ленты", "рулон оградительной ленты", "рулоном оградительной ленты", "рулоне оградительной ленты")
+	gender = MALE
 	icon = 'icons/obj/tape.dmi'
 	icon_state = "rollstart"
 	w_class = SIZE_TINY
@@ -11,6 +12,8 @@
 
 /obj/item/taperoll/police
 	name = "police tape"
+	cases = list("рулон полицейской оградительной ленты", "рулона полицейской оградительной ленты", "рулону полицейской оградительной ленты", "рулон полицейской оградительной ленты", "рулоном полицейской оградительной ленты", "рулоне полицейской оградительной ленты")
+	gender = MALE
 	desc = "Рулон полицейской оградительной ленты для оцепления мест преступления."
 	icon_state = "police_start"
 	tape_type = /obj/effect/ebeam/tape/police
@@ -18,6 +21,8 @@
 
 /obj/effect/ebeam/tape/police
 	name = "police tape"
+	cases = list("полицейская оградительная лента", "полицейской оградительной ленты", "полицейской оградительной ленте", "полицейскую оградительную ленту", "полицейской оградительной лентой", "полицейской оградительной ленте")
+	gender = FEMALE
 	desc = "Полицейская оградительная лента. Не пересекать."
 	icon_state = "policetape"
 	req_one_access = list(access_security, access_forensics_lockers)
@@ -26,6 +31,8 @@
 
 /obj/item/taperoll/engineering
 	name = "engineering tape"
+	cases = list("рулон инженерной оградительной ленты", "рулона инженерной оградительной ленты", "рулону инженерной оградительной ленты", "рулон инженерной оградительной ленты", "рулоном инженерной оградительной ленты", "рулоне инженерной оградительной ленты")
+	gender = MALE
 	desc = "Рулон инженерной оградительной ленты для оцепления мест проведения работ."
 	icon_state = "engineering_start"
 	tape_type = /obj/effect/ebeam/tape/engineering
@@ -33,6 +40,8 @@
 
 /obj/effect/ebeam/tape/engineering
 	name = "engineering tape"
+	cases = list("инженерная оградительная лента", "инженерной оградительной ленты", "инженерной оградительной ленте", "инженерную оградительную ленту", "инженерной оградительной лентой", "инженерной оградительной ленте")
+	gender = FEMALE
 	desc = "Инженерная оградительная лента. Не пересекать."
 	icon_state = "engineeringtape"
 	req_one_access = list(access_engine,access_atmospherics)
@@ -41,6 +50,8 @@
 
 /obj/item/taperoll/science
 	name = "science tape"
+	cases = list("рулон белой оградительной ленты", "рулона белой оградительной ленты", "рулону белой оградительной ленты", "рулон белой оградительной ленты", "рулоном белой оградительной ленты", "рулоне белой оградительной ленты")
+	gender = MALE
 	desc = "Рулон белой оградительной ленты для оцепления опасных мест."
 	icon_state = "science_start"
 	tape_type = /obj/effect/ebeam/tape/science
@@ -48,6 +59,8 @@
 
 /obj/effect/ebeam/tape/science
 	name = "science tape"
+	cases = list("белая оградительная лента", "белой оградительной ленты", "белой оградительной ленте", "белую оградительную ленту", "белой оградительной лентой", "белой оградительной ленте")
+	gender = FEMALE
 	desc = "Белая оградительная лента. Не пересекать."
 	icon_state = "sciencetape"
 	req_one_access = list(access_research)
@@ -95,6 +108,7 @@
 
 /obj/effect/ebeam/tape
 	cases = list("оградительная лента", "оградительной ленты", "оградительной ленте", "оградительную ленту", "оградительной лентой", "оградительной ленте")
+	gender = FEMALE
 	mouse_opacity = MOUSE_OPACITY_ICON
 	layer = INFRONT_MOB_LAYER
 

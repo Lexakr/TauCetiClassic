@@ -13,6 +13,7 @@ var/global/area/asteroid/mine_sci_curr_location = null
 /obj/machinery/computer/mine_sci_shuttle
 	name = "Mine-Science Shuttle Console"
 	cases = list("консоль шаттла", "консоли шаттла", "консоли шаттла", "консоль шаттла", "консолью шаттла", "консоли шаттла")
+	gender = FEMALE
 	icon = 'icons/obj/computer.dmi'
 	icon_state = "shuttle"
 	state_broken_preset = "commb"
@@ -82,6 +83,7 @@ var/global/area/asteroid/mine_sci_curr_location = null
 /obj/machinery/computer/mine_sci_shuttle/flight_comp
 	name = "Shuttle Console"
 	cases = list("консоль шаттла", "консоли шаттла", "консоли шаттла", "консоль шаттла", "консолью шаттла", "консоли шаттла")
+	gender = FEMALE
 	icon = 'icons/locations/shuttles/computer_shuttle_mining.dmi'
 	state_broken_preset = null
 	state_nopower_preset = null

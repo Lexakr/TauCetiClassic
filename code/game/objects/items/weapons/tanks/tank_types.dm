@@ -13,6 +13,7 @@
 /obj/item/weapon/tank/oxygen
 	name = "oxygen tank"
 	cases = list("баллон с кислородом", "баллона с кислородом", "баллону с кислородом","баллон с кислородом", "баллоном с кислородом", "баллоне с кислородом")
+	gender = MALE
 	desc = "Баллон с кислородом, ничего необычного."
 	hitsound = list('sound/items/misc/balloon_big-hit.ogg')
 	icon_state = "oxygen"
@@ -37,6 +38,7 @@
 /obj/item/weapon/tank/anesthetic
 	name = "anesthetic tank"
 	cases = list("баллон с анестетиком", "баллона с анестетиком", "баллону с анестетиком","баллон с анестетиком", "баллоном с анестетиком", "баллоне с анестетиком")
+	gender = MALE
 	desc = "Баллон с кислородно-закисноазотной смесью."
 	hitsound = list('sound/items/misc/balloon_big-hit.ogg')
 	icon_state = "anesthetic"
@@ -52,6 +54,7 @@
 /obj/item/weapon/tank/anesthetic/small
 	name = "small anesthetic tank"
 	cases = list("маленький баллон с анестетиком", "маленького баллона с анестетиком", "маленькому баллону с анестетиком", "маленький баллон с анестетиком", "маленьким баллоном с анестетиком", "маленьком баллоне с анестетиком")
+	gender = MALE
 	desc = "Небольшой баллон с кислородно-закисноазотной смесью."
 	hitsound = list('sound/items/misc/balloon_big-hit.ogg')
 	icon_state = "smallanesthetic"
@@ -80,6 +83,7 @@
 /obj/item/weapon/tank/phoron
 	name = "phoron tank"
 	cases = list("баллон с фороном", "баллона с фороном", "баллону с фороном", "баллон с фороном", "баллоном с фороном", "баллоне с фороном")
+	gender = MALE
 	desc = "Содержит форон. Не вдыхать! Огнеопасно!"
 	hitsound = list('sound/items/misc/balloon_small-hit.ogg')
 	icon_state = "phoron"
@@ -111,6 +115,7 @@
 /obj/item/weapon/tank/emergency_oxygen
 	name = "emergency oxygen tank"
 	cases = list("экстренный баллон с кислородом", "экстренного баллона с кислородом", "экстренному баллону с кислородом", "экстренный баллон с кислородом", "экстренным баллоном с кислородом", "экстренном баллоне с кислородом")
+	gender = MALE
 	desc = "Используется в экстренных ситуациях. Запас кислорода крайне мал, так что берегите его до самого крайнего случая."
 	hitsound = list('sound/items/misc/balloon_small-hit.ogg')
 	icon_state = "emergency"
@@ -128,11 +133,15 @@
 
 /obj/item/weapon/tank/emergency_oxygen/engi
 	name = "extended-capacity emergency oxygen tank"
+	cases = list("увеличенный экстренный баллон с кислородом", "увеличенного экстренного баллона с кислородом", "увеличенному экстренному баллону с кислородом", "увеличенный экстренный баллон с кислородом", "увеличенным экстренным баллоном с кислородом", "увеличенном экстренном баллоне с кислородом")
+	gender = MALE
 	icon_state = "emergency_engi"
 	volume = 6
 
 /obj/item/weapon/tank/emergency_oxygen/double
 	name = "double emergency oxygen tank"
+	cases = list("двойной экстренный баллон с кислородом", "двойного экстренного баллона с кислородом", "двойному экстренному баллону с кислородом", "двойной экстренный баллон с кислородом", "двойным экстренным баллоном с кислородом", "двойном экстренном баллоне с кислородом")
+	gender = MALE
 	force = 3.0
 	icon_state = "emergency_double"
 	volume = 10
@@ -144,6 +153,7 @@
 /obj/item/weapon/tank/emergency_nitrogen
 	name = "emergency nitrogen tank"
 	cases = list("экстренный баллон с азотом", "экстренного баллона с азотом", "экстренному баллону с азотом", "экстренный баллон с азотом", "экстренным баллоном с азотом", "экстренном баллоне с азотом")
+	gender = MALE
 	desc = "Используется в экстренных ситуациях для воксов. Запас азота крайне мал, так что берегите его до самого крайнего случая."
 	hitsound = list('sound/items/misc/balloon_small-hit.ogg')
 	icon_state = "ni_emergency"
@@ -156,6 +166,8 @@
 
 /obj/item/weapon/tank/emergency_nitrogen/double
 	name = "double emergency nitrogen tank"
+	cases = list("двойной экстренный баллон с азотом", "двойного экстренного баллона с азотом", "двойному экстренному баллону с азотом", "двойной экстренный баллон с азотом", "двойным экстренным баллоном с азотом", "двойном экстренном баллоне с азотом")
+	gender = MALE
 	force = 3.0
 	icon_state = "ni_double"
 	volume = 7
@@ -170,6 +182,7 @@
 /obj/item/weapon/tank/nitrogen
 	name = "nitrogen tank"
 	cases = list("баллон с азотом", "баллона с азотом", "баллону с азотом", "баллон с азотом", "баллоном с азотом", "баллоне с азотом")
+	gender = MALE
 	desc = "Баллон с азотом, ничего необычного."
 	hitsound = list('sound/items/misc/balloon_big-hit.ogg')
 	icon_state = "oxygen_fr"

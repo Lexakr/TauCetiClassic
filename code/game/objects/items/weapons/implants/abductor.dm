@@ -1,5 +1,7 @@
 /obj/item/weapon/implant/abductor
 	name = "recall implant"
+	cases = list("имплант возврата", "импланта возврата", "импланту возврата", "имплант возврата", "имплантом возврата", "импланте возврата")
+	gender = MALE
 	desc = "Returns you to the mothership."
 	icon = 'icons/obj/abductor.dmi'
 	icon_state = "implant"

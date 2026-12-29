@@ -1,6 +1,7 @@
 /obj/structure/stool/bed/bench
 	name = "Bench"
 	cases = list("лавка", "лавки", "лавке", "лавку", "лавкой", "лавке")
+	gender = FEMALE
 	desc = "Вы сидите на этом. Либо по своей воле, либо по принуждению."
 	icon = 'icons/locations/shuttles/bench.dmi'
 	icon_state = "bench_1"
@@ -17,6 +18,7 @@
 /obj/structure/stool/bed/chair/schair/wagon
 	name = "Shuttle Chair"
 	cases = list("кресло шаттла", "кресла шаттла", "креслу шаттла", "кресло шаттла", "креслом шаттла", "кресле шаттла")
+	gender = NEUTER
 	desc = "Вы сидите на этом. Либо по своей воле, либо добровольно-принудительно."
 	icon = 'icons/locations/shuttles/bench.dmi'
 

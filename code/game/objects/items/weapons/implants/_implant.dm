@@ -4,6 +4,7 @@
 /obj/item/weapon/implant
 	name = "implant"
 	cases = list("имплант", "импланта", "импланту", "имплант", "имплантом", "импланте")
+	gender = MALE
 	icon = 'icons/obj/device.dmi'
 	icon_state = "implant"
 	item_actions_special = TRUE
@@ -187,4 +188,5 @@
 	name = "melted implant"
 	icon_state = "implant_melted"
 	cases = list("расплавленный имплант", "расплавленного импланта", "расплавленному имлпанту", "расплавленный имплант", "расплавленным имплантом", "расплавленном импланте")
+	gender = MALE
 	desc = "Обгоревшая плата в расплавленной пластиковой оболочке. Интересно, для чего она была..."

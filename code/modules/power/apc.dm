@@ -88,6 +88,7 @@
 /obj/machinery/power/apc
 	name = "area power controller"
 	cases = list("электрический щит", "электрического щита", "электрическому щиту", "электрический щит", "электрическим щитом", "электрическом щите")
+	gender = MALE
 	desc = "Устройство для распределения электроэнергии между потребителями в области."
 	icon = 'icons/obj/power.dmi'
 	icon_state = "apc0"

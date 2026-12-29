@@ -72,6 +72,8 @@
 
 /obj/item/organ/external/chest/robot
 	name = "robotic chest"
+	cases = list("роботизированная грудь", "роботизированной груди", "роботизированной груди", "роботизированную грудь", "роботизированной грудью", "роботизированной груди")
+	gender = FEMALE
 
 	icon = 'icons/mob/human/robotic.dmi'
 	icon_state = "chest_m"
@@ -83,6 +85,8 @@
 
 /obj/item/organ/external/head/robot
 	name = "robotic head"
+	cases = list("роботизированная голова", "роботизированной головы", "роботизированной голове", "роботизированную голову", "роботизированной головой", "роботизированной голове")
+	gender = FEMALE
 
 	icon = 'icons/mob/human/robotic.dmi'
 	icon_state = "head_m"
@@ -94,6 +98,8 @@
 
 /obj/item/organ/external/groin/robot
 	name = "robotic groin"
+	cases = list("роботизированный пах", "роботизированного паха", "роботизированному паху", "роботизированный пах", "роботизированным пахом", "роботизированном пахе")
+	gender = MALE
 
 	icon = 'icons/mob/human/robotic.dmi'
 	icon_state = "groin_m"
@@ -105,6 +111,8 @@
 
 /obj/item/organ/external/l_arm/robot
 	name = "robotic left arm"
+	cases = list("роботизированная левая рука", "роботизированной левой руки", "роботизированной левой руке", "роботизированную левую руку", "роботизированной левой рукой", "роботизированной левой руке")
+	gender = FEMALE
 
 	icon = 'icons/mob/human/robotic.dmi'
 	icon_state = "l_arm"
@@ -116,6 +124,8 @@
 
 /obj/item/organ/external/r_arm/robot
 	name = "robotic right arm"
+	cases = list("роботизированная правая рука", "роботизированной правой руки", "роботизированной правой руке", "роботизированную правую руку", "роботизированной правой рукой", "роботизированной правой руке")
+	gender = FEMALE
 
 	icon = 'icons/mob/human/robotic.dmi'
 	icon_state = "r_arm"
@@ -127,6 +137,8 @@
 
 /obj/item/organ/external/r_leg/robot
 	name = "robotic right leg"
+	cases = list("роботизированная правая нога", "роботизированной правой ноги", "роботизированной правой ноге", "роботизированную правую ногу", "роботизированной правой ногой", "роботизированной правой ноге")
+	gender = FEMALE
 
 	icon = 'icons/mob/human/robotic.dmi'
 	icon_state = "r_leg"
@@ -138,6 +150,8 @@
 
 /obj/item/organ/external/l_leg/robot
 	name = "robotic left leg"
+	cases = list("роботизированная левая нога", "роботизированной левой ноги", "роботизированной левой ноге", "роботизированную левую ногу", "роботизированной левой ногой", "роботизированной левой ноге")
+	gender = FEMALE
 
 	icon = 'icons/mob/human/robotic.dmi'
 	icon_state = "l_leg"

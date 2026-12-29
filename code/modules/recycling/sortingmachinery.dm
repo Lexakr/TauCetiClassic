@@ -192,6 +192,7 @@
 /obj/item/weapon/packageWrap
 	name = "package wrapper"
 	cases = list("упаковочная бумага", "упаковочной бумаги", "упаковочной бумаге", "упаковочную бумагу", "упаковочной бумагой", "упаковочной бумаге")
+	gender = FEMALE
 	icon = 'icons/obj/items.dmi'
 	icon_state = "deliveryPaper"
 	w_class = SIZE_SMALL
@@ -304,6 +305,7 @@
 /obj/item/weapon/packageWrap/present
 	name = "holiday package wrapper"
 	cases = list("подарочная бумага", "подарочной бумаги", "подарочной бумаге", "подарочную бумагу", "подарочной бумагой", "подарочной бумаге")
+	gender = FEMALE
 	icon_state = "wrap_paper"
 
 	package_wrap_type = /datum/package_wrap/present

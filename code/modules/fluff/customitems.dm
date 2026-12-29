@@ -73,6 +73,8 @@
 
 /obj/item/weapon/storage/backpack/custom
 	name = "Custom backpack"
+	cases = list("особый рюкзак", "особого рюкзака", "особому рюкзаку", "особый рюкзак", "особым рюкзаком", "особом рюкзаке")
+	gender = MALE
 
 /obj/item/clothing/neck/custom
 	name = "Custom tie"

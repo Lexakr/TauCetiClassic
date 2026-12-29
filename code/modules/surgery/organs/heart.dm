@@ -4,6 +4,7 @@
 	icon_state = "heart-on"
 	item_state_world = "heart-on_world"
 	cases = list("сердце", "сердца", "сердцу", "сердце", "сердцем", "сердце")
+	gender = NEUTER
 	organ_tag = O_HEART
 	parent_bodypart = BP_CHEST
 	max_damage = 45
@@ -254,6 +255,8 @@
 
 /obj/item/organ/internal/heart/cybernetic
 	name = "cybernetic heart"
+	cases = list("кибернетическое сердце", "кибернетического сердца", "кибернетическому сердцу", "кибернетическое сердце", "кибернетическим сердцем", "кибернетическом сердце")
+	gender = NEUTER
 	desc = "An electronic device designed to mimic the functions of an organic human heart. It has a built-in coagulator that slows bleeding."
 	icon_state = "heart-prosthetic-on"
 	item_state_world = "heart-prosthetic-on_world"
@@ -271,6 +274,7 @@
 /obj/item/organ/internal/heart/ipc
 	name = "cooling pump"
 	cases = list("помпа системы охлаждения", "помпы системы охлаждения", "помпе системы охлаждения", "помпу системы охлаждения", "помпой системы охлаждения", "помпой системы охлаждения")
+	gender = FEMALE
 
 	var/pumping_rate = 5
 	var/bruised_loss = 3
@@ -310,6 +314,8 @@
 
 /obj/item/organ/internal/heart/vox
 	name = "vox heart"
+	cases = list("сердце вокса", "сердца вокса", "сердцу вокса", "сердце вокса", "сердцем вокса", "сердце вокса")
+	gender = NEUTER
 	icon = 'icons/obj/special_organs/vox.dmi'
 	parent_bodypart = BP_GROIN
 	compability = list(VOX)
@@ -318,20 +324,28 @@
 
 /obj/item/organ/internal/heart/tajaran
 	name = "tajaran heart"
+	cases = list("сердце таяры", "сердца таяры", "сердцу таяры", "сердце таяры", "сердцем таяры", "сердце таяры")
+	gender = NEUTER
 	icon = 'icons/obj/special_organs/tajaran.dmi'
 
 /obj/item/organ/internal/heart/unathi
 	name = "unathi heart"
+	cases = list("сердце унатха", "сердца унатха", "сердцу унатха", "сердце унатха", "сердцем унатха", "сердце унатха")
+	gender = NEUTER
 	icon = 'icons/obj/special_organs/unathi.dmi'
 	desc = "A large looking heart."
 
 /obj/item/organ/internal/heart/skrell
 	name = "skrell heart"
+	cases = list("сердце скрелла", "сердца скрелла", "сердцу скрелла", "сердце скрелла", "сердцем скрелла", "сердце скрелла")
+	gender = NEUTER
 	icon = 'icons/obj/special_organs/skrell.dmi'
 	desc = "A stream lined heart."
 
 /obj/item/organ/internal/heart/diona
 	name = "circulatory siphonostele"
+	cases = list("циркуляторная сифоностела", "циркуляторной сифоностелы", "циркуляторной сифоностеле", "циркуляторную сифоностелу", "циркуляторной сифоностелой", "циркуляторной сифоностеле")
+	gender = FEMALE
 	icon = 'icons/obj/objects.dmi'
 	icon_state = "nymph"
 	item_state_world = "nymph"

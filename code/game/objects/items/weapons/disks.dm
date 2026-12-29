@@ -4,12 +4,15 @@
 	icon = 'icons/obj/disks.dmi'
 	w_class = SIZE_MINUSCULE
 	cases = list("дискета", "дискеты", "дискете", "дискету", "дискетой", "дискете")
+	gender = FEMALE
 	icon_state = "datadisk0"
 	item_state_world = "datadisk0_world"
 	item_state_inventory = "datadisk0"
 
 /obj/item/weapon/disk/nuclear
 	name = "nuclear authentication disk"
+	cases = list("диск ядерной авторизации", "диска ядерной авторизации", "диску ядерной авторизации", "диск ядерной авторизации", "диском ядерной авторизации", "диске ядерной авторизации")
+	gender = MALE
 	desc = "Лучше хранить это в безопасном месте."
 	icon_state = "nucleardisk"
 	item_state_world = "nucleardisk_world"
@@ -45,6 +48,7 @@
 /obj/item/weapon/disk/data
 	name = "Cloning Data Disk"
 	cases = list("ДНК-дискета", "ДНК-дискеты", "ДНК-дискете", "ДНК-дискету", "ДНК-дискетой", "ДНК-дискете")
+	gender = FEMALE
 	w_class = SIZE_TINY
 	var/datum/dna2/record/buf=null
 	var/read_only = 0 //Well,it's still a floppy disk
@@ -72,6 +76,7 @@
 /obj/item/weapon/disk/data/demo
 	name = "data disk - 'God Emperor of Mankind'"
 	cases = list("ДНК-дискета 'Бог-Император Человечества'", "ДНК-дискеты 'Бог-Император Человечества'", "ДНК-дискете 'Бог-Император Человечества'", "ДНК-дискету 'Бог-Император Человечества'", "ДНК-дискетой 'Бог-Император Человечества'", "ДНК-дискете 'Бог-Император Человечества'")
+	gender = FEMALE
 	read_only = 1
 
 /obj/item/weapon/disk/data/demo/atom_init()
@@ -87,6 +92,8 @@
 
 /obj/item/weapon/disk/telecomms
 	name = "Suspicious Disk"
+	cases = list("подозрительная дискета", "подозрительной дискеты", "подозрительной дискете", "подозрительную дискету", "подозрительной дискетой", "подозрительной дискете")
+	gender = FEMALE
 	desc = "Печально известная и исключительно нелегальная модель дискеты, такие часто используются корпоративными шпионами для кражи данных."
 	origin_tech = "magnets=5;programming=5;syndicate=3"
 	icon_state = "syndidisk"
@@ -103,6 +110,7 @@
 /obj/item/weapon/disk/data/monkey
 	name = "data disk - 'Mr. Muggles'"
 	cases = list("ДНК-дискета 'Мистер Магглс'", "ДНК-дискеты 'Мистер Магглс'", "ДНК-дискете 'Мистер Магглс'", "ДНК-дискету 'Мистер Магглс'", "ДНК-дискетой 'Мистер Магглс'", "ДНК-дискете 'Мистер Магглс'")
+	gender = FEMALE
 	read_only = 1
 
 /obj/item/weapon/disk/data/monkey/atom_init()
@@ -119,6 +127,8 @@
 
 /obj/item/weapon/disk/design_disk
 	name = "Empty Disk"
+	cases = list("пустая дискета", "пустой дискеты", "пустой дискете", "пустую дискету", "пустой дискетой", "пустой дискете")
+	gender = FEMALE
 	desc = "Вау, это та самая дискета с сохранением?"
 	w_class = SIZE_TINY
 	m_amt = 30
@@ -138,6 +148,8 @@
 
 /obj/item/weapon/disk/tech_disk
 	name = "Empty Disk"
+	cases = list("пустая дискета", "пустой дискеты", "пустой дискете", "пустую дискету", "пустой дискетой", "пустой дискете")
+	gender = FEMALE
 	desc = "Вау, это та самая дискета с сохранением?"
 	w_class = SIZE_TINY
 	m_amt = 30
@@ -147,11 +159,15 @@
 
 /obj/item/weapon/disk/tech_disk/hud
 	name = "HUD tech disk"
+	cases = list("дискета технологий HUD", "дискеты технологий HUD", "дискете технологий HUD", "дискету технологий HUD", "дискетой технологий HUD", "дискете технологий HUD")
+	gender = FEMALE
 	desc = "That disk contains design of basic HUD upgrade and advanced HUD blueprint"
 	stored_technology = new /datum/technology/tier1_hud_upgrade()
 
 /obj/item/weapon/disk/tech_disk/spec_ops
 	name = "Spec Ops tech disk"
+	cases = list("дискета технологий спецназа", "дискеты технологий спецназа", "дискете технологий спецназа", "дискету технологий спецназа", "дискетой технологий спецназа", "дискете технологий спецназа")
+	gender = FEMALE
 	desc = "That disc contains designs and blueprints of Special Operation Forces equipment and ammunition"
 	stored_technology = new /datum/technology/healer_gun
 
@@ -166,6 +182,8 @@
 
 /obj/item/weapon/disk/research_points
 	name = "Important Disk"
+	cases = list("важный диск", "важного диска", "важному диску", "важный диск", "важным диском", "важном диске")
+	gender = MALE
 	desc = "Похоже на диске хранится важная информация. Ученые возможно знают что с этим делать."
 	icon_state = "datadisk9"
 	item_state_world = "datadisk9_world"
@@ -191,6 +209,8 @@
 
 /obj/item/weapon/disk/smartlight_programm
 	name = "Smartlight upgrade programm"
+	cases = list("дискета улучшения освещения", "дискеты улучшения освещения", "дискете улучшения освещения", "дискету улучшения освещения", "дискетой улучшения освещения", "дискете улучшения освещения")
+	gender = FEMALE
 	desc = "Программа для расширения возможностей для центральной консоли управления освещением."
 	icon_state = "holodisk"
 	item_state_world = "holodisk_world"
@@ -246,6 +266,8 @@
 
 /obj/item/weapon/disk/language
 	name = "language disk"
+	cases = list("языковая дискета", "языковой дискеты", "языковой дискете", "языковую дискету", "языковой дискетой", "языковой дискете")
+	gender = FEMALE
 	w_class = SIZE_TINY
 	var/language // the language we are adding using the language collar
 
@@ -258,31 +280,43 @@
 
 /obj/item/weapon/disk/language/solcommon
 	name = "Sol Common Language Disk"
+	cases = list("дискета общесолнечного языка", "дискеты общесолнечного языка", "дискете общесолнечного языка", "дискету общесолнечного языка", "дискетой общесолнечного языка", "дискете общесолнечного языка")
+	gender = FEMALE
 	desc = "Contains Sol Common language. Mostly usseles."
 	language = LANGUAGE_SOLCOMMON
 
 /obj/item/weapon/disk/language/vox
 	name = "Vox Language Disk"
+	cases = list("дискета языка воксов", "дискеты языка воксов", "дискете языка воксов", "дискету языка воксов", "дискетой языка воксов", "дискете языка воксов")
+	gender = FEMALE
 	desc = "Contains Vox Pidgin language. A crude, but functional, language used by the Vox."
 	language = LANGUAGE_VOXPIDGIN
 
 /obj/item/weapon/disk/language/skrell
 	name = "Skrellian Language Disk"
+	cases = list("дискета языка скреллов", "дискеты языка скреллов", "дискете языка скреллов", "дискету языка скреллов", "дискетой языка скреллов", "дискете языка скреллов")
+	gender = FEMALE
 	desc = "Contains Skrellian language. A complex language used by some frogs."
 	language = LANGUAGE_SKRELLIAN
 
 /obj/item/weapon/disk/language/tajaran
 	name = "Tajaran Language Disk"
+	cases = list("дискета языка таяран", "дискеты языка таяран", "дискете языка таяран", "дискету языка таяран", "дискетой языка таяран", "дискете языка таяран")
+	gender = FEMALE
 	desc = "Contains Siikmaas language. Meow?"
 	language = LANGUAGE_SIIKMAAS
 
 /obj/item/weapon/disk/language/unathi
 	name = "Unathi Language Disk"
+	cases = list("дискета языка унатхов", "дискеты языка унатхов", "дискете языка унатхов", "дискету языка унатхов", "дискетой языка унатхов", "дискете языка унатхов")
+	gender = FEMALE
 	desc = "Contains SintaUnathi language. A language used by the Unathi."
 	language = LANGUAGE_SINTAUNATHI
 
 /obj/item/weapon/disk/language/xenomorph
 	name = "Xenomorph Language Disk"
+	cases = list("дискета языка ксеноморфов", "дискеты языка ксеноморфов", "дискете языка ксеноморфов", "дискету языка ксеноморфов", "дискетой языка ксеноморфов", "дискете языка ксеноморфов")
+	gender = FEMALE
 	desc = "Experemental cartridge. Contains Xenomorph language. You've always dreamed of talking to your killer, haven't you?"
 	language = LANGUAGE_XENOMORPH
 

@@ -2,6 +2,7 @@ ADD_TO_GLOBAL_LIST(/obj/structure/dispenser, tank_dispenser_list)
 /obj/structure/dispenser
 	name = "tank storage unit"
 	cases = list("раздатчик баллонов", "раздатчика баллонов", "раздатчику баллонов", "раздатчик баллонов", "раздатчиком баллонов", "раздатчике баллонов")
+	gender = MALE
 	desc = "Простое и массивное хранилище для газовых баллонов. Вмещает до десяти баллонов с кислородом и до десяти баллонов с фороном."
 	icon = 'icons/obj/objects.dmi'
 	icon_state = "dispenser"

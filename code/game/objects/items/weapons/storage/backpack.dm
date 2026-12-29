@@ -6,6 +6,7 @@
 /obj/item/weapon/storage/backpack
 	name = "backpack"
 	cases = list("рюкзак", "рюкзака", "рюкзаку", "рюкзак", "рюкзаком", "рюкзаке")
+	gender = MALE
 	desc = "You wear this on your back and put items into it."
 	icon_state = "backpack"
 	item_state = "backpack"
@@ -43,6 +44,8 @@
 
 /obj/item/weapon/storage/backpack/holding
 	name = "bag of holding"
+	cases = list("блюспейс рюкзак", "блюспейс рюкзака", "блюспейс рюкзаку", "блюспейс рюкзак", "блюспейс рюкзаком", "блюспейс рюкзаке")
+	gender = MALE
 	desc = "A backpack that opens into a localized pocket of Blue Space."
 	origin_tech = "bluespace=4"
 	icon_state = "holdingpack"
@@ -82,6 +85,7 @@
 /obj/item/weapon/storage/backpack/santabag
 	name = "Santa's Gift Bag"
 	cases = list("мешок", "мешка", "мешку", "мешок", "мешком", "мешке")
+	gender = MALE
 	desc = "Space Santa uses this to deliver toys to all the nice children in space in Christmas! Wow, it's pretty big!"
 	icon_state = "giftbag0"
 	item_state = "giftbag"
@@ -91,36 +95,48 @@
 
 /obj/item/weapon/storage/backpack/chaplain
 	name = "chaplain's backpack"
+	cases = list("рюкзак священника", "рюкзака священника", "рюкзаку священника", "рюкзак священника", "рюкзаком священника", "рюкзаке священника")
+	gender = MALE
 	desc = "A comfy capacious backpack for magic toys."
 	icon_state = "chaplain_backpack"
 	item_state = "chaplain_backpack"
 
 /obj/item/weapon/storage/backpack/clown
 	name = "Giggles von Honkerton"
+	cases = list("клоунский рюкзак", "клоунскего рюкзака", "клоунскему рюкзаку", "клоунский рюкзак", "клоунским рюкзаком", "клоунскем рюкзаке")
+	gender = MALE
 	desc = "It's a backpack made by Honk! Co."
 	icon_state = "clownpack"
 	item_state = "clownpack"
 
 /obj/item/weapon/storage/backpack/medic
 	name = "medical backpack"
+	cases = list("медицинский рюкзак", "медицинскего рюкзака", "медицинскему рюкзаку", "медицинский рюкзак", "медицинским рюкзаком", "медицинскем рюкзаке")
+	gender = MALE
 	desc = "It's a backpack especially designed for use in a sterile environment."
 	icon_state = "medicalpack"
 	item_state = "medicalpack"
 
 /obj/item/weapon/storage/backpack/security
 	name = "security backpack"
+	cases = list("рюкзак службы безопасности", "рюкзака службы безопасности", "рюкзаку службы безопасности", "рюкзак службы безопасности", "рюкзаком службы безопасности", "рюкзаке службы безопасности")
+	gender = MALE
 	desc = "It's a very robust backpack."
 	icon_state = "securitypack"
 	item_state = "securitypack"
 
 /obj/item/weapon/storage/backpack/captain
 	name = "captain's backpack"
+	cases = list("капитанский рюкзак", "капитанскего рюкзака", "капитанскему рюкзаку", "капитанский рюкзак", "капитанским рюкзаком", "капитанскем рюкзаке")
+	gender = MALE
 	desc = "It's a special backpack made exclusively for Nanotrasen officers."
 	icon_state = "captainpack"
 	item_state = "captainpack"
 
 /obj/item/weapon/storage/backpack/industrial
 	name = "industrial backpack"
+	cases = list("промышленный рюкзак", "промышленного рюкзака", "промышленному рюкзаку", "промышленный рюкзак", "промышленным рюкзаком", "промышленном рюкзаке")
+	gender = MALE
 	desc = "It's a tough backpack for the daily grind of station life."
 	icon_state = "engiepack"
 	item_state = "engiepack"
@@ -132,6 +148,7 @@
 /obj/item/weapon/storage/backpack/satchel
 	name = "leather satchel"
 	cases = list("сумка", "сумки", "сумке", "сумку", "сумкой", "сумке")
+	gender = FEMALE
 	desc = "It's a very fancy satchel made with fine leather."
 	icon_state = "satchel"
 	item_state = "satchel"
@@ -145,59 +162,81 @@
 
 /obj/item/weapon/storage/backpack/satchel/norm
 	name = "satchel"
+	cases = list("сумка", "сумки", "сумке", "сумку", "сумкой", "сумке")
+	gender = FEMALE
 	desc = "A trendy looking satchel."
 	icon_state = "satchel-norm"
 
 /obj/item/weapon/storage/backpack/satchel/eng
 	name = "industrial satchel"
+	cases = list("промышленная сумка", "промышленной сумки", "промышленной сумке", "промышленную сумку", "промышленной сумкой", "промышленной сумке")
+	gender = FEMALE
 	desc = "A tough satchel with extra pockets."
 	icon_state = "satchel-eng"
 	item_state = "engiepack"
 
 /obj/item/weapon/storage/backpack/satchel/med
 	name = "medical satchel"
+	cases = list("медицинская сумка", "медицинской сумки", "медицинской сумке", "медицинскую сумку", "медицинской сумкой", "медицинской сумке")
+	gender = FEMALE
 	desc = "A sterile satchel used in medical departments."
 	icon_state = "satchel-med"
 	item_state = "medicalpack"
 
 /obj/item/weapon/storage/backpack/satchel/vir
 	name = "virologist satchel"
+	cases = list("сумка вирусолога", "сумки вирусолога", "сумке вирусолога", "сумку вирусолога", "сумкой вирусолога", "сумке вирусолога")
+	gender = FEMALE
 	desc = "A sterile satchel with virologist colours."
 	icon_state = "satchel-vir"
 
 /obj/item/weapon/storage/backpack/satchel/chem
 	name = "chemist satchel"
+	cases = list("сумка химика", "сумки химика", "сумке химика", "сумку химика", "сумкой химика", "сумке химика")
+	gender = FEMALE
 	desc = "A sterile satchel with chemist colours."
 	icon_state = "satchel-chem"
 
 /obj/item/weapon/storage/backpack/satchel/gen
 	name = "geneticist satchel"
+	cases = list("сумка генетика", "сумки генетика", "сумке генетика", "сумку генетика", "сумкой генетика", "сумке генетика")
+	gender = FEMALE
 	desc = "A sterile satchel with geneticist colours."
 	icon_state = "satchel-gen"
 
 /obj/item/weapon/storage/backpack/satchel/tox
 	name = "scientist satchel"
+	cases = list("сумка учёного", "сумки учёного", "сумке учёного", "сумку учёного", "сумкой учёного", "сумке учёного")
+	gender = FEMALE
 	desc = "Useful for holding research materials."
 	icon_state = "satchel-tox"
 
 /obj/item/weapon/storage/backpack/satchel/sec
 	name = "security satchel"
+	cases = list("сумка службы безопасности", "сумки службы безопасности", "сумке службы безопасности", "сумку службы безопасности", "сумкой службы безопасности", "сумке службы безопасности")
+	gender = FEMALE
 	desc = "A robust satchel for security related needs."
 	icon_state = "satchel-sec"
 	item_state = "securitypack"
 
 /obj/item/weapon/storage/backpack/satchel/sec/cops
 	name = "police satchel"
+	cases = list("полицейская сумка", "полицейской сумки", "полицейской сумке", "полицейскую сумку", "полицейской сумкой", "полицейской сумке")
+	gender = FEMALE
 	desc = "A robust satchel for police related needs."
 	icon_state = "satchel-cops"
 
 /obj/item/weapon/storage/backpack/satchel/hyd
 	name = "hydroponics satchel"
+	cases = list("сумка гидропониста", "сумки гидропониста", "сумке гидропониста", "сумку гидропониста", "сумкой гидропониста", "сумке гидропониста")
+	gender = FEMALE
 	desc = "A green satchel for plant related work."
 	icon_state = "satchel_hyd"
 
 /obj/item/weapon/storage/backpack/satchel/cap
 	name = "captain's satchel"
+	cases = list("капитанская сумка", "капитанской сумки", "капитанской сумке", "капитанскую сумку", "капитанской сумкой", "капитанской сумке")
+	gender = FEMALE
 	desc = "An exclusive satchel for Nanotrasen officers."
 	icon_state = "satchel-cap"
 	item_state = "captainpack"
@@ -205,6 +244,8 @@
 //ERT backpacks.
 /obj/item/weapon/storage/backpack/ert
 	name = "emergency response team backpack"
+	cases = list("рюкзак ОБР", "рюкзака ОБР", "рюкзаку ОБР", "рюкзак ОБР", "рюкзаком ОБР", "рюкзаке ОБР")
+	gender = MALE
 	desc = "A spacious backpack with lots of pockets, used by members of the Nanotrasen Emergency Response Team."
 	icon_state = "ert_commander"
 	item_state = "backpack"
@@ -212,73 +253,98 @@
 //Commander
 /obj/item/weapon/storage/backpack/ert/commander
 	name = "emergency response team commander backpack"
+	cases = list("рюкзак командира ОБР", "рюкзака командира ОБР", "рюкзаку командира ОБР", "рюкзак командира ОБР", "рюкзаком командира ОБР", "рюкзаке командира ОБР")
+	gender = MALE
 	desc = "A spacious backpack with lots of pockets, worn by the commander of a Nanotrasen Emergency Response Team."
 
 //Security
 /obj/item/weapon/storage/backpack/ert/security
 	name = "emergency response team security backpack"
+	cases = list("рюкзак офицера ОБР", "рюкзака офицера ОБР", "рюкзаку офицера ОБР", "рюкзак офицера ОБР", "рюкзаком офицера ОБР", "рюкзаке офицера ОБР")
+	gender = MALE
 	desc = "A spacious backpack with lots of pockets, worn by security members of a Nanotrasen Emergency Response Team."
 	icon_state = "ert_security"
 
 //Engineering
 /obj/item/weapon/storage/backpack/ert/engineer
 	name = "emergency response team engineer backpack"
+	cases = list("рюкзак инженера ОБР", "рюкзака инженера ОБР", "рюкзаку инженера ОБР", "рюкзак инженера ОБР", "рюкзаком инженера ОБР", "рюкзаке инженера ОБР")
+	gender = MALE
 	desc = "A spacious backpack with lots of pockets, worn by engineering members of a Nanotrasen Emergency Response Team."
 	icon_state = "ert_engineering"
 
 //Medical
 /obj/item/weapon/storage/backpack/ert/medical
 	name = "emergency response team medical backpack"
+	cases = list("рюкзак медика ОБР", "рюкзака медика ОБР", "рюкзаку медика ОБР", "рюкзак медика ОБР", "рюкзаком медика ОБР", "рюкзаке медика ОБР")
+	gender = MALE
 	desc = "A spacious backpack with lots of pockets, worn by medical members of a Nanotrasen Emergency Response Team."
 	icon_state = "ert_medical"
 
 //Stealth
 /obj/item/weapon/storage/backpack/ert/stealth
 	name = "emergency response team stealth backpack"
+	cases = list("скрытный рюкзак ОБР", "скрытного рюкзака ОБР", "скрытному рюкзаку ОБР", "скрытный рюкзак ОБР", "скрытным рюкзаком ОБР", "скрытном рюкзаке ОБР")
+	gender = MALE
 	desc = "A backpack worn by stealth members of a NanoTrasen Emergency Response Team"
 	icon_state = "ert_stealth"
 
 /obj/item/weapon/storage/backpack/kitbag
 	name = "kitbag"
 	cases = list("вещмешок", "вещмешка", "вещмешку", "вещмешок", "вещмешком", "вещмешке")
+	gender = MALE
 	icon_state = "kitbag"
 
 /obj/item/weapon/storage/backpack/medbag
 	name = "medbag"
+	cases = list("медицинская сумка", "медицинской сумки", "медицинской сумке", "медицинскую сумку", "медицинской сумкой", "медицинской сумке")
+	gender = FEMALE
 	icon_state = "medbag"
 
 /obj/item/weapon/storage/backpack/alt
 	name = "sporty backpack"
+	cases = list("спортивный рюкзак", "спортивного рюкзака", "спортивному рюкзаку", "спортивный рюкзак", "спортивным рюкзаком", "спортивном рюкзаке")
+	gender = MALE
 	desc = "Smaller and more comfortable version of an old boring backpack."
 	icon_state = "backpack-alt"
 	item_state = "backpack"
 
 /obj/item/weapon/storage/backpack/alt/vir
 	name = "virologist sporty backpack"
+	cases = list("спортивный рюкзак вирусолога", "спортивного рюкзака вирусолога", "спортивному рюкзаку вирусолога", "спортивный рюкзак вирусолога", "спортивным рюкзаком вирусолога", "спортивном рюкзаке вирусолога")
+	gender = MALE
 	desc = "A sterile backpack with virologist colours."
 	icon_state = "backpack-vir-alt"
 	item_state = "backpack-vir"
 
 /obj/item/weapon/storage/backpack/alt/chem
 	name = "chemist sporty backpack"
+	cases = list("спортивный рюкзак химика", "спортивного рюкзака химика", "спортивному рюкзаку химика", "спортивный рюкзак химика", "спортивным рюкзаком химика", "спортивном рюкзаке химика")
+	gender = MALE
 	desc = "A sterile backpack with chemist colours."
 	icon_state = "backpack-chem-alt"
 	item_state = "backpack-chem"
 
 /obj/item/weapon/storage/backpack/alt/gen
 	name = "geneticist sporty backpack"
+	cases = list("спортивный рюкзак генетика", "спортивного рюкзака генетика", "спортивному рюкзаку генетика", "спортивный рюкзак генетика", "спортивным рюкзаком генетика", "спортивном рюкзаке генетика")
+	gender = MALE
 	desc = "A sterile backpack with geneticist colours."
 	icon_state = "backpack-gen-alt"
 	item_state = "backpack-gen"
 
 /obj/item/weapon/storage/backpack/alt/tox
 	name = "scientist sporty backpack"
+	cases = list("спортивный рюкзак учёного", "спортивного рюкзака учёного", "спортивному рюкзаку учёного", "спортивный рюкзак учёного", "спортивным рюкзаком учёного", "спортивном рюкзаке учёного")
+	gender = MALE
 	desc = "Useful for holding research materials."
 	icon_state = "backpack-tox-alt"
 	item_state = "backpack-tox"
 
 /obj/item/weapon/storage/backpack/alt/hyd
 	name = "hydroponics sporty backpack"
+	cases = list("спортивный рюкзак гидропониста", "спортивного рюкзака гидропониста", "спортивному рюкзаку гидропониста", "спортивный рюкзак гидропониста", "спортивным рюкзаком гидропониста", "спортивном рюкзаке гидропониста")
+	gender = MALE
 	desc = "A green backpack for plant related work."
 	icon_state = "backpack-hyd-alt"
 	item_state = "backpack-hyd"
@@ -286,42 +352,56 @@
 
 /obj/item/weapon/storage/backpack/backpack_vir
 	name = "virologist backpack"
+	cases = list("рюкзак вирусолога", "рюкзака вирусолога", "рюкзаку вирусолога", "рюкзак вирусолога", "рюкзаком вирусолога", "рюкзаке вирусолога")
+	gender = MALE
 	desc = "A sterile backpack with virologist colours."
 	icon_state = "backpack-vir"
 	item_state = "backpack-vir"
 
 /obj/item/weapon/storage/backpack/backpack_chem
 	name = "chemist backpack"
+	cases = list("рюкзак химика", "рюкзака химика", "рюкзаку химика", "рюкзак химика", "рюкзаком химика", "рюкзаке химика")
+	gender = MALE
 	desc = "A sterile backpack with chemist colours."
 	icon_state = "backpack-chem"
 	item_state = "backpack-chem"
 
 /obj/item/weapon/storage/backpack/backpack_gen
 	name = "geneticist backpack"
+	cases = list("рюкзак генетика", "рюкзака генетика", "рюкзаку генетика", "рюкзак генетика", "рюкзаком генетика", "рюкзаке генетика")
+	gender = MALE
 	desc = "A sterile backpack with geneticist colours."
 	icon_state = "backpack-gen"
 	item_state = "backpack-gen"
 
 /obj/item/weapon/storage/backpack/backpack_tox
 	name = "scientist backpack"
+	cases = list("рюкзак учёного", "рюкзака учёного", "рюкзаку учёного", "рюкзак учёного", "рюкзаком учёного", "рюкзаке учёного")
+	gender = MALE
 	desc = "Useful for holding research materials."
 	icon_state = "backpack-tox"
 	item_state = "backpack-tox"
 
 /obj/item/weapon/storage/backpack/backpack_hyd
 	name = "hydroponics backpack"
+	cases = list("рюкзак гидропониста", "рюкзака гидропониста", "рюкзаку гидропониста", "рюкзак гидропониста", "рюкзаком гидропониста", "рюкзаке гидропониста")
+	gender = MALE
 	desc = "A green backpack for plant related work."
 	icon_state = "backpack-hyd"
 	item_state = "backpack-hyd"
 
 /obj/item/weapon/storage/backpack/mime
 	name = "Parcel Parceaux"
+	cases = list("рюкзак мима", "рюкзака мима", "рюкзаку мима", "рюкзак мима", "рюкзаком мима", "рюкзаке мима")
+	gender = MALE
 	desc = "A silent backpack made for those silent workers. Silence Co."
 	icon_state = "mimepack"
 	item_state = "mimepack"
 
 /obj/item/weapon/storage/backpack/satchel/flat
 	name = "smuggler's satchel"
+	cases = list("сумка контрабандиста", "сумки контрабандиста", "сумке контрабандиста", "сумку контрабандиста", "сумкой контрабандиста", "сумке контрабандиста")
+	gender = FEMALE
 	desc = "A very slim satchel that can easily fit into tight spaces."
 	icon_state = "satchel-flat"
 	item_state = "satchel-flat"
@@ -339,6 +419,7 @@
 /obj/item/weapon/storage/backpack/dufflebag
 	name = "suspicious looking dufflebag"
 	cases = list("вещмешок", "вещмешка", "вещмешку", "вещмешок", "вещмешком", "вещмешке")
+	gender = MALE
 	desc = "A large dufflebag for holding extra tactical supplies."
 	icon_state = "duffle-syndie"
 	item_state = "duffle-syndie"
@@ -347,6 +428,8 @@
 
 /obj/item/weapon/storage/backpack/dufflebag/marinad
 	name = "marine dufflebag"
+	cases = list("вещмешок морпеха", "вещмешка морпеха", "вещмешку морпеха", "вещмешок морпеха", "вещмешком морпеха", "вещмешке морпеха")
+	gender = MALE
 	desc = "A large dufflebag for holding extra tactical supplies. Waterproof."
 	icon_state = "marinad"
 	item_state = "marinad_duffle"
@@ -359,12 +442,16 @@
 
 /obj/item/weapon/storage/backpack/dufflebag/med
 	name = "medical dufflebag"
+	cases = list("медицинский вещмешок", "медицинского вещмешка", "медицинскому вещмешку", "медицинский вещмешок", "медицинским вещмешком", "медицинском вещмешке")
+	gender = MALE
 	desc = "A large dufflebag for holding extra tactical medical supplies."
 	icon_state = "duffle-syndiemed"
 	item_state = "duffle-syndiemed"
 
 /obj/item/weapon/storage/backpack/dufflebag/surgery
 	name = "surgery dufflebag"
+	cases = list("хирургический вещмешок", "хирургического вещмешка", "хирургическому вещмешку", "хирургический вещмешок", "хирургическим вещмешком", "хирургическом вещмешке")
+	gender = MALE
 	desc = "A suspicious looking dufflebag for holding surgery tools."
 	icon_state = "duffle-syndiemed"
 	item_state = "duffle-syndiemed"
@@ -395,9 +482,12 @@
 /obj/item/weapon/storage/backpack/henchmen
 	name = "wings"
 	cases = list("крылья", "крыльев", "крыльям", "крылья", "крыльями", "крыльях")
+	gender = PLURAL
 	desc = "Granted to the henchmen who deserve it. This probably doesn't include you."
 	icon_state = "henchmen"
 
 /obj/item/weapon/storage/backpack/dufflebag/cops
 	name = "NanoTrasen bag"
+	cases = list("вещмешок НаноТрейзен", "вещмешка НаноТрейзен", "вещмешку НаноТрейзен", "вещмешок НаноТрейзен", "вещмешком НаноТрейзен", "вещмешке НаноТрейзен")
+	gender = MALE
 	desc = "A large duffel bag for holding extra NanoTrasen gear."

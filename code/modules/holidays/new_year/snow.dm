@@ -74,6 +74,7 @@
 /obj/item/weapon/reagent_containers/food/snacks/snowball
 	name = "snowball"
 	cases = list("снежок", "снежка", "снежку", "снежок", "снежком", "снежке")
+	gender = MALE
 	desc = "Get ready for a snowball fight!"
 	icon = 'icons/obj/items.dmi'
 	icon_state = "snowball"

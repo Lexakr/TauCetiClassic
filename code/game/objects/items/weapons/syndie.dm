@@ -9,6 +9,7 @@
 /obj/item/weapon/syndie/c4explosive
 	name = "normal-sized package"
 	cases = list("взрывчатка", "взрывчатки", "взрывчатке", "взрывчатку", "взрывчаткой", "взрывчатке")
+	gender = FEMALE
 	desc = "Небольшой завернутый пакет."
 	icon_state = "c-4small_0"
 	item_state = "c-4small"
@@ -56,6 +57,7 @@
 	name = "Zippo lighter"  /*Sneaky, thanks Dreyfus.*/
 	desc = "Зиппо."
 	cases = list("зажигалка", "зажигалки", "зажигалке", "зажигалку", "зажигалкой", "зажигалке")
+	gender = FEMALE
 	icon_state = "c-4detonator_0"
 	item_state = "c-4detonator"
 	w_class = SIZE_MINUSCULE

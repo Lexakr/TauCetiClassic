@@ -1,6 +1,7 @@
 /obj/machinery/computer/cloning
 	name = "Cloning console"
 	cases = list("консоль капсулы клонирования", "консоли капсулы клонирования", "консоли капсулы клонирования", "консоль капсулы клонирования", "консолью капсулы клонирования", "консоли капсулы клонирования")
+	gender = FEMALE
 	icon = 'icons/obj/computer.dmi'
 	icon_state = "dna"
 	state_broken_preset = "crewb"

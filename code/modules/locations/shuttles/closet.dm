@@ -1,6 +1,7 @@
 /obj/structure/closet/wagon
 	name = "emergency closet"
 	cases = list("аварийный шкаф", "аварийного шкафа", "аварийному шкафу", "аварийный шкаф", "аварийным шкафом", "аварийном шкафе")
+	gender = MALE
 	desc = "Это настенный шкаф для хранения вещей на экстренный случай. Внутри можно найти дыхательную маску и баллон с кислородом."
 	icon = 'icons/locations/shuttles/closet.dmi'
 	icon_state = "WallClosetw"
@@ -18,6 +19,7 @@
 /obj/structure/closet/mining
 	name = "emergency closet"
 	cases = list("аварийный шкаф", "аварийного шкафа", "аварийному шкафу", "аварийный шкаф", "аварийным шкафом", "аварийном шкафе")
+	gender = MALE
 	desc = "Это настенный шкаф для хранения вещей на экстренный случай. Внутри можно найти баллон с запасом кислорода и герметичный костюм."
 	icon = 'icons/locations/shuttles/closet.dmi'
 	icon_state = "WallClosetMining"
@@ -37,6 +39,7 @@
 /obj/structure/closet/medical_wall/erokez //wall mounted medical closet
 	name = "first-aid closet"
 	cases = list("шкаф первой помощи", "шкафа первой помощи", "шкафу первой помощи", "шкаф первой помощи", "шкафом первой помощи", "шкафе первой помощи")
+	gender = MALE
 	desc = "Это настенный шкаф для хранения предметов первой помощи."
 	icon = 'icons/locations/shuttles/closet.dmi'
 	icon_state = "WallClosetMed_1"
@@ -56,6 +59,7 @@
 /obj/structure/closet/erokez
 	name = "Closet"
 	cases = list("шкаф", "шкафа", "шкафу", "шкаф", "шкафом", "шкафе")
+	gender = MALE
 	desc = "Это настенный шкаф для хранения предметов."
 	icon = 'icons/locations/shuttles/closet.dmi'
 	icon_state = "WallCloset_1"
@@ -67,6 +71,7 @@
 /obj/structure/closet/evacvent
 	name = "Engine ventilation"
 	cases = list("вентиляция двигателя", "вентиляции двигателя", "вентиляции двигателя", "вентиляцию двигателя", "вентиляцией двигателя", "вентиляции двигателя")
+	gender = FEMALE
 	desc = "Похоже, вы можете залезть в эту небольшую вентиляционную шахту двигателя"
 	icon = 'icons/locations/shuttles/closet.dmi'
 	icon_state = "shuttle"
@@ -79,6 +84,7 @@
 /obj/structure/closet/trader_stash
 	name = "shuttle wall"
 	cases = list("стена шаттла", "стене шаттла", "стене шаттла", "стену шаттла", "стеной шаттла", "стене шаттла")
+	gender = FEMALE
 	desc = "Это просто стена."
 	icon = 'icons/locations/shuttles/closet.dmi'
 	icon_state = "trader_stash"

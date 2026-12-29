@@ -140,6 +140,8 @@
 
 /obj/item/clothing/suit/armor/hos/jensen
 	name = "armored trenchcoat"
+	cases = list("армированный плащ", "армированного плаща", "армированному плащу", "армированный плащ", "армированным плащом", "армированном плаще")
+	gender = MALE
 	desc = "A trenchcoat augmented with a special alloy for some protection and style."
 	icon_state = "jensencoat"
 	item_state = "jensencoat"

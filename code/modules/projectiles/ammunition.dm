@@ -5,6 +5,7 @@
 /obj/item/ammo_casing
 	name = "bullet casing"
 	cases = list("оружейная гильза", "оружейной гильзы", "оружейной гильзе", "оружейную гильзу", "оружейной гильзой", "оружейной гильзе")
+	gender = FEMALE
 	desc = "Гильза от пули."
 	icon = 'icons/obj/ammo/casings.dmi'
 	icon_state = "casing_normal"

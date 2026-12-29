@@ -5,6 +5,7 @@
 /obj/machinery/implantchair
 	name = "loyalty implanter"
 	cases = list("имплантер лояльности", "имплантера лояльности", "имплантеру лояльности", "имплантер лояльности", "имплантером лояльности", "имплантере лояльности")
+	gender = MALE
 	desc = "Кресло для безопасного вживления пациентам имплантата лояльности."
 	icon = 'icons/obj/machines/implantchair.dmi'
 	icon_state = "implantchair"

@@ -4,6 +4,7 @@
 /obj/item/weapon/implant/exile
 	name = "exile"
 	cases = list("имплант изгнания", "импланта изгнания", "импланту изгнания", "имплант изгнания", "имплантом изгнания", "импланте изгнания")
+	gender = MALE
 	desc = "Предотвращает использование обратных врат."
 	implant_data = {"
 <b>Implant Specifications:</b><BR>

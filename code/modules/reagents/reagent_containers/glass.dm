@@ -381,6 +381,7 @@
 /obj/item/weapon/reagent_containers/glass/beaker/noreact
 	name = "cryostasis beaker"
 	cases = list("криостазисная мензурка", "криостазисной мензурки", "криостазисной мензурке", "криостазисную мензурку", "криостазисной мензуркой", "криостазисной мензурке")
+	gender = FEMALE
 	desc = "Криостазисная мензурка, позволяющая хранить химические вещества без протекания реакций."
 	icon_state = "beakernoreact"
 	g_amt = 500

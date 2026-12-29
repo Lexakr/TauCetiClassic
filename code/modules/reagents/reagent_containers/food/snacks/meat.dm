@@ -55,6 +55,7 @@
 /obj/item/weapon/reagent_containers/food/snacks/meat/meatwheat
 	name = "meatwheat clump"
 	cases = list("комок мясной пшеницы", "комка мясной пшеницы", "комку мясной пшеницы", "комок мясной пшеницы", "комком мясной пшеницы", "комке мясной пшеницы")
+	gender = MALE
 	desc = "Это не похоже на мясо, но ваши стандарты изначально <i>не очень-то</i> высоки."
 	filling_color = rgb(150, 0, 0)
 	icon_state = "meatwheat_clump"

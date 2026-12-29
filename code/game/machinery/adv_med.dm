@@ -5,6 +5,7 @@
 	var/locked
 	name = "Body Scanner"
 	cases = list("медицинский сканер", "медицинского сканера", "медицинскому сканеру", "медицинский сканер", "медицинским сканером", "медицинском сканере")
+	gender = MALE
 	desc = "Используется для более детального анализа состояния пациента."
 	icon = 'icons/obj/Cryogenic3.dmi'
 	icon_state = "body_scanner_0"
@@ -142,6 +143,7 @@
 	var/obj/machinery/bodyscanner/connected
 	name = "Body Scanner Console"
 	cases = list("консоль медицинского сканера", "консоли медицинского сканера", "консоли медицинского сканера", "консоль медицинского сканера", "консолью медицинского сканера", "консоли медицинского сканера")
+	gender = FEMALE
 	icon = 'icons/obj/Cryogenic3.dmi'
 	icon_state = "body_scannerconsole"
 	anchored = TRUE

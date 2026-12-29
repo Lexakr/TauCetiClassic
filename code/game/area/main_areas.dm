@@ -7,6 +7,7 @@
 /area/space
 	name = "Space"
 	cases = list("космическое пространство", "космического пространства", "космическому пространству", "космическое пространство", "космическим пространством", "космическом пространстве")
+	gender = NEUTER
 	icon_state = "space"
 	requires_power = 1
 	always_unpowered = 1
@@ -31,6 +32,7 @@
 /area/start            // will be unused once kurper gets his login interface patch done
 	name = "start area"
 	cases = list("стартовая локация", "стартовой локации", "стартовой локации", "стартовую локацию", "стартовой локацией", "стартовой локации")
+	gender = FEMALE
 	icon_state = "start"
 	requires_power = 0
 	dynamic_lighting = FALSE
@@ -40,11 +42,14 @@
 /area/space/snow
 	name = "Snow field"
 	cases = list("снежное поле", "снежного поля", "снежному полю", "снежное поле", "снежным полем", "снежном поле")
+	gender = NEUTER
 
 /area/space/forest
 	name = "Forest"
 	cases = list("лес", "леса", "лесу", "лес", "лесом", "лесе")
+	gender = MALE
 
 /area/space/desert
 	name = "Desert"
 	cases = list("пустыня", "пустыни", "пустыне", "пустыню", "пустыней", "пустыне")
+	gender = FEMALE

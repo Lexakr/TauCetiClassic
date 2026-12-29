@@ -5,6 +5,7 @@
 /obj/item/weapon/picture_frame
 	name = "picture frame"
 	cases = list("фоторамка", "фоторамки", "фоторамке", "фоторамку", "фоторамкой", "фоторамке")
+	gender = FEMALE
 	desc = "Рамка для картин или фотографий."
 	icon = 'icons/obj/artstuff.dmi'
 	icon_state = "wooden_frame"
@@ -21,10 +22,14 @@
 
 /obj/item/weapon/picture_frame/wooden
 	name = "wooden picture frame"
+	cases = list("деревянная фоторамка", "деревянной фоторамки", "деревянной фоторамке", "деревянную фоторамку", "деревянной фоторамкой", "деревянной фоторамке")
+	gender = FEMALE
 	frame_type = /obj/structure/picture_frame/wooden
 
 /obj/item/weapon/picture_frame/metal
 	name = "metal picture frame"
+	cases = list("металлическая фоторамка", "металлической фоторамки", "металлической фоторамке", "металлическую фоторамку", "металлической фоторамкой", "металлической фоторамке")
+	gender = FEMALE
 	icon_state = "metal_frame"
 	frame_type = /obj/structure/picture_frame/metal
 
@@ -133,6 +138,7 @@
 /obj/structure/picture_frame
 	name = "picture frame"
 	cases = list("фоторамка", "фоторамки", "фоторамке", "фоторамку", "фоторамкой", "фоторамке")
+	gender = FEMALE
 	desc = "Рамка для картин или фотографий."
 	icon = 'icons/obj/artstuff.dmi'
 	icon_state = "wooden_frame"
@@ -160,10 +166,14 @@
 
 /obj/structure/picture_frame/wooden
 	name = "wooden picture frame"
+	cases = list("деревянная фоторамка", "деревянной фоторамки", "деревянной фоторамке", "деревянную фоторамку", "деревянной фоторамкой", "деревянной фоторамке")
+	gender = FEMALE
 	frame_type = /obj/item/weapon/picture_frame/wooden
 
 /obj/structure/picture_frame/metal
 	name = "metal picture frame"
+	cases = list("металлическая фоторамка", "металлической фоторамки", "металлической фоторамке", "металлическую фоторамку", "металлической фоторамкой", "металлической фоторамке")
+	gender = FEMALE
 	icon_state = "metal_frame"
 	frame_type = /obj/item/weapon/picture_frame/metal
 	max_integrity = 100

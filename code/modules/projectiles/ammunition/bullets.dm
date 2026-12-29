@@ -1,5 +1,7 @@
 /obj/item/ammo_casing/a357
 	name = "357. bullet"
+	cases = list("патрон калибра .357", "патрона калибра .357", "патрону калибра .357", "патрон калибра .357", "патроном калибра .357", "патроне калибра .357")
+	gender = MALE
 	icon_state = "casing_357"
 	desc = "Патрон от пули калибра .357."
 	caliber = "357"
@@ -30,6 +32,7 @@
 /obj/item/ammo_casing/pea
 	name = "Pea bullet casing"
 	cases = list("гороховый патрон", "горохового патрона", "гороховому патрону", "гороховый патрон", "гороховым патроном", "гороховом патроне")
+	gender = MALE
 	desc = "Гороховый патрон"
 	caliber = "Pea"
 	projectile_type = /obj/item/projectile/bullet/peabullet
@@ -37,6 +40,7 @@
 /obj/item/ammo_casing/pea/in_fire
 	name = "Burned pea bullet casing"
 	cases = list("обгоревший гороховый патрон", "обгоревшего горохового патрона", "обгоревшему гороховому патрону", "обгоревший гороховый патрон", "обгоревшим гороховым патроном", "обгоревшем гороховом патроне")
+	gender = MALE
 	projectile_type = /obj/item/projectile/bullet/peabullet/in_fire
 
 /obj/item/ammo_casing/pea/virus
@@ -45,6 +49,7 @@
 /obj/item/ammo_casing/pea/virus/in_fire
 	name = "Burned pea bullet casing"
 	cases = list("обгоревший гороховый патрон", "обгоревшего горохового патрона", "обгоревшему гороховому патрону", "обгоревший гороховый патрон", "обгоревшим гороховым патроном", "обгоревшем гороховом патроне")
+	gender = MALE
 	desc = "Гороховый патрон"
 	caliber = "Pea"
 	projectile_type = /obj/item/projectile/bullet/peabullet/virus/in_fire
@@ -90,6 +95,8 @@
 
 /obj/item/ammo_casing/shotgun
 	name = "shotgun slug"
+	cases = list("пулевой патрон 12-го калибра", "пулевого патрона 12-го калибра", "пулевому патрону 12-го калибра", "пулевой патрон 12-го калибра", "пулевым патроном 12-го калибра", "пулевом патроне 12-го калибра")
+	gender = MALE
 	desc = "Патрон 12-го калибра типа \"пуля\"."
 	icon_state = "blshell"
 	caliber = "shotgun"
@@ -98,6 +105,8 @@
 
 /obj/item/ammo_casing/shotgun/buckshot
 	name = "buckshot shell"
+	cases = list("патрон 12-го калибра с картечью", "патрона 12-го калибра с картечью", "патрону 12-го калибра с картечью", "патрон 12-го калибра с картечью", "патроном 12-го калибра с картечью", "патроне 12-го калибра с картечью")
+	gender = MALE
 	desc = "Патрон 12-го калибра типа \"картечь\"."
 	icon_state = "gshell"
 	pellets = 7
@@ -105,6 +114,8 @@
 
 /obj/item/ammo_casing/shotgun/beanbag
 	name = "beanbag shell"
+	cases = list("травматический патрон 12-го калибра", "травматического патрона 12-го калибра", "травматическому патрону 12-го калибра", "травматический патрон 12-го калибра", "травматическим патроном 12-го калибра", "травматическом патроне 12-го калибра")
+	gender = MALE
 	desc = "Патрон 12-го калибра типа \"травмат\"."
 	icon_state = "bshell"
 	projectile_type = /obj/item/projectile/bullet/weakbullet/beanbag
@@ -112,6 +123,8 @@
 
 /obj/item/ammo_casing/shotgun/stunshot
 	name = "stun shell"
+	cases = list("электрошоковый патрон 12-го калибра", "электрошокового патрона 12-го калибра", "электрошоковому патрону 12-го калибра", "электрошоковый патрон 12-го калибра", "электрошоковым патроном 12-го калибра", "электрошоковом патроне 12-го калибра")
+	gender = MALE
 	desc = "Патрон 12-го калибра типа \"электрошок\"."
 	icon_state = "stunshell"
 	projectile_type = /obj/item/projectile/bullet/stunshot
@@ -120,6 +133,8 @@
 
 /obj/item/ammo_casing/shotgun/incendiary
 	name = "incendiary shell"
+	cases = list("зажигательный патрон 12-го калибра", "зажигательного патрона 12-го калибра", "зажигательному патрону 12-го калибра", "зажигательный патрон 12-го калибра", "зажигательным патроном 12-го калибра", "зажигательном патроне 12-го калибра")
+	gender = MALE
 	desc = "Патрон 12-го калибра типа \"зажигательный\"."
 	icon_state = "ishell"
 	projectile_type = /obj/item/projectile/bullet/incendiary/buckshot
@@ -127,6 +142,8 @@
 
 /obj/item/ammo_casing/shotgun/dart
 	name = "shotgun darts"
+	cases = list("патрон 12-го калибра с флешеттой", "патрона 12-го калибра с флешеттой", "патрону 12-го калибра с флешеттой", "патрон 12-го калибра с флешеттой", "патроном 12-го калибра с флешеттой", "патроне 12-го калибра с флешеттой")
+	gender = MALE
 	desc = "Патрон 12 калибра типа \"флешетта\"."
 	icon_state = "cshell"
 	projectile_type = /obj/item/projectile/energy/dart
@@ -146,6 +163,8 @@
 
 /obj/item/ammo_casing/r4046
 	name = "40x46mm grenade"
+	cases = list("граната 40x46 мм", "гранаты 40x46 мм", "гранате 40x46 мм", "гранату 40x46 мм", "гранатой 40x46 мм", "гранате 40x46 мм")
+	gender = FEMALE
 	desc = "Граната калибра 40х46мм."
 	icon_state = "40x46"
 	caliber = "40x46"
@@ -159,6 +178,8 @@
 
 /obj/item/ammo_casing/r4046/explosive/light
 	name = "30mm grenade"
+	cases = list("граната 30 мм", "гранаты 30 мм", "гранате 30 мм", "гранату 30 мм", "гранатой 30 мм", "гранате 30 мм")
+	gender = FEMALE
 	desc = "Граната калибра 30мм (Взрывная)."
 	icon_state = "expl30"
 	caliber = "30"
@@ -196,6 +217,8 @@
 
 /obj/item/ammo_casing/caseless/rocket
 	name = "HE rocket shell"
+	cases = list("фугасная ракета", "фугасной ракеты", "фугасной ракете", "фугасную ракету", "фугасной ракетой", "фугасной ракете")
+	gender = FEMALE
 	desc = "Ракета, предназначенная для стрельбы из пусковой установки."
 	icon_state = "rocket-he"
 	projectile_type = /obj/item/projectile/missile
@@ -203,12 +226,16 @@
 
 /obj/item/ammo_casing/caseless/rocket/emp
 	name = "EMP rocket shell"
+	cases = list("ЭМИ-ракета", "ЭМИ-ракеты", "ЭМИ-ракете", "ЭМИ-ракету", "ЭМИ-ракетой", "ЭМИ-ракете")
+	gender = FEMALE
 	desc = "Ракета ЭМИ, предназначенная для стрельбы из пусковой установки."
 	icon_state = "rocket-emp"
 	projectile_type = /obj/item/projectile/missile/emp
 
 /obj/item/ammo_casing/caseless/rocket/anti_singulo
 	name = "AS rocket shell"
+	cases = list("антисингулярностная ракета", "антисингулярностной ракеты", "антисингулярностной ракете", "антисингулярностную ракету", "антисингулярностной ракетой", "антисингулярностной ракете")
+	gender = FEMALE
 	desc = "Ракета особого типа, предназначенная для разрушения гравитационных сингулярностей с помощью манипуляций с блюспейс пространством."
 	icon_state = "rocket-as"
 	projectile_type = /obj/item/projectile/anti_singulo
@@ -216,6 +243,8 @@
 
 /obj/item/ammo_casing/chameleon
 	name = "chameleon bullets"
+	cases = list("патроны-хамелеоны", "патронов-хамелеонов", "патронам-хамелеонам", "патроны-хамелеоны", "патронами-хамелеонами", "патронах-хамелеонах")
+	gender = PLURAL
 	desc = "Патроны для пистолета-хамелеона."
 	projectile_type = /obj/item/projectile/bullet/chameleon
 	caliber = ".45"

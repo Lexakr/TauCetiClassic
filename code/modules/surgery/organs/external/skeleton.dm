@@ -101,6 +101,8 @@
 // BODYPARTS
 /obj/item/organ/external/chest/skeleton
 	name = "skeleton chest"
+	cases = list("грудь скелета", "груди скелета", "груди скелета", "грудь скелета", "грудью скелета", "груди скелета")
+	gender = FEMALE
 	leaves_stump = FALSE
 	force = 8
 	min_broken_damage = 15
@@ -112,6 +114,8 @@
 
 /obj/item/organ/external/head/skeleton
 	name = "skeleton head"
+	cases = list("голова скелета", "головы скелета", "голове скелета", "голову скелета", "головой скелета", "голове скелета")
+	gender = FEMALE
 	desc = "Poor Yorick!"
 	vital = FALSE
 	leaves_stump = FALSE
@@ -133,6 +137,8 @@
 
 /obj/item/organ/external/groin/skeleton
 	name = "skeleton groin"
+	cases = list("пах скелета", "паха скелета", "паху скелета", "пах скелета", "пахом скелета", "пахе скелета")
+	gender = MALE
 	leaves_stump = FALSE
 	force = 8
 	min_broken_damage = 15
@@ -147,6 +153,8 @@
 
 /obj/item/organ/external/tail/skeleton
 	name = "skeleton tail"
+	cases = list("хвост скелета", "хвоста скелета", "хвосту скелета", "хвост скелета", "хвостом скелета", "хвосте скелета")
+	gender = MALE
 	leaves_stump = FALSE
 	force = 8
 	min_broken_damage = 10
@@ -154,6 +162,8 @@
 
 /obj/item/organ/external/ears/skeleton
 	name = "skeleton ears"
+	cases = list("уши скелета", "ушей скелета", "ушам скелета", "уши скелета", "ушами скелета", "ушах скелета")
+	gender = PLURAL
 	leaves_stump = FALSE
 	force = 8
 	min_broken_damage = 10
@@ -169,6 +179,8 @@
 
 /obj/item/organ/external/l_arm/skeleton
 	name = "skeleton left arm"
+	cases = list("левая рука скелета", "левой руки скелета", "левой руке скелета", "левую руку скелета", "левой рукой скелета", "левой руке скелета")
+	gender = FEMALE
 	leaves_stump = FALSE
 	force = 8
 	min_broken_damage = 10
@@ -180,6 +192,8 @@
 
 /obj/item/organ/external/r_arm/skeleton
 	name = "skeleton right arm"
+	cases = list("правая рука скелета", "правой руки скелета", "правой руке скелета", "правую руку скелета", "правой рукой скелета", "правой руке скелета")
+	gender = FEMALE
 	leaves_stump = FALSE
 	force = 8
 	min_broken_damage = 10
@@ -191,6 +205,8 @@
 
 /obj/item/organ/external/r_leg/skeleton
 	name = "skeleton right leg"
+	cases = list("правая нога скелета", "правой ноги скелета", "правой ноге скелета", "правую ногу скелета", "правой ногой скелета", "правой ноге скелета")
+	gender = FEMALE
 	leaves_stump = FALSE
 	force = 8
 	min_broken_damage = 10
@@ -202,6 +218,8 @@
 
 /obj/item/organ/external/l_leg/skeleton
 	name = "skeleton left leg"
+	cases = list("левая нога скелета", "левой ноги скелета", "левой ноге скелета", "левую ногу скелета", "левой ногой скелета", "левой ноге скелета")
+	gender = FEMALE
 	leaves_stump = FALSE
 	force = 8
 	min_broken_damage = 10

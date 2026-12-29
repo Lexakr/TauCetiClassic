@@ -2,6 +2,7 @@
 /obj/machinery/computer/communications
 	name = "Communications Console"
 	cases = list("консоль коммуникаций", "консоли коммуникаций", "консоли коммуникаций", "консоль коммуникаций", "консолью коммуникаций", "консоли коммуникаций")
+	gender = FEMALE
 	desc = "Эта консоль обладает важным функционалом по управлению станцией."
 	icon_state = "comm"
 	light_color = "#0099ff"
@@ -581,6 +582,8 @@
 
 /obj/machinery/computer/communications/evac
 	name = "Shuttle communications console"
+	cases = list("консоль связи с шаттлом", "консоли связи с шаттлом", "консоли связи с шаттлом", "консоль связи с шаттлом", "консолью связи с шаттлом", "консоли связи с шаттлом")
+	gender = FEMALE
 	desc = "This can be used for various important functions."
 	icon_state = "erokez"
 	state_broken_preset = "erokezb"

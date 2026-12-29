@@ -3,6 +3,7 @@
 /obj/item/device/plant_analyzer
 	name = "plant analyzer"
 	cases = list("анализатор растений", "анализатора растений", "анализатору растений", "анализатор растений", "анализатором растений", "анализаторе растений")
+	gender = MALE
 	desc = "Ручной сканер, который показывает состояние растений."
 	icon = 'icons/obj/device.dmi'
 	w_class = SIZE_MINUSCULE
@@ -82,6 +83,7 @@
 /obj/item/seeds/peashooter
 	name = "pack of peashooter seeds"
 	cases = list("семена Горохострела обыкновенного", "семян Горохострела обыкновенного", "семенам Горохострела обыкновенного", "семена Горохострела обыкновенного", "семенами Горохострела обыкновенного", "семенах Горохострела обыкновенного")
+	gender = PLURAL
 	desc = "Эти семена вырастают в Горохострел"
 	icon_state = "seed-peashooter"
 	species = "peashooter"
@@ -106,6 +108,7 @@
 /obj/item/seeds/peashooter/virus
 	name = "pack of virus peashooter seeds"
 	cases = list("семена Горохострела Гиббингтонского", "семян Горохострела Гиббингтонского", "семенам Горохострела Гиббингтонского", "семена Горохострела Гиббингтонского", "семенами Горохострела Гиббингтонского", "семенах Горохострела Гиббингтонского")
+	gender = PLURAL
 	desc = "Эти семена вырастают в Горохострел Гиббингтонский"
 	icon_state = "seed-peashooter_virus"
 	species = "peashooter_virus"
@@ -123,6 +126,7 @@
 /obj/item/seeds/blackpepper
 	name = "pack of piper nigrum seeds"
 	cases = list("семена черного перца", "семян черного перца", "семенам черного перца", "семена черного перец", "семенами черного перца", "семенах черного перца")
+	gender = PLURAL
 	desc = "Из этих семян вырастает черный перец."
 	icon_state = "seed-blackpepper"
 	hydroponictray_icon_path = 'icons/obj/hydroponics/growing_vegetables.dmi'
@@ -149,6 +153,7 @@
 /obj/item/seeds/chiliseed
 	name = "pack of chili seeds"
 	cases = list("семена перца чили", "семян перца чили", "семенам перца чили", "семена перца чили", "семенами перца чили", "семенах перца чили")
+	gender = PLURAL
 	desc = "Из этих семян вырастает перец чили. ОСТРО! ЖЖЕТ!"
 	icon_state = "seed-chili"
 	hydroponictray_icon_path = 'icons/obj/hydroponics/growing_vegetables.dmi'
@@ -168,6 +173,7 @@
 /obj/item/seeds/plastiseed
 	name = "pack of plastellium mycelium"
 	cases = list("мицелий пластеллия", "мицелия пластеллия", "мицелию пластеллия", "мицелий пластеллия", "мицелием пластеллия", "мицелии пластеллия")
+	gender = MALE
 	desc = "Из этого мицелия вырастает пластеллий."
 	icon_state = "mycelium-plast"
 	hydroponictray_icon_path = 'icons/obj/hydroponics/growing_mushrooms.dmi'
@@ -187,6 +193,7 @@
 /obj/item/seeds/grapeseed
 	name = "pack of grape seeds"
 	cases = list("семена винограда", "семян винограда", "семенам винограда", "семена винограда", "семенами винограда", "семенах винограда")
+	gender = PLURAL
 	desc = "Из этих семян вырастают виноградные лозы."
 	icon_state = "seed-grapes"
 	hydroponictray_icon_path = 'icons/obj/hydroponics/growing_fruits.dmi'
@@ -206,6 +213,7 @@
 /obj/item/seeds/greengrapeseed
 	name = "pack of green grape seeds"
 	cases = list("семена зеленого винограда", "семян зеленого винограда", "семенам зеленого винограда", "семена зеленого винограда", "семенами зеленого винограда", "семенах зеленого винограда")
+	gender = PLURAL
 	desc = "Из этих семян вырастают лозы зеленого винограда."
 	icon_state = "seed-greengrapes"
 	hydroponictray_icon_path = 'icons/obj/hydroponics/growing_fruits.dmi'
@@ -224,6 +232,7 @@
 /obj/item/seeds/cabbageseed
 	name = "pack of cabbage seeds"
 	cases = list("семена капусты", "семян капусты", "семенам капусты", "семена капусты", "семенами капусты", "семенах капусты")
+	gender = PLURAL
 	desc = "Из этих семян вырастает капуста."
 	icon_state = "seed-cabbage"
 	hydroponictray_icon_path = 'icons/obj/hydroponics/growing_vegetables.dmi'
@@ -242,6 +251,7 @@
 /obj/item/seeds/cucumberseed
 	name = "pack of cucumber seeds"
 	cases = list("семена огурцов", "семян огурцов", "семенам огурцов", "семена огурцов", "семенами огурцов", "семенах огурцов")
+	gender = PLURAL
 	desc = "Эти семена вырастают в огурцы."
 	icon_state = "seed-cucumber"
 	hydroponictray_icon_path = 'icons/obj/hydroponics/growing_vegetables.dmi'
@@ -260,6 +270,7 @@
 /obj/item/seeds/tobacco_space
 	name = "pack of space tobacco seeds"
 	cases = list("семена космического табака", "семян космического табака", "семенам космического табака", "семена космического табака", "семенами космического табака", "семенах космического табака")
+	gender = PLURAL
 	desc = "Из этих семян вырастает космический табак."
 	icon_state = "seed-stobacco"
 	species = "stobacco"
@@ -277,6 +288,7 @@
 /obj/item/seeds/tobacco
 	name = "pack of tobacco seeds"
 	cases = list("семена табака", "семян табака", "семенам табака", "семена табака", "семенами табака", "семенах табака")
+	gender = PLURAL
 	desc = "Из этих семян вырастает табак."
 	icon_state = "seed-tobacco"
 	species = "tobacco"
@@ -300,6 +312,7 @@
 /obj/item/seeds/shandseed
 	name = "pack of s'rendarr's hand seeds"
 	cases = list("семена Длани С'рендарра", "семян Длани С'рендарра", "семенам Длани С'рендарра", "семена Длани С'рендарра", "семенами Длани С'рендарра", "семенах Длани С'рендарра")
+	gender = PLURAL
 	desc = "Из этих семян вырастает полезная трава под названием «Длань С'рендара», произрастающая на Адомае."
 	icon_state = "seed-shand"
 	species = "shand"
@@ -323,6 +336,7 @@
 /obj/item/seeds/mtearseed
 	name = "pack of messa's tear seeds"
 	cases = list("семена Слезы Мессы", "семян Слезы Мессы", "семенам Слезы Мессы", "семена Слезы Мессы", "семенами Слезы Мессы", "семенах Слезы Мессы")
+	gender = PLURAL
 	desc = "Из этих семян вырастает полезная трава под названием «Слеза Мессы», произрастающая на Адомае."
 	icon_state = "seed-mtear"
 	species = "mtear"
@@ -340,6 +354,7 @@
 /obj/item/seeds/berryseed
 	name = "pack of berry seeds"
 	cases = list("семена ягод", "семян ягод", "семенам ягод", "семена ягод", "семенами ягод", "семенах ягод")
+	gender = PLURAL
 	desc = "Из этих семян вырастают кусты ягод."
 	icon_state = "seed-berry"
 	hydroponictray_icon_path = 'icons/obj/hydroponics/growing_fruits.dmi'
@@ -359,6 +374,7 @@
 /obj/item/seeds/glowberryseed
 	name = "pack of glow-berry seeds"
 	cases = list("семена светоягод", "семян светоягод", "семенам светоягод", "семена светоягод", "семенами светоягод", "семенах светоягод")
+	gender = PLURAL
 	desc = "Из этих семян вырастают кусты светящихся ягод."
 	icon_state = "seed-glowberry"
 	hydroponictray_icon_path = 'icons/obj/hydroponics/growing_fruits.dmi'
@@ -377,6 +393,7 @@
 /obj/item/seeds/bananaseed
 	name = "pack of banana seeds"
 	cases = list("семена банана", "семян банана", "семенам банана", "семена банана", "семенами банана", "семенах банана")
+	gender = PLURAL
 	desc = "Из этих семян вырастает банановое дерево."
 	icon_state = "seed-banana"
 	hydroponictray_icon_path = 'icons/obj/hydroponics/growing_fruits.dmi'
@@ -395,6 +412,7 @@
 /obj/item/seeds/laughweedseed
 	name = "pack of laughweed seeds"
 	cases = list("семена смехтравы", "семян смехтравы", "семенам смехтравы", "семена смехтравы", "семенами смехтравы", "семенах смехтравы")
+	gender = PLURAL
 	desc = "Из этих семян вырастает смехтрава. Хи-хи."
 	icon_state = "seed-laughweed"
 	hydroponictray_icon_path = 'icons/obj/hydroponics/growing.dmi'
@@ -413,6 +431,7 @@
 /obj/item/seeds/megaweedseed
 	name = "pack of megaweed seeds"
 	cases = list("семена мегатравки", "семян мегатравки", "семенам мегатравки", "семена мегатравки", "семенами мегатравки", "семенах мегатравки")
+	gender = PLURAL
 	desc = "Из этих семян вырастает мегатравка. Хе-хе-хе."
 	icon_state = "seed-megaweed"
 	hydroponictray_icon_path = 'icons/obj/hydroponics/growing.dmi'
@@ -430,6 +449,7 @@
 /obj/item/seeds/blackweedseed
 	name = "pack of deathweed seeds"
 	cases = list("семена смертьтравы", "семян смертьтравы", "семенам смертьтравы", "семена смертьтравы", "семенами смертьтравы", "семенах смертьтравы")
+	gender = PLURAL
 	desc = "Из этих семян вырастает смертьтрава. ХА-ХА-КХ-Х-ХА..."
 	icon_state = "seed-blackweed"
 	hydroponictray_icon_path = 'icons/obj/hydroponics/growing.dmi'
@@ -447,6 +467,7 @@
 /obj/item/seeds/honkyseed
 	name = "pack of honk-banana seeds"
 	cases = list("семена клоунского банана", "семян клоунского банана", "семенам клоунского банана", "семена клоунского банана", "семенами клоунского банана", "семенах клоунского банана")
+	gender = PLURAL
 	desc = "Из этих семян вырастает банановое дерево."
 	icon_state = "seed-banana-honk"
 	hydroponictray_icon_path = 'icons/obj/hydroponics/growing_fruits.dmi'
@@ -464,6 +485,7 @@
 /obj/item/seeds/eggplantseed
 	name = "pack of eggplant seeds"
 	cases = list("семена баклажана", "семян баклажана", "семенам баклажана", "семена баклажана", "семенами баклажана", "семенах баклажана")
+	gender = PLURAL
 	desc = "Из этих семян вырастают округлые плоды, похожие на большие яйца."
 	icon_state = "seed-eggplant"
 	hydroponictray_icon_path = 'icons/obj/hydroponics/growing_vegetables.dmi'
@@ -483,6 +505,7 @@
 /obj/item/seeds/eggyseed
 	name = "pack of eggplant seeds"
 	cases = list("семена баклажана", "семян баклажана", "семенам баклажана", "семена баклажана", "семенами баклажана", "семенах баклажана")
+	gender = PLURAL
 	desc = "Из этих семян вырастают округлые плоды, похожие на большие яйца."
 	icon_state = "seed-eggy"
 	hydroponictray_icon_path = 'icons/obj/hydroponics/growing_vegetables.dmi'
@@ -500,6 +523,7 @@
 /obj/item/seeds/bloodtomatoseed
 	name = "pack of blood-tomato seeds"
 	cases = list("семена кровавого помидора", "семян кровавого помидора", "семенам кровавого помидора", "семена кровавого помидора", "семенами кровавого помидора", "семенах кровавого помидора")
+	gender = PLURAL
 	desc = "Из этих семян вырастает кровавый помидор."
 	icon_state = "seed-bloodtomato"
 	hydroponictray_icon_path = 'icons/obj/hydroponics/growing_fruits.dmi'
@@ -518,6 +542,7 @@
 /obj/item/seeds/tomatoseed
 	name = "pack of tomato seeds"
 	cases = list("семена помидора", "семян помидора", "семенам помидора", "семена помидора", "семенами помидора", "семенах помидора")
+	gender = PLURAL
 	desc = "Из этих семян вырастает помидор."
 	icon_state = "seed-tomato"
 	hydroponictray_icon_path = 'icons/obj/hydroponics/growing_fruits.dmi'
@@ -537,6 +562,7 @@
 /obj/item/seeds/killertomatoseed
 	name = "pack of killer-tomato seeds"
 	cases = list("семена помидора-убийцы", "семян помидора-убийцы", "семенам помидора-убийцы", "семена помидора-убийцы", "семенами помидора-убийцы", "семенах помидора-убийцы")
+	gender = PLURAL
 	desc = "Из этих семян вырастает помидор-убийца."
 	icon_state = "seed-killertomato"
 	hydroponictray_icon_path = 'icons/obj/hydroponics/growing_fruits.dmi'
@@ -556,6 +582,7 @@
 /obj/item/seeds/bluetomatoseed
 	name = "pack of blue-tomato seeds"
 	cases = list("семена голубого помидора", "семян голубого помидора", "семенам голубого помидора", "семена голубого помидора", "семенами голубого помидора", "семенах голубого помидора")
+	gender = PLURAL
 	desc = "Из этих семян вырастает голубой помидор."
 	icon_state = "seed-bluetomato"
 	hydroponictray_icon_path = 'icons/obj/hydroponics/growing_fruits.dmi'
@@ -575,6 +602,7 @@
 /obj/item/seeds/bluespacetomatoseed
 	name = "pack of bluespace tomato seeds"
 	cases = list("семена блюспейс помидора", "семян блюспейс помидора", "семенам блюспейс помидора", "семена блюспейс помидора", "семенами блюспейс помидора", "семенах блюспейс помидора")
+	gender = PLURAL
 	desc = "Из этих семян вырастает блюспейс помидор."
 	icon_state = "seed-bluespacetomato"
 	hydroponictray_icon_path = 'icons/obj/hydroponics/growing_fruits.dmi'
@@ -593,6 +621,7 @@
 /obj/item/seeds/cornseed
 	name = "pack of corn seeds"
 	cases = list("семена кукурузы", "семян кукурузы", "семенам кукурузы", "семена кукурузы", "семенами кукурузы", "семенах кукурузы")
+	gender = PLURAL
 	desc = "Если есть сырой - может скукурузить!"
 	icon_state = "seed-corn"
 	hydroponictray_icon_path = 'icons/obj/hydroponics/growing_vegetables.dmi'
@@ -612,6 +641,7 @@
 /obj/item/seeds/fraxinella
 	name = "pack of fraxinella seeds"
 	cases = list("семена ясенца", "семян ясенца", "семенам ясенца", "семена ясенца", "семенами ясенца", "семенах ясенца")
+	gender = PLURAL
 	desc = "Из этих семян вырастает ясенец."
 	icon_state = "seed-fraxinella"
 	species = "fraxinella"
@@ -629,6 +659,7 @@
 /obj/item/seeds/poppyseed
 	name = "pack of poppy seeds"
 	cases = list("семена мака", "семян мака", "семенам мака", "семена мака", "семенами мака", "семенах мака")
+	gender = PLURAL
 	desc = "Из этих семян вырастает мак."
 	icon_state = "seed-poppy"
 	species = "poppy"
@@ -653,6 +684,7 @@
 /obj/item/seeds/potatoseed
 	name = "pack of potato seeds"
 	cases = list("семена картофеля", "семян картофеля", "семенам картофеля", "семена картофеля", "семенами картофеля", "семенах картофеля")
+	gender = PLURAL
 	desc = "Вари! Толки! Туши! Но для начала посади в грядку."
 	icon_state = "seed-potato"
 	hydroponictray_icon_path = 'icons/obj/hydroponics/growing_vegetables.dmi'
@@ -672,6 +704,7 @@
 /obj/item/seeds/icepepperseed
 	name = "pack of ice-pepper seeds"
 	cases = list("семена ледяного перца", "семян ледяного перца", "семенам ледяного перца", "семена ледяного перца", "семенами ледяного перца", "семенах ледяного перца")
+	gender = PLURAL
 	desc = "Из этих семян вырастает ледяной перец."
 	icon_state = "seed-icepepper"
 	hydroponictray_icon_path = 'icons/obj/hydroponics/growing_vegetables.dmi'
@@ -690,6 +723,7 @@
 /obj/item/seeds/soyaseed
 	name = "pack of soybean seeds"
 	cases = list("семена соевых бобов", "семян соевых бобов", "семенам соевых бобов", "семена соевых бобов", "семенами соевых бобов", "семенах соевых бобов")
+	gender = PLURAL
 	desc = "Из этих семян вырастают соевые бобы."
 	icon_state = "seed-soybean"
 	hydroponictray_icon_path = 'icons/obj/hydroponics/growing_vegetables.dmi'
@@ -708,6 +742,7 @@
 /obj/item/seeds/meatwheat
 	name = "pack of meatwheat seeds"
 	cases = list("семена пшеничного мяса", "семян пшеничного мяса", "семенам пшеничного мяса", "семена пшеничного мяса", "семенами пшеничного мяса", "семенах пшеничного мяса")
+	gender = PLURAL
 	desc = "Если вы когда-нибудь хотели свести вегетарианца с ума, то это отличный способ."
 	icon_state = "seed-meatwheat"
 	species = "meatwheat"
@@ -726,6 +761,7 @@
 /obj/item/seeds/wheatseed
 	name = "pack of wheat seeds"
 	cases = list("семена пшеницы", "семян пшеницы", "семенам пшеницы", "семена пшеницы", "семенами пшеницы", "семенах пшеницы")
+	gender = PLURAL
 	desc = "Они могут вырасти в сорняки, а могут и нет."
 	icon_state = "seed-wheat"
 	species = "wheat"
@@ -751,6 +787,7 @@
 /obj/item/seeds/riceseed
 	name = "pack of rice seeds"
 	cases = list("семена риса", "семян риса", "семенам риса", "семена риса", "семенами риса", "семенах риса")
+	gender = PLURAL
 	desc = "Из этих семян вырастает рисовый стебель."
 	icon_state = "seed-rice"
 	species = "rice"
@@ -769,6 +806,7 @@
 /obj/item/seeds/carrotseed
 	name = "pack of carrot seeds"
 	cases = list("семена моркови", "семян моркови", "семенам моркови", "семена моркови", "семенами моркови", "семенах моркови")
+	gender = PLURAL
 	desc = "Из этих семян вырастает морковь."
 	icon_state = "seed-carrot"
 	hydroponictray_icon_path = 'icons/obj/hydroponics/growing_vegetables.dmi'
@@ -788,6 +826,7 @@
 /obj/item/seeds/reishimycelium
 	name = "pack of reishi mycelium"
 	cases = list("мицелий рейши", "мицелия рейши", "мицелию рейши", "мицелий рейши", "мицелием рейши", "мицелие рейши")
+	gender = MALE
 	desc = "Из этого мицелия вырастает что-то расслабляющее."
 	icon_state = "mycelium-reishi"
 	hydroponictray_icon_path = 'icons/obj/hydroponics/growing_mushrooms.dmi'
@@ -807,6 +846,7 @@
 /obj/item/seeds/amanitamycelium
 	name = "pack of fly amanita mycelium"
 	cases = list("мицелий мухомора", "мицелия мухомора", "мицелию мухомора", "мицелий мухомора", "мицелием мухомора", "мицелие мухомора")
+	gender = MALE
 	desc = "Из этого мицелия вырастает нечто ужасное."
 	icon_state = "mycelium-amanita"
 	hydroponictray_icon_path = 'icons/obj/hydroponics/growing_vegetables.dmi'
@@ -827,6 +867,7 @@
 /obj/item/seeds/angelmycelium
 	name = "pack of destroying angel mycelium"
 	cases = list("мицелий бледной поганки", "мицелия бледной поганки", "мицелию бледной поганки", "мицелий бледной поганки", "мицелием бледной поганки", "мицелии бледной поганки")
+	gender = MALE
 	desc = "Из этого мицелия вырастает что-то разрушительное."
 	icon_state = "mycelium-angel"
 	hydroponictray_icon_path = 'icons/obj/hydroponics/growing_mushrooms.dmi'
@@ -846,6 +887,7 @@
 /obj/item/seeds/libertymycelium
 	name = "pack of liberty-cap mycelium"
 	cases = list("мицелий грибов псилоцибе", "мицелия грибов псилоцибе", "мицелию грибов псилоцибе", "мицелий грибов псилоцибе", "мицелием грибов псилоцибе", "мицелии грибов псилоцибе")
+	gender = MALE
 	desc = "Из этого мицелия вырастают грозди грибов псилоцибе."
 	icon_state = "mycelium-liberty"
 	hydroponictray_icon_path = 'icons/obj/hydroponics/growing_mushrooms.dmi'
@@ -865,6 +907,7 @@
 /obj/item/seeds/jupitercup
 	name = "pack of jupiter cup mycelium"
 	cases = list("мицелий юпитерской чашечки", "мицелия юпитерской чашечки", "мицелию юпитерской чашечки", "мицелий юпитерской чашечки", "мицелием юпитерской чашечки", "мицелии юпитерской чашечки")
+	gender = MALE
 	desc = "Из этого мицелия вырастают юпитерские чашечки. Зевс бы позавидовал силе, которая у тебя под рукой."
 	icon_state = "mycelium-jupitercup"
 	species = "jupitercup"
@@ -883,6 +926,7 @@
 /obj/item/seeds/chantermycelium
 	name = "pack of chanterelle mycelium"
 	cases = list("мицелий лисичек", "мицелия лисичек", "мицелию лисичек", "мицелий лисичек", "мицелием лисичек", "мицелие лисичек")
+	gender = MALE
 	desc = "Из этого мицелия вырастают грибы-лисички."
 	icon_state = "mycelium-chanter"
 	hydroponictray_icon_path = 'icons/obj/hydroponics/growing_mushrooms.dmi'
@@ -909,6 +953,7 @@
 /obj/item/seeds/towermycelium
 	name = "pack of tower-cap mycelium"
 	cases = list("мицелий башенного гриба", "мицелия башенного гриба", "мицелию башенного гриба", "мицелий башенного гриба", "мицелием башенного гриба", "мицелие башенного гриба")
+	gender = MALE
 	desc = "Из этого мицелия вырастают башенные грибы."
 	icon_state = "mycelium-tower"
 	hydroponictray_icon_path = 'icons/obj/hydroponics/growing_mushrooms.dmi'
@@ -928,6 +973,7 @@
 /obj/item/seeds/glowshroom
 	name = "pack of glowshroom mycelium"
 	cases = list("мицелий светогрибов", "мицелия светогрибов", "мицелию светогрибов", "мицелий светогрибов", "мицелием светогрибов", "мицелие светогрибов")
+	gender = MALE
 	desc = "Из этого мицелия -просветают- особые грибы!"
 	icon_state = "mycelium-glowshroom"
 	hydroponictray_icon_path = 'icons/obj/hydroponics/growing_mushrooms.dmi'
@@ -947,6 +993,7 @@
 /obj/item/seeds/plumpmycelium
 	name = "pack of plump-helmet mycelium"
 	cases = list("мицелий толстошлемника", "мицелия толстошлемника", "мицелию толстошлемника", "мицелий толстошлемника", "мицелием толстошлемника", "мицелие толстошлемника")
+	gender = MALE
 	desc = "Из этого мицелия вырастают шлемы... вроде бы."
 	icon_state = "mycelium-plump"
 	hydroponictray_icon_path = 'icons/obj/hydroponics/growing_mushrooms.dmi'
@@ -967,6 +1014,7 @@
 /obj/item/seeds/walkingmushroommycelium
 	name = "pack of walking mushroom mycelium"
 	cases = list("мицелий ходячего гриба", "мицелия ходячего гриба", "мицелию ходячего гриба", "мицелий ходячего гриба", "мицелием ходячего гриба", "мицелие ходячего гриба")
+	gender = MALE
 	desc = "Этот мицелий вырастает таким большим, словно хорошо кушал кашку!"
 	icon_state = "mycelium-walkingmushroom"
 	hydroponictray_icon_path = 'icons/obj/hydroponics/growing_mushrooms.dmi'
@@ -986,6 +1034,7 @@
 /obj/item/seeds/nettleseed
 	name = "pack of nettle seeds"
 	cases = list("семена крапивы", "семян крапивы", "семенам крапивы", "семена крапивы", "семенами крапивы", "семенах крапивы")
+	gender = PLURAL
 	desc = "Из этих семян вырастает крапива."
 	icon_state = "seed-nettle"
 	species = "nettle"
@@ -1005,6 +1054,7 @@
 /obj/item/seeds/deathnettleseed
 	name = "pack of death-nettle seeds"
 	cases = list("семена смерто-крапивы", "семян смерто-крапивы", "семенам смерто-крапивы", "семена смерто-крапивы", "семенами смерто-крапивы", "семенах смерто-крапивы")
+	gender = PLURAL
 	desc = "Из этих семян вырастает смерто-крапива."
 	icon_state = "seed-deathnettle"
 	species = "deathnettle"
@@ -1023,6 +1073,7 @@
 /obj/item/seeds/weeds
 	name = "pack of weed seeds"
 	cases = list("семена травки", "семян травки", "семенам травки", "семена травки", "семенами травки", "семенах травки")
+	gender = PLURAL
 	desc = "Эй, ма бой, хочешь дунуть?"
 	icon_state = "seed"
 	species = "weeds"
@@ -1041,6 +1092,7 @@
 /obj/item/seeds/harebell
 	name = "pack of harebell seeds"
 	cases = list("семена колокольчика", "семян колокольчика", "семенам колокольчика", "семена колокольчика", "семенами колокольчика", "семенах колокольчика")
+	gender = PLURAL
 	desc = "Из этих семян вырастают милые маленькие цветочки."
 	icon_state = "seed-harebell"
 	species = "harebell"
@@ -1059,6 +1111,7 @@
 /obj/item/seeds/sunflowerseed
 	name = "pack of sunflower seeds"
 	cases = list("семена подсолнуха", "семян подсолнуха", "семенам подсолнуха", "семена подсолнуха", "семенами подсолнуха", "семенах подсолнуха")
+	gender = PLURAL
 	desc = "Из этих семян вырастают подсолнухи."
 	icon_state = "seed-sunflower"
 	species = "sunflower"
@@ -1077,6 +1130,7 @@
 /obj/item/seeds/brownmold
 	name = "pack of brown mold"
 	cases = list("упаковка коричневой плесени", "упаковки коричневой плесени", "упаковке коричневой плесени", "упаковку коричневой плесени", "упаковкой коричневой плесени", "упаковке коричневой плесени")
+	gender = FEMALE
 	desc = "Оу... заплесневело."
 	icon_state = "seed"
 	species = "mold"
@@ -1095,6 +1149,7 @@
 /obj/item/seeds/appleseed
 	name = "pack of apple seeds"
 	cases = list("семена яблок", "семян яблок", "семенам яблок", "семена яблок", "семенами яблок", "семенах яблок")
+	gender = PLURAL
 	desc = "Из этих семян вырастает яблоня."
 	icon_state = "seed-apple"
 	hydroponictray_icon_path = 'icons/obj/hydroponics/growing_fruits.dmi'
@@ -1114,6 +1169,7 @@
 /obj/item/seeds/poisonedappleseed
 	name = "pack of apple seeds"
 	cases = list("семена яблок", "семян яблок", "семенам яблок", "семена яблок", "семенами яблок", "семенах яблок")
+	gender = PLURAL
 	desc = "Из этих семян вырастает яблоня."
 	icon_state = "seed-apple"
 	hydroponictray_icon_path = 'icons/obj/hydroponics/growing_fruits.dmi'
@@ -1132,6 +1188,7 @@
 /obj/item/seeds/goldappleseed
 	name = "pack of golden apple seeds"
 	cases = list("семена золотых яблок", "семян золотых яблок", "семенам золотых яблок", "семена золотых яблок", "семенами золотых яблок", "семенах золотых яблок")
+	gender = PLURAL
 	desc = "Из этих семян вырастает золотая яблоня. Хорошо, что в космосе не водятся жар-птицы."
 	icon_state = "seed-goldapple"
 	hydroponictray_icon_path = 'icons/obj/hydroponics/growing_fruits.dmi'
@@ -1150,6 +1207,7 @@
 /obj/item/seeds/chureech_nut
 	name = "pack of Chur'eech seeds"
 	cases = list("пачка семян ореха Чур'их", "пачки семян ореха Чур'их", "пачке семян ореха Чур'их", "пачку семян ореха Чур'их", "пачкой семян ореха Чур'их", "пачке семян ореха Чур'их")
+	gender = FEMALE
 	desc = "Эти семена вырастут в дерево, известное среди народа таяран своими обильными плодами орехов и съестными листьями."
 	icon_state = "seed-chureech"
 	hydroponictray_icon_path = 'icons/obj/hydroponics/growing_fruits.dmi'
@@ -1168,6 +1226,7 @@
 /obj/item/seeds/tea_astra
 	name = "pack of tea astra seeds"
 	cases = list("семена чайной астры", "семян чайной астры", "семенам чайной астры", "семена чайной астры", "семенами чайной астры", "семенах чайной астры")
+	gender = PLURAL
 	desc = "Из этих семян вырастает чайная астра."
 	icon_state = "seed-teaastra"
 	species = "teaastra"
@@ -1183,6 +1242,7 @@
 /obj/item/seeds/tea
 	name = "pack of tea aspera seeds"
 	cases = list("семена чая", "семян чая", "семенам чая", "семена чая", "семенами чая", "семенах чая")
+	gender = PLURAL
 	desc = "Из этих семян вырастает чай."
 	icon_state = "seed-teaaspera"
 	species = "teaaspera"
@@ -1199,6 +1259,7 @@
 /obj/item/seeds/ambrosiavulgarisseed
 	name = "pack of ambrosia vulgaris seeds"
 	cases = list("семена амброзии обыкновенной", "семян амброзии обыкновенной", "семенам амброзии обыкновенной", "семена амброзии обыкновенной", "семенами амброзии обыкновенной", "семенах амброзии обыкновенной")
+	gender = PLURAL
 	desc = "Из этих семян вырастает амброзия обыкновенная — растение, выращиваемое исключительно в медицинских целях."
 	icon_state = "seed-ambrosiavulgaris"
 	species = "ambrosiavulgaris"
@@ -1223,6 +1284,7 @@
 /obj/item/seeds/ambrosiadeusseed
 	name = "pack of ambrosia deus seeds"
 	cases = list("семена амброзии божественной", "семян амброзии божественной", "семенам амброзии божественной", "семена амброзии божественной", "семенами амброзии божественной", "семенах амброзии божественной")
+	gender = PLURAL
 	desc = "Из этих семян вырастает амброзия божественная. Может ли это быть пищей богов...?"
 	icon_state = "seed-ambrosiadeus"
 	species = "ambrosiadeus"
@@ -1240,6 +1302,7 @@
 /obj/item/seeds/whitebeetseed
 	name = "pack of white-beet seeds"
 	cases = list("семена сахарной свеклы", "семян сахарной свеклы", "семенам сахарной свеклы", "семена сахарной свеклы", "семенами сахарной свеклы", "семенах сахарной свеклы")
+	gender = PLURAL
 	desc = "Из этих семян вырастает сахарная свекла."
 	icon_state = "seed-whitebeet"
 	hydroponictray_icon_path = 'icons/obj/hydroponics/growing_vegetables.dmi'
@@ -1259,6 +1322,7 @@
 /obj/item/seeds/sugarcaneseed
 	name = "pack of sugarcane seeds"
 	cases = list("семена сахарного тростника", "семян сахарного тростника", "семенам сахарного тростника", "семена сахарного тростника", "семенами сахарного тростника", "семенах сахарного тростника")
+	gender = PLURAL
 	desc = "Из этих семян вырастает сахарный тростник."
 	icon_state = "seed-sugarcane"
 	species = "sugarcane"
@@ -1276,6 +1340,7 @@
 /obj/item/seeds/watermelonseed
 	name = "pack of watermelon seeds"
 	cases = list("семена арбуза", "семян арбуза", "семенам арбуза", "семена арбуза", "семенами арбуза", "семенах арбуза")
+	gender = PLURAL
 	desc = "Из этих семян вырастает арбуз."
 	icon_state = "seed-watermelon"
 	hydroponictray_icon_path = 'icons/obj/hydroponics/growing_fruits.dmi'
@@ -1295,6 +1360,7 @@
 /obj/item/seeds/pumpkinseed
 	name = "pack of pumpkin seeds"
 	cases = list("семена тыквы", "семян тыквы", "семенам тыквы", "семена тыквы", "семенами тыквы", "семенах тыквы")
+	gender = PLURAL
 	desc = "Из этих семян вырастают лозы тыквы."
 	icon_state = "seed-pumpkin"
 	hydroponictray_icon_path = 'icons/obj/hydroponics/growing_fruits.dmi'
@@ -1314,6 +1380,7 @@
 /obj/item/seeds/gourdseed
 	name = "pack of gourd seeds"
 	cases = list("семена тыквяка", "семян тыквяка", "семенам тыквяка", "семена тыквяка", "семенами тыквяка", "семенах тыквяка")
+	gender = PLURAL
 	desc = "Вырастают в отборный декоративный тыквяк. В еду не потреблять!"
 	icon_state = "seed-gourd"
 	hydroponictray_icon_path = 'icons/obj/hydroponics/growing_fruits.dmi'
@@ -1337,6 +1404,7 @@
 /obj/item/seeds/magicgourdseed
 	name = "pack of gourd seeds"
 	cases = list("семена тыквяка", "семян тыквяка", "семенам тыквяка", "семена тыквяка", "семенами тыквяка", "семенах тыквяка")
+	gender = PLURAL
 	desc = "Вырастают в отборный декоративный тыквяк. В еду не потреблять!"
 	icon_state = "seed-gourd_magic"
 	hydroponictray_icon_path = 'icons/obj/hydroponics/growing_fruits.dmi'
@@ -1360,6 +1428,7 @@
 /obj/item/seeds/limeseed
 	name = "pack of lime seeds"
 	cases = list("семена лайма", "семян лайма", "семенам лайма", "семена лайма", "семенами лайма", "семенах лайма")
+	gender = PLURAL
 	desc = "Эти семена очень кислые."
 	icon_state = "seed-lime"
 	hydroponictray_icon_path = 'icons/obj/hydroponics/growing_fruits.dmi'
@@ -1378,6 +1447,7 @@
 /obj/item/seeds/lemonseed
 	name = "pack of lemon seeds"
 	cases = list("семена лимона", "семян лимона", "семенам лимона", "семена лимона", "семенами лимона", "семенах лимона")
+	gender = PLURAL
 	desc = "Эти семена кислые."
 	icon_state = "seed-lemon"
 	hydroponictray_icon_path = 'icons/obj/hydroponics/growing_fruits.dmi'
@@ -1397,6 +1467,7 @@
 /obj/item/seeds/cashseed
 	name = "pack of money seeds"
 	cases = list("семена денежного дерева", "семян денежного дерева", "семенам денежного дерева", "семена денежного дерева", "семенами денежного дерева", "семенах денежного дерева")
+	gender = PLURAL
 	desc = "Когда жизнь дает тебе лимоны, мутируй их в наличку."
 	icon_state = "seed-cash"
 	hydroponictray_icon_path = 'icons/obj/hydroponics/growing_fruits.dmi'
@@ -1415,6 +1486,7 @@
 /obj/item/seeds/orangeseed
 	name = "pack of orange seed"
 	cases = list("семена апельсина", "семян апельсина", "семенам апельсина", "семена апельсина", "семенами апельсина", "семенах апельсина")
+	gender = PLURAL
 	desc = "Эти семена кислые."
 	icon_state = "seed-orange"
 	hydroponictray_icon_path = 'icons/obj/hydroponics/growing_fruits.dmi'
@@ -1433,6 +1505,7 @@
 /obj/item/seeds/mandarinseed
 	name = "pack of mandarin seed"
 	cases = list("семена мандарина", "семян мандарина", "семенам мандарина", "семена мандарина", "семенами мандарина", "семенах мандарина")
+	gender = PLURAL
 	desc = "Эти семена кислые."
 	icon_state = "seed-orange"
 	hydroponictray_icon_path = 'icons/obj/hydroponics/growing_fruits.dmi'
@@ -1451,6 +1524,7 @@
 /obj/item/seeds/poisonberryseed
 	name = "pack of poison-berry seeds"
 	cases = list("семена ядовитых ягод", "семян ядовитых ягод", "семенам ядовитых ягод", "семена ядовитых ягод", "семенами ядовитых ягод", "семенах ядовитых ягод")
+	gender = PLURAL
 	desc = "Из этих семян вырастают кусты ядовитых ягод."
 	icon_state = "seed-poisonberry"
 	hydroponictray_icon_path = 'icons/obj/hydroponics/growing_fruits.dmi'
@@ -1470,6 +1544,7 @@
 /obj/item/seeds/deathberryseed
 	name = "pack of death-berry seeds"
 	cases = list("семена смертоягод", "семян смертоягод", "семенам смертоягод", "семена смертоягод", "семенами смертоягод", "семенах смертоягод")
+	gender = PLURAL
 	desc = "Из этих семян вырастают смертоягоды."
 	icon_state = "seed-deathberry"
 	hydroponictray_icon_path = 'icons/obj/hydroponics/growing_fruits.dmi'
@@ -1488,6 +1563,7 @@
 /obj/item/seeds/fairy_grass
 	name = "pack of fairygrass seeds"
 	cases = list("семена волшебной травы", "семян волшебной травы", "семенам волшебной травы", "семена волшебной травы", "семенами волшебной травы", "семенах волшебной травы")
+	gender = PLURAL
 	desc = "Из этих семян вырастает мистическая трава."
 	icon_state = "seed-fairygrass"
 	species = "fairygrass"
@@ -1511,6 +1587,7 @@
 /obj/item/seeds/grassseed
 	name = "pack of grass seeds"
 	cases = list("семена газона", "семян газона", "семенам газона", "семена газона", "семенами газона", "семенах газона")
+	gender = PLURAL
 	desc = "Из этих семян вырастает газон. Не топтаться!"
 	icon_state = "seed-grass"
 	species = "grass"
@@ -1537,6 +1614,7 @@
 /obj/item/seeds/cocoapodseed
 	name = "pack of cocoa pod seeds"
 	cases = list("семена какао-бобов", "семян какао-бобов", "семенам какао-бобов", "семена какао-бобов", "семенами какао-бобов", "семенах какао-бобов")
+	gender = PLURAL
 	desc = "Из этих семян вырастает дерево какао. Выглядит сладко."
 	icon_state = "seed-cocoapod"
 	hydroponictray_icon_path = 'icons/obj/hydroponics/growing_fruits.dmi'
@@ -1555,6 +1633,7 @@
 /obj/item/seeds/cherryseed
 	name = "pack of cherry pits"
 	cases = list("семена вишни", "семян вишни", "семенам вишни", "семена вишни", "семенами вишни", "семенах вишни")
+	gender = PLURAL
 	desc = "Осторожно, не сломайте зуб... А, это и так косточки."
 	icon_state = "seed-cherry"
 	hydroponictray_icon_path = 'icons/obj/hydroponics/growing_fruits.dmi'
@@ -1573,6 +1652,7 @@
 /obj/item/seeds/kudzuseed
 	name = "pack of kudzu seeds"
 	cases = list("семена кудзу", "семян кудзу", "семенам кудзу", "семена кудзу", "семенами кудзу", "семенах кудзу")
+	gender = PLURAL
 	desc = "Из этих семян вырастает сорняк, который невероятно быстро разрастается."
 	icon_state = "seed-kudzu"
 	species = "kudzu"
@@ -1598,6 +1678,7 @@
 /obj/item/seeds/durathread
 	name = "pack of durathread seeds"
 	cases = list("семена дюранити", "семян дюранити", "семенам дюранити", "семена дюранити", "семенами дюранити", "семенах дюранити")
+	gender = PLURAL
 	desc = "Из этих семян вырастает чрезвычайно прочная нить, которая при правильном плетении может легко соперничать с пласталью."
 	icon_state = "seed-durathread"
 	species = "durathread"
@@ -1642,6 +1723,7 @@
 /obj/item/weapon/grown/log
 	name = "tower-cap log"
 	cases = list("бревно", "бревна", "бревну", "бревно", "бревном", "бревне")
+	gender = NEUTER
 	desc = "Скорее хорошо, чем плохо!"
 	icon = 'icons/obj/hydroponics/harvest.dmi'
 	icon_state = "logs"
@@ -1669,6 +1751,7 @@
 /obj/item/weapon/grown/sunflower
 	name = "sunflower"
 	cases = list("подсолнух", "подсолнуха", "подсолнуху", "подсолнух", "подсолнухом", "подсолнухе")
+	gender = MALE
 	desc = "Очень красивый! Кое-кто может забить тебя до смерти, если ты их растопчешь."
 	icon = 'icons/obj/hydroponics/harvest.dmi'
 	icon_state = "sunflower"
@@ -1683,6 +1766,7 @@
 
 /obj/item/weapon/grown/
 	cases = list("крапива", "крапивы", "крапиве", "крапиву", "крапивой", "крапиве")
+	gender = FEMALE
 	desc = "Вероятно <B>НЕ</B> разумно трогать это голыми руками..."
 	icon = 'icons/obj/weapons.dmi'
 	name = "nettle"
@@ -1706,6 +1790,7 @@
 
 /obj/item/weapon/grown/deathnettle
 	cases = list("смерто-крапива", "смерто-крапивы", "смерто-крапиве", "смерто-крапиву", "смерто-крапивой", "смерто-крапиве")
+	gender = FEMALE
 	desc = "Эта <span class='warning'>светящаяся</span> крапива пробуждает в вас <span class='warning'><B>ярость</B></span> от одного лишь взгляда!"
 	icon = 'icons/obj/weapons.dmi'
 	name = "deathnettle"
@@ -1738,6 +1823,7 @@
 	icon = 'icons/obj/hydroponics/harvest.dmi'
 	name = "durathread bundle"
 	cases = list("клубок дюраткани", "клубка дюраткани", "клубку дюраткани", "клубок дюраткани", "клубком дюраткани", "клубке дюраткани")
+	gender = MALE
 	desc = "Крепкий клубок дюранити, удачи в его распутывании."
 	icon_state = "durathread"
 
@@ -1748,6 +1834,7 @@
 /obj/item/pestkiller
 	name = "bottle of pestkiller"
 	cases = list("бутылка пестицида", "бутылки пестицида", "бутылке пестицида", "бутылка пестицида", "бутылкой пестицида", "бутылке пестицида")
+	gender = FEMALE
 	icon = 'icons/obj/chemical.dmi'
 	icon_state = "bottle16"
 	var/toxicity = 0
@@ -1761,6 +1848,7 @@
 /obj/item/pestkiller/carbaryl
 	name = "bottle of carbaryl"
 	cases = list("бутылка карбарила", "бутылки карбарила", "бутылке карбарила", "бутылка карбарила", "бутылкой карбарила", "бутылке карбарила")
+	gender = FEMALE
 	icon = 'icons/obj/chemical.dmi'
 	icon_state = "bottle16"
 	toxicity = 4
@@ -1769,6 +1857,7 @@
 /obj/item/pestkiller/lindane
 	name = "bottle of lindane"
 	cases = list("бутылка линдана", "бутылки линдана", "бутылке линдана", "бутылка линдана", "бутылкой линдана", "бутылке линдана")
+	gender = FEMALE
 	icon = 'icons/obj/chemical.dmi'
 	icon_state = "bottle18"
 	toxicity = 6
@@ -1777,6 +1866,7 @@
 /obj/item/pestkiller/phosmet
 	name = "bottle of phosmet"
 	cases = list("бутылка фосмета", "бутылки фосмета", "бутылке фосмета", "бутылка фосмета", "бутылкой фосмета", "бутылке фосмета")
+	gender = FEMALE
 	icon = 'icons/obj/chemical.dmi'
 	icon_state = "bottle15"
 	toxicity = 8
@@ -1788,6 +1878,7 @@
 
 /obj/item/weapon/weedspray
 	cases = list("спрей от сорняков", "спрея от сорняков", "спрею от сорняков", "спрей от сорняков", "спреем от сорняков", "спрее от сорняков")
+	gender = MALE
 	desc = "Токсичная смесь в виде спрея для уничтожения мелких сорняков."
 	icon = 'icons/obj/hydroponics/equipment.dmi'
 	name = "weed-spray"
@@ -1808,6 +1899,7 @@
 
 /obj/item/weapon/pestspray // -- Skie
 	cases = list("спрей от вредителей", "спрея от вредителей", "спрею от вредителей", "спрей от вредителей", "спреем от вредителей", "спрее от вредителей")
+	gender = MALE
 	desc = "Спрей для уничтожения вредителей! <I>Не вдыхать!</I>"
 	icon = 'icons/obj/hydroponics/equipment.dmi'
 	name = "pest-spray"
@@ -1829,6 +1921,7 @@
 /obj/item/weapon/minihoe // -- Numbers
 	name = "mini hoe"
 	cases = list("мини мотыга", "мини мотыги", "мини мотыге", "мини мотыга", "мини мотыгой", "мини мотыге")
+	gender = FEMALE
 	desc = "Используется, чтобы пропалывать сорняки или чесать спинку."
 	icon = 'icons/obj/weapons.dmi'
 	icon_state = "hoe"
@@ -1848,6 +1941,7 @@
 /obj/item/weedkiller
 	name = "bottle of weedkiller"
 	cases = list("бутылка средства от сорняков", "бутылки средства от сорняков", "бутылке средства от сорняков", "бутылку средства от сорняков", "бутылкой средства от сорняков", "бутылке средства от сорняков")
+	gender = FEMALE
 	icon = 'icons/obj/chemical.dmi'
 	icon_state = "bottle16"
 	var/toxicity = 0
@@ -1856,6 +1950,7 @@
 /obj/item/weedkiller/triclopyr
 	name = "bottle of glyphosate"
 	cases = list("бутылка глифосата", "бутылки глифосата", "бутылке глифосата", "бутылку глифосата", "бутылкой глифосата", "бутылке глифосата")
+	gender = FEMALE
 	icon = 'icons/obj/chemical.dmi'
 	icon_state = "bottle16"
 	toxicity = 4
@@ -1863,6 +1958,7 @@
 
 /obj/item/weedkiller/lindane
 	cases = list("бутылка линдана", "бутылки линдана", "бутылке линдана", "бутылку линдана", "бутылкой линдана", "бутылке линдана")
+	gender = FEMALE
 	name = "bottle of triclopyr"
 	icon = 'icons/obj/chemical.dmi'
 	icon_state = "bottle18"
@@ -1871,6 +1967,7 @@
 
 /obj/item/weedkiller/D24
 	cases = list("бутылка 2,4-D", "бутылки 2,4-D", "бутылке 2,4-D", "бутылку 2,4-D", "бутылкой 2,4-D", "бутылке 2,4-D")
+	gender = FEMALE
 	name = "bottle of 2,4-D"
 	icon = 'icons/obj/chemical.dmi'
 	icon_state = "bottle15"
@@ -1884,6 +1981,7 @@
 /obj/item/nutrient
 	name = "bottle of nutrient"
 	cases = list("бутылка удобрений", "бутылки удобрений", "бутылке удобрений", "бутылку удобрений", "бутылкой удобрений", "бутылке удобрений")
+	gender = FEMALE
 	icon = 'icons/obj/chemical.dmi'
 	icon_state = "bottle16"
 	w_class = SIZE_TINY
@@ -1898,6 +1996,7 @@
 /obj/item/nutrient/ez
 	name = "bottle of E-Z-Nutrient"
 	cases = list("бутылка E-Z удобрений", "бутылки E-Z удобрений", "бутылке E-Z удобрений", "бутылку E-Z удобрений", "бутылкой E-Z удобрений", "бутылке E-Z удобрений")
+	gender = FEMALE
 	icon = 'icons/obj/chemical.dmi'
 	icon_state = "bottle16"
 	mutmod = 1
@@ -1906,6 +2005,7 @@
 /obj/item/nutrient/l4z
 	name = "bottle of Left 4 Zed"
 	cases = list("бутылка удобрений Left 4 Zed", "бутылки удобрений Left 4 Zed", "бутылке удобрений Left 4 Zed", "бутылку удобрений Left 4 Zed", "бутылкой удобрений Left 4 Zed", "бутылке удобрений Left 4 Zed")
+	gender = FEMALE
 	icon = 'icons/obj/chemical.dmi'
 	icon_state = "bottle18"
 	mutmod = 2
@@ -1914,6 +2014,7 @@
 /obj/item/nutrient/rh
 	name = "bottle of Robust Harvest"
 	cases = list("бутылка удобрений Robust Harvest", "бутылки удобрений Robust Harvest", "бутылке удобрений Robust Harvest", "бутылку удобрений Robust Harvest", "бутылкой удобрений Robust Harvest", "бутылке удобрений Robust Harvest")
+	gender = FEMALE
 	icon = 'icons/obj/chemical.dmi'
 	icon_state = "bottle15"
 	mutmod = 0

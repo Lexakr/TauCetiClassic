@@ -1,6 +1,7 @@
 /obj/item/weapon/implant/tracking
 	name = "tracking implant"
 	cases = list("имплант слежения", "импланта слежения", "импланту слежения", "имплант слежения", "имплантом слежения", "импланте слежения")
+	gender = MALE
 	desc = "Используется для отслеживания."
 	hud_id = IMPTRACK_HUD
 	hud_icon_state = "hud_imp_tracking"
@@ -31,6 +32,7 @@
 /obj/item/weapon/implant/adrenaline
 	name = "adrenaline implant"
 	cases = list("адреналиновый имплант", "адреналинового импланта", "адреналиновому импланту", "адреналиновый имплант", "адреналиновым имплантом", "адреналиновом импланте")
+	gender = MALE
 	desc = "Выручит от оглушения и поднимет на ноги."
 	icon_state = "implant"
 	legal = FALSE
@@ -71,6 +73,7 @@
 /obj/item/weapon/implant/emp
 	name = "emp implant"
 	cases = list("ЭМИ имплант", "ЭМИ импланта", "ЭМИ импланту", "ЭМИ имплант", "ЭМИ имплантом", "ЭМИ импланте")
+	gender = MALE
 	desc = "Вызывает ЭМИ."
 	icon_state = "emp"
 	legal = FALSE
@@ -92,6 +95,7 @@
 /obj/item/weapon/implant/chem
 	name = "chemical implant"
 	cases = list("химический имплант", "химического импланта", "химическому импланту", "химический имплант", "химическим имплантом", "химическом импланте")
+	gender = MALE
 	desc = "Вводит в кровь всякое."
 	hud_id = IMPCHEM_HUD
 	hud_icon_state = "hud_imp_chem"
@@ -145,12 +149,14 @@
 /obj/item/weapon/implant/cortical
 	name = "cortical stack"
 	cases = list("кортикальный узел", "кортикального узла", "кортикальному узлу", "кортикальный узел", "кортикальным узлом", "кортикальном узле")
+	gender = MALE
 	desc = "Куча биоплат и чипов, почти с кулак размером."
 	icon_state = "implant_evil"
 
 /obj/item/weapon/implant/obedience
 	name = "L.E.A.S.H. obedience implant"
 	cases = list("имплант повиновения \"П.Л.Е.Т.К.А\"", "импланта повиновения \"П.Л.Е.Т.К.А\"", "импланту повиновения \"П.Л.Е.Т.К.А\"", "имплант повиновения \"П.Л.Е.Т.К.А\"", "имплантом повиновения \"П.Л.Е.Т.К.А\"", "импланте повиновения \"П.Л.Е.Т.К.А\"")
+	gender = MALE
 	desc = "Делает ваше стадо послушным."
 	hud_id = IMPOBED_HUD
 	hud_icon_state = "hud_imp_obedience"
@@ -170,6 +176,7 @@
 /obj/item/weapon/implant/blueshield
 	name = "blueshield implant"
 	cases = list("имплант синего щита", "импланта синего щита", "импланту синего щита", "имплант синего щита", "имплантом синего щита", "импланте синего щита")
+	gender = MALE
 	desc = "Нежно промывает мозг."
 	COOLDOWN_DECLARE(penalty_cooldown)
 	var/penalty_stack = 0
@@ -244,12 +251,15 @@
 
 /obj/item/weapon/implant/bork
 	name = "B0RK-X3 skillchip"
+	cases = list("чип навыков B0RK-X3", "чипа навыков B0RK-X3", "чипу навыков B0RK-X3", "чип навыков B0RK-X3", "чипом навыков B0RK-X3", "чипе навыков B0RK-X3")
+	gender = MALE
 	desc = "A specialised form of self defence, developed by skilled sous-chef de cuisines. No man fights harder than a chef to defend his kitchen"
 	implant_trait = TRAIT_BORK_SKILLCHIP
 
 /obj/item/weapon/implant/willpower
 	name = "volitional neuroinhibitor"
 	cases = list("волевой нейроингибитор", "волевого нейроингибитора", "волевому нейроингибитору", "волевой нейроингибитор", "волевым нейроингибитором", "волевом нейроингибиторе")
+	gender = MALE
 	desc = "Экспериментальный имплант, воздействующий на нервную систему человека и побуждающий его к более активным, волевым действиям."
 
 /obj/item/weapon/implant/willpower/inject()

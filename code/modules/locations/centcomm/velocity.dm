@@ -156,6 +156,8 @@
 
 /obj/item/clothing/suit/armor/vest/velocity
 	name = "CITS armored vest"
+	cases = list("бронежилет CITS", "бронежилета CITS", "бронежилету CITS", "бронежилет CITS", "бронежилетом CITS", "бронежилете CITS")
+	gender = MALE
 	desc = "An armored vest with the badge of a Blue Shield squadron of CITS \"Velocity\"'s Security lieutenant."
 	icon_state = "velocityarmor"
 	item_state = "velocityarmor"

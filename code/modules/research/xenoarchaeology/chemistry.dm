@@ -90,6 +90,8 @@
 
 /obj/item/weapon/reagent_containers/glass/beaker/tungsten
 	name = "beaker 'tungsten'"
+	cases = list("мензурка «вольфрам»", "мензурки «вольфрам»", "мензурке «вольфрам»", "мензурку «вольфрам»", "мензуркой «вольфрам»", "мензурке «вольфрам»")
+	gender = FEMALE
 
 /obj/item/weapon/reagent_containers/glass/beaker/tungsten/atom_init()
 	. = ..()
@@ -98,6 +100,8 @@
 
 /obj/item/weapon/reagent_containers/glass/beaker/oxygen
 	name = "beaker 'oxygen'"
+	cases = list("мензурка «кислород»", "мензурки «кислород»", "мензурке «кислород»", "мензурку «кислород»", "мензуркой «кислород»", "мензурке «кислород»")
+	gender = FEMALE
 
 /obj/item/weapon/reagent_containers/glass/beaker/oxygen/atom_init()
 	. = ..()
@@ -106,6 +110,8 @@
 
 /obj/item/weapon/reagent_containers/glass/beaker/sodium
 	name = "beaker 'sodium'"
+	cases = list("мензурка «натрий»", "мензурки «натрий»", "мензурке «натрий»", "мензурку «натрий»", "мензуркой «натрий»", "мензурке «натрий»")
+	gender = FEMALE
 
 /obj/item/weapon/reagent_containers/glass/beaker/sodium/atom_init()
 	. = ..()
@@ -114,6 +120,8 @@
 
 /obj/item/weapon/reagent_containers/glass/beaker/lithium
 	name = "beaker 'lithium'"
+	cases = list("мензурка «литий»", "мензурки «литий»", "мензурке «литий»", "мензурку «литий»", "мензуркой «литий»", "мензурке «литий»")
+	gender = FEMALE
 
 /obj/item/weapon/reagent_containers/glass/beaker/lithium/atom_init()
 	. = ..()
@@ -122,6 +130,8 @@
 
 /obj/item/weapon/reagent_containers/glass/beaker/water
 	name = "beaker 'water'"
+	cases = list("мензурка «вода»", "мензурки «вода»", "мензурке «вода»", "мензурку «вода»", "мензуркой «вода»", "мензурке «вода»")
+	gender = FEMALE
 
 /obj/item/weapon/reagent_containers/glass/beaker/water/atom_init()
 	. = ..()
@@ -138,6 +148,8 @@
 
 /obj/item/weapon/reagent_containers/glass/beaker/fuel
 	name = "beaker 'fuel'"
+	cases = list("мензурка «топливо»", "мензурки «топливо»", "мензурке «топливо»", "мензурку «топливо»", "мензуркой «топливо»", "мензурке «топливо»")
+	gender = FEMALE
 
 /obj/item/weapon/reagent_containers/glass/beaker/fuel/atom_init()
 	. = ..()

@@ -19,6 +19,7 @@
 	icon = 'icons/turf/shuttle.dmi'
 	name = "door"
 	cases = list("дверь", "двери", "двери", "дверь", "дверью", "двери")
+	gender = FEMALE
 	icon_state = "door1"
 	opacity = 1
 	density = TRUE

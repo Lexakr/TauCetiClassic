@@ -573,6 +573,8 @@
 
 /obj/structure/table/abductor
 	name = "alien table"
+	cases = list("инопланетный стол", "инопланетного стола", "инопланетному столу", "инопланетный стол", "инопланетным столом", "инопланетном столе")
+	gender = MALE
 	desc = "Advanced flat surface technology at work!"
 	icon = 'icons/obj/smooth_structures/abductor_table.dmi'
 	flipable = FALSE // Fuck this shit, I am out...

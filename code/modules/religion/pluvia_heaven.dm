@@ -20,6 +20,7 @@
 /turf/simulated/floor/beach/water/waterpool/heaven
 	name = "Heaven"
 	cases = list("Рай", "Рая", "Раю", "Рай", "Раем", "Рае")
+	gender = MALE
 	plane = PLANE_SPACE
 	light_color = "#ffffff"
 	light_power = 2
@@ -28,6 +29,7 @@
 /obj/item/weapon/bless_vote
 	name = "Bless vote"
 	cases = list("Рекомендательное письмо", "Рекомендательного письма", "Рекомендательному письму", "Рекомендательное письмо", "Рекомендательным письмом", "Рекомендательном письме")
+	gender = NEUTER
 	desc = "Билет до рая."
 	w_class = SIZE_TINY
 	icon = 'icons/obj/items.dmi'
@@ -77,6 +79,7 @@
 /obj/effect/proc_holder/spell/create_bless_vote
 	name = "Рекомендательное письмо"
 	cases = list("Рекомендательное письмо", "Рекомендательного письма", "Рекомендательному письму", "Рекомендательное письмо", "Рекомендательным письмом", "Рекомендательном письме")
+	gender = NEUTER
 	range = 1
 	charge_max = 0
 	clothes_req = FALSE
@@ -113,6 +116,7 @@
 /obj/effect/proc_holder/spell/no_target/ancestor_call
 	name = "Связь с предками"
 	cases = list("Связь с предками", "Связи с предками", "Связи с предками", "Связь с предками", "Связью с предками", "Связи с предками")
+	gender = FEMALE
 	desc = "Попытайтесь связаться с душами предков"
 	action_icon_state = "pluvia_call"
 	clothes_req = FALSE
@@ -166,6 +170,7 @@
 	name = "Gong"
 	desc = "Когда очень-очень нужно связаться с живыми"
 	cases = list("Гонг", "Гонга", "Гонгу", "Гонга", "Гонгом", "Гонге")
+	gender = MALE
 	icon = 'icons/obj/pluvia_gong.dmi'
 	icon_state = "gong"
 	anchored = TRUE
@@ -176,6 +181,7 @@
 	name = "Gong`s stick"
 	desc = "Инструмент для плувийского гонга"
 	cases = list("Колотушка для гонга", "Колотушки для гонга", "Колотушке для гонга", "Колотушки для гонга", "Колотушкой для гонга", "Колотушке для гонга")
+	gender = FEMALE
 	icon_state = "mallet"
 	item_state_world = "mallet_world"
 	item_state = "mallet"
@@ -291,6 +297,7 @@ ADD_TO_GLOBAL_LIST(/mob/living/simple_animal/ancestor_wisp, pluvian_wisps)
 /obj/structure/moonwell
 	name = "Moonwell"
 	cases = list("Лунный колодец", "Лунного колодца", "Лунному колодцу", "Лунного колодца", "Лунным колодцем", "Лунном колодце")
+	gender = MALE
 	desc = "Ну-ка посмотрим, что там у станционеров."
 	icon = 'icons/obj/structures/moonwell.dmi'
 	icon_state = "well"

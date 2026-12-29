@@ -1,6 +1,8 @@
 /obj/item/weapon/grenade/smokebomb
 	desc = "Таймер установлен на 2 секунды."
 	name = "smoke bomb"
+	cases = list("дымовая шашка", "дымовой шашки", "дымовой шашке", "дымовую шашку", "дымовой шашкой", "дымовой шашке")
+	gender = FEMALE
 	icon = 'icons/obj/grenade.dmi'
 	icon_state = "flashbang"
 	det_time = 20

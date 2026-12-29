@@ -1,6 +1,7 @@
 /obj/item/weapon/implanter
 	name = "implanter"
 	cases = list("имплантер", "имплантера", "имплантеру", "имплантер", "имплантером", "имплантере")
+	gender = MALE
 	icon = 'icons/obj/items.dmi'
 	icon_state = "implanter0"
 	item_state = "syringe_0"

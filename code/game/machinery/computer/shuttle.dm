@@ -1,6 +1,7 @@
 /obj/machinery/computer/shuttle
 	name = "Shuttle"
 	cases = list("шаттл", "шаттла", "шаттлу", "шаттл", "шаттлом", "шаттле")
+	gender = MALE
 	desc = "Консоль управления шаттлом."
 	icon_state = "erokEz"
 	state_broken_preset = "erokEzb"

@@ -1,6 +1,7 @@
 /obj/structure/statue_pedestal
 	name = "statue"
 	cases = list("статуя", "статуи", "статуе", "статую", "статуей", "статуе")
+	gender = FEMALE
 	desc = "Каменная статуя на пьедестале."
 	icon = 'icons/obj/statues.dmi'
 	icon_state = "podium"
@@ -56,6 +57,7 @@
 /obj/structure/fallen_statue
 	name = "fallen statue"
 	cases = list("упавшая статуя", "упавшей статуи", "упавшей статуе", "упавшую статую", "упавшей статуей", "упавшей статуе")
+	gender = FEMALE
 	desc = "Каменная статуя лежит на полу. Тяжелая, но её всё ещё можно тащить."
 	icon = 'icons/obj/statues.dmi'
 	icon_state = "javeliin the pale man"

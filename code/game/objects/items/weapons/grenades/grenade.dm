@@ -1,6 +1,7 @@
 /obj/item/weapon/grenade
 	name = "grenade"
 	cases = list("граната", "гранаты", "гранате", "гранату", "гранатой", "гранате")
+	gender = FEMALE
 	desc = "Ручная граната с настраиваемым таймером."
 	w_class = SIZE_TINY
 	icon = 'icons/obj/grenade.dmi'
@@ -99,6 +100,8 @@
 
 /obj/item/weapon/grenade/syndieminibomb
 	name = "syndicate minibomb"
+	cases = list("мини-бомба Синдиката", "мини-бомбы Синдиката", "мини-бомбе Синдиката", "мини-бомбу Синдиката", "мини-бомбой Синдиката", "мини-бомбе Синдиката")
+	gender = FEMALE
 	desc = "Изготовленное синдикатом взрывное устройство, предназначенное для разрушений и хаоса."
 	icon_state = "syndicate"
 	item_state = "flashbang"
@@ -110,6 +113,8 @@
 
 /obj/item/weapon/grenade/frag
 	name = "M69 Fragmentation Grenade"
+	cases = list("осколочная граната M69", "осколочной гранаты M69", "осколочной гранате M69", "осколочную гранату M69", "осколочной гранатой M69", "осколочной гранате M69")
+	gender = FEMALE
 	desc = "Боевая осколочная граната, используется для поражения живой силы."
 	icon_state = "frag"
 	item_state = "flashbang"

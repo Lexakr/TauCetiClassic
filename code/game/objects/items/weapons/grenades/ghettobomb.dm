@@ -1,5 +1,7 @@
 /obj/item/weapon/grenade/cancasing
 	name = "can explosive"
+	cases = list("самодельная граната из банки", "самодельной гранаты из банки", "самодельной гранате из банки", "самодельную гранату из банки", "самодельной гранатой из банки", "самодельной гранате из банки")
+	gender = FEMALE
 	desc = "Слабое, самодельное устройство."
 	w_class = SIZE_TINY
 	icon = 'icons/obj/makeshift.dmi'

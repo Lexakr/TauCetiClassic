@@ -6,6 +6,7 @@ var/global/bomb_set
 /obj/machinery/nuclearbomb
 	name = "Nuclear Fission Explosive"
 	cases = list("ядерная боеголовка", "ядерной боеголовки", "ядерной боеголовке", "ядерную боеголовку", "ядерной боеголовкой", "ядерной боеголовке")
+	gender = FEMALE
 	desc = "Ох... БЕЖИМ!!!!"
 	icon = 'icons/obj/stationobjs.dmi'
 	icon_state = "nuclearbomb0"

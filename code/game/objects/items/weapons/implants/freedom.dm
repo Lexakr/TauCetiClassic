@@ -1,6 +1,7 @@
 /obj/item/weapon/implant/freedom
 	name = "freedom implant"
 	cases = list("имплант свободы", "импланта свободы", "импланту свободы", "имплант свободы", "имплантом свободы", "импланте свободы")
+	gender = MALE
 	desc = "Используйте это, чтоб удрать от злых Красных рубашек."
 	legal = FALSE
 	delete_after_use = TRUE

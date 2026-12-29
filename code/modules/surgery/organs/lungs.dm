@@ -1,6 +1,7 @@
 /obj/item/organ/internal/lungs
 	name = "lungs"
 	cases = list("лёгкие", "лёгких", "лёгким", "лёгкие", "лёгкими", "лёгких")
+	gender = PLURAL
 	icon_state = "lungs"
 	item_state_world = "lungs_world"
 	organ_tag = O_LUNGS
@@ -243,6 +244,7 @@
 /obj/item/organ/internal/lungs/vox
 	name = "air capillary sack"
 	cases = list("воздушно-капиллярный мешок", "воздушно-капиллярного мешка", "воздушно-капиллярному мешку", "воздушно-капиллярный мешок", "воздушно-капиллярным мешком", "воздушно-капиллярном мешке")
+	gender = MALE
 	desc = "They're filled with dust....wow."
 	parent_bodypart = BP_GROIN
 	icon = 'icons/obj/special_organs/vox.dmi'
@@ -254,21 +256,27 @@
 
 /obj/item/organ/internal/lungs/tajaran
 	name = "tajaran lungs"
+	cases = list("лёгкие таяры", "лёгких таяры", "лёгким таяры", "лёгкие таяры", "лёгкими таяры", "лёгких таяры")
+	gender = PLURAL
 	icon = 'icons/obj/special_organs/tajaran.dmi'
 
 /obj/item/organ/internal/lungs/unathi
 	name = "unathi lungs"
+	cases = list("лёгкие унатха", "лёгких унатха", "лёгким унатха", "лёгкие унатха", "лёгкими унатха", "лёгких унатха")
+	gender = PLURAL
 	icon = 'icons/obj/special_organs/unathi.dmi'
 
 /obj/item/organ/internal/lungs/skrell
 	name = "respiration sac"
 	cases = list("дыхательная сумка", "дыхательной сумки", "дыхательной сумке", "дыхательную сумку", "дыхательной сумкой", "дыхательной сумке")
+	gender = FEMALE
 	has_gills = TRUE
 	icon = 'icons/obj/special_organs/skrell.dmi'
 
 /obj/item/organ/internal/lungs/diona
 	name = "virga inopinatus"
 	cases = list("полая ветка", "полой ветки", "полой ветки", "полую ветку", "полой веткой", "полой ветке")
+	gender = FEMALE
 	process_accuracy = 10
 	icon = 'icons/obj/objects.dmi'
 	icon_state = "nymph"
@@ -278,6 +286,8 @@
 
 /obj/item/organ/internal/lungs/cybernetic
 	name = "cybernetic lungs"
+	cases = list("кибернетические лёгкие", "кибернетических лёгких", "кибернетическим лёгким", "кибернетические лёгкие", "кибернетическими лёгкими", "кибернетических лёгких")
+	gender = PLURAL
 	desc = "A cybernetic version of the lungs found in traditional humanoid entities. They have increased durability compared to organic lungs."
 	icon_state = "lungs-prosthetic"
 	item_state_world = "lungs-prosthetic_world"
@@ -302,6 +312,7 @@
 /obj/item/organ/internal/lungs/ipc
 	name = "cooling element"
 	cases = list("охлаждающий элемент", "охлаждающего элемента", "охлаждающему элементу", "охлаждающий элемент", "охлаждающим элементом", "охлаждающем элементе")
+	gender = MALE
 
 	var/refrigerant_max = 50
 	var/refrigerant = 50

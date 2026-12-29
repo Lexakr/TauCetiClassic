@@ -3,6 +3,7 @@
 /obj/item/weapon/implant/fake
 	name = "organic implant"
 	cases = list("органический имплант", "органического импланта", "органическому импланту", "органический имплант", "органическим имплантом", "органическом импланте")
+	gender = MALE
 	desc = "Мы не знаем, что это такое."
 
 /obj/item/weapon/implant/fake/eject()

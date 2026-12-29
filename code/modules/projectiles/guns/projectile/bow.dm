@@ -2,6 +2,7 @@
 
 	name = "bolt"
 	cases = list("болт", "болта", "болту", "болт", "болтом", "болте")
+	gender = MALE
 	desc = "У меня есть подсказка для тебя - найди цель"
 	icon = 'icons/obj/weapons.dmi'
 	icon_state = "bolt"
@@ -14,6 +15,8 @@
 /obj/item/weapon/arrow/quill
 
 	name = "vox quill"
+	cases = list("перо вокса", "пера вокса", "перу вокса", "перо вокса", "пером вокса", "пере вокса")
+	gender = NEUTER
 	desc = "Колючее перо какого-то диковинного животного."
 	icon = 'icons/obj/weapons.dmi'
 	icon_state = "quill"
@@ -23,6 +26,7 @@
 /obj/item/weapon/crossbow
 	name = "powered crossbow"
 	cases = list("арбалет", "арбалета", "арбалету", "арбалет", "арбалетом", "арбалете")
+	gender = MALE
 	icon = 'icons/obj/weapons.dmi'
 	icon_state = "crossbow"
 	item_state = "crossbow-solid"

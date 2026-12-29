@@ -1,5 +1,7 @@
 /obj/item/weapon/implant/skill
 	name = "CMF implant"
+	cases = list("имплант КМФ", "импланта КМФ", "импланту КМФ", "имплант КМФ", "имплантом КМФ", "импланте КМФ")
+	gender = MALE
 	var/list/compatible_species
 	var/datum/skillset/added_skillset
 

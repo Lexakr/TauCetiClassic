@@ -1,6 +1,7 @@
 /obj/item/organ/internal/kidneys
 	name = "kidneys"
 	cases = list("почки", "почек", "почкам", "почки", "почками", "почках")
+	gender = PLURAL
 	icon_state = "kidneys"
 	item_state_world = "kidneys_world"
 	min_bruised_damage = 25
@@ -13,6 +14,7 @@
 /obj/item/organ/internal/kidneys/vox
 	name = "filtration bladder"
 	cases = list("фильтрующий пузырь", "фильтрующего пузыря", "фильтрующему пузырю", "фильтрующий пузырь", "фильтрующим пузырём", "фильтрующем пузыре")
+	gender = MALE
 	icon = 'icons/obj/special_organs/vox.dmi'
 	compability = list(VOX)
 	parent_bodypart = BP_CHEST
@@ -21,20 +23,27 @@
 
 /obj/item/organ/internal/kidneys/tajaran
 	name = "tajaran kidneys"
+	cases = list("почки таяры", "почек таяры", "почкам таяры", "почки таяры", "почками таяры", "почках таяры")
+	gender = PLURAL
 	icon = 'icons/obj/special_organs/tajaran.dmi'
 
 /obj/item/organ/internal/kidneys/unathi
 	name = "unathi kidneys"
+	cases = list("почки унатха", "почек унатха", "почкам унатха", "почки унатха", "почками унатха", "почках унатха")
+	gender = PLURAL
 	icon = 'icons/obj/special_organs/unathi.dmi'
 
 /obj/item/organ/internal/kidneys/skrell
 	name = "skrell kidneys"
+	cases = list("почки скрелла", "почек скрелла", "почкам скрелла", "почки скрелла", "почками скрелла", "почках скрелла")
+	gender = PLURAL
 	icon = 'icons/obj/special_organs/skrell.dmi'
 	desc = "The smallest kidneys you have ever seen, it probably doesn't even work."
 
 /obj/item/organ/internal/kidneys/diona
 	name = "vacuole"
 	cases = list("вакуоль", "вакуоли", "вакуолям", "вакуоль", "вакуолью", "вакуоли")
+	gender = FEMALE
 	parent_bodypart = BP_GROIN
 	icon = 'icons/obj/objects.dmi'
 	icon_state = "nymph"
@@ -44,6 +53,8 @@
 
 /obj/item/organ/internal/kidneys/cybernetic
 	name = "cybernetic kidneys"
+	cases = list("кибернетические почки", "кибернетических почек", "кибернетическим почкам", "кибернетические почки", "кибернетическими почками", "кибернетических почках")
+	gender = PLURAL
 	icon_state = "kidneys-prosthetic"
 	desc = "An electronic device designed to mimic the functions of human kidneys. They clear toxins in the blood much better than regular kidneys."
 	item_state_world = "kidneys-prosthetic_world"
@@ -60,6 +71,7 @@
 /obj/item/organ/internal/kidneys/ipc
 	name = "self-diagnosis unit"
 	cases = list("устройство самодиагностики", "устройства самодиагностики", "устройству самодиагностики", "устройство самодиагностики", "устройством самодиагностики", "устройстве самодиагностики")
+	gender = NEUTER
 	parent_bodypart = BP_GROIN
 	status = ORGAN_ROBOT
 	durability = 0.8

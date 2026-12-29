@@ -95,6 +95,7 @@
 /obj/item/trash/lunarice
 	name = "empty lunarice`s plate"
 	cases = list("Тарелка", "Тарелки", "Тарелке", "Тарелку", "Тарелкой", "Тарелке")
+	gender = FEMALE
 	icon_state = "lunarice"
 	item_state_world = "lunarice_world"
 

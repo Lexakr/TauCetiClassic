@@ -89,6 +89,7 @@
 /obj/item/taperoll/tinsel
 	name = "new year tinsel"
 	cases = list("моток новогодней гирлянды", "мотка новогодней гирлянды", "мотку новогодней гирлянды", "моток новогодней гирлянды", "мотком новогодней гирлянды", "мотке новогодней гирлянды")
+	gender = MALE
 	desc = "Смотри! Смотри! Кругом белым-бело. Гляди, как ясно и светло!"
 	icon = 'icons/holidays/new_year/decorations.dmi'
 	icon_state = "tinsel_start"
@@ -110,6 +111,7 @@
 	name = "new year tinsel"
 	icon_state = "tinsel"
 	cases = list("новогодняя гирлянда", "новогодней гирлянды", "новогодней гирлянде", "новогоднюю гирлянду", "новогодней гирляндой", "новогодней гирлянде")
+	gender = FEMALE
 	mouse_opacity = MOUSE_OPACITY_ICON
 	layer = TALL_STRUCTURE
 
@@ -130,6 +132,7 @@
 /obj/item/taperoll/tinsel/fluffy
 	name = "new year fluffy tinsel"
 	cases = list("моток мишуры", "мотка мишуры", "мотку мишуры", "моток мишуры", "мотком мишуры", "мотке мишуры")
+	gender = MALE
 	desc = "С новым годом! С новым счастьем"
 	icon = 'icons/holidays/new_year/decorations.dmi'
 	icon_state = "tinsel_green_start"
@@ -142,6 +145,7 @@
 	icon = 'icons/holidays/new_year/decorations.dmi'
 	icon_state = "tinsel_green"
 	cases = list("мишура", "мишуры", "мишуре", "мишуру", "мишурой", "мишуре")
+	gender = FEMALE
 
 	taperoll = /obj/item/taperoll/tinsel/fluffy
 	decoration_icon = null
@@ -406,6 +410,7 @@
 /obj/item/weapon/cracker
 	name = "cracker"
 	cases = list("хлопушка", "хлопушки", "хлопушке", "хлопушку", "хлопушкой", "хлопушке")
+	gender = FEMALE
 	desc = "Трубка с пружинкой на дне, наполненная конфетти."
 
 	icon = 'icons/holidays/new_year/decorations.dmi'
@@ -446,6 +451,7 @@
 /obj/item/weapon/sparkler
 	name = "sparkler"
 	cases = list("бенгальский огонь", "бенгальского огня", "бенгальскому огню", "бенгальский огонь", "бенгальский огнём", "бенгальском огне")
+	gender = MALE
 	desc = "Новый-новый-новый-новый год. Все мечты исполнит."
 
 	icon = 'icons/holidays/new_year/decorations.dmi'

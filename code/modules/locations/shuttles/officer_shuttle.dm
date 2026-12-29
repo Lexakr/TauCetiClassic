@@ -5,6 +5,7 @@
 /obj/machinery/computer/officer_shuttle
 	name = "Shuttle Console"
 	cases = list("консоль шаттла", "консоли шаттла", "консоли шаттла", "консоль шаттла", "консолью шаттла", "консоли шаттла")
+	gender = FEMALE
 	icon = 'icons/obj/computer.dmi'
 	icon_state = "shuttle"
 	var/department_note = "Транспортный шаттл Велосити отстыковался от станции."

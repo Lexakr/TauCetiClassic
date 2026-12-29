@@ -74,6 +74,7 @@
 	seed_type = /obj/item/seeds/cornseed
 	name = "ear of corn"
 	cases = list("кукурузный початок", "кукурузного початка", "кукурузному початку", "кукурузный початок", "кукурузным початком", "кукурузном початке")
+	gender = MALE
 	desc = "Просто добавь масла!"
 	icon_state = "corn"
 	potency = 40
@@ -104,6 +105,7 @@
 	seed_type = /obj/item/seeds/poppyseed
 	name = "poppy"
 	cases = list("мак", "мака", "маку", "мак", "маком", "маке")
+	gender = MALE
 	desc = "Издавна использовался как символ покоя, мира и смерти."
 	icon_state = "poppy"
 	potency = 30
@@ -128,6 +130,7 @@
 	seed_type = /obj/item/seeds/harebell
 	name = "harebell"
 	cases = list("колокольчик", "колокольчика", "колокольчику", "колокольчик", "колокольчиком", "колокольчике")
+	gender = MALE
 	desc = "\"Коль буду жив, Фиделе, я все лето печальную твою могилу стану цветами украшать. Увидишь ты подснежник белый, как твое лицо, и колокольчик, голубее жилок твоих; и розы, аромат которых не сладостней дыханья твоего. Их будут реполовы приносить тебе, к стыду наследников богатых, не ставящих надгробия отцам. Когда ж цветов не будет, я укрою могилу мхом от стужи.\""
 	icon_state = "harebell"
 	potency = 1
@@ -143,6 +146,7 @@
 	seed_type = /obj/item/seeds/potatoseed
 	name = "potato"
 	cases = list("картофель", "картофеля", "картофелю", "картофель", "картофелем", "картофеле")
+	gender = MALE
 	desc = "Вари! Толки! Туши!"
 	icon_state = "potato"
 	potency = 25
@@ -171,6 +175,7 @@
 	seed_type = /obj/item/seeds/blackpepper
 	name = "black pepper"
 	cases = list("черный перец", "черного перца", "черному перцу", "черный перец", "черным перцем", "черном перце")
+	gender = MALE
 	desc = "Остренький!"
 	icon_state = "blackpepper"
 	potency = 25
@@ -186,6 +191,7 @@
 	seed_type = /obj/item/seeds/grapeseed
 	name = "bunch of grapes"
 	cases = list("виноград", "винограда", "винограду", "виноград", "виноградом", "винограде")
+	gender = MALE
 	desc = "Сладкий и крайне питательный. Из него традиционно делают красные вина Шардоне, Совиньон-блан и другие."
 	icon_state = "grapes"
 	filling_color = "#a332ad"
@@ -200,6 +206,7 @@
 	seed_type = /obj/item/seeds/greengrapeseed
 	name = "bunch of green grapes"
 	cases = list("зеленый виноград", "зеленого винограда", "зеленому винограду", "зеленый виноград", "зеленым виноградом", "зеленом винограде")
+	gender = MALE
 	desc = "Сладкий и крайне питательный. Из этого сорта винограда традиционно делают белые вина Винью-верде и другие."
 	icon_state = "greengrapes"
 	potency = 25
@@ -215,6 +222,7 @@
 	seed_type = /obj/item/seeds/cabbageseed
 	name = "cabbage"
 	cases = list("кочан капусты", "кочана капусты", "кочану капусты", "кочан капусты", "кочаном капусты", "кочане капусты")
+	gender = MALE
 	desc = "Бывает, в ней находят детей."
 	icon_state = "cabbage"
 	potency = 25
@@ -229,6 +237,7 @@
 	seed_type = /obj/item/seeds/cucumberseed
 	name = "cucumber"
 	cases = list("огурец", "огурца", "огурцу", "огурец", "огурцом", "огурце")
+	gender = MALE
 	desc = "Выглядит как слащавый огурчик."
 	icon_state = "cucumber"
 	item_state_world = "cucumber_world"
@@ -245,6 +254,7 @@
 	seed_type = /obj/item/seeds/berryseed
 	name = "bunch of berries"
 	cases = list("гроздь ягод", "грозди ягод", "грозди ягод", "гроздь ягод", "гроздью ягод", "грозди ягод")
+	gender = FEMALE
 	desc = "Гроздь кисленьких ягод."
 	icon_state = "berrypile"
 	filling_color = "#c2c9ff"
@@ -258,6 +268,7 @@
 	seed_type = /obj/item/seeds/plastiseed
 	name = "clump of plastellium"
 	cases = list("пластеллий", "пластеллия", "пластеллию", "пластеллий", "пластеллием", "пластеллие")
+	gender = MALE
 	desc = "Хм, кажется, он нуждается в переработке."
 	icon_state = "plastellium"
 	filling_color = "#c4c4c4"
@@ -272,6 +283,7 @@
 	seed_type = /obj/item/seeds/shandseed
 	name = "S'rendarr's Hand leaf"
 	cases = list("лист Длани С'рендарра", "листа Длани С'рендарра", "листу Длани С'рендарра", "лист Длани С'рендарра", "листом Длани С'рендарра", "листе Длани С'рендарра")
+	gender = MALE
 	desc = "Образец листа кустарника из низменных зарослей, в котором часто прячутся хищники и их добыча, чтобы заживить раны и скрыть запах. Это позволяет растению распространяться далеко по его родному Адомаю. Сильно пахнет воском."
 	icon_state = "shand"
 	filling_color = "#70c470"
@@ -285,6 +297,7 @@
 	seed_type = /obj/item/seeds/mtearseed
 	name = "sprig of Messa's Tear"
 	cases = list("ветвь Слезы Мессы", "ветви Слезы Мессы", "ветви Слезы Мессы", "ветвь Слезы Мессы", "ветвью Слезы Мессы", "ветви Слезы Мессы")
+	gender = FEMALE
 	desc = "Растение, произрастающее в горном климате, с мягкими, холодными синими цветками. Известное тем, что в его цветках содержится большое количество химических веществ, полезных для лечения ожогов. Вредно для людей, страдающих аллергией на пыльцу."
 	icon_state = "mtear"
 	filling_color = "#70c470"
@@ -320,6 +333,7 @@
 	seed_type = /obj/item/seeds/glowberryseed
 	name = "bunch of glow-berries"
 	cases = list("гроздь светоягод", "грозди светоягод", "грозди светоягод", "гроздь светоягод", "гроздью светоягод", "грозди светоягод")
+	gender = FEMALE
 	desc = "Гроздь питательных ягод. Слабо светится в темноте."
 	var/light_on = 1
 	var/brightness_on = 2 //luminosity when on
@@ -351,6 +365,7 @@
 	seed_type = /obj/item/seeds/cocoapodseed
 	name = "cocoa pod"
 	cases = list("стручок какао-бобов", "стручка какао-бобов", "стручку какао-бобов", "стручок какао-бобов", "стручком какао-бобов", "стручке какао-бобов")
+	gender = MALE
 	desc = "От этого толстеют? Шок, но ладно." // "Chucklate" - непереводимая игра слов от chocolate/chucklate, адаптировал как шоколадно/шок, но ладно
 	icon_state = "cocoapod"
 	potency = 50
@@ -366,6 +381,7 @@
 	seed_type = /obj/item/seeds/sugarcaneseed
 	name = "sugarcane"
 	cases = list("сахарный тростник", "сахарного тростника", "сахарному тростнику", "сахарный тростник", "сахарным тростником", "сахарном тростнике")
+	gender = MALE
 	desc = "Приторно-сладкий."
 	icon_state = "sugarcane"
 	potency = 50
@@ -412,6 +428,7 @@
 	seed_type = /obj/item/seeds/ambrosiavulgarisseed
 	name = "ambrosia vulgaris branch"
 	cases = list("ветвь амброзии обыкновенной", "ветви амброзии обыкновенной", "ветви амброзии обыкновенной", "ветвь амброзии обыкновенной", "ветвью амброзии обыкновенной", "ветви амброзии обыкновенной")
+	gender = FEMALE
 	desc = "Это растение содержит различные лечебные вещества."
 	icon_state = "ambrosiavulgaris"
 	potency = 10
@@ -429,6 +446,7 @@
 	seed_type = /obj/item/seeds/laughweedseed
 	name = "laughweed"
 	cases = list("смехтрава", "смехтравы", "смехтраве", "смехтраву", "смехтравой", "смехтраве")
+	gender = FEMALE
 	desc = "У нас было 2 пакетика травы..."
 	icon_state = "laughweed"
 	item_state_world = "laughweed_world"
@@ -446,6 +464,7 @@
 	seed_type = /obj/item/seeds/megaweedseed
 	name = "megaweed"
 	cases = list("мегатравка", "мегатравки", "мегатравке", "мегатравку", "мегатравкой", "мегатравке")
+	gender = FEMALE
 	desc = "У нас было 2 пакетика мегатравы..."
 	icon_state = "megaweed"
 	item_state_world = "megaweed_world"
@@ -464,6 +483,7 @@
 	seed_type = /obj/item/seeds/blackweedseed
 	name = "deathweed"
 	cases = list("смертьтрава", "смертьтравы", "смертьтраве", "смертьтраву", "смертьтравой", "смертьтраве")
+	gender = FEMALE
 	desc = "Смешит до болезненных колик в животике."
 	icon_state = "blackweed"
 	item_state_world = "blackweed_world"
@@ -481,6 +501,7 @@
 	seed_type = /obj/item/seeds/ambrosiadeusseed
 	name = "ambrosia deus branch"
 	cases = list("ветвь амброзии божественной", "ветви амброзии божественной", "ветви амброзии божественной", "ветвь амброзии божественной", "ветвью амброзии божественной", "ветви амброзии божественной")
+	gender = FEMALE
 	desc = "Поедание этого приводит к бессмертию!"
 	icon_state = "ambrosiadeus"
 	potency = 10
@@ -500,6 +521,7 @@
 	seed_type = /obj/item/seeds/appleseed
 	name = "apple"
 	cases = list("яблоко", "яблока", "яблоку", "яблоко", "яблоком", "яблоке")
+	gender = NEUTER
 	desc = "Запретный плод Эдема."
 	icon_state = "apple"
 	potency = 15
@@ -515,6 +537,7 @@
 	seed_type = /obj/item/seeds/poisonedappleseed
 	name = "apple"
 	cases = list("яблоко", "яблока", "яблоку", "яблоко", "яблоком", "яблоке")
+	gender = NEUTER
 	desc = "Запретный плод Эдема."
 	icon_state = "apple"
 	potency = 15
@@ -530,6 +553,7 @@
 	seed_type = /obj/item/seeds/goldappleseed
 	name = "golden apple"
 	cases = list("золотое яблоко", "золотого яблока", "золотому яблоку", "золотое яблоко", "золотым яблоком", "золотом яблоке")
+	gender = NEUTER
 	desc = "На яблоке красуется слово 'Kallisti'."
 	icon_state = "goldapple"
 	potency = 15
@@ -554,6 +578,7 @@
 	seed_type = /obj/item/seeds/watermelonseed
 	name = "watermelon"
 	cases = list("арбуз", "арбуза", "арбузу", "арбуз", "арбузом", "арбузе")
+	gender = MALE
 	desc = "И поел, и попил."
 	icon_state = "watermelon"
 	potency = 10
@@ -570,6 +595,7 @@
 	seed_type = /obj/item/seeds/pumpkinseed
 	name = "pumpkin"
 	cases = list("тыква", "тыквы", "тыкве", "тыкву", "тыквой", "тыкве")
+	gender = FEMALE
 	desc = "Большая и страшная."
 	icon_state = "pumpkin"
 	potency = 10
@@ -598,6 +624,7 @@
 	seed_type = /obj/item/seeds/limeseed
 	name = "lime"
 	cases = list("лайм", "лайма", "лайму", "лайм", "лаймом", "лайме")
+	gender = MALE
 	desc = "Настолько кислый, что скукожит твое лицо."
 	icon_state = "lime"
 	potency = 20
@@ -612,6 +639,7 @@
 	seed_type = /obj/item/seeds/lemonseed
 	name = "lemon"
 	cases = list("лимон", "лимона", "лимону", "лимон", "лимоном", "лимоне")
+	gender = MALE
 	desc = "Если жизнь дает тебе лимоны — не делай лимонад. Заставь жизнь забрать их обратно! Разозлись! «Мне не нужны твои проклятые лимоны! Что мне с ними делать?»."
 	icon_state = "lemon"
 	potency = 20
@@ -626,6 +654,7 @@
 	seed_type = /obj/item/seeds/orangeseed
 	name = "orange"
 	cases = list("апельсин", "апельсина", "апельсину", "апельсин", "апельсином", "апельсине")
+	gender = MALE
 	desc = "Терпкий оранжевый фрукт."
 	icon_state = "orange"
 	potency = 20
@@ -640,6 +669,7 @@
 	seed_type = /obj/item/seeds/mandarinseed
 	name = "mandarin"
 	cases = list("мандарин", "мандарина", "мандарину", "мандарин", "мандарином", "мандарине")
+	gender = MALE
 	desc = "Сладкий оранжевый фрукт."
 	icon_state = "mandarin"
 	item_state_world = "mandarin_world"
@@ -657,6 +687,7 @@
 	seed_type = /obj/item/seeds/whitebeetseed
 	name = "white-beet"
 	cases = list("сахарная свекла", "сахарной свеклы", "сахарной свекле", "сахарную свеклу", "сахарной свеклой", "сахарной свекле")
+	gender = FEMALE
 	desc = "Не то чтобы сильно сладкая."
 	icon_state = "whitebeet"
 	potency = 15
@@ -672,6 +703,7 @@
 	seed_type = /obj/item/seeds/bananaseed
 	name = "banana"
 	cases = list("банан", "банана", "банану", "банан", "бананом", "банане")
+	gender = MALE
 	desc = "Хороший реквизит для искрометных шуток."
 	icon = 'icons/obj/items.dmi'
 	icon_state = "banana"
@@ -691,6 +723,7 @@
 	seed_type = /obj/item/seeds/honkyseed
 	name = "Clowny banana"
 	cases = list("клоунский банан", "клоунского банана", "клоунскому банану", "клоунский банан", "клоунским бананом", "клоунском банане")
+	gender = MALE
 	desc = "Выглядит очень ярким и вкусным, клоун убьет за этот банан!"
 	icon = 'icons/obj/items.dmi'
 	icon_state = "h-banana"
@@ -710,6 +743,7 @@
 	seed_type = /obj/item/seeds/chiliseed
 	name = "chili"
 	cases = list("перец чили", "перца чили", "перцу чили", "перец чили", "перцем чили", "перце чили")
+	gender = MALE
 	desc = "Безумно острый! Лучше запастись молоком!"
 	icon_state = "chilipepper"
 	filling_color = "#ff0000"
@@ -731,6 +765,7 @@
 	seed_type = /obj/item/seeds/eggplantseed
 	name = "eggplant"
 	cases = list("баклажан", "баклажана", "баклажану", "баклажан", "баклажаном", "баклажане")
+	gender = MALE
 	desc = "Приложи к фотографии лучшего друга."
 	icon_state = "eggplant"
 	filling_color = "#550f5c"
@@ -758,6 +793,7 @@
 	seed_type = /obj/item/seeds/tomatoseed
 	name = "tomato"
 	cases = list("помидор", "помидора", "помидору", "помидор", "помидором", "помидоре")
+	gender = MALE
 	desc = "Я говорю по-ми-до-ры, а ты говоришь то-ма-ты."
 	icon_state = "tomato"
 	filling_color = "#ff0000"
@@ -779,6 +815,7 @@
 	seed_type = /obj/item/seeds/killertomatoseed
 	name = "killer-tomato"
 	cases = list("помидор-убийца", "помидора-убийцы", "помидору-убийце", "помидор-убийца", "помидором-убийцей", "помидоре-убийце")
+	gender = MALE
 	desc = "Я говорю по-ми-до-ры, а ты говоришь то-ма... ГОСПОДИ, ОНО ЕСТ МОИ НОГИ!!"
 	icon_state = "killertomato"
 	potency = 10
@@ -815,6 +852,7 @@
 	seed_type = /obj/item/seeds/bloodtomatoseed
 	name = "blood-tomato"
 	cases = list("кровавый помидор", "кровавого помидора", "кровавому помидору", "кровавый помидор", "кровавым помидором", "кровавом помидоре")
+	gender = MALE
 	desc = "Очень кровавый...очень...ОЧЕЕНЬ...кровавый....АААААРГХ!!!!"
 	icon_state = "bloodtomato"
 	potency = 10
@@ -840,6 +878,7 @@
 	seed_type = /obj/item/seeds/bluetomatoseed
 	name = "blue-tomato"
 	cases = list("голубой помидор", "голубого помидора", "голубому помидору", "голубой помидор", "голубым помидором", "голубом помидоре")
+	gender = MALE
 	desc = "Я говорю по-ми-дор, ты говоришь го-лу-бой."
 	icon_state = "bluetomato"
 	potency = 10
@@ -897,6 +936,7 @@
 	seed_type = /obj/item/seeds/kudzuseed
 	name = "kudzu pod"
 	cases = list("стручок кудзу", "стручка кудзу", "стручку кудзу", "стручок кудзу", "стручком кудзу", "стручке кудзу")
+	gender = MALE
 	desc = "<I>Пуэрария Вирусная</I>: Инвазивный вид лозы с лианами, которые быстро ползут и обвивают все, с чем соприкасаются."
 	icon_state = "kudzupod"
 	filling_color = "#59691b"
@@ -911,6 +951,7 @@
 	seed_type = /obj/item/seeds/icepepperseed
 	name = "ice-pepper"
 	cases = list("ледяной перец", "ледяного перца", "ледяному перцу", "ледяной перец", "ледяным перцем", "ледяном перце")
+	gender = MALE
 	desc = "Особая мутация перца чили."
 	icon_state = "icepepper"
 	potency = 20
@@ -933,6 +974,7 @@
 	seed_type = /obj/item/seeds/carrotseed
 	name = "carrot"
 	cases = list("морковь", "моркови", "моркови", "морковь", "морковью", "моркови")
+	gender = FEMALE
 	desc = "Полезно для зрения!"
 	icon_state = "carrot"
 	potency = 10
@@ -948,6 +990,7 @@
 	seed_type = /obj/item/seeds/reishimycelium
 	name = "reishi"
 	cases = list("рейши", "рейши", "рейши", "рейши", "рейши", "рейши")
+	gender = MALE
 	desc = "<I>Ганодерма люцидум</I>: Особый гриб, который, как полагают, помогает снять стресс»."
 	icon_state = "reishi"
 	potency = 10
@@ -972,6 +1015,7 @@
 	seed_type = /obj/item/seeds/amanitamycelium
 	name = "fly amanita"
 	cases = list("мухомор", "мухомора", "мухомору", "мухомор", "мухомором", "мухоморе")
+	gender = MALE
 	desc = "<I>Мухомор красный</I>: Выучите ядовитые грибы наизусть. Собирайте только те грибы, которые знаете."
 	icon_state = "amanita"
 	potency = 10
@@ -996,6 +1040,7 @@
 	seed_type = /obj/item/seeds/angelmycelium
 	name = "destroying angel"
 	cases = list("бледная поганка", "бледной поганки", "бледной поганке", "бледную поганку", "бледной поганкой", "бледной поганке")
+	gender = FEMALE
 	desc = "<I>Бледная поганка</I>: Смертельно ядовитый гриб-базидиомицет, содержащий альфа-аматоксины."
 	icon_state = "angel"
 	potency = 35
@@ -1020,6 +1065,7 @@
 	seed_type = /obj/item/seeds/libertymycelium
 	name = "liberty-cap"
 	cases = list("грибы псилоцибе", "грибов псилоцибе", "грибам псилоцибе", "грибы псилоцибе", "грибами псилоцибе", "грибах псилоцибе")
+	gender = PLURAL
 	desc = "<I>Псилоцибе полуланцетовидная</I>: Почувствуй вкус свободы!"
 	icon_state = "libertycap"
 	potency = 15
@@ -1042,6 +1088,7 @@
 	seed_type = /obj/item/seeds/plumpmycelium
 	name = "plump-helmet"
 	cases = list("гриб толстошлемник", "гриба толстошлемника", "грибу толстошлемнику", "гриб толстошлемник", "грибом толстошлемником", "грибе толстошлемнике")
+	gender = MALE
 	desc = "<I>Плюмус Хельмус</I>: Пухленькая, мягкая и такая привлекательная~"
 	icon_state = "plumphelmet"
 	potency = 30
@@ -1056,6 +1103,7 @@
 	seed_type = /obj/item/seeds/walkingmushroommycelium
 	name = "walking mushroom"
 	cases = list("ходячий гриб", "ходячего гриба", "ходячему грибу", "ходячий гриб", "ходячим грибом", "ходячем грибе")
+	gender = MALE
 	desc = "<I>Плюмус Локомотус</I>: Пойдет семимильными шагами."
 	icon_state = "walkingmushroom"
 	filling_color = "#ffbfef"
@@ -1084,6 +1132,7 @@
 	seed_type = /obj/item/seeds/chantermycelium
 	name = "chanterelle cluster"
 	cases = list("гроздь лисичек", "грозди лисичек", "грозди лисичек", "гроздь лисичек", "гроздью лисичек", "грозди лисичек")
+	gender = FEMALE
 	desc = "<I>Лисичка обыкновенная</I>: Эти веселые желтые грибочки выглядят очень вкусно!"
 	icon_state = "chanterelle"
 	potency = 15
@@ -1098,6 +1147,7 @@
 	seed_type = /obj/item/seeds/glowshroom
 	name = "glowshroom cluster"
 	cases = list("гроздь светогрибов", "грозди светогрибов", "грозди светогрибов", "гроздь светогрибов", "гроздью светогрибов", "грозди светогрибов")
+	gender = FEMALE
 	desc = "<I>Мицена Брегпрокс</I>: Этот вид грибов светится в темноте. Или нет?"
 	icon_state = "glowshroom"
 	filling_color = "#daff91"
@@ -1187,6 +1237,7 @@
 	seed_type = /obj/item/seeds/bluespacetomatoseed
 	name = "bluespace tomato"
 	cases = list("блюспейс помидор", "блюспейс помидора", "блюспейс помидору", "блюспейс помидор", "блюспейс помидором", "блюспейс помидоре")
+	gender = MALE
 	desc = "Настолько маслянистый, что ты можешь проскользнуть сквозь пространство-время."
 	icon_state = "bluespacetomato"
 	potency = 20
@@ -1246,6 +1297,7 @@
 /obj/item/weapon/reagent_containers/food/snacks/grown/chureech_nut
 	name = "Сhur'eech nut"
 	cases = list("орех Чур'их", "ореха Чур'их", "ореху Чур'их", "орех Чур'их", "орехом Чур'их", "орехе Чур'их")
+	gender = MALE
 	icon_state = "chureechnut"
 	desc = "Огромный орех небесного цвета, который славится поистине сладким вкусом."
 	potency = 10
@@ -1261,6 +1313,7 @@
 	seed_type = /obj/item/seeds/peashooter
 	name = "peashooter"
 	cases = list("горохострел", "горохострела", "горохострелу", "горохострел", "горохострелом", "горохостреле")
+	gender = MALE
 	desc = "Нераскрывшийся плод горохострела, подозрительно напоминающий пистолет"
 	icon_state = "peashooter"
 	item_state_world = "peashooter_world"
@@ -1280,6 +1333,7 @@
 	seed_type = /obj/item/seeds/peashooter/virus
 	name = "virus peashooter"
 	cases = list("горохострел Гиббингтонский", "горохострела Гиббингтонского", "горохострелу Гиббингтонскому", "горохострел Гиббингтонский", "горохострелом Гиббингтонским", "горохостреле  Гиббингтонском")
+	gender = MALE
 	desc = "Нераскрывшийся плод горохострела Гиббингтонского, подозрительно напоминающий пистолет"
 	icon_state = "peashooter_virus"
 	item_state_world = "peashooter_virus_world"
@@ -1299,6 +1353,7 @@
 	seed_type = /obj/item/seeds/tobacco
 	name = "tobacco leaves"
 	cases = list("листья космического табака", "листьев космического табака", "листьям космического табака", "листья космического табака", "листьями космического табака", "листьях космического табака")
+	gender = PLURAL
 	desc = "Высушите их, чтобы скрутить немного сигарет."
 	icon_state = "stobacco_leaves"
 	potency = 10
@@ -1315,6 +1370,7 @@
 	seed_type = /obj/item/seeds/tobacco
 	name = "tobacco leaves"
 	cases = list("листья табака", "листьев табака", "листьям табака", "листья табака", "листьями табака", "листьях табака")
+	gender = PLURAL
 	desc = "Высушите их, чтобы скрутить немного сигарет."
 	icon_state = "tobacco_leaves"
 	potency = 10
@@ -1329,6 +1385,7 @@
 	seed_type = /obj/item/weapon/reagent_containers/food/snacks/grown/fraxinella
 	name = "fraxinella"
 	cases = list("ясенец", "ясенца", "ясенцу", "ясенец", "ясенцом", "ясенце")
+	gender = MALE
 	desc = "Красивый светло-розовый цветок."
 	icon_state = "fraxinella"
 	potency = 30
@@ -1344,6 +1401,7 @@
 	seed_type = /obj/item/seeds/jupitercup
 	name = "Jupiter Cups"
 	cases = list("юпитерская чашечка", "юпитерской чашечки", "юпитерской чашечке", "юпитерская чашечка", "юпитерской чашечкой", "юпитерской чашечке")
+	gender = FEMALE
 	desc = "Странный красный гриб, его поверхность влажная и скользкая. Интересно, сколько маленьких червячков встретили свою судьбу внутри?"
 	icon_state = "jupitercup"
 	filling_color = "#97ee63"
@@ -1357,6 +1415,7 @@
 	seed_type = /obj/item/seeds/tea_astra
 	name = "Tea Astra tips"
 	cases = list("чайная астра", "чайной астры", "чайной астре", "чайную астру", "чайной астрой", "чайной астре")
+	gender = FEMALE
 	desc = "Как насчет травяного чая по уникальному бабушкиному рецепту?"
 	icon_state = "tea_astra_leaves"
 
@@ -1373,6 +1432,7 @@
 	seed_type = /obj/item/seeds/tea
 	name = "Tea Aspera tips"
 	cases = list("чайные листья", "чайных листьев", "чайным листьям", "чайные листья", "чайными листьями", "чайных листьях")
+	gender = PLURAL
 	desc = "Эти ароматные побеги чайного растения можно высушить, чтобы заварить чай."
 	icon_state = "tea_aspera_leaves"
 	potency = 10

@@ -1,6 +1,7 @@
 /obj/item/weapon/gun/projectile/revolver/rocketlauncher
 	name = "Goliath missile launcher"
 	cases = list("пусковая установка Голиаф","пусковой установки Голиаф","пусковой установке Голиаф","пусковую установку Голиаф","пусковой установкой Голиаф","пусковой установке Голиаф")
+	gender = FEMALE
 	desc = "Голиаф - это однозарядная, многоцелевая переносная пусковая установка для ракет, стреляющая с плеча."
 	icon_state = "rocket"
 	item_state = "rocket"
@@ -35,6 +36,7 @@
 /obj/item/weapon/gun/projectile/revolver/rocketlauncher/anti_singulo
 	name = "XASL Mk.2 singularity buster"
 	cases = list("разрушитель сингулярностей ЭАСУ МК 2", "разрушителя сингулярностей ЭАСУ МК 2", "разрушителю сингулярностей ЭАСУ МК 2", "разрушитель сингулярностей ЭАСУ МК 2", "разрушителем сингулярностей ЭАСУ МК 2", "разрушителе сингулярностей ЭАСУ МК 2")
+	gender = MALE
 	desc = "Эксперементальная Анти-Сингулярная пусковая установка. В случае чрезвычайной ситуации вам следует направить ее на сверхмассивную чёрную дыру, приближающуюся к вам."
 	icon_state = "anti-singulo"
 	item_state = "anti-singulo"
@@ -46,6 +48,7 @@
 /obj/item/weapon/gun/projectile/revolver/rocketlauncher/commando
 	name = "\'Commando\' rocket launcher"
 	cases = list("ракетная установка \'Commando\'","ракетной установки \'Commando\'","ракетной установке \'Commando\'","ракетную установку \'Commando\'","ракетной установкой \'Commando\'","ракетной установке \'Commando\'")
+	gender = FEMALE
 	desc = "Четырёхзарядная ракетная установка. Это тот случай, когда тебя вообще не волнует целостность станции."
 	icon_state = "commando"
 	item_state = "commando"

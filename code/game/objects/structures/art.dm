@@ -8,6 +8,7 @@
 /obj/structure/easel
 	name = "easel"
 	cases = list("мольберт", "мольберта", "мольберту", "мольберт", "мольбертом", "мольберте")
+	gender = MALE
 	desc = "Что нам стоит отсек построить - нарисуем, будем жить!"
 	icon = 'icons/obj/artstuff.dmi'
 	icon_state = "easel"
@@ -34,6 +35,7 @@
 /obj/item/canvas
 	name = "canvas"
 	cases = list("холст", "холста", "холсту", "холст", "холстом", "холсте")
+	gender = MALE
 	desc = "Излей всю душу на холст!"
 	icon = 'icons/obj/artstuff.dmi'
 	icon_state = "11x11"

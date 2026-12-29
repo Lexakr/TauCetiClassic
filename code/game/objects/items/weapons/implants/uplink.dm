@@ -1,6 +1,7 @@
 /obj/item/weapon/implant/uplink
 	name = "uplink"
 	cases = list("имплант аплинка", "импланта аплинка", "импланту аплинка", "имплант аплинка", "имплантом аплинка", "импланте аплинка")
+	gender = MALE
 	desc = "Призывает всякое."
 	legal = FALSE
 

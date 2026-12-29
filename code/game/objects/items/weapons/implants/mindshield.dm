@@ -1,6 +1,8 @@
 // parent type, should not use
 /obj/item/weapon/implant/mind_protect
 	name = "Abstract Implant"
+	cases = list("абстрактный имплант", "абстрактного импланта", "абстрактному импланту", "абстрактный имплант", "абстрактным имплантом", "абстрактном импланте")
+	gender = MALE
 	desc = "Call coders if you see it"
 
 	// roles that will prevent implantation
@@ -64,6 +66,7 @@
 /obj/item/weapon/implant/mind_protect/mindshield
 	name = "mindshield implant"
 	cases = list("имплант защиты разума", "импланта защиты разума", "импланту защиты разума", "имплант защиты разума", "имплантом защиты разума", "импланте защиты разума")
+	gender = MALE
 	desc = "Защищает от промывания мозгов."
 	hud_id = IMPMINDS_HUD
 	hud_icon_state = "hud_imp_mindshield"
@@ -81,6 +84,7 @@
 /obj/item/weapon/implant/mind_protect/loyalty
 	name = "loyalty implant"
 	cases = list("имплант лояльности", "импланта лояльности", "импланту лояльности", "имплант лояльности", "имплантом лояльности", "импланте лояльности")
+	gender = MALE
 	desc = "Делает лояльным. Или вроде того."
 	hud_id = IMPLOYAL_HUD
 	hud_icon_state = "hud_imp_loyal"

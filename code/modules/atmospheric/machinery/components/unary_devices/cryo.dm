@@ -1,6 +1,7 @@
 /obj/machinery/atmospherics/components/unary/cryo_cell
 	name = "cryo cell"
 	cases = list("криокапсула", "криокапсулы", "криокапсуле", "криокапсулу", "криокапсулой", "криокапсуле")
+	gender = FEMALE
 	icon = 'icons/obj/cryogenics.dmi'
 	icon_state = "pod-off"
 

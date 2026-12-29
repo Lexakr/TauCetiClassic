@@ -1174,6 +1174,7 @@
 	name = "luna-rice"
 	desc = "Это просто рис с синим пищевым красителем. ВЫ ПЕРЕПЛАЧИВАЕТЕ ЗА БРЕНД. ОСТАНОВИТЕСЬ."
 	cases = list("Луна-рис", "Луна-риса", "Луна-рису", "Луна-рис", "Луна-рисом", "Луна-рисе")
+	gender = MALE
 	icon_state = "lunarice"
 	item_state_world = "lunarice_world"
 	trash = /obj/item/trash/lunarice

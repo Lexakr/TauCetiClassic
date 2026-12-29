@@ -1,6 +1,7 @@
 /obj/item/device/binary_decoder
 	name = "binary decoder"
 	cases = list("бинарный дешифратор", "бинарного дешифратора", "бинарному дешифратору", "бинарный дешифратор", "бинарным дешифратором", "бинарном дешифраторе")
+	gender = MALE
 	desc = "Инструмент, содержащий коды для дешифрации информации о законах ИИ."
 	icon_state = "binary_decoder"
 	item_state_world = "binary_decoder_world"
@@ -22,6 +23,7 @@
 /obj/machinery/ai_laws_server
 	name = "AI Laws Server"
 	cases = list("сервер законов ИИ", "сервера законов ИИ", "серверу законов ИИ", "сервер законов ИИ", "сервером законов ИИ", "сервере законов ИИ")
+	gender = MALE
 	desc = "Сервер, на котором хранятся законы ИИ."
 	icon = 'icons/obj/machines/telecomms.dmi'
 	icon_state = "comm_server"

@@ -1,6 +1,7 @@
 /obj/item/weapon/grenade/spawnergrenade
 	name = "delivery grenade"
 	cases = list("граната", "гранаты", "гранате", "гранату", "гранатой", "гранате")
+	gender = FEMALE
 	desc = "Таймер установлен на 5 секунд. Она высвободит случайную аномалию поблизости."
 	icon = 'icons/obj/grenade.dmi'
 	icon_state = "delivery"
@@ -27,16 +28,22 @@
 
 /obj/item/weapon/grenade/spawnergrenade/manhacks
 	name = "manhack delivery grenade"
+	cases = list("граната с висцераторами", "гранаты с висцераторами", "гранате с висцераторами", "гранату с висцераторами", "гранатой с висцераторами", "гранате с висцераторами")
+	gender = FEMALE
 	spawner_type = /mob/living/simple_animal/hostile/viscerator
 	deliveryamt = 5
 	origin_tech = "materials=3;magnets=4;syndicate=4"
 
 /obj/item/weapon/grenade/spawnergrenade/spesscarp
 	name = "carp delivery grenade"
+	cases = list("граната с космокарпами", "гранаты с космокарпами", "гранате с космокарпами", "гранату с космокарпами", "гранатой с космокарпами", "гранате с космокарпами")
+	gender = FEMALE
 	spawner_type = /mob/living/simple_animal/hostile/carp
 	deliveryamt = 5
 	origin_tech = "materials=3;magnets=4;syndicate=4"
 
 /obj/item/weapon/grenade/spawnergrenade/syndiesoap
 	name = "Mister Scrubby"
+	cases = list("граната «Мистер Чистюля»", "гранаты «Мистер Чистюля»", "гранате «Мистер Чистюля»", "гранату «Мистер Чистюля»", "гранатой «Мистер Чистюля»", "гранате «Мистер Чистюля»")
+	gender = FEMALE
 	spawner_type = /obj/item/weapon/reagent_containers/food/snacks/soap/syndie

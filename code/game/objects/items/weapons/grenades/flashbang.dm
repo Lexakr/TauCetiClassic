@@ -1,6 +1,7 @@
 /obj/item/weapon/grenade/flashbang
 	name = "flashbang"
 	cases = list("светошумовая граната", "светошумовой гранаты", "светошумовой гранате", "светошумовую гранату", "светошумовой гранатой", "светошумовой гранате")
+	gender = FEMALE
 	icon_state = "flashbang"
 	item_state = "flashbang"
 	origin_tech = "materials=2;combat=1"
@@ -132,6 +133,7 @@
 /obj/item/weapon/grenade/clusterbuster
 	name = "clusterbang"
 	cases = list("кластерная граната", "кластерной гранаты", "кластерной гранате", "кластерную гранату", "кластерной гранатой", "кластерной гранате")
+	gender = FEMALE
 	desc = "Использование этого оружия может считаться военным преступлением в вашем регионе. Проконсультируйтесь с местным капитаном."
 	icon = 'icons/obj/grenade.dmi'
 	icon_state = "clusterbang"
@@ -154,6 +156,7 @@
 /obj/item/weapon/grenade/clusterbuster/segment
 	name = "clusterbang segment"
 	cases = list("граната", "гранаты", "гранате", "гранату", "гранатой", "гранате")
+	gender = FEMALE
 	desc = "Сегмент кластерной гранаты. Лучше убегай."
 	icon = 'icons/obj/grenade.dmi'
 	icon_state = "clusterbang_segment"
@@ -185,20 +188,30 @@
 
 /obj/item/weapon/grenade/clusterbuster/emp
 	name = "Electromagnetic Storm"
+	cases = list("кластерная граната «Электромагнитный шторм»", "кластерной гранаты «Электромагнитный шторм»", "кластерной гранате «Электромагнитный шторм»", "кластерную гранату «Электромагнитный шторм»", "кластерной гранатой «Электромагнитный шторм»", "кластерной гранате «Электромагнитный шторм»")
+	gender = FEMALE
 	payload = /obj/item/weapon/grenade/empgrenade
 
 /obj/item/weapon/grenade/clusterbuster/syndieminibomb
 	name = "SyndiWrath"
+	cases = list("кластерная граната «Гнев Синдиката»", "кластерной гранаты «Гнев Синдиката»", "кластерной гранате «Гнев Синдиката»", "кластерную гранату «Гнев Синдиката»", "кластерной гранатой «Гнев Синдиката»", "кластерной гранате «Гнев Синдиката»")
+	gender = FEMALE
 	payload = /obj/item/weapon/grenade/syndieminibomb
 
 /obj/item/weapon/grenade/clusterbuster/spawner_manhacks
 	name = "iViscerator"
+	cases = list("кластерная граната «Потрошитель»", "кластерной гранаты «Потрошитель»", "кластерной гранате «Потрошитель»", "кластерную гранату «Потрошитель»", "кластерной гранатой «Потрошитель»", "кластерной гранате «Потрошитель»")
+	gender = FEMALE
 	payload = /obj/item/weapon/grenade/spawnergrenade/manhacks
 
 /obj/item/weapon/grenade/clusterbuster/spawner_spesscarp
 	name = "Invasion of the Space Carps"
+	cases = list("кластерная граната «Нашествие космокарпов»", "кластерной гранаты «Нашествие космокарпов»", "кластерной гранате «Нашествие космокарпов»", "кластерную гранату «Нашествие космокарпов»", "кластерной гранатой «Нашествие космокарпов»", "кластерной гранате «Нашествие космокарпов»")
+	gender = FEMALE
 	payload = /obj/item/weapon/grenade/spawnergrenade/spesscarp
 
 /obj/item/weapon/grenade/clusterbuster/soap
 	name = "Slipocalypse"
+	cases = list("кластерная граната «Скользокалипсис»", "кластерной гранаты «Скользокалипсис»", "кластерной гранате «Скользокалипсис»", "кластерную гранату «Скользокалипсис»", "кластерной гранатой «Скользокалипсис»", "кластерной гранате «Скользокалипсис»")
+	gender = FEMALE
 	payload = /obj/item/weapon/grenade/spawnergrenade/syndiesoap

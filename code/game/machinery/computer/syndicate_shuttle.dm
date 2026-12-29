@@ -4,6 +4,7 @@
 /obj/machinery/computer/syndicate_station
 	name = "syndicate shuttle terminal"
 	cases = list("терминал шаттла Синдиката", "терминала шаттла Синдиката", "терминалу шаттла Синдиката", "терминал шаттла Синдиката", "терминалом шаттла Синдиката", "терминале шаттла Синдиката")
+	gender = MALE
 	circuit = /obj/item/weapon/circuitboard/computer/syndicate_shuttle
 	icon = 'icons/obj/computer.dmi'
 	icon_state = "syndishuttle"
@@ -118,6 +119,7 @@
 /obj/item/weapon/circuitboard/computer/syndicate_shuttle
 	details = "Syndicate Shuttle (Computer Board)"
 	cases = list("шаттл Синдиката (Компьютерная плата)", "шаттла Синдиката (Компьютерная плата)", "шаттлу Синдиката (Компьютерная плата)", "шаттл Синдиката (Компьютерная плата)", "шаттлом Синдиката (Компьютерная плата)", "шаттле Синдиката (Компьютерная плата)")
+	gender = MALE
 	build_path = /obj/machinery/computer/syndicate_station
 
 #undef SYNDICATE_SHUTTLE_MOVE_TIME

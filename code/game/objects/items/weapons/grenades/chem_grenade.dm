@@ -1,6 +1,7 @@
 /obj/item/weapon/grenade/chem_grenade
 	name = "grenade casing"
 	cases = list("граната", "гранаты", "гранате", "гранату", "гранатой", "гранате")
+	gender = FEMALE
 	icon_state = "chemg"
 	item_state = "flashbang"
 	desc = "Химическая граната ручного изготовления."
@@ -190,6 +191,8 @@
 
 /obj/item/weapon/grenade/chem_grenade/large
 	name = "large chem grenade"
+	cases = list("большая химическая граната", "большой химической гранаты", "большой химической гранате", "большую химическую гранату", "большой химической гранатой", "большой химической гранате")
+	gender = FEMALE
 	desc = "Крупная граната, поражающая большую область."
 	icon_state = "large_grenade"
 	allowed_containers = list(/obj/item/weapon/reagent_containers/glass)
@@ -200,6 +203,8 @@
 ///////Metalfoam
 /obj/item/weapon/grenade/chem_grenade/metalfoam
 	name = "metal-foam grenade"
+	cases = list("металлопенная граната", "металлопенной гранаты", "металлопенной гранате", "металлопенную гранату", "металлопенной гранатой", "металлопенной гранате")
+	gender = FEMALE
 	desc = "Используется для экстренной герметизации."
 	path = 1
 	stage = 2
@@ -223,6 +228,8 @@
 ///////Incendiary
 /obj/item/weapon/grenade/chem_grenade/incendiary
 	name = "incendiary grenade"
+	cases = list("зажигательная граната", "зажигательной гранаты", "зажигательной гранате", "зажигательную гранату", "зажигательной гранатой", "зажигательной гранате")
+	gender = FEMALE
 	desc = "Используется для очистки помещений от живых существ."
 	path = 1
 	stage = 2
@@ -247,6 +254,8 @@
 ///////Antiweed
 /obj/item/weapon/grenade/chem_grenade/antiweed
 	name = "weedkiller grenade"
+	cases = list("гербицидная граната", "гербицидной гранаты", "гербицидной гранате", "гербицидную гранату", "гербицидной гранатой", "гербицидной гранате")
+	gender = FEMALE
 	desc = "Используется для очистки больших площадей от инвазивных видов растений. Содержимое под давлением. Не вдыхайте содержимое напрямую."
 	path = 1
 	stage = 2
@@ -271,6 +280,8 @@
 ///////Cleaner
 /obj/item/weapon/grenade/chem_grenade/cleaner
 	name = "cleaner grenade"
+	cases = list("чистящая граната", "чистящей гранаты", "чистящей гранате", "чистящую гранату", "чистящей гранатой", "чистящей гранате")
+	gender = FEMALE
 	desc = "БЛАМ! – пенящееся чистящее средство в специальном аппликаторе для быстрой очистки больших площадей."
 	stage = 2
 	path = 1
@@ -294,6 +305,8 @@
 ///////Teargas
 /obj/item/weapon/grenade/chem_grenade/teargas
 	name = "teargas grenade"
+	cases = list("граната со слезоточивым газом", "гранаты со слезоточивым газом", "гранате со слезоточивым газом", "гранату со слезоточивым газом", "гранатой со слезоточивым газом", "гранате со слезоточивым газом")
+	gender = FEMALE
 	desc = "Используется для подавления беспорядков. Содержимое под давлением. Не вдыхайте содержимое напрямую."
 	stage = 2
 	path = 1
@@ -317,6 +330,8 @@
 ///////Acid
 /obj/item/weapon/grenade/chem_grenade/acid
 	name = "Acid grenade"
+	cases = list("кислотная граната", "кислотной гранаты", "кислотной гранате", "кислотную гранату", "кислотной гранатой", "кислотной гранате")
+	gender = FEMALE
 	desc = "Используется для сжигания брони, вещей и человеческой плоти."
 	stage = 2
 	path = 1
@@ -340,6 +355,8 @@
 ///Drugs
 /obj/item/weapon/grenade/chem_grenade/drugs
 	name = "Drugs grenade"
+	cases = list("наркотическая граната", "наркотической гранаты", "наркотической гранате", "наркотическую гранату", "наркотической гранатой", "наркотической гранате")
+	gender = FEMALE
 	desc = "Граната с запрещенными химическими веществами, используемая в качестве наркотика."
 	path = 1
 	stage = 2
@@ -363,6 +380,8 @@
 ///Mine
 /obj/item/weapon/grenade/chem_grenade/mine
 	name = "Mine"
+	cases = list("мина", "мины", "мине", "мину", "миной", "мине")
+	gender = FEMALE
 	desc = "Привет от синдиката."
 	path = 1
 	stage = 2
@@ -399,6 +418,8 @@
 ///Prank Mine
 /obj/item/weapon/grenade/chem_grenade/prank
 	name = "Mine"
+	cases = list("мина", "мины", "мине", "мину", "миной", "мине")
+	gender = FEMALE
 	desc = "Вы не поймёте."
 	path = 1
 	stage = 2

@@ -171,6 +171,8 @@
 
 /obj/item/weapon/storage/backpack/cultpack
 	name = "trophy rack"
+	cases = list("стойка для трофеев", "стойки для трофеев", "стойке для трофеев", "стойку для трофеев", "стойкой для трофеев", "стойке для трофеев")
+	gender = FEMALE
 	desc = "It's useful for both carrying extra gear and proudly declaring your insanity."
 	icon_state = "cultpack"
 

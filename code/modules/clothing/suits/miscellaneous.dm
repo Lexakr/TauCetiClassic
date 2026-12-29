@@ -583,6 +583,8 @@
 
 /obj/item/clothing/suit/armor/vest/cuirass
 	name = "cuirass"
+	cases = list("кираса", "кирасы", "кирасе", "кирасу", "кирасой", "кирасе")
+	gender = FEMALE
 	desc = "A metal armor, which cover torso."
 	icon_state = "cuirass"
 	item_state = "cuirass"

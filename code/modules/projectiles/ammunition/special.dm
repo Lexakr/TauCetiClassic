@@ -1,5 +1,7 @@
 /obj/item/ammo_casing/magic
 	name = "magic casing"
+	cases = list("магическая гильза", "магической гильзы", "магической гильзе", "магическую гильзу", "магической гильзой", "магической гильзе")
+	gender = FEMALE
 	desc = "Я даже не мог подумать, что для магии нужны патроны..."
 	projectile_type = /obj/item/projectile/magic
 
@@ -26,17 +28,23 @@
 
 /obj/item/ammo_casing/syringegun
 	name = "syringe gun spring"
+	cases = list("пружина шприцемёта", "пружины шприцемёта", "пружине шприцемёта", "пружину шприцемёта", "пружиной шприцемёта", "пружине шприцемёта")
+	gender = FEMALE
 	desc = "Мощная пневматическая пружина, выстреливающая шприцы."
 	projectile_type = null
 
 
 /obj/item/ammo_casing/magic/neurotoxin
 	name = "neurotoxin"
+	cases = list("нейротоксин", "нейротоксина", "нейротоксину", "нейротоксин", "нейротоксином", "нейротоксине")
+	gender = MALE
 	desc = "Хс-с-с-с-с"
 	projectile_type = /obj/item/projectile/neurotoxin
 
 /obj/item/ammo_casing/scrapshot
 	name = "scrap shot"
+	cases = list("снаряд из металлолома", "снаряда из металлолома", "снаряду из металлолома", "снаряд из металлолома", "снарядом из металлолома", "снаряде из металлолома")
+	gender = MALE
 	desc = "Повсюду летят стекла, стержни и шурупы."
 	projectile_type = /obj/item/projectile/bullet/scrap
 	pellets = 10
@@ -44,6 +52,8 @@
 
 /obj/item/ammo_casing/plasma
 	name = "plasma"
+	cases = list("плазма", "плазмы", "плазме", "плазму", "плазмой", "плазме")
+	gender = FEMALE
 	caliber = "plasma"
 	projectile_type = /obj/item/projectile/plasma
 

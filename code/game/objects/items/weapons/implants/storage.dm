@@ -1,6 +1,7 @@
 /obj/item/weapon/storage/internal/imp
 	name = "bluespace pocket"
 	cases = list("блюспейс карман", "блюспейс кармана", "блюспейс карману", "блюспейс карман", "блюспейс карманом", "блюспейс кармане")
+	gender = MALE
 	max_w_class = SIZE_SMALL
 	storage_slots = 2
 	cant_hold = list(/obj/item/weapon/disk/nuclear)
@@ -8,6 +9,7 @@
 /obj/item/weapon/implant/storage
 	name = "storage implant"
 	cases = list("имплант хранения", "импланта хранения", "импланту хранения", "имплант хранения", "имплантом хранения", "импланте хранения")
+	gender = MALE
 	desc = "Может хранить до двух вещей большого размера в блюспейс кармане."
 	icon_state = "implant_evil"
 	legal = FALSE

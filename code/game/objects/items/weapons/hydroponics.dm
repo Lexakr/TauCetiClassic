@@ -26,6 +26,7 @@
 /obj/item/clothing/head/sunflower_crown
 	name = "sunflower crown"
 	cases = list("венок из подсолнуха", "венка из подсолнуха", "венку из подсолнуха", "венок из подсолнуха", "венком из подсолнуха", "венке из подсолнуха")
+	gender = MALE
 	desc = "Яркий венок из подсолнухов, который обязательно поднимет настроение любому!"
 	icon_state = "sunflower_crown"
 
@@ -36,6 +37,7 @@
 /obj/item/clothing/head/poppy_crown
 	name = "poppy crown"
 	cases = list("маковый венок", "макового венка", "маковому венку", "маковый венок", "маковым венком", "маковом венке")
+	gender = MALE
 	desc = "Венок из ярких красных маков."
 	icon_state = "poppy_crown"
 

@@ -2,6 +2,7 @@
 /obj/item/organ/external/stump
 	name = "limb stump"
 	cases = list("культя", "культи", "культе", "культю", "культей", "культе")
+	gender = FEMALE
 	icon_state = ""
 	is_stump = TRUE
 

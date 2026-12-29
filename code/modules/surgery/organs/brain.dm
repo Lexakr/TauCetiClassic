@@ -2,6 +2,7 @@
 	name = "brain"
 	desc = "A piece of juicy meat found in a persons head."
 	cases = list("мозг", "мозга", "мозгу", "мозг", "мозгом", "мозге")
+	gender = MALE
 	organ_tag = O_BRAIN
 	vital = TRUE
 	parent_bodypart = BP_HEAD
@@ -169,6 +170,7 @@
 /obj/item/organ/internal/brain/diona
 	name = "main node nymph"
 	cases = list("главная нимфа", "главной нимфы", "главной нимфе", "главную нимфу", "главной нимфой", "главной нимфе")
+	gender = FEMALE
 	parent_bodypart = BP_CHEST
 	icon = 'icons/obj/objects.dmi'
 	icon_state = "nymph"
@@ -197,6 +199,7 @@
 /obj/item/organ/internal/brain/ipc
 	name = "positronic brain"
 	cases = list("позитронный мозг", "позитронного мозга", "позитронному мозгу", "позитронный мозг", "позитронным мозгом", "позитронном мозге")
+	gender = MALE
 	parent_bodypart = BP_CHEST
 	requires_robotic_bodypart = TRUE
 	icon = 'icons/obj/assemblies.dmi'
@@ -222,4 +225,5 @@
 /obj/item/organ/internal/brain/abomination
 	name = "deformed brain"
 	cases = list("деформированный мозг", "деформированного мозга", "деформированному мозгу", "деформированный мозг", "деформированным мозгом", "деформированном мозге")
+	gender = MALE
 	parent_bodypart = BP_CHEST

@@ -4,6 +4,7 @@
 /obj/structure/composter
 	name = "composter"
 	cases = list("компостер", "компостера", "компостеру", "компостер", "компостером", "компостере")
+	gender = MALE
 	desc = "Компостирует компост."
 
 	icon = 'icons/obj/hydroponics/equipment.dmi'
@@ -100,6 +101,7 @@
 /obj/item/nutrient/compost
 	name = "compost"
 	cases = list("компост", "компоста", "компосту", "компост", "компостом", "компосте")
+	gender = MALE
 	desc = "Пахучая куча из компостной ямы."
 	icon = 'icons/obj/hydroponics/equipment.dmi'
 	icon_state = "compost"

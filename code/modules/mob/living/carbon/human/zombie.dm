@@ -395,6 +395,8 @@ var/global/list/zombie_list = list()
 
 /obj/item/weapon/reagent_containers/glass/beaker/vial/romerol
 	name = "romerol"
+	cases = list("пробирка ромерола", "пробирки ромерола", "пробирке ромерола", "пробирку ромерола", "пробиркой ромерола", "пробирке ромерола")
+	gender = FEMALE
 	desc = "As if in mockery, someone kindly engraved in small print directly on the glass of the vial: \"Romerol. The REAL zombie powder.\""
 
 /obj/item/weapon/reagent_containers/glass/beaker/vial/romerol/atom_init()
@@ -432,6 +434,8 @@ var/global/list/zombie_list = list()
 
 /obj/item/weapon/grenade/chem_grenade/romerol
 	name = "biowarfare grenade"
+	cases = list("биохимическая граната", "биохимической гранаты", "биохимической гранате", "биохимическую гранату", "биохимической гранатой", "биохимической гранате")
+	gender = FEMALE
 	icon_state = "pyrog"
 	item_state = "flashbang"
 	desc = "A red grenade with an unusual design, a biohazard sign is engraved on the side. Does massive war crimes."
@@ -459,10 +463,14 @@ var/global/list/zombie_list = list()
 
 /obj/item/weapon/implanter/zombie
 	name = "implanter (Z)"
+	cases = list("имплантер (Z)", "имплантера (Z)", "имплантеру (Z)", "имплантер (Z)", "имплантером (Z)", "имплантере (Z)")
+	gender = MALE
 	init_type = /obj/item/weapon/implant/zombie
 
 /obj/item/weapon/implant/zombie
 	name = "retaliation"
+	cases = list("имплант возмездия", "импланта возмездия", "импланту возмездия", "имплант возмездия", "имплантом возмездия", "импланте возмездия")
+	gender = MALE
 	desc = "And boom goes the weasel."
 	icon_state = "implant_evil"
 	legal = FALSE

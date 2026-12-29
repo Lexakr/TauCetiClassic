@@ -2,6 +2,8 @@
 
 /obj/item/organ/external/chest/robot/ipc
 	name = "ipc chest"
+	cases = list("грудь IPC", "груди IPC", "груди IPC", "грудь IPC", "грудью IPC", "груди IPC")
+	gender = FEMALE
 	controller_type = /datum/bodypart_controller/robot/ipc
 
 	// Only used for a quirk because our surgery code is stupid. Or dumb.
@@ -14,6 +16,8 @@
 
 /obj/item/organ/external/head/robot/ipc
 	name = "ipc head"
+	cases = list("голова IPC", "головы IPC", "голове IPC", "голову IPC", "головой IPC", "голове IPC")
+	gender = FEMALE
 	vital = FALSE
 	var/ipc_head = "Default"
 	var/screen_toggle = TRUE
@@ -49,6 +53,8 @@
 
 /obj/item/organ/external/groin/robot/ipc
 	name = "ipc groin"
+	cases = list("пах IPC", "паха IPC", "паху IPC", "пах IPC", "пахом IPC", "пахе IPC")
+	gender = MALE
 
 	controller_type = /datum/bodypart_controller/robot/ipc
 
@@ -58,6 +64,8 @@
 
 /obj/item/organ/external/l_arm/robot/ipc
 	name = "left ipc arm"
+	cases = list("левая рука IPC", "левой руки IPC", "левой руке IPC", "левую руку IPC", "левой рукой IPC", "левой руке IPC")
+	gender = FEMALE
 
 	controller_type = /datum/bodypart_controller/robot/ipc
 
@@ -67,6 +75,8 @@
 
 /obj/item/organ/external/r_arm/robot/ipc
 	name = "right ipc arm"
+	cases = list("правая рука IPC", "правой руки IPC", "правой руке IPC", "правую руку IPC", "правой рукой IPC", "правой руке IPC")
+	gender = FEMALE
 
 	controller_type = /datum/bodypart_controller/robot/ipc
 
@@ -76,6 +86,8 @@
 
 /obj/item/organ/external/r_leg/robot/ipc
 	name = "right ipc leg"
+	cases = list("правая нога IPC", "правой ноги IPC", "правой ноге IPC", "правую ногу IPC", "правой ногой IPC", "правой ноге IPC")
+	gender = FEMALE
 
 	controller_type = /datum/bodypart_controller/robot/ipc
 
@@ -85,6 +97,8 @@
 
 /obj/item/organ/external/l_leg/robot/ipc
 	name = "left ipc leg"
+	cases = list("левая нога IPC", "левой ноги IPC", "левой ноге IPC", "левую ногу IPC", "левой ногой IPC", "левой ноге IPC")
+	gender = FEMALE
 
 	controller_type = /datum/bodypart_controller/robot/ipc
 

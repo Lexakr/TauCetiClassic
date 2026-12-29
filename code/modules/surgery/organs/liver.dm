@@ -1,6 +1,7 @@
 /obj/item/organ/internal/liver
 	name = "liver"
 	cases = list("печень", "печени", "печени", "печень", "печенью", "печени")
+	gender = FEMALE
 	icon_state = "liver"
 	item_state_world = "liver_world"
 	organ_tag = O_LIVER
@@ -16,6 +17,7 @@
 /obj/item/organ/internal/liver/diona
 	name = "chlorophyll sac"
 	cases = list("хлорофилловый мешок", "хлорофиллового мешка", "хлорофилловому мешку", "хлорофилловый мешок", "хлорофилловым мешком", "хлорофилловом мешке")
+	gender = MALE
 	icon = 'icons/obj/objects.dmi'
 	icon_state = "podkid"
 	item_state_world = "podkid"
@@ -26,6 +28,7 @@
 /obj/item/organ/internal/liver/vox
 	name = "waste tract"
 	cases = list("канал отходов", "канала отходов", "каналу отходов", "канал отходов", "каналом отходов", "канале отходов")
+	gender = MALE
 	icon = 'icons/obj/special_organs/vox.dmi'
 	compability = list(VOX)
 	parent_bodypart = BP_CHEST
@@ -35,22 +38,30 @@
 
 /obj/item/organ/internal/liver/tajaran
 	name = "tajaran liver"
+	cases = list("печень таяры", "печени таяры", "печени таяры", "печень таяры", "печенью таяры", "печени таяры")
+	gender = FEMALE
 	icon = 'icons/obj/special_organs/tajaran.dmi'
 	alcohol_intensity = 1.4
 
 /obj/item/organ/internal/liver/unathi
 	name = "unathi liver"
+	cases = list("печень унатха", "печени унатха", "печени унатха", "печень унатха", "печенью унатха", "печени унатха")
+	gender = FEMALE
 	icon = 'icons/obj/special_organs/unathi.dmi'
 	desc = "A large looking liver."
 	alcohol_intensity = 0.8
 
 /obj/item/organ/internal/liver/skrell
 	name = "skrell liver"
+	cases = list("печень скрелла", "печени скрелла", "печени скрелла", "печень скрелла", "печенью скрелла", "печени скрелла")
+	gender = FEMALE
 	icon = 'icons/obj/special_organs/skrell.dmi'
 	alcohol_intensity = 0
 
 /obj/item/organ/internal/liver/cybernetic
 	name = "cybernetic liver"
+	cases = list("кибернетическая печень", "кибернетической печени", "кибернетической печени", "кибернетическую печень", "кибернетической печенью", "кибернетической печени")
+	gender = FEMALE
 	icon_state = "liver-prosthetic"
 	desc = "An electronic device designed to mimic the functions of a human liver. It has better resistance to toxins compared to organic liver."
 	item_state_world = "liver-prosthetic_world"
@@ -68,6 +79,7 @@
 /obj/item/organ/internal/liver/ipc
 	name = "accumulator"
 	cases = list("аккумулятор", "аккумулятора", "аккумулятору", "аккумулятор", "аккумулятором", "аккумуляторе")
+	gender = MALE
 	var/accumulator_warning = 0
 	var/idle_drain = 10
 	var/damage_charge_penalty = 100

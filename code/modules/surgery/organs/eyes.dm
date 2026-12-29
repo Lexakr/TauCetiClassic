@@ -3,6 +3,7 @@
 	icon_state = "eyes"
 	item_state_world = "eyes_world"
 	cases = list("глаза", "глаз", "глазам", "глаза", "глазами", "глазах")
+	gender = PLURAL
 	organ_tag = O_EYES
 	parent_bodypart = BP_HEAD
 	max_damage = 45
@@ -64,26 +65,36 @@
 
 /obj/item/organ/internal/eyes/tajaran
 	name = "tajaran eyeballs"
+	cases = list("глаза таяры", "глаз таяры", "глазам таяры", "глаза таяры", "глазами таяры", "глазах таяры")
+	gender = PLURAL
 	icon = 'icons/obj/special_organs/tajaran.dmi'
 	darksight = 8
 	nighteyes = TRUE
 
 /obj/item/organ/internal/eyes/unathi
 	name = "unathi eyeballs"
+	cases = list("глаза унатха", "глаз унатха", "глазам унатха", "глаза унатха", "глазами унатха", "глазах унатха")
+	gender = PLURAL
 	icon = 'icons/obj/special_organs/unathi.dmi'
 	darksight = 3
 
 /obj/item/organ/internal/eyes/vox
 	name = "vox eyeballs"
+	cases = list("глаза вокса", "глаз вокса", "глазам вокса", "глаза вокса", "глазами вокса", "глазах вокса")
+	gender = PLURAL
 	icon = 'icons/obj/special_organs/vox.dmi'
 	sterile = TRUE
 
 /obj/item/organ/internal/eyes/skrell
 	name = "skrell eyeballs"
+	cases = list("глаза скрелла", "глаз скрелла", "глазам скрелла", "глаза скрелла", "глазами скрелла", "глазах скрелла")
+	gender = PLURAL
 	icon = 'icons/obj/special_organs/skrell.dmi'
 
 /obj/item/organ/internal/eyes/diona
 	name = "nutrient sac"
+	cases = list("питательный мешок", "питательного мешка", "питательному мешку", "питательный мешок", "питательным мешком", "питательном мешке")
+	gender = MALE
 	icon = 'icons/obj/objects.dmi'
 	icon_state = "podkid"
 	item_state_world = "podkid"
@@ -92,17 +103,23 @@
 
 /obj/item/organ/internal/eyes/night_vision
 	name = "strange eye"
+	cases = list("странные глаза", "странных глаз", "странным глазам", "странные глаза", "странными глазами", "странных глазах")
+	gender = PLURAL
 	desc = "A pair of eyes that copy the abilities of the Tajaran."
 	darksight = 8
 	nighteyes = TRUE
 
 /obj/item/organ/internal/eyes/dark_vision
 	name = "shadow eyes"
+	cases = list("теневые глаза", "теневых глаз", "теневым глазам", "теневые глаза", "теневыми глазами", "теневых глазах")
+	gender = PLURAL
 	desc = "A spooky set of eyes that can bit better see in the dark."
 	darksight = 8
 
 /obj/item/organ/internal/eyes/cybernetic
 	name = "cybernetic eyes"
+	cases = list("кибернетические глаза", "кибернетических глаз", "кибернетическим глазам", "кибернетические глаза", "кибернетическими глазами", "кибернетических глазах")
+	gender = PLURAL
 	icon_state = "eyes-prosthetic"
 	desc = "An electronic device designed to mimic the functions of a pair of human eyes. Have a built-in basic night vision device."
 	item_state_world = "eyes-prosthetic_world"
@@ -126,6 +143,7 @@
 /obj/item/organ/internal/eyes/ipc
 	name = "cameras"
 	cases = list("камеры", "камер", "камерам", "камеры", "камерами", "камерах")
+	gender = PLURAL
 	requires_robotic_bodypart = TRUE
 	status = ORGAN_ROBOT
 	durability = 0.8

@@ -4,6 +4,7 @@
 	name = "Shuttle Console"
 	icon_state = "shuttle"
 	cases = list("консоль шаттла", "консоли шаттла", "консоли шаттла", "консоль шаттла", "консолью шаттла", "консоли шаттла")
+	gender = FEMALE
 	resistance_flags = FULL_INDESTRUCTIBLE
 	var/docked = TRUE
 	var/lastmove = 0

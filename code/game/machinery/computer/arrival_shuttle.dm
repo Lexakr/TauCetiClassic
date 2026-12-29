@@ -13,6 +13,7 @@ var/global/lastMove = 0
 /obj/machinery/computer/arrival_shuttle
 	name = "Arrival Shuttle Console"
 	cases = list("консоль трансферного шаттла", "консоли трансферного шаттла", "консоли трансферного шаттла", "консоль трансферного шаттла", "консолью трансферного шаттла", "консоли трансферного шаттла")
+	gender = FEMALE
 	icon = 'icons/obj/computer.dmi'
 	icon_state = "wagon"
 	var/arrival_note = "Трансферный шаттл пристыковался к КСН Исход."
@@ -166,6 +167,7 @@ var/global/lastMove = 0
 /obj/machinery/computer/arrival_shuttle/dock
 	name = "Arrival Shuttle Communication Console"
 	cases = list("консоль связи трансферного шаттла", "консоли связи трансферного шаттла", "консоли связи трансферного шаттла", "консоль связи трансферного шаттла", "консолью связи трансферного шаттла", "консоли связи трансферного шаттла")
+	gender = FEMALE
 	icon = 'icons/obj/computer.dmi'
 	icon_state = "wagon"
 

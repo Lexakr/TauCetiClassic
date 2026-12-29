@@ -12,6 +12,7 @@ var/global/announce_vox_departure = FALSE // Stealth systems - give an announcem
 /obj/machinery/computer/vox_stealth
 	name = "skipjack cloaking field terminal"
 	cases = list("терминал маскировочного поля \"Скипджек\"", "терминала маскировочного поля \"Скипджек\"", "терминалу \"Скипджек\"", "терминал маскировочного поля \"Скипджек\"", "терминалом маскировочного поля \"Скипджек\"", "терминале маскировочного поля \"Скипджек\"")
+	gender = MALE
 	icon = 'icons/locations/shuttles/vox_pc.dmi'
 	icon_state = "vox_invs"
 	state_broken_preset = "tcbossb"
@@ -56,6 +57,7 @@ var/global/announce_vox_departure = FALSE // Stealth systems - give an announcem
 /obj/machinery/computer/vox_station
 	name = "skipjack terminal"
 	cases = list("терминал \"Скипджек\"", "терминала \"Скипджек\"", "терминалу \"Скипджек\"", "терминал \"Скипджек\"", "терминалом \"Скипджек\"", "терминале \"Скипджек\"")
+	gender = MALE
 	icon = 'icons/locations/shuttles/vox_pc.dmi'
 	icon_state = "vox_cont"
 	state_broken_preset = "tcbossb"

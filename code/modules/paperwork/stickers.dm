@@ -1,6 +1,7 @@
 /obj/item/weapon/paper/sticker
 	name = "sticker"
 	cases = list("стикер", "стикера", "стикеру", "стикер", "стикером", "стикере")
+	gender = MALE
 	desc = "Самоклеящаяся бумага для заметок."
 	icon_state = "sticker_yellow"
 	slot_flags = null
@@ -61,6 +62,7 @@
 /obj/item/weapon/stickers
 	name = "stickers"
 	cases = list("стикеры", "стикеров", "стикерам", "стикеры", "стикерами", "стикерах")
+	gender = PLURAL
 	desc = "Самоклеящаяся бумага для заметок."
 	icon = 'icons/obj/bureaucracy.dmi'
 	icon_state = "stickers_4"

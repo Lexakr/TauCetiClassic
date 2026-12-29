@@ -41,11 +41,11 @@
 - **Ловушки:** На `90c8ac555e` у `THEIR_RU`..`ABOUT_RU` нет вызовов вне `_translation.dm`; проверить единичный вызов `CASEPLUS` в [serial_number.dm](../../code/datums/components/serial_number.dm#L27) и `THEM_RU` после правки.
 - **DoD:** Обратная совместимость со всеми `759` `cases`, компиляция + unit-тесты зелёные.
 
-### `[~]` `WP-0.3` — Ликвидация 239 багов shadowing и проставление `gender`
+### `[x]` `WP-0.3` — Ликвидация 239 багов shadowing и проставление `gender`
 - **Приоритет:** P1 | **Зависимости:** `WP-0.1`, `WP-0.2`
 - **Разбиение на 2 PR:**
   - `[x]` `WP-0.3a`: **47 `/area`** (`35` `/area/station`, `7` `/area/shuttle`, `4` `/area/centcom`, `1` `/area/custom` — включая 16 комнат голодека, `delta_areas.dm`, `gamma_areas.dm`, `centcom_areas.dm`, `shuttle_areas.dm`).
-  - `[ ]` `WP-0.3b`: **192 не-`/area`** (`185` `/obj/item` включая `disks.dm`, `cult_items.dm`; `3` `/obj/structure` — `table/abductor`, `picture_frame/{wooden,metal}`; `3` `/obj/effect/ebeam/tape/{police,engineering,science}`; `1` `/obj/machinery/computer/communications/evac`) + проставление `gender` для всех `732` типов с `cases`, у которых он ещё не задан.
+  - `[x]` `WP-0.3b`: **192 не-`/area`** (`185` `/obj/item` включая `disks.dm`, `cult_items.dm`; `3` `/obj/structure` — `table/abductor`, `picture_frame/{wooden,metal}`; `3` `/obj/effect/ebeam/tape/{police,engineering,science}`; `1` `/obj/machinery/computer/communications/evac`) + проставление `gender` для всех `732` типов с `cases`, у которых он ещё не задан.
 - **DoD:** `0` shadowing-ошибок по всей базе; у всех существующих `cases` корректный `gender`.
 
 ### `[ ]` `WP-0.4` — Чистка гомоглифов, опечаток и нарушений глоссария

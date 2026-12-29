@@ -342,6 +342,8 @@
 
 /obj/item/weapon/storage/backpack/dufflebag/nuke/scout
 	name = "scout kit"
+	cases = list("набор разведчика", "набора разведчика", "набору разведчика", "набор разведчика", "набором разведчика", "наборе разведчика")
+	gender = MALE
 	startswith = list(
 	/obj/item/ammo_box/magazine/c20r/hv,
 	/obj/item/ammo_box/magazine/c20r/hp,
@@ -356,6 +358,8 @@
 
 /obj/item/weapon/storage/backpack/dufflebag/nuke/assaultman
 	name = "assaultman kit"
+	cases = list("набор штурмовика", "набора штурмовика", "набору штурмовика", "набор штурмовика", "набором штурмовика", "наборе штурмовика")
+	gender = MALE
 	startswith = list(
 	/obj/item/ammo_box/magazine/a74 = 3,
 	/obj/item/weapon/gun/projectile/automatic/a74,
@@ -376,6 +380,8 @@
 
 /obj/item/weapon/storage/backpack/dufflebag/nuke/hacker
 	name = "hacker kit"
+	cases = list("набор хакера", "набора хакера", "набору хакера", "набор хакера", "набором хакера", "наборе хакера")
+	gender = MALE
 	startswith = list(
 	/obj/item/ammo_box/magazine/bulldog = 4,
 	/obj/item/ammo_box/magazine/bulldog/stun,
@@ -390,6 +396,8 @@
 
 /obj/item/weapon/storage/backpack/dufflebag/nuke/sniper
 	name = "sniper kit"
+	cases = list("набор снайпера", "набора снайпера", "набору снайпера", "набор снайпера", "набором снайпера", "наборе снайпера")
+	gender = MALE
 	startswith = list(
 	/obj/item/ammo_casing/a145 = 6,
 	/obj/item/weapon/gun/projectile/heavyrifle,
@@ -402,6 +410,8 @@
 
 /obj/item/weapon/storage/backpack/dufflebag/nuke/demo
 	name = "demolition and explosion kit"
+	cases = list("набор подрывника", "набора подрывника", "набору подрывника", "набор подрывника", "набором подрывника", "наборе подрывника")
+	gender = MALE
 	startswith = list(
 	/obj/item/ammo_casing/r4046/explosive = 3,
 	/obj/item/ammo_casing/r4046/chem/EMP = 3,
@@ -415,6 +425,8 @@
 
 /obj/item/weapon/storage/backpack/dufflebag/nuke/melee
 	name = "melee weapon kit"
+	cases = list("набор ближнего боя", "набора ближнего боя", "набору ближнего боя", "набор ближнего боя", "набором ближнего боя", "наборе ближнего боя")
+	gender = MALE
 	startswith = list(
 	/obj/item/weapon/dualsaber,
 	/obj/item/weapon/gun/energy/crossbow,
@@ -428,6 +440,8 @@
 
 /obj/item/weapon/storage/backpack/dufflebag/nuke/heavygunner
 	name = "heavy machine gunner kit"
+	cases = list("набор пулемётчика", "набора пулемётчика", "набору пулемётчика", "набор пулемётчика", "набором пулемётчика", "наборе пулемётчика")
+	gender = MALE
 	startswith = list(
 	/obj/item/ammo_box/magazine/saw = 3,
 	/obj/item/weapon/gun/projectile/automatic/l6_saw,
@@ -435,6 +449,8 @@
 
 /obj/item/weapon/storage/backpack/dufflebag/nuke/medic
 	name = "field medic kit"
+	cases = list("набор полевого медика", "набора полевого медика", "набору полевого медика", "набор полевого медика", "набором полевого медика", "наборе полевого медика")
+	gender = MALE
 	startswith = list(
 	/obj/item/weapon/gun/medbeam/syndi,
 	/obj/item/clothing/glasses/hud/health/night,
@@ -447,6 +463,8 @@
 
 /obj/item/weapon/storage/backpack/dufflebag/nuke/chemwarfare
 	name = "chemical fighter kit"
+	cases = list("набор химика-диверсанта", "набора химика-диверсанта", "набору химика-диверсанта", "набор химика-диверсанта", "набором химика-диверсанта", "наборе химика-диверсанта")
+	gender = MALE
 	startswith = list(
 	/obj/item/weapon/reagent_containers/watertank_backpack/syndie,
 	/obj/item/weapon/lighter/zippo/syndi,
@@ -462,6 +480,8 @@
 
 /obj/item/weapon/storage/backpack/dufflebag/nuke/custom
 	name = "custom kit"
+	cases = list("особый набор", "особого набора", "особому набору", "особый набор", "особым набором", "особом наборе")
+	gender = MALE
 	startswith = list(
 	/obj/item/device/radio/uplink,
 	/obj/item/stack/telecrystal/twenty,

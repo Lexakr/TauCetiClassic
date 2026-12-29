@@ -1,6 +1,7 @@
 /obj/item/weapon/implant/dexplosive
 	name = "explosive"
 	cases = list("разрывной имплант", "разрывного импланта", "разрывному импланту", "разрывной имплант", "разрывным имплантом", "разрывном импланте")
+	gender = MALE
 	desc = "Трах-бабах и нет его!"
 	icon_state = "implant_evil"
 	legal = FALSE
@@ -30,6 +31,7 @@
 /obj/item/weapon/implant/explosive
 	name = "explosive implant"
 	cases = list("взрывной имплант", "взрывного импланта", "взрывному импланту", "взрывной имплант", "взрывным имплантом", "взрывном импланте")
+	gender = MALE
 	desc = "Военная миниатюрная био-взрывчатка. Очень опасна."
 	icon_state = "implant_evil"
 	legal = FALSE
