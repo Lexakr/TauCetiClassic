@@ -29,7 +29,7 @@
   - [rune.dm](../../code/game/gamemodes/modes_gameplays/cult/structures/rune.dm#L75) — `[I]` → `CASE(I, GENITIVE_CASE)`.
 - **DoD:** Все перечисленные баги исправлены, компиляция без предупреждений, скорборд выводит числа.
 
-### `[ ]` `WP-0.2` — Рефакторинг ядра локализации
+### `[x]` `WP-0.2` — Рефакторинг ядра локализации
 - **Приоритет:** P0 | **Зависимости:** нет
 - **Файлы:** [datum.dm](../../code/datums/datum.dm), [_translation.dm](../../code/__DEFINES/_translation.dm), [text.dm](../../code/__HELPERS/text.dm), [atoms.dm](../../code/game/atoms.dm) (`/atom/get_ru_name()`).
 - **Задачи:**

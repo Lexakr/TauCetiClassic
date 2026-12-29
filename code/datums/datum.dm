@@ -13,6 +13,8 @@
 	/// list(NOMINATIVE_CASE, GENITIVE_CASE, DATIVE_CASE, ACCUSATIVE_CASE, ABLATIVE_CASE, PREPOSITIONAL_CASE)
 	/// for usage with CASE macros (code/__DEFINES/_translation.dm)
 	var/list/cases = null
+	/// Если true — cases заданы/обновлены программно и не должны сбрасываться при name != initial(name)
+	var/custom_cases = FALSE
 
 	/// our weak reference
 	var/datum/weakref/weak_reference
@@ -179,3 +181,24 @@
 /datum/proc/continuity_load(datum/validated_set/data)
 	stack_trace("continuity_load is called on the object with no continuity_load() declared.")
 	return
+
+/// Хелпер для безопасного суффикса/метки, сохраняющего склонения (этикетки, APC и т.п.)
+/datum/proc/set_ru_cases(list/new_cases)
+	cases = new_cases
+	custom_cases = TRUE
+
+/datum/proc/append_ru_cases_suffix(suffix)
+	if(length(cases) < PREPOSITIONAL_CASE)
+		return FALSE
+	var/list/updated = cases.Copy()
+	for(var/i in NOMINATIVE_CASE to PREPOSITIONAL_CASE)
+		updated[i] = "[updated[i]][suffix]"
+	cases = updated
+	custom_cases = TRUE
+	return TRUE
+
+/// Виртуальный прок (без запрещённого оператора `:`)
+/datum/proc/get_ru_name(case_id = NOMINATIVE_CASE)
+	if(case_id >= NOMINATIVE_CASE && length(cases) >= case_id && cases[case_id])
+		return cases[case_id]
+	return "[src]"

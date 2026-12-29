@@ -264,6 +264,8 @@
 
 //Returns a string with the first element of the string un- or capitalized.
 /proc/capitalize(text)
+	if(!length(text))
+		return ""
 	return uppertext(text[1]) + copytext(text, 1 + length(text[1]))
 
 /proc/uncapitalize(text)
@@ -464,6 +466,9 @@
 /proc/pluralize_russian(n, one, two, five)
 	if(!five)
 		five = two
+	// Дробные числа в русском языке всегда требуют родительный ед. ч.: "1.5 юнита", "2.3 секунды"
+	if(n != round(n))
+		return two
 	n = abs(n) % 100
 	if(5 <= n && n <= 20)
 		return five
@@ -475,6 +480,30 @@
 			return two
 		else
 			return five
+
+/proc/case_ru(datum/D, case_id = NOMINATIVE_CASE)
+	if(!D)
+		return ""
+	if(istext(D))
+		return D
+	if(!istype(D, /datum))
+		return "[D]"
+	return D.get_ru_name(case_id)
+
+/proc/case_ru_plus(datum/D, case_id = NOMINATIVE_CASE)
+	if(!D)
+		return ""
+	if(istext(D))
+		return D
+	if(!istype(D, /datum))
+		return "[D]"
+	var/has_ru = (case_id >= NOMINATIVE_CASE && length(D.cases) >= case_id && D.cases[case_id])
+	if(isatom(D))
+		var/atom/A = D
+		if(!has_ru || (A.name != initial(A.name) && !A.custom_cases))
+			return A.name
+		return "\the [A.name] ([capitalize(A.cases[case_id])])"
+	return D.get_ru_name(case_id)
 
 /proc/has_multiple_matches(haystack, needle)
 	var/count = 0

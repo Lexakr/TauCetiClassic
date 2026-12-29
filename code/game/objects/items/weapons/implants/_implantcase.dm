@@ -12,9 +12,12 @@
 
 	var/init_type
 	var/obj/item/weapon/implant/implant
+	var/list/base_cases
 
 /obj/item/weapon/implantcase/atom_init()
 	. = ..()
+	if(length(cases))
+		base_cases = cases.Copy()
 	if(init_type)
 		implant = new init_type(src)
 	update_icon()
@@ -24,10 +27,16 @@
 	if(!implant)
 		name = initial(name)
 		desc = initial(desc)
+		if(base_cases)
+			cases = base_cases.Copy()
+		custom_cases = FALSE
 		return
 
 	name = "[initial(name)] - \"[implant.name]\""
 	desc = "[initial(desc)] Содержит [CASE(implant, ACCUSATIVE_CASE)]. [implant.desc]"
+	if(base_cases)
+		cases = base_cases.Copy()
+		append_ru_cases_suffix(" - \"[CASE(implant, NOMINATIVE_CASE)]\"")
 
 /obj/item/weapon/implantcase/update_icon()
 	if (implant)
@@ -43,8 +52,12 @@
 			return
 
 		name = "Glass Case"
+		if(base_cases)
+			cases = base_cases.Copy()
+		custom_cases = FALSE
 		if(t)
 			name += " - '[t]'"
+			append_ru_cases_suffix(" - '[t]'")
 
 	else if(istype(I, /obj/item/weapon/reagent_containers/syringe))
 		if(!implant || !istype(implant, /obj/item/weapon/implant/chem))

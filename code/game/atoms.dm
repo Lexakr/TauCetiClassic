@@ -686,6 +686,14 @@
 			return AA.alternate_obj.name
 	return name
 
+/atom/get_ru_name(case_id = NOMINATIVE_CASE)
+	// Если имя переопределено картой (.dmm) или в рантайме без обновления cases — не врём старым переводом
+	if(name != initial(name) && !custom_cases)
+		return name
+	if(case_id >= NOMINATIVE_CASE && length(cases) >= case_id && cases[case_id])
+		return cases[case_id]
+	return name
+
 /*
  * Returns:
  * An assoc list of kind image = list(viewers)
