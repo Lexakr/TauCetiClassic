@@ -27,7 +27,7 @@
 | `examine()` | **39 / 227 (~17,2%)** | Базовые `/atom/proc/get_examine_name` и `/atom/proc/examine` ([atoms.dm](../../code/game/atoms.dm#L298-L355)) и `/mob/living/carbon/human/examine` ([examine.dm](../../code/modules/mob/living/carbon/human/examine.dm#L1-L70)) — **100% EN** |
 | Вербы (`set name =`) | **5 / 703 (<1%)** | Топ категорий: `Object`, `Debug`, `Admin`, `Server`, `Preferences`, `IC`, `Fun` |
 | Карты `.dmm` (`91` файл) | **7 / 9 536 `name`, 2 / 660 `desc`** | Топ `name=`-переопределений: `/obj/machinery/door`, `/obj/item/device`, `/obj/machinery/power`, `/obj/machinery/door_control`, `/obj/machinery/atmospherics`, `/obj/effect/landmark`, `/obj/structure/sign`, `/turf/simulated/floor`, `/obj/machinery/computer`, `/area/station/security` |
-| Использование макросов ([_translation.dm](../../code/__DEFINES/_translation.dm)) | активно, но неравномерно | `CASE`: `330`, `pluralize_russian`: `52`, `C_CASE`: `27`, `PLURALIZE_RUSSIAN_POINTS`: `16`, `VERB_RU`: `11`, `ANYMORPH`: `9`, `THEY_RU`: `5`, `PLUR_SECONDS_LEFT`: `4`, `PLUR_UNITS`: `3`, `PLUR_SECONDS_IN`: `3`, `VERB2_RU`: `2`, `CASEPLUS`: `2`, `PLUR_MINUTES_IN`: `2`, остальные `*_RU`: по `1` |
+| Использование макросов ([_translation.dm](../../code/__DEFINES/_translation.dm)) | активно, но неравномерно | Вне `_translation.dm` (без комментариев): `CASE`: `327`, `pluralize_russian`: `45`, `C_CASE`: `26`, `PLURALIZE_RUSSIAN_POINTS`: `15`, `VERB_RU`: `10`, `ANYMORPH`: `8`, `THEY_RU`: `4`, `PLUR_SECONDS_LEFT`: `3`, `PLUR_UNITS`: `2`, `PLUR_SECONDS_IN`: `2`, `CASEPLUS`: `1`, `VERB2_RU`: `1`, `PLUR_MINUTES_IN`: `1`; остальные `*_RU` и `PLUR_MINUTES_LEFT`: `0` вызовов |
 
 ---
 
@@ -115,7 +115,7 @@
 2. **Дефекты макросов в [_translation.dm](../../code/__DEFINES/_translation.dm#L51-L150):**
    - Нет внешних скобок и скобок вокруг `atom` — риск сломать приоритет операторов при подстановке выражений.
    - `ANYMORPH` реализован через `&&`/`||`: если передать пустую строку `""` для `w_male`/`w_female`/`w_neuter` (например, нулевое окончание), она ложна в DM и проваливается в ветку `w_plural`.
-   - Некорректный средний род (`NEUTER`): `THEIR_RU`, `TO_RU`, `TO2_RU`, `THEM2_RU`, `BY_RU`, `IN_RU`, `ABOUT_RU` возвращают `"этого"` / `"этому"` / `"этим"` / `"этом"` / `"об этом"` вместо личных местоимений среднего рода `"его"` / `"ему"` / `"нему"` / `"него"` / `"им"` / `"нём"` / `"о нём"`.
+   - Некорректный средний род (`NEUTER`): `THEIR_RU`, `TO_RU`, `TO2_RU`, `THEM_RU`, `THEM2_RU`, `BY_RU`, `IN_RU`, `ABOUT_RU` возвращают `"этого"` / `"этому"` / `"это"` / `"этим"` / `"этом"` / `"об этом"` вместо личных местоимений среднего рода `"его"` / `"ему"` / `"нему"` / `"его"` / `"него"` / `"им"` / `"нём"` / `"о нём"`.
    - Отсутствует творительный с предлогом `BY2_RU` (`"ним"` / `"ней"` / `"ним"` / `"ними"` для конструкций «с ним», «перед ней»).
 
 3. **Ошибка дробных чисел в `pluralize_russian()` ([text.dm](../../code/__HELPERS/text.dm#L464-L477)):**
@@ -130,8 +130,8 @@
    - `9 536` переопределений `name=` в `.dmm`-картах не отражаются в статических `cases`.
 
 6. **Конкретные ошибки падежей, числа и непереведённых подстановок:**
-   - [nuclearbomb.dm](../../code/game/gamemodes/modes_gameplays/nuclear/nuclearbomb.dm#L116): `в [CASE(src, ACCUSATIVE_CASE)]` вместо `PREPOSITIONAL_CASE` (также проверить `L141`).
-   - [_implantcase.dm](../../code/game/objects/items/weapons/implants/_implantcase.dm#L30): `Содержит [CASE(implant, NOMINATIVE_CASE)]` вместо `ACCUSATIVE_CASE`; `L57`: `[transfer_amount] единиц` без `PLUR_UNITS`.
+   - [nuclearbomb.dm](../../code/game/gamemodes/modes_gameplays/nuclear/nuclearbomb.dm#L116): неверный падеж на строках `L116` (`ACCUSATIVE_CASE`), `L119` (`DATIVE_CASE`), `L141` (`ACCUSATIVE_CASE`), `L144` (`DATIVE_CASE`) — везде нужен `PREPOSITIONAL_CASE` (также `L362`: `DATIVE_CASE` → `PREPOSITIONAL_CASE`).
+   - [_implantcase.dm](../../code/game/objects/items/weapons/implants/_implantcase.dm#L30): `Содержит [CASE(implant, NOMINATIVE_CASE)]` вместо `ACCUSATIVE_CASE`; `L57`: `[transfer_amount] единиц` без `PLUR_UNITS`. Аналогично в [_implanter.dm](../../code/game/objects/items/weapons/implants/_implanter.dm#L28): `NOMINATIVE_CASE` → `ACCUSATIVE_CASE`. (Оба также меняют `name` в `update_desc()`.)
    - [ticker.dm](../../code/controllers/subsystem/ticker.dm#L156-L160): `через ... "секунда"` вместо `"секунду"` (`PLUR_SECONDS_IN`).
    - [communications.dm](../../code/game/machinery/computer/communications.dm#L477): `подождите еще ... "минута"` вместо `"минуту"` (при том что на `L522` уже используется `PLUR_MINUTES_IN`).
    - [rune_datum.dm](../../code/game/gamemodes/modes_gameplays/cult/rune_datum.dm#L448): `[pluralize_russian(pylons, "Пилон", "Пилоны")] начинают` -> «Пилон начинают» (несогласование сказуемого).

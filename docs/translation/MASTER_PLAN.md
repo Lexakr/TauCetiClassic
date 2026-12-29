@@ -70,7 +70,7 @@ var/custom_cases = FALSE
 
 /// Виртуальный прок (без запрещённого оператора `:`)
 /datum/proc/get_ru_name(case_id = NOMINATIVE_CASE)
-	if(length(cases) >= case_id && cases[case_id])
+	if(case_id >= NOMINATIVE_CASE && length(cases) >= case_id && cases[case_id])
 		return cases[case_id]
 	return "[src]"
 
@@ -79,7 +79,7 @@ var/custom_cases = FALSE
 	// Если имя переопределено картой (.dmm) или в рантайме без обновления cases — не врём старым переводом
 	if(name != initial(name) && !custom_cases)
 		return name
-	if(length(cases) >= case_id && cases[case_id])
+	if(case_id >= NOMINATIVE_CASE && length(cases) >= case_id && cases[case_id])
 		return cases[case_id]
 	return name
 
@@ -89,11 +89,31 @@ var/custom_cases = FALSE
 		return ""
 	if(istext(D))
 		return D
+	if(!istype(D, /datum))
+		return "[D]"
+	return D.get_ru_name(case_id)
+
+/proc/case_ru_plus(datum/D, case_id = NOMINATIVE_CASE)
+	if(!D)
+		return ""
+	if(istext(D))
+		return D
+	if(!istype(D, /datum))
+		return "[D]"
+	var/has_ru = (case_id >= NOMINATIVE_CASE && length(D.cases) >= case_id && D.cases[case_id])
+	if(isatom(D))
+		var/atom/A = D
+		if(!has_ru || (A.name != initial(A.name) && !A.custom_cases))
+			return A.name
+		return "\the [A.name] ([capitalize(A.cases[case_id])])"
 	return D.get_ru_name(case_id)
 ```
 
 > [!WARNING]
 > По [CODE_CONVENTION.md](../../.github/wiki/CODE_CONVENTION.md) оператор `:` запрещён. Для фоллбека на `name` у `/datum/reagent` аналогично переопределить `/datum/reagent/get_ru_name(case_id = NOMINATIVE_CASE)`.
+> Учитывать два ограничения BYOND DM:
+> 1. `name != initial(name) && !custom_cases` затронет не только `apc.dm`, но и другие уже локализованные объекты с динамическим изменением `name` (в частности [_implantcase.dm](../../code/game/objects/items/weapons/implants/_implantcase.dm#L29), `L47` и [_implanter.dm](../../code/game/objects/items/weapons/implants/_implanter.dm#L27)) — для них нужно сохранять/обновлять `cases` с `custom_cases = TRUE`.
+> 2. В DM `initial()` не работает для `list`-переменных (всегда возвращает `null`), поэтому сбрасывать `cases = initial(cases)` нельзя.
 
 ```dm
 // В code/__DEFINES/_translation.dm
@@ -117,11 +137,12 @@ var/custom_cases = FALSE
    - `THEIR_RU`: `"этого"` → `"его"`
    - `TO_RU`: `"этому"` → `"ему"`
    - `TO2_RU`: `"этому"` → `"нему"`
+   - `THEM_RU`: `"это"` → `"его"`
    - `THEM2_RU`: `"этого"` → `"него"`
    - `BY_RU`: `"этим"` → `"им"`
    - `IN_RU`: `"этом"` → `"нём"`
    - `ABOUT_RU`: `"об этом"` → `"о нём"`
-   *(Перед переключением проверить единичные текущие вызовы `THEIR_RU`..`ABOUT_RU`.)*
+   *(На срезе `90c8ac555e` у `THEIR_RU`..`ABOUT_RU` нет вызовов в коде вне `_translation.dm`.)*
 3. Добавить `BY2_RU(atom)` для творительного падежа с предлогом (`"ним"` / `"ней"` / `"ним"` / `"ними"` — «с ним», «под ней», «над ними»).
 4. При использовании макросов родов в цикле/со сложным выражением сначала сохранять объект в локальную переменную (`var/atom/A = get_target()`), чтобы не вычислять выражение многократно.
 
@@ -161,10 +182,10 @@ var/custom_cases = FALSE
 | Тип сущности | Трогать `name` / `id` / `title`? | Как переводить | `gender` |
 | --- | --- | --- | --- |
 | `/atom` (`/obj`, `/mob`, `/turf`, `/area`) | **НЕТ** | `cases = list(...)` (6 форм) + `desc` | **Обязательно** для `/obj`, `/turf`, `/area` по русскому роду (`MALE`, `FEMALE`, `NEUTER`, `PLURAL`). Для `/mob` — биологический пол. |
-| `/datum/reagent` | **НЕТ (`id` и `name`)** | `cases = list(...)` + `description` + `taste_message` | По русскому роду реагента (`MALE`/`FEMALE`/`NEUTER`) |
-| `/datum/job` | **НЕТ (`title`)** | `ru_title` + `cases` + хелпер `job_ru_title(title)` / `job_case(title, case)` | По должности (с учётом пола игрока в сообщениях) |
+| `/datum/reagent` | **НЕТ (`id` и `name`)** | `cases = list(...)` + `description` + `taste_message` | По русскому роду реагента (`MALE`/`FEMALE`/`NEUTER`); сначала объявить `var/gender = NEUTER` в `/datum/reagent` |
+| `/datum/job` | **НЕТ (`title`)** | `ru_title` + `cases` + хелпер `job_ru_title(title)` / `job_case(title, case)` | `var/gender` на `/datum/job` не заводится — в сообщениях используется `gender` моба-игрока |
 | `/datum/role`, `/datum/faction` | **НЕТ (`name`/`id`)** | Отдельные отображаемые поля `ru_name` / `cases` | По контексту |
-| `/datum/design`, `/datum/gene`, `/datum/event_meta`, `/datum/subsystem` | **НЕТ (`id`/`name`)** | Отображаемое поле или подтягивание `CASE()` из `build_path` | По целевому объекту |
+| `/datum/design`, `/datum/gene`, `/datum/event_meta`, `/datum/subsystem` | **НЕТ (`id`/`name`)** | Отображаемое поле (`ru_name`/`cases`) или кэшируемый хелпер по `build_path` | По целевому объекту |
 | `/atom/movable/screen/alert`, `/datum/ai_laws`, `/datum/status_effect`, `/datum/spawner_menu` | **ДА (допустимо)** | Прямой перевод `name` и `desc` (проверить, что нет строковых сравнений в коде/сейвфайлах) | При необходимости |
 | `/datum/quality`, заклинания, ритуалы | **Осторожно (проверить сейвы и поиск по имени!)** | Если не используется как ключ сохранения/поиска — можно `name`, иначе `cases`/`ru_name` | При необходимости |
 
@@ -179,14 +200,15 @@ var/custom_cases = FALSE
 
 ### 5.1. Химия и реагенты (`code/modules/reagents/`)
 - **`id` не трогать никогда** (ключ `global.chemical_reagents_list`, рецепты, [chemistry_tests.dm](../../code/unit_tests/chemistry_tests.dm), аллергии).
-- `/datum/reagent` уже наследует `var/list/cases` от `/datum`.
+- `/datum/reagent` уже наследует `var/list/cases` от `/datum`, **но не имеет `var/gender`** (встроена только у `/atom`) — в `WP-0.6` явно объявить `var/gender = NEUTER` в `/datum/reagent` ([Chemistry-Reagents.dm](../../code/modules/reagents/Chemistry-Reagents.dm)).
 - Добавить `/datum/reagent/get_ru_name(case_id = NOMINATIVE_CASE)` и `/datum/reagents/proc/get_master_reagent_ru_name(case_id = NOMINATIVE_CASE)`.
 - Перевести `cases`, `description`, `taste_message` в `reagent_types/*.dm` (582 реагента), затем перевести вывод в `examine()`, `ChemDispenser`, `Sleeper`, `BodyScanner` и этикетки.
 
 ### 5.2. Профессии (`code/game/jobs/`)
 - **`title` не трогать** — используется в БД, `preferences_savefile.dm`, банах, `assigned_role ==` по всему коду.
-- Добавить в `/datum/job` поля `var/ru_title` и `cases` (6 форм).
-- Добавить глобальные хелперы `job_ru_title(title)` и `job_case(title, case_id = NOMINATIVE_CASE)` по словарю `global.jobs_by_title`.
+- Добавить в `/datum/job` поля `var/ru_title` и `cases` (6 форм), а также переопределить `/datum/job/get_ru_name(case_id = NOMINATIVE_CASE)` (иначе базовый `/datum/proc/get_ru_name()` вернёт `"[src]"` = `"/datum/job/..."` вместо `ru_title || title`).
+- Добавить в `/datum/department` ([_departament.dm](../../code/game/jobs/_departament.dm)) `var/ru_title` / `cases` и аналогичный фоллбек (словарь `SSjob.name_departments`).
+- Добавить глобальные хелперы `job_ru_title(title)` и `job_case(title, case_id = NOMINATIVE_CASE)` по словарю `SSjob?.name_occupations?[title]` (не вызывать `SSjob.GetJob()` без проверки инициализации — он вызывает `CRASH()` до старта `SSjob`).
 - Использовать их в UI, ID-картах, КПК, целях антагонистов (вместо сырого `[target.assigned_role]`), скорборде, манифесте и лобби.
 
 ### 5.3. Осмотр (`examine()` в `atoms.dm` и `human/examine.dm`)
@@ -197,7 +219,7 @@ var/custom_cases = FALSE
 ### 5.4. Политика по UI-стекам
 | Стек | Решение | Важные ограничения |
 | --- | --- | --- |
-| **TGUI** (`64` интерфейса) | **Главный приоритет (Этап 1)** | НЕ переводить ключи `act('...')` и `data.*`. Обязательно проверять `bash scripts/build_tgui.sh`! |
+| **TGUI** (`64` интерфейса) | **Главный приоритет (Этап 1)** | НЕ переводить ключи `act('...')` и `data.*`. Обязательно проверять `NODE_VERSION=20 bash scripts/build_tgui.sh`! |
 | **`tgui-panel`** (`47` файлов) | **Этап 1** | Настройки чата, вкладки, кнопки — только UI-текст; не трогать ключи Redux/localStorage |
 | **`interface/skin.dmf`** | **Этап 1** | Перевести заголовки окон/кнопок, НЕ трогать `command=` и `id=` элементов |
 | **NanoUI** (`17` шаблонов) | **Этап 5 (заморозить перевод кандидатов на порт)** | Не тратить время на перевод `.tmpl`, которые скоро переедут на TGUI (как `dna_modifier.tmpl` → `DnaModifier.js` в `#14267`); переводить `.tmpl` только для долгоживущих консолей (`pda.tmpl`, `rdconsole.tmpl`, `identification_computer.tmpl`, `air_alarm.tmpl`) |
@@ -209,11 +231,11 @@ var/custom_cases = FALSE
 
 ### 5.6. R&D, фабрикаторы и цели антагонистов
 - Переводятся строго **после Этапа 2** (когда у создаваемых/целевых предметов и зон уже есть `cases` и `gender`).
-- В `designs.dm` и фабрикаторах (`autolathe`, `protolathe`, `circuit_imprinter`) подтягивать отображаемое имя из `CASE(build_path, ...)` / `initial`, где это возможно, вместо дублирования строк.
+- В BYOND DM нельзя вызывать `CASE(build_path, ...)` на тайппасе (рантайм) и `initial(path.cases)` для списков всегда возвращает `null`. Поэтому в `designs.dm` и фабрикаторах (`autolathe`, `protolathe`, `circuit_imprinter`) использовать один из рабочих подходов: задавать `ru_name` / `cases` в `/datum/design` и `/datum/autolathe_recipe`, использовать текстовую `var/ru_name` у атомов (`initial(A.ru_name)` работает для строк), либо кэшируемый маппинг/хелпер по `build_path`.
 - В целях антагонистов обязательно использовать `job_case()` и `CASE()` — это устраняет причину отката `#12935`.
 
 ### 5.7. Строгий стоп-лист (НЕ переводим)
-- `log_admin()`, `message_admins()`, `log_debug()`, `log_game()`, `attack_log`, `msg_admin_attack()`, `WARNING()`, `CRASH()`, `stack_trace()`, техлоги подсистем.
+- `log_admin()`, `message_admins()`, `log_debug()`, `log_game()`, `log_combat()`, `attack_log +=`, `msg_admin_attack()`, `WARNING()`, `CRASH()`, `stack_trace()`, техлоги подсистем.
 - Технические `id`, `tag`, `icon_state`, пути типов, ключи JSON/БД/сейвфайлов, параметры `href`/`Topic`/`tgui_act`.
 - Админ-инструменты (`code/modules/admin/`, `datumvars.dm`, `buildmode`) и юнит-тесты — остаются на английском (кроме опционального пересмотра в самом конце Этапа 6).
 
@@ -225,15 +247,17 @@ var/custom_cases = FALSE
 Подключить в [run-test.sh](../../test/run-test.sh) внутри `run_code_tests`:
 1. Запрет смешанных кириллица+латиница гомоглифов внутри одного слова (с явным allowlist для `admin.dm:68`, `language.dm`, `negativeish.dm`, `tables_racks.dm`, `events.dm:155`, `gamemode.dm:105`).
 2. Запрет BYOND-английских макросов (`\the`, `\a`, `\his`, `\him`, `\himself`) в строках с кириллицей.
-3. Запрет кириллицы внутри `log_admin()`, `message_admins()`, `log_debug()`, `attack_log()`, `msg_admin_attack()`.
-4. Статическая проверка всех `cases = list(...)`: ровно `6` строковых элементов, нет пустых строк.
-5. Запрет вызовов процедур внутри `CASE(...)`.
-6. Проверка глоссария и запрещённых опечаток из `docs/translation/glossary.yml` (`ЦентКом`, `ПДА`, `НаноТрайзен`, `Возгарание`, `сначало` и т.д.).
+3. Запрет кириллицы внутри `log_admin()`, `message_admins()`, `log_debug()`, `log_game()`, `log_combat()`, `attack_log +=`, `msg_admin_attack()`.
+4. Статическая проверка всех `cases = list(...)` по дереву типов: ровно `6` строковых элементов, нет пустых строк.
+5. **Детектор inheritance shadowing** по дереву типов: если подтип меняет `name` относительно родителя с `cases`, но не переопределяет `cases` → fail со списком нарушителей.
+6. Отчёт по типам с `cases`, у которых не задан `gender` (на этапе миграции — warning/allowlist, после завершения — fail).
+7. Запрет вызовов процедур внутри `CASE(...)`.
+8. Проверка глоссария и запрещённых опечаток из `docs/translation/glossary.yml` (`ЦентКом`, `ПДА`, `НаноТрайзен`, `Возгарание`, `сначало` и т.д.).
 
 ### 6.2. Новый юнит-тест `code/unit_tests/translation_tests.dm`
-1. Для каждого подтипа с ненулевым `cases`: `length(cases) == 6`, все элементы — непустые строки.
-2. **Детектор inheritance shadowing:** если `initial(T.name) != initial(parent.name)` и `T.cases` совпадает с `parent.cases` (и не `null`) → `fail()` со списком всех нарушителей.
-3. Проверка/отчёт по типам с `cases`, у которых не задан `gender` (на этапе миграции — warning/allowlist, после завершения — fail).
+*(В BYOND DM `initial()` не работает для списков, а массово инстанцировать все `subtypesof(/datum)`/`/atom` небезопасно — поэтому полная проверка дерева типов выполняется в `scripts/translation-lint.py`, а юнит-тест проверяет рантайм-поведение и уже созданные реестры.)*
+1. Рантайм-тесты ядра: `case_ru()`, `case_ru_plus()`, `get_ru_name()`, `append_ru_cases_suffix()`, `ANYMORPH()` (включая `""`!), `pluralize_russian()` (включая дробные числа), `capitalize()` (включая `""`), `job_ru_title()`/`job_case()`, `get_master_reagent_ru_name()`.
+2. Проверка уже инстанцированных реестров: `global.chemical_reagents_list`, `SSjob.all_occupations`, `all_areas` — для записей с ненулевым `cases`: `length(cases) == 6`, все элементы непустые строки, нет out-of-bounds.
 
 ---
 
@@ -283,7 +307,7 @@ var/custom_cases = FALSE
 
 Строгие правила:
 1. Не менять игровую логику, id, tag, icon_state, пути типов, ключи БД/сейвфайлов, act()/data.* в TGUI, href/Topic-параметры в HTML.
-2. Не переводить log_admin(), message_admins(), log_debug(), log_game(), attack_log(), msg_admin_attack(), WARNING(), CRASH().
+2. Не переводить log_admin(), message_admins(), log_debug(), log_game(), log_combat(), attack_log +=, msg_admin_attack(), WARNING(), CRASH().
 3. Для /atom (/obj, /mob, /turf, /area), /datum/reagent и /datum/job НЕ менять name/id/title — добавлять cases = list(И, Р, Д, В, Т, П) со строчной буквы (кроме имён собственных/аббревиатур) и обязательно задавать gender = MALE|FEMALE|NEUTER|PLURAL по русскому роду.
 4. Проверять всех прямых/косвенных подтипов, переопределяющих name: при наследовании от родителя с cases обязательно задавать собственные cases (никакого shadowing!).
 5. Использовать CASE(), C_CASE(), pluralize_russian() / PLUR_* и макросы родов из code/__DEFINES/_translation.dm. Не передавать вызовы процедур прямо в CASE().
@@ -296,7 +320,7 @@ var/custom_cases = FALSE
 1. `python3 scripts/translation-lint.py` (после `WP-0.5`).
 2. `awk -f scripts/indentation.awk <изменённые .dm>` (только табы в блоках кода).
 3. `python3 scripts/tag-matcher.py .` и `python3 scripts/color-hex-checker.py .` (для DM).
-4. `bash scripts/build_tgui.sh` (если затронуты файлы `tgui/`).
+4. `NODE_VERSION=20 bash scripts/build_tgui.sh` (если затронуты файлы `tgui/`).
 5. `python3 scripts/maps-tgm-checker.py maps/` (если затронуты `.dmm`).
 6. Компиляция (`DreamChecker` / `OpenDream` / BYOND `dm.sh`) и юнит-тесты (`code/unit_tests/translation_tests.dm`).
 7. Ручное ревью диффа: отсутствие случайных правок логики, естественность русского языка, соответствие глоссарию.

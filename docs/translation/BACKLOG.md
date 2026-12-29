@@ -21,8 +21,8 @@
   - [centcomm.dm](../../code/datums/announcements/centcomm.dm#L37) — вынести `get_area(user)` в локальную переменную перед `CASE()`.
   - [ticker.dm](../../code/controllers/subsystem/ticker.dm#L156-L160) — `"секунда"` → `PLUR_SECONDS_IN`.
   - [communications.dm](../../code/game/machinery/computer/communications.dm#L477) — `"минута"` → `PLUR_MINUTES_IN` (как на `L522`).
-  - [nuclearbomb.dm](../../code/game/gamemodes/modes_gameplays/nuclear/nuclearbomb.dm#L116) — `ACCUSATIVE_CASE` → `PREPOSITIONAL_CASE` (проверить также `L141`).
-  - [_implantcase.dm](../../code/game/objects/items/weapons/implants/_implantcase.dm#L3-L57) — `NOMINATIVE_CASE` → `ACCUSATIVE_CASE` (`L30`), `PLUR_UNITS` (`L57`), чистка латинской `c` (`L3`).
+  - [nuclearbomb.dm](../../code/game/gamemodes/modes_gameplays/nuclear/nuclearbomb.dm#L116) — `PREPOSITIONAL_CASE` вместо неверного падежа на строках `L116`, `L119`, `L141`, `L144` (и `L362`).
+  - [_implantcase.dm](../../code/game/objects/items/weapons/implants/_implantcase.dm#L3-L57) — `NOMINATIVE_CASE` → `ACCUSATIVE_CASE` (`L30`), `PLUR_UNITS` (`L57`), чистка латинской `c` (`L3`); аналогично [_implanter.dm](../../code/game/objects/items/weapons/implants/_implanter.dm#L28): `NOMINATIVE_CASE` → `ACCUSATIVE_CASE`.
   - [rune_datum.dm](../../code/game/gamemodes/modes_gameplays/cult/rune_datum.dm#L448) — согласовать число глагола (`начинает`/`начинают`).
   - [replicator_attacks.dm](../../code/modules/replicators/replicator_attacks.dm#L171) и `L223` — перевести заглушку `cases = list("mine", ...)` и `buzzes.`.
   - [narsie.dm](../../code/game/gamemodes/modes_gameplays/cult/narsie.dm#L45) — `[A.name]` → `CASE(A, PREPOSITIONAL_CASE)` и убрать латинскую `C` в `Нар-Cи`.
@@ -33,12 +33,12 @@
 - **Приоритет:** P0 | **Зависимости:** нет
 - **Файлы:** [datum.dm](../../code/datums/datum.dm), [_translation.dm](../../code/__DEFINES/_translation.dm), [text.dm](../../code/__HELPERS/text.dm), [atoms.dm](../../code/game/atoms.dm) (`/atom/get_ru_name()`).
 - **Задачи:**
-  - Реализовать `var/custom_cases = FALSE`, `set_ru_cases()`, `append_ru_cases_suffix()`, виртуальный `get_ru_name(case_id)` и безопасный `case_ru()` с проверками `null`, `length(cases) >= case_id` и `name != initial(name) && !custom_cases`.
+  - Реализовать `var/custom_cases = FALSE`, `set_ru_cases()`, `append_ru_cases_suffix()`, виртуальный `get_ru_name(case_id)` и безопасные `case_ru()` / `case_ru_plus()` с проверками `null`, `!istype(D, /datum)`, `case_id >= NOMINATIVE_CASE`, `length(cases) >= case_id` и `name != initial(name) && !custom_cases`.
   - Переписать `CASE`, `C_CASE`, `CASEPLUS` на вызовы процедур (без оператора `:`).
-  - Переписать `ANYMORPH` и местоимения на скобки + `? :`, исправить `NEUTER`-формы, добавить `BY2_RU`.
+  - Переписать `ANYMORPH` и местоимения на скобки + `? :`, исправить `NEUTER`-формы (включая `THEM_RU`: `"это"` → `"его"`), добавить `BY2_RU`.
   - Починить дробные числа в `pluralize_russian()` и пустую строку в `capitalize()`.
-  - Обновить [apc.dm](../../code/modules/power/apc.dm#L176) (`L176`, `L230`, `L235`) на `append_ru_cases_suffix()` или установку `custom_cases = TRUE`.
-- **Ловушки:** Проверить все существующие вызовы `THEIR_RU`/`TO_RU`/`TO2_RU`/`THEM2_RU`/`BY_RU`/`IN_RU`/`ABOUT_RU` (по 1 шт.), чтобы не нарушить контекст.
+  - Обновить [apc.dm](../../code/modules/power/apc.dm#L176) (`L176`, `L230`, `L235`), [_implantcase.dm](../../code/game/objects/items/weapons/implants/_implantcase.dm#L29) (`L29`, `L47`) и [_implanter.dm](../../code/game/objects/items/weapons/implants/_implanter.dm#L27) с учётом `custom_cases = TRUE` / `append_ru_cases_suffix()` (сброс `cases = initial(cases)` в DM не работает, т.к. `initial()` для списков возвращает `null`).
+- **Ловушки:** На `90c8ac555e` у `THEIR_RU`..`ABOUT_RU` нет вызовов вне `_translation.dm`; проверить единичный вызов `CASEPLUS` в [serial_number.dm](../../code/datums/components/serial_number.dm#L27) и `THEM_RU` после правки.
 - **DoD:** Обратная совместимость со всеми `759` `cases`, компиляция + unit-тесты зелёные.
 
 ### `[ ]` `WP-0.3` — Ликвидация 239 багов shadowing и проставление `gender`
@@ -61,15 +61,17 @@
 - **Файлы:**
   - Новый `docs/translation/glossary.yml`
   - Обновить [TRANSLATION.md](../../.github/wiki/TRANSLATION.md) (актуальные макросы, `PLURAL`, матрица `name`/`cases`, UI, `examine`, CI)
-  - Новый `scripts/translation-lint.py` + подключение в [run-test.sh](../../test/run-test.sh) (`run_code_tests`)
-  - Новый `code/unit_tests/translation_tests.dm` (проверка `len==6`, непустых строк, детектор shadowing, отчёт по `gender`)
+  - Новый `scripts/translation-lint.py` + подключение в [run-test.sh](../../test/run-test.sh) (`run_code_tests`) — статическая проверка дерева типов: `len==6`, непустые строки, **детектор inheritance shadowing**, отчёт по `gender`, гомоглифы, английские макросы, `log_*`/`attack_log +=`, глоссарий
+  - Новый `code/unit_tests/translation_tests.dm` — рантайм-тесты хелперов/макросов и проверка уже инстанцированных реестров (`global.chemical_reagents_list`, `SSjob.all_occupations`, `all_areas`)
 - **DoD:** CI-линтер и юнит-тест проходят на `localization` зелёными.
 
-### `[ ]` `WP-0.6` — Инфраструктура для профессий и реагентов
+### `[ ]` `WP-0.6` — Инфраструктура для профессий, отделов и реагентов
 - **Приоритет:** P1 | **Зависимости:** `WP-0.2`
-- **Файлы:** [\_job.dm](../../code/game/jobs/_job.dm), [Chemistry-Reagents.dm](../../code/modules/reagents/Chemistry-Reagents.dm), [Chemistry-Holder.dm](../../code/modules/reagents/Chemistry-Holder.dm).
+- **Файлы:** [\_job.dm](../../code/game/jobs/_job.dm), [\_departament.dm](../../code/game/jobs/_departament.dm), [Chemistry-Reagents.dm](../../code/modules/reagents/Chemistry-Reagents.dm), [Chemistry-Holder.dm](../../code/modules/reagents/Chemistry-Holder.dm).
 - **Задачи:**
-  - Добавить `var/ru_title` в `/datum/job` и глобальные `job_ru_title(title)` / `job_case(title, case_id)`.
+  - Добавить `var/ru_title` и переопределить `get_ru_name(case_id)` в `/datum/job` и `/datum/department` (иначе базовый `/datum/proc/get_ru_name()` вернёт `"[src]"`).
+  - Добавить глобальные `job_ru_title(title)` / `job_case(title, case_id)` через `SSjob?.name_occupations?[title]` (не вызывать `SSjob.GetJob()` без проверки инициализации — он вызывает `CRASH()` до старта `SSjob`).
+  - Объявить `var/gender = NEUTER` в `/datum/reagent` (встроена только у `/atom`, без неё `WP-2.2a/b/c` не скомпилируются).
   - Добавить `/datum/reagent/get_ru_name(case_id)` и `/datum/reagents/proc/get_master_reagent_ru_name(case_id)`.
 - **DoD:** Проверено компиляцией; `id`/`title` не изменены.
 
@@ -82,7 +84,7 @@
 ### `[~]` `WP-1.1` — Клиентский интерфейс, скин и окно чата (`tgui-panel`)
 - **Объём:** `interface/skin.dmf` (`0%`), `interface/interface.dm` (добивка), `tgui/packages/tgui-panel/` (`47` файлов, `0%`), `code/modules/client/` (меню лобби/преференсов).
 - **Ловушки:** Не трогать `command=`/`id=` в `skin.dmf` и ключи Redux/localStorage в `tgui-panel`.
-- **DoD:** `bash scripts/build_tgui.sh` зелёный; клиентские кнопки, вкладки и настройки чата на русском.
+- **DoD:** `NODE_VERSION=20 bash scripts/build_tgui.sh` зелёный; клиентские кнопки, вкладки и настройки чата на русском.
 
 ### `[~]` `WP-1.2` — Базовый осмотр (`examine()`)
 - **Объём:** [atoms.dm](../../code/game/atoms.dm#L298-L355) (`get_examine_name`, `get_examine_string`, `examine`, `dirt_description`), [examine.dm](../../code/modules/mob/living/carbon/human/examine.dm) (`619` строк), осмотр других мобов (силиконы, животные, ксеносы).
@@ -177,7 +179,7 @@
 
 ### `[ ]` `WP-4.1` — Наука, R&D, ксеноархеология, ксенобиология и фабрикаторы
 - **Объём:** `code/modules/research/` (`designs.dm`, `xenoarchaeology/`, `xenobiology/`), `code/game/machinery/autolathe.dm`, `code/modules/crafting/`, `tgui/packages/tgui/interfaces/Autolathe.js`.
-- **Подход:** Для `designs.dm` и автолата/протолата по возможности брать отображаемое имя из `CASE(build_path, ...)` вместо ручного дублирования.
+- **Подход:** Для `designs.dm` и автолата/протолата задавать `ru_name` / `cases` в `/datum/design` и `/datum/autolathe_recipe`, либо использовать текстовую `var/ru_name` у атомов (`initial(A.ru_name)` работает для строк) или кэшируемый маппинг по `build_path` (`CASE(build_path, ...)` и `initial(path.cases)` в DM не работают).
 - **Разбить на:** 4–5 PR (`designs.dm`, `xenoarchaeology/`, `xenobiology/`, фабрикаторы + `Autolathe.js`, `crafting/`).
 
 ### `[ ]` `WP-4.2` — Цели антагонистов и статистика *(с учётом уроков отката `#12935`)*
