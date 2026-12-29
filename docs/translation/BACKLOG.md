@@ -82,7 +82,9 @@
 Даёт максимальный визуальный эффект для всех игроков в каждом раунде.
 
 ### `[~]` `WP-1.1` — Клиентский интерфейс, скин и окно чата (`tgui-panel`)
-- **Объём:** `interface/skin.dmf` (`0%`), `interface/interface.dm` (добивка), `tgui/packages/tgui-panel/` (`47` файлов, `0%`), `code/modules/client/` (меню лобби/преференсов).
+- **Разбиение на 2 PR:**
+  - `[x]` `WP-1.1a`: `interface/skin.dmf`, `interface/interface.dm`, `tgui/packages/tgui-panel/` (пересобранные бандлы в `tgui/public/`) и расширение `scripts/translation-lint.py` на `tgui-panel`.
+  - `[~]` `WP-1.1b`: `code/modules/client/` (меню лобби, преференсов и клиентские сообщения).
 - **Ловушки:** Не трогать `command=`/`id=` в `skin.dmf` и ключи Redux/localStorage в `tgui-panel`.
 - **DoD:** `NODE_VERSION=20 bash scripts/build_tgui.sh` зелёный; клиентские кнопки, вкладки и настройки чата на русском.
 

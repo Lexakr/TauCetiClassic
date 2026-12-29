@@ -12,7 +12,7 @@ export const canPageAcceptType = (page, type) =>
 
 export const createPage = (obj) => ({
   id: createUuid(),
-  name: 'New Tab',
+  name: 'Новая вкладка',
   acceptedTypes: {},
   unreadCount: 0,
   createdAt: Date.now(),
@@ -25,7 +25,7 @@ export const createMainPage = () => {
     acceptedTypes[typeDef.type] = true;
   }
   return createPage({
-    name: 'Main',
+    name: 'Основной',
     acceptedTypes,
   });
 };

@@ -574,14 +574,15 @@ def collect_files(root: Path) -> tuple[list[tuple[str, Path]], list[tuple[str, P
                     rel = p.relative_to(root).as_posix()
                     dm_files.append((rel, p))
 
-    tgui_dir = root / "tgui" / "packages" / "tgui"
-    if tgui_dir.is_dir():
-        for dirpath, _, filenames in os.walk(tgui_dir):
-            for fn in filenames:
-                if fn.endswith((".js", ".jsx", ".ts", ".tsx")):
-                    p = Path(dirpath) / fn
-                    rel = p.relative_to(root).as_posix()
-                    tgui_files.append((rel, p))
+    for tgui_pkg in ("tgui", "tgui-panel"):
+        tgui_dir = root / "tgui" / "packages" / tgui_pkg
+        if tgui_dir.is_dir():
+            for dirpath, _, filenames in os.walk(tgui_dir):
+                for fn in filenames:
+                    if fn.endswith((".js", ".jsx", ".ts", ".tsx")):
+                        p = Path(dirpath) / fn
+                        rel = p.relative_to(root).as_posix()
+                        tgui_files.append((rel, p))
 
     dm_files.sort(key=lambda x: x[0])
     tgui_files.sort(key=lambda x: x[0])

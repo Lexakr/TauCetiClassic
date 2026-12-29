@@ -41,7 +41,7 @@ export const Panel = (props, context) => {
                   color="grey"
                   selected={emotes.visible}
                   icon="grin"
-                  tooltip="Emotes panel"
+                  tooltip="Панель эмодзи"
                   tooltipPosition="bottom-start"
                   onClick={() => emotes.toggle()}
                 />
@@ -51,7 +51,7 @@ export const Panel = (props, context) => {
                   icon={settings.visible ? 'times' : 'cog'}
                   selected={settings.visible}
                   tooltip={
-                    settings.visible ? 'Close settings' : 'Open settings'
+                    settings.visible ? 'Закрыть настройки' : 'Открыть настройки'
                   }
                   tooltipPosition="bottom-start"
                   onClick={() => settings.toggle()}
@@ -82,17 +82,17 @@ export const Panel = (props, context) => {
                     <Button
                       color="white"
                       onClick={() => Byond.command('.reconnect')}>
-                      Reconnect
+                      Переподключиться
                     </Button>
                   }>
-                  You are either AFK, experiencing lag or the connection has
-                  closed.
+                  Вы бездействуете (AFK), испытываете задержку или соединение
+                  закрыто.
                 </Notifications.Item>
               )}
               {game.roundRestartedAt && (
                 <Notifications.Item>
-                  The connection has been closed because the server is
-                  restarting. Please wait while you automatically reconnect.
+                  Соединение закрыто из-за перезапуска сервера. Пожалуйста,
+                  подождите — переподключение произойдёт автоматически.
                 </Notifications.Item>
               )}
             </Notifications>
@@ -117,7 +117,7 @@ const HoboPanel = (props, context) => {
           }}
           selected={settings.visible}
           onClick={() => settings.toggle()}>
-          Settings
+          Настройки
         </Button>
         {(settings.visible && <SettingsPanel />) || (
           <ChatPanel lineHeight={settings.lineHeight} />

@@ -26,9 +26,21 @@ import { ChatPageSettings } from '../chat';
 import { rebuildChat, saveChatToDisk } from '../chat/actions';
 import { THEMES } from '../themes';
 import { changeSettingsTab, updateSettings } from './actions';
-import { FONTS, SETTINGS_TABS } from './constants';
+import { FONTS, FONTS_DISABLED, SETTINGS_TABS } from './constants';
 import { selectActiveTab, selectSettings } from './selectors';
 import { storage } from 'common/storage';
+
+const THEME_LABELS = {
+  'light': 'Светлая',
+  'dark': 'Тёмная',
+};
+
+const THEME_BY_LABEL = {
+  'Светлая': 'light',
+  'Тёмная': 'dark',
+};
+
+const FONT_DISABLED_LABEL = 'По умолчанию';
 
 export const SettingsPanel = (props, context) => {
   const activeTab = useSelector(context, selectActiveTab);
@@ -91,30 +103,39 @@ export const SettingsGeneral = (props, context) => {
   return (
     <Section>
       <LabeledList>
-        <LabeledList.Item label="Theme">
+        <LabeledList.Item label="Тема">
           <Dropdown
-            selected={theme}
-            options={THEMES}
+            selected={THEME_LABELS[theme] || theme}
+            options={THEMES.map((value) => THEME_LABELS[value] || value)}
             onSelected={(value) =>
               dispatch(
                 updateSettings({
-                  theme: value,
+                  theme: THEME_BY_LABEL[value] || value,
                 })
               )
             }
           />
         </LabeledList.Item>
-        <LabeledList.Item label="Font style">
+        <LabeledList.Item label="Шрифт">
           <Stack inline align="baseline">
             <Stack.Item>
               {(!freeFont && (
                 <Dropdown
-                  selected={fontFamily}
-                  options={FONTS}
+                  selected={
+                    fontFamily === FONTS_DISABLED
+                      ? FONT_DISABLED_LABEL
+                      : fontFamily
+                  }
+                  options={FONTS.map((font) =>
+                    font === FONTS_DISABLED ? FONT_DISABLED_LABEL : font
+                  )}
                   onSelected={(value) =>
                     dispatch(
                       updateSettings({
-                        fontFamily: value,
+                        fontFamily:
+                          value === FONT_DISABLED_LABEL
+                            ? FONTS_DISABLED
+                            : value,
                       })
                     )
                   }
@@ -134,7 +155,7 @@ export const SettingsGeneral = (props, context) => {
             </Stack.Item>
             <Stack.Item>
               <Button
-                content="Custom font"
+                content="Свой шрифт"
                 icon={freeFont ? 'lock-open' : 'lock'}
                 color={freeFont ? 'good' : 'bad'}
                 ml={1}
@@ -145,7 +166,7 @@ export const SettingsGeneral = (props, context) => {
             </Stack.Item>
           </Stack>
         </LabeledList.Item>
-        <LabeledList.Item label="Font size">
+        <LabeledList.Item label="Размер шрифта">
           <NumberInput
             width="4em"
             step={1}
@@ -164,7 +185,7 @@ export const SettingsGeneral = (props, context) => {
             }
           />
         </LabeledList.Item>
-        <LabeledList.Item label="Line height">
+        <LabeledList.Item label="Высота строки">
           <NumberInput
             width="4em"
             step={0.01}
@@ -186,7 +207,7 @@ export const SettingsGeneral = (props, context) => {
       <Divider />
       <Box>
         <Flex mb={1} color="label" align="baseline">
-          <Flex.Item grow={1}>Highlight text (comma separated):</Flex.Item>
+          <Flex.Item grow={1}>Подсветка текста (через запятую):</Flex.Item>
           <Flex.Item shrink={0}>
             <ColorBox mr={1} color={highlightColor} />
             <Input
@@ -218,7 +239,7 @@ export const SettingsGeneral = (props, context) => {
         <Button.Checkbox
           checked={matchWord}
           tooltipPosition="bottom-start"
-          tooltip="Not compatible with punctuation."
+          tooltip="Несовместимо со знаками препинания."
           onClick={() =>
             dispatch(
               updateSettings({
@@ -226,7 +247,7 @@ export const SettingsGeneral = (props, context) => {
               })
             )
           }>
-          Match word
+          Целое слово
         </Button.Checkbox>
         <Button.Checkbox
           checked={matchCase}
@@ -237,33 +258,33 @@ export const SettingsGeneral = (props, context) => {
               })
             )
           }>
-          Match case
+          Учитывать регистр
         </Button.Checkbox>
       </Box>
       <Divider />
       <Box>
         <Button icon="check" onClick={() => dispatch(rebuildChat())}>
-          Apply now
+          Применить сейчас
         </Button>
         <Box inline fontSize="0.9em" ml={1} color="label">
-          Can freeze the chat for a while.
+          Может ненадолго заморозить чат.
         </Box>
       </Box>
       <Divider />
       <Stack>
         <Stack.Item grow>
           <Button
-            content="Save chat log"
+            content="Сохранить лог чата"
             icon="save"
-            tooltip="Export current tab history into HTML file"
+            tooltip="Экспортировать историю текущей вкладки в HTML-файл"
             onClick={() => dispatch(saveChatToDisk())}
           />
         </Stack.Item>
         <Stack.Item>
           <Button.Checkbox
             checked={chatSaving === true}
-            content="Persistent Chat"
-            tooltip="Enable chat persistence"
+            content="Сохранять чат"
+            tooltip="Включить сохранение истории чата между сессиями"
             onClick={() => updateChatSaving(!chatSaving)}
           />
         </Stack.Item>

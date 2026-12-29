@@ -20,8 +20,8 @@ const CopyToClipboard = (text) => {
 
 export const EmotesPanel = (props, context) => {
   return (
-    <Section className="emojiPicker" title="Emoji Picker" scrollable>
-      <Box as="p">Emoji will be copied to the clipboard</Box>
+    <Section className="emojiPicker" title="Выбор эмодзи" scrollable>
+      <Box as="p">Эмодзи будет скопирован в буфер обмена</Box>
       <Flex className="emojiList" wrap="wrap" align="center" height="125px">
         {emojis.map((v) => {
           return (

@@ -28,7 +28,7 @@
 		return
 
 	var/message = "Вы откроете GitHub в вашем браузере. Вы уверены?"
-	if(tgui_alert(usr, message, "Report Issue", list("Да", "Нет")) != "Да")
+	if(tgui_alert(usr, message, "Сообщить о проблеме", list("Да", "Нет")) != "Да")
 		return
 
 	var/servername = config.server_name
