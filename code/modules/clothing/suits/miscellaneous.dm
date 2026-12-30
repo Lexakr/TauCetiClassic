@@ -10,7 +10,9 @@
  */
 /obj/item/clothing/suit/lasertag
 	name = "laser tag armour"
-	desc = "Be none's man, shoot everybody!"
+	cases = list("лазертаг-жилет", "лазертаг-жилета", "лазертаг-жилету", "лазертаг-жилет", "лазертаг-жилетом", "лазертаг-жилете")
+	gender = MALE
+	desc = "Не принадлежи никому, стреляй во всех!"
 	icon_state = "bluetag"
 	item_state = "bluetag"
 	blood_overlay_type = "armor"
@@ -22,7 +24,9 @@
 
 /obj/item/clothing/suit/lasertag/bluetag
 	name = "blue laser tag armour"
-	desc = "Blue Pride, Station Wide."
+	cases = list("синий лазертаг-жилет", "синего лазертаг-жилета", "синему лазертаг-жилету", "синий лазертаг-жилет", "синим лазертаг-жилетом", "синем лазертаг-жилете")
+	gender = MALE
+	desc = "Гордость синей команды на всю станцию."
 	icon_state = "bluetag"
 	item_state = "bluetag"
 	allowed = list(/obj/item/weapon/gun/energy/laser/selfcharging/lasertag/bluetag)
@@ -30,7 +34,9 @@
 
 /obj/item/clothing/suit/lasertag/redtag
 	name = "red laser tag armour"
-	desc = "Reputed to go faster."
+	cases = list("красный лазертаг-жилет", "красного лазертаг-жилета", "красному лазертаг-жилету", "красный лазертаг-жилет", "красным лазертаг-жилетом", "красном лазертаг-жилете")
+	gender = MALE
+	desc = "По слухам, в нём бегаешь быстрее."
 	icon_state = "redtag"
 	item_state = "redtag"
 	allowed = list(/obj/item/weapon/gun/energy/laser/selfcharging/lasertag/redtag)
@@ -41,7 +47,9 @@
  */
 /obj/item/clothing/suit/pirate
 	name = "pirate coat"
-	desc = "Yarr."
+	cases = list("пиратский камзол", "пиратского камзола", "пиратскому камзолу", "пиратский камзол", "пиратским камзолом", "пиратском камзоле")
+	gender = MALE
+	desc = "Аррр."
 	icon_state = "pirate"
 	item_state = "pirate"
 	body_parts_covered = UPPER_TORSO|ARMS
@@ -49,7 +57,9 @@
 
 /obj/item/clothing/suit/hgpirate
 	name = "pirate captain coat"
-	desc = "Yarr."
+	cases = list("камзол капитана пиратов", "камзола капитана пиратов", "камзолу капитана пиратов", "камзол капитана пиратов", "камзолом капитана пиратов", "камзоле капитана пиратов")
+	gender = MALE
+	desc = "Аррр."
 	icon_state = "hgpirate"
 	item_state = "hgpirate"
 	flags_inv = HIDEJUMPSUIT
@@ -58,7 +68,9 @@
 
 /obj/item/clothing/suit/cyborg_suit
 	name = "cyborg suit"
-	desc = "Suit for a cyborg costume."
+	cases = list("костюм киборга", "костюма киборга", "костюму киборга", "костюм киборга", "костюмом киборга", "костюме киборга")
+	gender = MALE
+	desc = "Костюм для маскарада в образе киборга."
 	icon_state = "death"
 	item_state = "death"
 	flags = CONDUCT
@@ -68,21 +80,27 @@
 
 /obj/item/clothing/suit/greatcoat
 	name = "great coat"
-	desc = "A Nazi great coat."
+	cases = list("шинель", "шинели", "шинели", "шинель", "шинелью", "шинели")
+	gender = FEMALE
+	desc = "Нацистская шинель."
 	icon_state = "nazi"
 	item_state = "nazi"
 
 
 /obj/item/clothing/suit/johnny_coat
 	name = "johnny~~ coat"
-	desc = "Johnny~~"
+	cases = list("пиджак «Джонни~~»", "пиджака «Джонни~~»", "пиджаку «Джонни~~»", "пиджак «Джонни~~»", "пиджаком «Джонни~~»", "пиджаке «Джонни~~»")
+	gender = MALE
+	desc = "Джонни~~"
 	icon_state = "johnny"
 	item_state = "johnny"
 
 
 /obj/item/clothing/suit/justice
 	name = "justice suit"
-	desc = "This pretty much looks ridiculous."
+	cases = list("костюм правосудия", "костюма правосудия", "костюму правосудия", "костюм правосудия", "костюмом правосудия", "костюме правосудия")
+	gender = MALE
+	desc = "Выглядит откровенно нелепо."
 	icon_state = "justice"
 	item_state = "justice"
 	flags_inv = HIDEGLOVES|HIDESHOES|HIDEJUMPSUIT
@@ -91,7 +109,9 @@
 
 /obj/item/clothing/suit/judgerobe
 	name = "judge's robe"
-	desc = "This robe commands authority."
+	cases = list("мантия судьи", "мантии судьи", "мантии судьи", "мантию судьи", "мантией судьи", "мантии судьи")
+	gender = FEMALE
+	desc = "Эта мантия внушает уважение."
 	icon_state = "judge"
 	item_state = "judge"
 	body_parts_covered = UPPER_TORSO|LOWER_TORSO|LEGS|ARMS
@@ -100,7 +120,9 @@
 
 /obj/item/clothing/suit/apron/overalls
 	name = "coveralls"
-	desc = "A set of denim overalls."
+	cases = list("джинсовый комбинезон", "джинсового комбинезона", "джинсовому комбинезону", "джинсовый комбинезон", "джинсовым комбинезоном", "джинсовом комбинезоне")
+	gender = MALE
+	desc = "Плотный джинсовый комбинезон."
 	icon_state = "overalls"
 	item_state = "overalls"
 	body_parts_covered = UPPER_TORSO|LOWER_TORSO|LEGS
@@ -108,9 +130,11 @@
 
 /obj/item/clothing/suit/syndicatefake
 	name = "red space suit replica"
+	cases = list("реплика красного скафандра", "реплики красного скафандра", "реплике красного скафандра", "реплику красного скафандра", "репликой красного скафандра", "реплике красного скафандра")
+	gender = FEMALE
 	icon_state = "syndicate"
 	item_state = "space_suit_syndicate"
-	desc = "A plastic replica of the syndicate space suit, you'll look just like a real murderous syndicate agent in this! This is a toy, it is not made for use in space!"
+	desc = "Пластиковая копия скафандра Синдиката — в ней вы будете выглядеть прямо как настоящий убийца! Это игрушка, она не предназначена для космоса!"
 	w_class = SIZE_SMALL
 	allowed = list(/obj/item/device/flashlight,/obj/item/weapon/tank/emergency_oxygen,/obj/item/toy)
 	flags_inv = HIDEGLOVES|HIDESHOES|HIDEJUMPSUIT
@@ -118,7 +142,9 @@
 
 /obj/item/clothing/suit/hastur
 	name = "Hastur's Robes"
-	desc = "Robes not meant to be worn by man."
+	cases = list("одеяния Хастура", "одеяний Хастура", "одеяниям Хастура", "одеяния Хастура", "одеяниями Хастура", "одеяниях Хастура")
+	gender = PLURAL
+	desc = "Одеяния, не предназначенные для смертных."
 	icon_state = "hastur"
 	item_state = "hastur"
 	body_parts_covered = UPPER_TORSO|LOWER_TORSO|LEGS|ARMS
@@ -127,7 +153,9 @@
 
 /obj/item/clothing/suit/imperium_monk
 	name = "imperium monk"
-	desc = "Have YOU killed a xenos today?"
+	cases = list("облачение монаха Империума", "облачения монаха Империума", "облачению монаха Империума", "облачение монаха Империума", "облачением монаха Империума", "облачении монаха Империума")
+	gender = NEUTER
+	desc = "А ВЫ убили сегодня ксеноса?"
 	icon_state = "imperium_monk"
 	item_state = "imperium_monk"
 	body_parts_covered = HEAD|UPPER_TORSO|LOWER_TORSO|LEGS|ARMS
@@ -136,7 +164,9 @@
 
 /obj/item/clothing/suit/chickensuit
 	name = "chicken suit"
-	desc = "A suit made long ago by the ancient empire KFC."
+	cases = list("костюм курицы", "костюма курицы", "костюму курицы", "костюм курицы", "костюмом курицы", "костюме курицы")
+	gender = MALE
+	desc = "Костюм, созданный давным-давно древней империей KFC."
 	icon_state = "chickensuit"
 	item_state = "chickensuit"
 	body_parts_covered = UPPER_TORSO|ARMS|LOWER_TORSO|LEGS
@@ -146,7 +176,9 @@
 
 /obj/item/clothing/suit/monkeysuit
 	name = "monkey suit"
-	desc = "A suit that looks like a primate."
+	cases = list("костюм обезьяны", "костюма обезьяны", "костюму обезьяны", "костюм обезьяны", "костюмом обезьяны", "костюме обезьяны")
+	gender = MALE
+	desc = "Костюм, в котором вы выглядите как примат."
 	icon_state = "monkeysuit"
 	item_state = "monkeysuit"
 	body_parts_covered = UPPER_TORSO|ARMS|LOWER_TORSO|LEGS
@@ -156,7 +188,9 @@
 
 /obj/item/clothing/suit/holidaypriest
 	name = "holiday priest"
-	desc = "This is a nice holiday my son."
+	cases = list("праздничная ряса священника", "праздничной рясы священника", "праздничной рясе священника", "праздничную рясу священника", "праздничной рясой священника", "праздничной рясе священника")
+	gender = FEMALE
+	desc = "Прекрасный праздник, сын мой."
 	icon_state = "holidaypriest"
 	item_state = "holidaypriest"
 	body_parts_covered = UPPER_TORSO|LOWER_TORSO|LEGS|ARMS
@@ -165,7 +199,9 @@
 
 /obj/item/clothing/suit/cardborg
 	name = "cardborg suit"
-	desc = "An ordinary cardboard box with holes cut in the sides."
+	cases = list("костюм картонборга", "костюма картонборга", "костюму картонборга", "костюм картонборга", "костюмом картонборга", "костюме картонборга")
+	gender = MALE
+	desc = "Обычная картонная коробка с прорезями по бокам."
 	icon_state = "cardborg"
 	item_state = "cardborg"
 	body_parts_covered = UPPER_TORSO|LOWER_TORSO
@@ -192,7 +228,9 @@
 
 /obj/item/clothing/suit/byzantine_dress
 	name = "Byzantine dress"
-	desc = "Fancy expensive clothes from Space Byzantium"
+	cases = list("византийское платье", "византийского платья", "византийскому платью", "византийское платье", "византийским платьем", "византийском платье")
+	gender = NEUTER
+	desc = "Роскошная дорогая одежда из Космической Византии."
 	icon_state = "Byzantine_dress"
 	item_state = "Byzantine_dress"
 	body_parts_covered = UPPER_TORSO|LOWER_TORSO|ARMS
@@ -203,7 +241,9 @@
 
 /obj/item/clothing/suit/straight_jacket
 	name = "straight jacket"
-	desc = "A suit that completely restrains the wearer."
+	cases = list("смирительная рубашка", "смирительной рубашки", "смирительной рубашке", "смирительную рубашку", "смирительной рубашкой", "смирительной рубашке")
+	gender = FEMALE
+	desc = "Костюм, полностью сковывающий движения."
 	icon_state = "straight_jacket"
 	item_state = "straight_jacket"
 	body_parts_covered = UPPER_TORSO|LOWER_TORSO|LEGS|ARMS
@@ -212,100 +252,132 @@
 
 /obj/item/clothing/suit/ianshirt
 	name = "worn shirt"
-	desc = "A worn out, curiously comfortable t-shirt with a picture of Ian. You wouldn't go so far as to say it feels like being hugged when you wear it but it's pretty close. Good for sleeping in."
+	cases = list("потёртая футболка", "потёртой футболки", "потёртой футболке", "потёртую футболку", "потёртой футболкой", "потёртой футболке")
+	gender = FEMALE
+	desc = "Поношенная, но на удивление удобная футболка с изображением Яна. Не сказать, что в ней чувствуешь себя как в объятиях, но очень похоже. Хороша для сна."
 	icon_state = "ianshirt"
 	item_state = "ianshirt"
 	body_parts_covered = UPPER_TORSO|ARMS
 
 /obj/item/clothing/suit/nerdshirt
 	name = "gamer shirt"
-	desc = "A baggy shirt with a vintage game character on it. Why would someone wear this?"
+	cases = list("геймерская футболка", "геймерской футболки", "геймерской футболке", "геймерскую футболку", "геймерской футболкой", "геймерской футболке")
+	gender = FEMALE
+	desc = "Мешковатая футболка с персонажем старой игры. Зачем кому-то это носить?"
 	icon_state = "nerdshirt"
 	item_state = "nerdshirt"
 
 /obj/item/clothing/suit/blueshirt
 	name = "blue shirt"
-	desc = "A blue shirt with some strange symbols. Look out for aliens!"
+	cases = list("синяя футболка", "синей футболки", "синей футболке", "синюю футболку", "синей футболкой", "синей футболке")
+	gender = FEMALE
+	desc = "Синяя футболка со странными символами. Берегитесь пришельцев!"
 	icon_state = "blueshirt"
 	item_state = "blueshirt"
 
 /obj/item/clothing/suit/chemshirt
 	name = "chemistry shirt"
-	desc = "A nice orange shirt made from a special fabric that hides any reagent stains. Has a drawn beaker with some glowy acid inside. Wanna cook?"
+	cases = list("футболка химика", "футболки химика", "футболке химика", "футболку химика", "футболкой химика", "футболке химика")
+	gender = FEMALE
+	desc = "Симпатичная оранжевая футболка из особой ткани, скрывающей пятна от реагентов. На ней изображена колба со светящейся кислотой. Поварим?"
 	icon_state = "chemshirt"
 	item_state = "chemshirt"
 
 /obj/item/clothing/suit/roundshirt
 	name = "science shirt"
-	desc = "A purple, sciency t-shirt with a picture of a burning star. Save the Earth! Oh wait, already too late for that"
+	cases = list("научная футболка", "научной футболки", "научной футболке", "научную футболку", "научной футболкой", "научной футболке")
+	gender = FEMALE
+	desc = "Фиолетовая научная футболка с изображением горящей звезды. Спасите Землю! Ой, погодите, уже поздно."
 	icon_state = "roundshirt"
 	item_state = "roundshirt"
 
 /obj/item/clothing/suit/catshirt
 	name = "cat shirt"
-	desc = "Very comfy, grey t-shirt with a picture of a cute kitty. And the best part: any cat or tajaran hair blends into the design very well!"
+	cases = list("футболка с котиком", "футболки с котиком", "футболке с котиком", "футболку с котиком", "футболкой с котиком", "футболке с котиком")
+	gender = FEMALE
+	desc = "Очень удобная серая футболка с милым котиком. И самое лучшее: любая кошачья или таяранская шерсть идеально вписывается в дизайн!"
 	icon_state = "catshirt"
 	item_state = "catshirt"
 
 /obj/item/clothing/suit/engishirt
 	name = "engineer shirt"
-	desc = "Loose t-shirt made of insulating material. Trust me i'm an engineer"
+	cases = list("футболка инженера", "футболки инженера", "футболке инженера", "футболку инженера", "футболкой инженера", "футболке инженера")
+	gender = FEMALE
+	desc = "Свободная футболка из изолирующего материала. Поверьте, я инженер."
 	icon_state = "engishirt"
 	item_state = "engishirt"
 
 /obj/item/clothing/suit/badengishirt
 	name = "bad engineer shirt"
-	desc = "A loose T-shirt made of insulating material with a picture of gravitational singularity on it. Don't trust me i'm a bad engineer"
+	cases = list("футболка плохого инженера", "футболки плохого инженера", "футболке плохого инженера", "футболку плохого инженера", "футболкой плохого инженера", "футболке плохого инженера")
+	gender = FEMALE
+	desc = "Свободная футболка из изолирующего материала с изображением гравитационной сингулярности. Не верьте мне, я плохой инженер."
 	icon_state = "badengishirt"
 	item_state = "badengishirt"
 
 /obj/item/clothing/suit/docshirt
 	name = "doc shirt"
-	desc = "Nice white T-shirt, designed to show that you are a fashionable doctor. Blood stains are not included"
+	cases = list("футболка врача", "футболки врача", "футболке врача", "футболку врача", "футболкой врача", "футболке врача")
+	gender = FEMALE
+	desc = "Приятная белая футболка, чтобы показать, что вы модный врач. Пятна крови в комплект не входят."
 	icon_state = "docshirt"
 	item_state = "docshirt"
 
 /obj/item/clothing/suit/battonshirt
 	name = "stunning shirt"
-	desc = "A red T-shirt made from durable Rip-Stop material with a picture of bloody stun batton on it. It makes you stunned"
+	cases = list("оглушающая футболка", "оглушающей футболки", "оглушающей футболке", "оглушающую футболку", "оглушающей футболкой", "оглушающей футболке")
+	gender = FEMALE
+	desc = "Красная футболка из прочной ткани рипстоп с изображением окровавленной электродубинки. Аж оглушает."
 	icon_state = "battonshirt"
 	item_state = "battonshirt"
 
 /obj/item/clothing/suit/arstotzkashirt
 	name = "dictator shirt"
-	desc = "Grim-looking T-shirt with a picture of red eagle. A good banner for creating your own state in a single department"
+	cases = list("футболка диктатора", "футболки диктатора", "футболке диктатора", "футболку диктатора", "футболкой диктатора", "футболке диктатора")
+	gender = FEMALE
+	desc = "Суровая футболка с изображением красного орла. Отличное знамя для создания собственного государства в отдельно взятом отделе."
 	icon_state = "arstotzkashirt"
 	item_state = "arstotzkashirt"
 
 /obj/item/clothing/suit/toxicshirt
 	name = "toxic shirt"
-	desc = "Acidic-green t-shirt in order to show who is the biggest asshole here"
+	cases = list("токсичная футболка", "токсичной футболки", "токсичной футболке", "токсичную футболку", "токсичной футболкой", "токсичной футболке")
+	gender = FEMALE
+	desc = "Кислотно-зелёная футболка, чтобы сразу было видно, кто здесь главный гад."
 	icon_state = "toxicshirt"
 	item_state = "toxicshirt"
 
 /obj/item/clothing/suit/jacket
 	name = "bomber jacket"
-	desc = "Aviators not included."
+	cases = list("куртка-бомбер", "куртки-бомбера", "куртке-бомберу", "куртку-бомбер", "курткой-бомбером", "куртке-бомбере")
+	gender = FEMALE
+	desc = "Очки-авиаторы в комплект не входят."
 	icon_state = "bomberjacket"
 	item_state = "johnny"
 	allowed = list(/obj/item/device/flashlight,/obj/item/weapon/tank/emergency_oxygen,/obj/item/toy,/obj/item/weapon/storage/fancy/cigarettes,/obj/item/weapon/lighter)
 
 /obj/item/clothing/suit/jacket/leather
 	name = "leather jacket"
-	desc = "Pompadour not included."
+	cases = list("кожаная куртка", "кожаной куртки", "кожаной куртке", "кожаную куртку", "кожаной курткой", "кожаной куртке")
+	gender = FEMALE
+	desc = "Причёска-помпадур в комплект не входит."
 	icon_state = "leatherjacket"
 	item_state = "hostrench"
 
 /obj/item/clothing/suit/jacket/leather/overcoat
 	name = "leather overcoat"
-	desc = "That's a damn fine coat."
+	cases = list("кожаный плащ", "кожаного плаща", "кожаному плащу", "кожаный плащ", "кожаным плащом", "кожаном плаще")
+	gender = MALE
+	desc = "Чертовски хороший плащ."
 	icon_state = "leather_overcoat"
 	body_parts_covered = UPPER_TORSO|LOWER_TORSO|ARMS|LEGS
 	cold_protection = UPPER_TORSO|LOWER_TORSO|ARMS|LEGS
 
 /obj/item/clothing/suit/jacket/puffer
 	name = "puffer jacket"
-	desc = "A thick jacket with a rubbery, water-resistant shell."
+	cases = list("пуховик", "пуховика", "пуховику", "пуховик", "пуховиком", "пуховике")
+	gender = MALE
+	desc = "Плотная куртка с прорезиненным водонепроницаемым покрытием."
 	icon_state = "pufferjacket"
 	item_state = "hostrench"
 	body_parts_covered = UPPER_TORSO|LOWER_TORSO
@@ -314,7 +386,9 @@
 
 /obj/item/clothing/suit/jacket/puffer/vest
 	name = "puffer vest"
-	desc = "A thick vest with a rubbery, water-resistant shell."
+	cases = list("дутый жилет", "дутого жилета", "дутому жилету", "дутый жилет", "дутым жилетом", "дутом жилете")
+	gender = MALE
+	desc = "Плотный жилет с прорезиненным водонепроницаемым покрытием."
 	icon_state = "puffervest"
 	item_state = "armor"
 	body_parts_covered = UPPER_TORSO|LOWER_TORSO
@@ -323,7 +397,9 @@
 
 /obj/item/clothing/suit/storage/postal_dude_coat
 	name = "black trenchcoat"
-	desc = "A black trenchcoat."
+	cases = list("чёрный плащ", "чёрного плаща", "чёрному плащу", "чёрный плащ", "чёрным плащом", "чёрном плаще")
+	gender = MALE
+	desc = "Чёрный плащ."
 	icon_state = "dude_coat"
 	item_state = "dude_coat"
 
@@ -332,14 +408,18 @@
 
 /obj/item/clothing/under/bluepyjamas
 	name = "blue pyjamas"
-	desc = "Slightly old-fashioned sleepwear."
+	cases = list("синяя пижама", "синей пижамы", "синей пижаме", "синюю пижаму", "синей пижамой", "синей пижаме")
+	gender = FEMALE
+	desc = "Слегка старомодная одежда для сна."
 	icon_state = "blue_pyjamas"
 	item_state = "blue_pyjamas"
 	body_parts_covered = UPPER_TORSO|LOWER_TORSO|ARMS|LEGS
 
 /obj/item/clothing/under/redpyjamas
 	name = "red pyjamas"
-	desc = "Slightly old-fashioned sleepwear."
+	cases = list("красная пижама", "красной пижамы", "красной пижаме", "красную пижаму", "красной пижамой", "красной пижаме")
+	gender = FEMALE
+	desc = "Слегка старомодная одежда для сна."
 	icon_state = "red_pyjamas"
 	item_state = "red_pyjamas"
 	body_parts_covered = UPPER_TORSO|LOWER_TORSO|ARMS|LEGS
@@ -348,13 +428,17 @@
 
 /obj/item/clothing/suit/leathercoat
 	name = "leather coat"
-	desc = "A flowing, black coat."
+	cases = list("кожаный плащ", "кожаного плаща", "кожаному плащу", "кожаный плащ", "кожаным плащом", "кожаном плаще")
+	gender = MALE
+	desc = "Развевающийся чёрный плащ."
 	icon_state = "leathercoat"
 	item_state = "leathercoat"
 
 /obj/item/clothing/suit/serifcoat
 	name = "serif coat"
-	desc = "A old coat"
+	cases = list("пальто шерифа", "пальто шерифа", "пальто шерифа", "пальто шерифа", "пальто шерифа", "пальто шерифа")
+	gender = NEUTER
+	desc = "Старое пальто."
 	icon_state = "serif_coat"
 	item_state = "det_suit"
 
@@ -364,37 +448,49 @@
 
 /obj/item/clothing/under/stripper/stripper_pink
 	name = "pink swimsuit"
-	desc = "A rather skimpy pink swimsuit."
+	cases = list("розовый купальник", "розового купальника", "розовому купальнику", "розовый купальник", "розовым купальником", "розовом купальнике")
+	gender = MALE
+	desc = "Весьма откровенный розовый купальник."
 	icon_state = "stripper_p"
 	siemens_coefficient = 1
 
 /obj/item/clothing/under/stripper/stripper_green
 	name = "green swimsuit"
-	desc = "A rather skimpy green swimsuit."
+	cases = list("зелёный купальник", "зелёного купальника", "зелёному купальнику", "зелёный купальник", "зелёным купальником", "зелёном купальнике")
+	gender = MALE
+	desc = "Весьма откровенный зелёный купальник."
 	icon_state = "stripper_g"
 	siemens_coefficient = 1
 
 /obj/item/clothing/suit/stripper_pink
 	name = "pink skimpy dress"
-	desc = "A rather skimpy pink dress."
+	cases = list("откровенное розовое платье", "откровенного розового платья", "откровенному розовому платью", "откровенное розовое платье", "откровенным розовым платьем", "откровенном розовом платье")
+	gender = NEUTER
+	desc = "Весьма откровенное розовое платье."
 	icon_state = "stripper_p"
 	siemens_coefficient = 1
 
 /obj/item/clothing/suit/stripper_green
 	name = "green skimpy dress"
-	desc = "A rather skimpy green dress."
+	cases = list("откровенное зелёное платье", "откровенного зелёного платья", "откровенному зелёному платью", "откровенное зелёное платье", "откровенным зелёным платьем", "откровенном зелёном платье")
+	gender = NEUTER
+	desc = "Весьма откровенное зелёное платье."
 	icon_state = "stripper_g"
 	siemens_coefficient = 1
 
 /obj/item/clothing/under/stripper/mankini
 	name = "the mankini"
-	desc = "No honest man would wear this abomination"
+	cases = list("манкини", "манкини", "манкини", "манкини", "манкини", "манкини")
+	gender = NEUTER
+	desc = "Ни один порядочный человек не наденет эту мерзость."
 	icon_state = "mankini"
 	siemens_coefficient = 1
 
 /obj/item/clothing/suit/xenos
 	name = "xenos suit"
-	desc = "A suit made out of chitinous alien hide."
+	cases = list("костюм ксеноса", "костюма ксеноса", "костюму ксеноса", "костюм ксеноса", "костюмом ксеноса", "костюме ксеноса")
+	gender = MALE
+	desc = "Костюм из хитиновой шкуры пришельца."
 	icon_state = "xenos"
 	item_state = "xenos_helm"
 	body_parts_covered = UPPER_TORSO|LOWER_TORSO|LEGS|ARMS
@@ -408,37 +504,49 @@
 
 /obj/item/clothing/under/swimsuit/black
 	name = "black swimsuit"
-	desc = "An oldfashioned black swimsuit."
+	cases = list("чёрный купальник", "чёрного купальника", "чёрному купальнику", "чёрный купальник", "чёрным купальником", "чёрном купальнике")
+	gender = MALE
+	desc = "Старомодный чёрный купальник."
 	icon_state = "swim_black"
 	siemens_coefficient = 1
 
 /obj/item/clothing/under/swimsuit/blue
 	name = "blue swimsuit"
-	desc = "An oldfashioned blue swimsuit."
+	cases = list("синий купальник", "синего купальника", "синему купальнику", "синий купальник", "синим купальником", "синем купальнике")
+	gender = MALE
+	desc = "Старомодный синий купальник."
 	icon_state = "swim_blue"
 	siemens_coefficient = 1
 
 /obj/item/clothing/under/swimsuit/purple
 	name = "purple swimsuit"
-	desc = "An oldfashioned purple swimsuit."
+	cases = list("фиолетовый купальник", "фиолетового купальника", "фиолетовому купальнику", "фиолетовый купальник", "фиолетовым купальником", "фиолетовом купальнике")
+	gender = MALE
+	desc = "Старомодный фиолетовый купальник."
 	icon_state = "swim_purp"
 	siemens_coefficient = 1
 
 /obj/item/clothing/under/swimsuit/green
 	name = "green swimsuit"
-	desc = "An oldfashioned green swimsuit."
+	cases = list("зелёный купальник", "зелёного купальника", "зелёному купальнику", "зелёный купальник", "зелёным купальником", "зелёном купальнике")
+	gender = MALE
+	desc = "Старомодный зелёный купальник."
 	icon_state = "swim_green"
 	siemens_coefficient = 1
 
 /obj/item/clothing/under/swimsuit/red
 	name = "red swimsuit"
-	desc = "An oldfashioned red swimsuit."
+	cases = list("красный купальник", "красного купальника", "красному купальнику", "красный купальник", "красным купальником", "красном купальнике")
+	gender = MALE
+	desc = "Старомодный красный купальник."
 	icon_state = "swim_red"
 	siemens_coefficient = 1
 
 /obj/item/clothing/suit/batman
 	name = "Batman costume"
-	desc = "My parents are dead"
+	cases = list("костюм Бэтмена", "костюма Бэтмена", "костюму Бэтмена", "костюм Бэтмена", "костюмом Бэтмена", "костюме Бэтмена")
+	gender = MALE
+	desc = "Мои родители мертвы."
 	icon_state = "batman"
 	item_state = "batman"
 	body_parts_covered = UPPER_TORSO|LOWER_TORSO|LEGS|ARMS
@@ -446,7 +554,9 @@
 
 /obj/item/clothing/suit/superman
 	name = "Superman costume"
-	desc = "Is it a bird? Is it a plane?"
+	cases = list("костюм Супермена", "костюма Супермена", "костюму Супермена", "костюм Супермена", "костюмом Супермена", "костюме Супермена")
+	gender = MALE
+	desc = "Это птица? Это самолёт?"
 	icon_state = "superman"
 	item_state = "superman"
 	body_parts_covered = UPPER_TORSO|LOWER_TORSO|LEGS|ARMS
@@ -455,7 +565,9 @@
 
 /obj/item/clothing/suit/storage/miljacket_army
 	name = "field jacket olive"
-	desc = "Initially designed for the US military under the MIL-DTL-43455K standard, it is now also worn as a civilian item of clothing. Classic olive."
+	cases = list("оливковая полевая куртка", "оливковой полевой куртки", "оливковой полевой куртке", "оливковую полевую куртку", "оливковой полевой курткой", "оливковой полевой куртке")
+	gender = FEMALE
+	desc = "Изначально разработана для вооружённых сил США по стандарту MIL-DTL-43455K, а теперь носится и как гражданская одежда. Классический оливковый цвет."
 	icon_state = "miljacket_army"
 	item_state = "miljacket_army"
 	item_state_world = "miljacket_army_w"
@@ -487,62 +599,82 @@
 
 /obj/item/clothing/suit/storage/miljacket_army/miljacket_ranger
 	name = "field jacket desert"
-	desc = "Initially designed for the US military under the MIL-DTL-43455K standard, it is now also worn as a civilian item of clothing. Marine cold desert."
+	cases = list("пустынная полевая куртка", "пустынной полевой куртки", "пустынной полевой куртке", "пустынную полевую куртку", "пустынной полевой курткой", "пустынной полевой куртке")
+	gender = FEMALE
+	desc = "Изначально разработана для вооружённых сил США по стандарту MIL-DTL-43455K, а теперь носится и как гражданская одежда. Пустынная расцветка морской пехоты."
 	icon_state = "miljacket_ranger"
 	item_state = "miljacket_ranger"
 	item_state_world = "miljacket_ranger_w"
 
 /obj/item/clothing/suit/storage/miljacket_army/miljacket_navy
 	name = "field jacket navy"
-	desc = "Initially designed for the US military under the MIL-DTL-43455K standard, it is now also worn as a civilian item of clothing. Like a navy seal,"
+	cases = list("флотская полевая куртка", "флотской полевой куртки", "флотской полевой куртке", "флотскую полевую куртку", "флотской полевой курткой", "флотской полевой куртке")
+	gender = FEMALE
+	desc = "Изначально разработана для вооружённых сил США по стандарту MIL-DTL-43455K, а теперь носится и как гражданская одежда. В стиле морского спецназа."
 	icon_state = "miljacket_navy"
 	item_state = "miljacket_navy"
 	item_state_world = "miljacket_navy_w"
 
 /obj/item/clothing/suit/poncho
 	name = "poncho"
-	desc = "Your classic, non-racist poncho."
+	cases = list("пончо", "пончо", "пончо", "пончо", "пончо", "пончо")
+	gender = NEUTER
+	desc = "Классическое, совершенно не расистское пончо."
 	icon_state = "classicponcho"
 	item_state = "classicponcho"
 
 /obj/item/clothing/suit/poncho/green
 	name = "green poncho"
-	desc = "Your classic, non-racist poncho. This one is green."
+	cases = list("зелёное пончо", "зелёного пончо", "зелёному пончо", "зелёное пончо", "зелёным пончо", "зелёном пончо")
+	gender = NEUTER
+	desc = "Классическое, совершенно не расистское пончо. Это — зелёное."
 	icon_state = "greenponcho"
 	item_state = "greenponcho"
 
 /obj/item/clothing/suit/poncho/rainbow
 	name = "green poncho"
-	desc = "Your classic, non-racist poncho. This one is rainbow."
+	cases = list("радужное пончо", "радужного пончо", "радужному пончо", "радужное пончо", "радужным пончо", "радужном пончо")
+	gender = NEUTER
+	desc = "Классическое, совершенно не расистское пончо. Это — радужное."
 	icon_state = "rainbowponcho"
 	item_state = "rainbowponcho"
 
 /obj/item/clothing/suit/poncho/red
 	name = "red poncho"
-	desc = "Your classic, non-racist poncho. This one is red."
+	cases = list("красное пончо", "красного пончо", "красному пончо", "красное пончо", "красным пончо", "красном пончо")
+	gender = NEUTER
+	desc = "Классическое, совершенно не расистское пончо. Это — красное."
 	icon_state = "redponcho"
 	item_state = "redponcho"
 
 /obj/item/clothing/suit/poncho/ponchoshame
 	name = "poncho of shame"
-	desc = "Forced to live on your shameful acting as a fake mexican, you and your poncho have grown inseperable. Literally."
+	cases = list("пончо позора", "пончо позора", "пончо позора", "пончо позора", "пончо позора", "пончо позора")
+	gender = NEUTER
+	desc = "Обречённые нести бремя постыдного притворства мексиканцем, вы и ваше пончо стали неразлучны. Буквально."
 	icon_state = "ponchoshame"
 	item_state = "ponchoshame"
 
 /obj/item/clothing/suit/pluvia_morality
 	name = "Path of Morality"
+	cases = list("облачение «Путь Морали»", "облачения «Путь Морали»", "облачению «Путь Морали»", "облачение «Путь Морали»", "облачением «Путь Морали»", "облачении «Путь Морали»")
+	gender = NEUTER
 	icon_state = "pluvia_morality"
 	item_state = "pluvia_morality"
 	flags = ONESIZEFITSALL
 
 /obj/item/clothing/suit/pluvia_trick
 	name = "Path of Trick"
+	cases = list("облачение «Путь Хитрости»", "облачения «Путь Хитрости»", "облачению «Путь Хитрости»", "облачение «Путь Хитрости»", "облачением «Путь Хитрости»", "облачении «Путь Хитрости»")
+	gender = NEUTER
 	icon_state = "pluvia_trick"
 	item_state = "pluvia_trick"
 	flags = ONESIZEFITSALL
 
 /obj/item/clothing/suit/pluvia_balance
 	name = "Path of Balance"
+	cases = list("облачение «Путь Баланса»", "облачения «Путь Баланса»", "облачению «Путь Баланса»", "облачение «Путь Баланса»", "облачением «Путь Баланса»", "облачении «Путь Баланса»")
+	gender = NEUTER
 	icon_state = "pluvia_balance"
 	item_state = "pluvia_balance"
 	flags = ONESIZEFITSALL
@@ -550,42 +682,54 @@
 //Mafia
 /obj/item/clothing/suit/browntrenchcoat
 	name = "brown trench coat"
-	desc = "It makes you stand out. Just the opposite of why it's typically worn. Nice try trying to blend in while wearing it."
+	cases = list("коричневый плащ", "коричневого плаща", "коричневому плащу", "коричневый плащ", "коричневым плащом", "коричневом плаще")
+	gender = MALE
+	desc = "Выделяет вас из толпы — полная противоположность тому, зачем его обычно носят. Хорошая попытка затеряться."
 	icon_state = "trenchcoat_brown"
 	item_state = "trenchcoat_brown"
 
 /obj/item/clothing/suit/blacktrenchcoat
 	name = "black trench coat"
-	desc = "That shade of black just makes you look a bit more evil. Good for those mafia types."
+	cases = list("чёрный плащ", "чёрного плаща", "чёрному плащу", "чёрный плащ", "чёрным плащом", "чёрном плаще")
+	gender = MALE
+	desc = "Этот оттенок чёрного придаёт вам чуточку более зловещий вид. В самый раз для мафиози."
 	icon_state = "trenchcoat_black"
 	item_state = "trenchcoat_black"
 
 /obj/item/clothing/suit/necromancer_hoodie
 	name = "necromancer hoodie"
-	desc = "This suit says to you 'hush'!"
+	cases = list("балахон некроманта", "балахона некроманта", "балахону некроманта", "балахон некроманта", "балахоном некроманта", "балахоне некроманта")
+	gender = MALE
+	desc = "Этот балахон всем своим видом велит вам «молчать»!"
 	icon_state = "necromancer"
 	item_state = "necromancer"
 	body_parts_covered = UPPER_TORSO|LOWER_TORSO|LEGS|ARMS
 
 /obj/item/clothing/suit/chaplain_hoodie/brown
 	name = "brown robe"
+	cases = list("коричневая ряса", "коричневой рясы", "коричневой рясе", "коричневую рясу", "коричневой рясой", "коричневой рясе")
+	gender = FEMALE
 	icon_state = "brown_robe"
 	item_state = "brown_robe"
 
 /obj/item/clothing/suit/chaplain_hoodie/green
 	name = "green robe"
+	cases = list("зелёная ряса", "зелёной рясы", "зелёной рясе", "зелёную рясу", "зелёной рясой", "зелёной рясе")
+	gender = FEMALE
 	icon_state = "green_robe"
 	item_state = "green_robe"
 
 /obj/item/clothing/suit/chaplain_hoodie/black
 	name = "black robe"
+	cases = list("чёрная ряса", "чёрной рясы", "чёрной рясе", "чёрную рясу", "чёрной рясой", "чёрной рясе")
+	gender = FEMALE
 	icon_state = "black_robe"
 
 /obj/item/clothing/suit/armor/vest/cuirass
 	name = "cuirass"
 	cases = list("кираса", "кирасы", "кирасе", "кирасу", "кирасой", "кирасе")
 	gender = FEMALE
-	desc = "A metal armor, which cover torso."
+	desc = "Металлический доспех, защищающий туловище."
 	icon_state = "cuirass"
 	item_state = "cuirass"
 	blood_overlay_type = "armor"
@@ -593,7 +737,9 @@
 
 /obj/item/clothing/suit/goodman_jacket
 	name = "brown jacket"
-	desc = "A good jacket for good men."
+	cases = list("коричневый пиджак", "коричневого пиджака", "коричневому пиджаку", "коричневый пиджак", "коричневым пиджаком", "коричневом пиджаке")
+	gender = MALE
+	desc = "Хороший пиджак для хороших людей."
 	icon_state = "gmjacket"
 
 /obj/item/clothing/suit/goodman_jacket/verb/toggle()
@@ -619,7 +765,9 @@
 
 /obj/item/clothing/suit/hooded/carp_costume
 	name = "carp costume"
-	desc = "A costume made from 'synthetic' carp scales, it smells."
+	cases = list("костюм карпа", "костюма карпа", "костюму карпа", "костюм карпа", "костюмом карпа", "костюме карпа")
+	gender = MALE
+	desc = "Костюм из «синтетической» чешуи карпа, пахнет соответствующе."
 	icon_state = "carp_casual"
 	item_state = "labcoat"
 	body_parts_covered = UPPER_TORSO|LOWER_TORSO|ARMS
@@ -629,7 +777,9 @@
 
 /obj/item/clothing/suit/hooded/ian_costume	//It's Ian, rub his bell- oh god what happened to his inside parts?
 	name = "corgi costume"
-	desc = "A costume that looks like someone made a human-like corgi, it won't guarantee belly rubs."
+	cases = list("костюм корги", "костюма корги", "костюму корги", "костюм корги", "костюмом корги", "костюме корги")
+	gender = MALE
+	desc = "Костюм человекоподобного корги. Поглаживания по животику не гарантируются."
 	icon_state = "ian"
 	item_state = "labcoat"
 	body_parts_covered = UPPER_TORSO|LOWER_TORSO|ARMS
@@ -638,13 +788,17 @@
 
 /obj/item/clothing/suit/hooded/angel_suit
 	name = "Angel Suit"
-	desc = "Angel costume, which Emits aura of light."
+	cases = list("костюм ангела", "костюма ангела", "костюму ангела", "костюм ангела", "костюмом ангела", "костюме ангела")
+	gender = MALE
+	desc = "Костюм ангела, излучающий ауру света."
 	icon_state = "angela_suit"
 	hoodtype = /obj/item/clothing/head/angel_nimb
 
 /obj/item/clothing/suit/student_jacket
 	name = "Student Jacket"
-	desc = "A Student's jacket from the eighties."
+	cases = list("студенческая куртка", "студенческой куртки", "студенческой куртке", "студенческую куртку", "студенческой курткой", "студенческой куртке")
+	gender = FEMALE
+	desc = "Студенческая куртка из восьмидесятых."
 	icon_state = "student_jacket"
 	item_action_types = list(/datum/action/item_action/hands_free/to_fasten)
 	var/fastened = TRUE
@@ -662,66 +816,90 @@
 
 /obj/item/clothing/suit/atlas_jacket
 	name = "atlas jacket"
-	desc = "Stylish white satin jacket with a scorpion embroidered on the back."
+	cases = list("атласная куртка", "атласной куртки", "атласной куртке", "атласную куртку", "атласной курткой", "атласной куртке")
+	gender = FEMALE
+	desc = "Стильная белая атласная куртка с вышитым скорпионом на спине."
 	icon_state = "atlas_jacket"
 
 /obj/item/clothing/suit/shawl
 	name = "shawl"
-	desc = "A pink Shawl for Hindi Womans."
+	cases = list("шаль", "шали", "шали", "шаль", "шалью", "шали")
+	gender = FEMALE
+	desc = "Розовая индийская женская шаль."
 	icon_state = "shawl"
 
 /obj/item/clothing/suit/sukeban_coat
 	name = "sukeban coat"
-	desc = "Just a Street Japanese coat"
+	cases = list("пальто сукэбан", "пальто сукэбан", "пальто сукэбан", "пальто сукэбан", "пальто сукэбан", "пальто сукэбан")
+	gender = NEUTER
+	desc = "Просто уличное японское пальто."
 	icon_state = "sukeban_coat"
 
 /obj/item/clothing/suit/plaid
 	name = "plaid"
-	desc = "Home warm plaid"
+	cases = list("плед", "пледа", "пледу", "плед", "пледом", "пледе")
+	gender = MALE
+	desc = "Тёплый домашний плед."
 	icon_state = "plaid"
 
 /obj/item/clothing/suit/tuxedo
 	name = "tuxedo"
-	desc = "A semi-formal evening suit distinguished primarily by satin or grosgrain facings on the jacket's lapels"
+	cases = list("смокинг", "смокинга", "смокингу", "смокинг", "смокингом", "смокинге")
+	gender = MALE
+	desc = "Полуофициальный вечерний костюм, отличающийся атласной или репсовой отделкой лацканов."
 	icon_state = "tuxedo"
 
 /obj/item/clothing/suit/syndieshirt
 	name = "red shirt"
-	desc = "Brand new, incredibly comfortable t-shirt with a logo of Syndicate."
+	cases = list("красная футболка", "красной футболки", "красной футболке", "красную футболку", "красной футболкой", "красной футболке")
+	gender = FEMALE
+	desc = "Новенькая, невероятно удобная футболка с логотипом Синдиката."
 	icon_state = "syndieshirt"
 	item_state = "syndieshirt"
 	body_parts_covered = UPPER_TORSO|ARMS
 
 /obj/item/clothing/suit/jacket/letterman
 	name = "letterman jacket"
-	desc = "A classic brown letterman jacket. Looks pretty hot and heavy."
+	cases = list("университетская куртка", "университетской куртки", "университетской куртке", "университетскую куртку", "университетской курткой", "университетской куртке")
+	gender = FEMALE
+	desc = "Классическая коричневая университетская куртка. Выглядит жаркой и тяжёлой."
 	icon_state = "letterman"
 
 /obj/item/clothing/suit/jacket/letterman_red
 	name = "red letterman jacket"
-	desc = "A letterman jacket in a sick red color. Radical."
+	cases = list("красная университетская куртка", "красной университетской куртки", "красной университетской куртке", "красную университетскую куртку", "красной университетской курткой", "красной университетской куртке")
+	gender = FEMALE
+	desc = "Университетская куртка яркого красного цвета. Круто."
 	icon_state = "letterman_red"
 
 /obj/item/clothing/suit/jacket/letterman_syndie
 	name = "blood-red letterman jacket"
-	desc = "Oddly, this jacket seems to have a large S on the back..."
+	cases = list("кроваво-красная университетская куртка", "кроваво-красной университетской куртки", "кроваво-красной университетской куртке", "кроваво-красную университетскую куртку", "кроваво-красной университетской курткой", "кроваво-красной университетской куртке")
+	gender = FEMALE
+	desc = "Странно, на спине у этой куртки красуется большая буква «S»..."
 	icon_state = "letterman_s"
 
 /obj/item/clothing/suit/jacket/letterman_nanotrasen
 	name = "blue letterman jacket"
-	desc = "A blue letterman jacket with a proud Nanotrasen N on the back. The tag says that it was made in Space China."
+	cases = list("синяя университетская куртка", "синей университетской куртки", "синей университетской куртке", "синюю университетскую куртку", "синей университетской курткой", "синей университетской куртке")
+	gender = FEMALE
+	desc = "Синяя университетская куртка с гордой буквой «N» НаноТрейзен на спине. Бирка гласит, что сшита в Космическом Китае."
 	icon_state = "letterman_n"
 
 /obj/item/clothing/suit/kung
 	name = "Kung jacket"
-	desc = "Leather jaket with an old security badge attached to it"
+	cases = list("куртка «Кунг»", "куртки «Кунг»", "куртке «Кунг»", "куртку «Кунг»", "курткой «Кунг»", "куртке «Кунг»")
+	gender = FEMALE
+	desc = "Кожаная куртка со старым жетоном службы безопасности."
 	icon_state = "kung_jacket"
 	item_state = "kung_jacket"
 	w_class = SIZE_SMALL
 
 /obj/item/clothing/suit/storage/comissar
 	name = "comissar's coat"
-	desc = "Red and black will never go out of fashion."
+	cases = list("шинель комиссара", "шинели комиссара", "шинели комиссара", "шинель комиссара", "шинелью комиссара", "шинели комиссара")
+	gender = FEMALE
+	desc = "Красный и чёрный никогда не выйдут из моды."
 	icon_state = "comissar"
 	item_state = "comissar"
 	blood_overlay_type = "coat"
