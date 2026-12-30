@@ -1,6 +1,7 @@
 /obj/item/clothing/under/shorts
 	name = "athletic shorts"
-	desc = "95% Polyester, 5% Spandex!"
+	cases = list("спортивные шорты", "спортивных шорт", "спортивным шортам", "спортивные шорты", "спортивными шортами", "спортивных шортах")
+	desc = "95% полиэстер, 5% спандекс!"
 	gender = PLURAL
 	flags = ONESIZEFITSALL|HEAR_TALK
 	body_parts_covered = LOWER_TORSO

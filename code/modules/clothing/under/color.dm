@@ -1,7 +1,9 @@
 // Polychromic jumpsuit - greyscale base + pattern overlay with independent colors
 /obj/item/clothing/under/color/polychromic
 	name = "polychromic jumpsuit"
-	desc = "A jumpsuit with custom coloring."
+	cases = list("полихромный комбинезон", "полихромного комбинезона", "полихромному комбинезону", "полихромный комбинезон", "полихромным комбинезоном", "полихромном комбинезоне")
+	gender = MALE
+	desc = "Комбинезон с настраиваемой расцветкой."
 	icon = 'icons/mob/uniform_poly.dmi'
 	icon_state = "world_base_standard"
 	item_state = "white"
@@ -48,37 +50,49 @@
 
 /obj/item/clothing/under/color/black
 	name = "black jumpsuit"
+	cases = list("чёрный комбинезон", "чёрного комбинезона", "чёрному комбинезону", "чёрный комбинезон", "чёрным комбинезоном", "чёрном комбинезоне")
+	gender = MALE
 	icon_state = "black"
 	item_state = "black"
 	flags = ONESIZEFITSALL|HEAR_TALK
 
 /obj/item/clothing/under/color/blackf
 	name = "feminine black jumpsuit"
-	desc = "It's very smart and in a ladies-size!"
+	cases = list("женский чёрный комбинезон", "женского чёрного комбинезона", "женскому чёрному комбинезону", "женский чёрный комбинезон", "женским чёрным комбинезоном", "женском чёрном комбинезоне")
+	gender = MALE
+	desc = "Очень элегантный комбинезон женского кроя!"
 	icon_state = "black"
 	item_state = "blackf"
 
 /obj/item/clothing/under/color/blue
 	name = "blue jumpsuit"
+	cases = list("синий комбинезон", "синего комбинезона", "синему комбинезону", "синий комбинезон", "синим комбинезоном", "синем комбинезоне")
+	gender = MALE
 	icon_state = "blue"
 	item_state = "blue"
 	flags = ONESIZEFITSALL|HEAR_TALK
 
 /obj/item/clothing/under/color/green
 	name = "green jumpsuit"
+	cases = list("зелёный комбинезон", "зелёного комбинезона", "зелёному комбинезону", "зелёный комбинезон", "зелёным комбинезоном", "зелёном комбинезоне")
+	gender = MALE
 	icon_state = "green"
 	item_state = "green"
 	flags = ONESIZEFITSALL|HEAR_TALK
 
 /obj/item/clothing/under/color/grey
 	name = "grey jumpsuit"
+	cases = list("серый комбинезон", "серого комбинезона", "серому комбинезону", "серый комбинезон", "серым комбинезоном", "сером комбинезоне")
+	gender = MALE
 	icon_state = "grey"
 	item_state = "grey"
 	flags = ONESIZEFITSALL|HEAR_TALK
 
 /obj/item/clothing/under/color/orange
 	name = "orange jumpsuit"
-	desc = "It's standardised Nanotrasen prisoner-wear. Its suit sensors are stuck in the \"Fully On\" position."
+	cases = list("оранжевый комбинезон", "оранжевого комбинезона", "оранжевому комбинезону", "оранжевый комбинезон", "оранжевым комбинезоном", "оранжевом комбинезоне")
+	gender = MALE
+	desc = "Стандартная тюремная роба НаноТрейзен. Датчики костюма заблокированы в режиме максимального отслеживания."
 	icon_state = "orange"
 	item_state = "orange"
 	has_sensor = 2
@@ -87,95 +101,129 @@
 
 /obj/item/clothing/under/color/pink
 	name = "pink jumpsuit"
+	cases = list("розовый комбинезон", "розового комбинезона", "розовому комбинезону", "розовый комбинезон", "розовым комбинезоном", "розовом комбинезоне")
+	gender = MALE
 	icon_state = "pink"
 	item_state = "pink"
 	flags = ONESIZEFITSALL|HEAR_TALK
 
 /obj/item/clothing/under/color/red
 	name = "red jumpsuit"
+	cases = list("красный комбинезон", "красного комбинезона", "красному комбинезону", "красный комбинезон", "красным комбинезоном", "красном комбинезоне")
+	gender = MALE
 	icon_state = "red"
 	item_state = "red"
 	flags = ONESIZEFITSALL|HEAR_TALK
 
 /obj/item/clothing/under/color/white
 	name = "white jumpsuit"
+	cases = list("белый комбинезон", "белого комбинезона", "белому комбинезону", "белый комбинезон", "белым комбинезоном", "белом комбинезоне")
+	gender = MALE
 	icon_state = "white"
 	item_state = "white"
 	flags = ONESIZEFITSALL|HEAR_TALK
 
 /obj/item/clothing/under/color/yellow
 	name = "yellow jumpsuit"
+	cases = list("жёлтый комбинезон", "жёлтого комбинезона", "жёлтому комбинезону", "жёлтый комбинезон", "жёлтым комбинезоном", "жёлтом комбинезоне")
+	gender = MALE
 	icon_state = "yellow"
 	item_state = "yellow"
 	flags = ONESIZEFITSALL|HEAR_TALK
 
 /obj/item/clothing/under/psyche
 	name = "psychedelic"
-	desc = "Groovy!"
+	cases = list("психоделический комбинезон", "психоделического комбинезона", "психоделическому комбинезону", "психоделический комбинезон", "психоделическим комбинезоном", "психоделическом комбинезоне")
+	gender = MALE
+	desc = "Улётно!"
 	icon_state = "psyche"
 
 /obj/item/clothing/under/lightblue
 	name = "lightblue"
-	desc = "lightblue"
+	cases = list("голубой комбинезон", "голубого комбинезона", "голубому комбинезону", "голубой комбинезон", "голубым комбинезоном", "голубом комбинезоне")
+	gender = MALE
+	desc = "Голубой комбинезон."
 	icon_state = "lightblue"
 	flags = ONESIZEFITSALL|HEAR_TALK
 
 /obj/item/clothing/under/aqua
 	name = "aqua"
-	desc = "aqua"
+	cases = list("бирюзовый комбинезон", "бирюзового комбинезона", "бирюзовому комбинезону", "бирюзовый комбинезон", "бирюзовым комбинезоном", "бирюзовом комбинезоне")
+	gender = MALE
+	desc = "Бирюзовый комбинезон."
 	icon_state = "aqua"
 	flags = ONESIZEFITSALL|HEAR_TALK
 
 /obj/item/clothing/under/purple
 	name = "purple"
-	desc = "purple"
+	cases = list("фиолетовый комбинезон", "фиолетового комбинезона", "фиолетовому комбинезону", "фиолетовый комбинезон", "фиолетовым комбинезоном", "фиолетовом комбинезоне")
+	gender = MALE
+	desc = "Фиолетовый комбинезон."
 	icon_state = "purple"
 	item_state = "purple"
 
 /obj/item/clothing/under/lightpurple
 	name = "lightpurple"
-	desc = "lightpurple"
+	cases = list("сиреневый комбинезон", "сиреневого комбинезона", "сиреневому комбинезону", "сиреневый комбинезон", "сиреневым комбинезоном", "сиреневом комбинезоне")
+	gender = MALE
+	desc = "Сиреневый комбинезон."
 	icon_state = "lightpurple"
 	flags = ONESIZEFITSALL|HEAR_TALK
 
 /obj/item/clothing/under/lightgreen
 	name = "lightgreen"
-	desc = "lightgreen"
+	cases = list("салатовый комбинезон", "салатового комбинезона", "салатовому комбинезону", "салатовый комбинезон", "салатовым комбинезоном", "салатовом комбинезоне")
+	gender = MALE
+	desc = "Салатовый комбинезон."
 	icon_state = "lightgreen"
 
 /obj/item/clothing/under/lightblue
 	name = "lightblue"
-	desc = "lightblue"
+	cases = list("голубой комбинезон", "голубого комбинезона", "голубому комбинезону", "голубой комбинезон", "голубым комбинезоном", "голубом комбинезоне")
+	gender = MALE
+	desc = "Голубой комбинезон."
 	icon_state = "lightblue"
 
 /obj/item/clothing/under/lightbrown
 	name = "lightbrown"
-	desc = "lightbrown"
+	cases = list("светло-коричневый комбинезон", "светло-коричневого комбинезона", "светло-коричневому комбинезону", "светло-коричневый комбинезон", "светло-коричневым комбинезоном", "светло-коричневом комбинезоне")
+	gender = MALE
+	desc = "Светло-коричневый комбинезон."
 	icon_state = "lightbrown"
 
 /obj/item/clothing/under/brown
 	name = "brown"
-	desc = "brown"
+	cases = list("коричневый комбинезон", "коричневого комбинезона", "коричневому комбинезону", "коричневый комбинезон", "коричневым комбинезоном", "коричневом комбинезоне")
+	gender = MALE
+	desc = "Коричневый комбинезон."
 	icon_state = "brown"
 
 /obj/item/clothing/under/yellowgreen
 	name = "yellowgreen"
-	desc = "yellowgreen"
+	cases = list("жёлто-зелёный комбинезон", "жёлто-зелёного комбинезона", "жёлто-зелёному комбинезону", "жёлто-зелёный комбинезон", "жёлто-зелёным комбинезоном", "жёлто-зелёном комбинезоне")
+	gender = MALE
+	desc = "Жёлто-зелёный комбинезон."
 	icon_state = "yellowgreen"
 
 /obj/item/clothing/under/darkblue
 	name = "darkblue"
-	desc = "darkblue"
+	cases = list("тёмно-синий комбинезон", "тёмно-синего комбинезона", "тёмно-синему комбинезону", "тёмно-синий комбинезон", "тёмно-синим комбинезоном", "тёмно-синем комбинезоне")
+	gender = MALE
+	desc = "Тёмно-синий комбинезон."
 	icon_state = "darkblue"
 	flags = ONESIZEFITSALL|HEAR_TALK
 
 /obj/item/clothing/under/lightred
 	name = "lightred"
-	desc = "lightred"
+	cases = list("светло-красный комбинезон", "светло-красного комбинезона", "светло-красному комбинезону", "светло-красный комбинезон", "светло-красным комбинезоном", "светло-красном комбинезоне")
+	gender = MALE
+	desc = "Светло-красный комбинезон."
 	icon_state = "lightred"
 
 /obj/item/clothing/under/darkred
 	name = "darkred"
-	desc = "darkred"
+	cases = list("тёмно-красный комбинезон", "тёмно-красного комбинезона", "тёмно-красному комбинезону", "тёмно-красный комбинезон", "тёмно-красным комбинезоном", "тёмно-красном комбинезоне")
+	gender = MALE
+	desc = "Тёмно-красный комбинезон."
 	icon_state = "darkred"
 	flags = ONESIZEFITSALL|HEAR_TALK

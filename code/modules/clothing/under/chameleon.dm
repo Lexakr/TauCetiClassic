@@ -9,9 +9,11 @@
 /obj/item/clothing/under/chameleon
 //starts off as black
 	name = "black jumpsuit"
+	cases = list("чёрный комбинезон", "чёрного комбинезона", "чёрному комбинезону", "чёрный комбинезон", "чёрным комбинезоном", "чёрном комбинезоне")
+	gender = MALE
 	icon_state = "black"
 	item_state = "bl_suit"
-	desc = "It's a plain jumpsuit. It seems to have a small dial on the wrist."
+	desc = "Обычный комбинезон. Похоже, на запястье есть маленькое колёсико."
 	origin_tech = "syndicate=3"
 
 /obj/item/clothing/under/chameleon/atom_init()
@@ -24,10 +26,12 @@
 
 /obj/item/clothing/head/chameleon
 	name = "grey cap"
+	cases = list("серая кепка", "серой кепки", "серой кепке", "серую кепку", "серой кепкой", "серой кепке")
+	gender = FEMALE
 	icon_state = "greysoft"
 	item_state = "greysoft"
 	item_state_world = "greysoft_world"
-	desc = "It looks like a plain hat, but upon closer inspection, there's an advanced holographic array installed inside. It seems to have a small dial inside."
+	desc = "Выглядит как обычная кепка, но при ближайшем рассмотрении внутри обнаруживается продвинутый голографический модуль. Похоже, внутри есть маленькое колёсико."
 	origin_tech = "syndicate=3"
 	body_parts_covered = 0
 
@@ -41,9 +45,11 @@
 
 /obj/item/clothing/suit/chameleon
 	name = "armor"
+	cases = list("бронежилет", "бронежилета", "бронежилету", "бронежилет", "бронежилетом", "бронежилете")
+	gender = MALE
 	icon_state = "armor"
 	item_state = "armor"
-	desc = "It appears to be a vest of standard armor, except this is embedded with a hidden holographic cloaker, allowing it to change it's appearance, but offering no protection.. It seems to have a small dial inside."
+	desc = "Выглядит как стандартный бронежилет, только в него встроено скрытое голографическое устройство маскировки, позволяющее менять внешний вид, но не дающее никакой защиты. Похоже, внутри есть маленькое колёсико."
 	origin_tech = "syndicate=3"
 
 /obj/item/clothing/suit/chameleon/atom_init()
@@ -55,9 +61,11 @@
 //*******************
 /obj/item/clothing/shoes/chameleon
 	name = "black shoes"
+	cases = list("чёрные ботинки", "чёрных ботинок", "чёрным ботинкам", "чёрные ботинки", "чёрными ботинками", "чёрных ботинках")
+	gender = PLURAL
 	icon_state = "black"
 	item_state = "bl_shoes"
-	desc = "They're comfy black shoes, with clever cloaking technology built in. It seems to have a small dial on the back of each shoe."
+	desc = "Удобные чёрные ботинки со встроенной технологией маскировки. Похоже, на заднике каждого ботинка есть маленькое колёсико."
 	origin_tech = "syndicate=3"
 
 /obj/item/clothing/shoes/chameleon/atom_init()
@@ -69,9 +77,11 @@
 //**********************
 /obj/item/weapon/storage/backpack/chameleon
 	name = "backpack"
+	cases = list("рюкзак", "рюкзака", "рюкзаку", "рюкзак", "рюкзаком", "рюкзаке")
+	gender = MALE
 	icon_state = "backpack"
 	item_state = "backpack"
-	desc = "A backpack outfitted with cloaking tech. It seems to have a small dial inside, kept away from the storage."
+	desc = "Рюкзак, оснащённый технологией маскировки. Похоже, внутри, в стороне от основного отделения, есть маленькое колёсико."
 	origin_tech = "syndicate=3"
 
 /obj/item/weapon/storage/backpack/chameleon/atom_init()
@@ -84,9 +94,11 @@
 
 /obj/item/clothing/gloves/chameleon
 	name = "black gloves"
+	cases = list("чёрные перчатки", "чёрных перчаток", "чёрным перчаткам", "чёрные перчатки", "чёрными перчатками", "чёрных перчатках")
+	gender = PLURAL
 	icon_state = "black"
 	item_state = "bgloves"
-	desc = "It looks like a pair of gloves, but it seems to have a small dial inside."
+	desc = "Выглядит как обычная пара перчаток, но внутри, похоже, есть маленькое колёсико."
 	origin_tech = "syndicate=3"
 
 /obj/item/clothing/gloves/chameleon/atom_init()
@@ -99,9 +111,11 @@
 
 /obj/item/clothing/mask/chameleon
 	name = "gas mask"
+	cases = list("противогаз", "противогаза", "противогазу", "противогаз", "противогазом", "противогазе")
+	gender = MALE
 	icon_state = "gas_mask_tc"
 	item_state = "gas_mask_tc"
-	desc = "It looks like a plain gask mask, but on closer inspection, it seems to have a small dial inside."
+	desc = "Выглядит как обычный противогаз, но при ближайшем рассмотрении внутри обнаруживается маленькое колёсико."
 	origin_tech = "syndicate=3"
 
 /obj/item/clothing/mask/chameleon/atom_init()
@@ -114,10 +128,12 @@
 
 /obj/item/clothing/glasses/chameleon
 	name = "optical meson scanner"
+	cases = list("оптический мезонный сканер", "оптического мезонного сканера", "оптическому мезонному сканеру", "оптический мезонный сканер", "оптическим мезонным сканером", "оптическом мезонном сканере")
+	gender = MALE
 	icon_state = "meson"
 	item_state = "glasses"
 	item_state_world = "meson_w"
-	desc = "It looks like a plain set of mesons, but on closer inspection, it seems to have a small dial inside."
+	desc = "Выглядит как обычный мезонный сканер, но при ближайшем рассмотрении внутри обнаруживается маленькое колёсико."
 	origin_tech = "syndicate=3"
 
 /obj/item/clothing/glasses/chameleon/atom_init()
@@ -129,7 +145,9 @@
 //*****************
 /obj/item/weapon/gun/projectile/chameleon
 	name = "desert eagle"
-	desc = "A fake Desert Eagle with a dial on the side to change the gun's disguise."
+	cases = list("пистолет Desert Eagle", "пистолета Desert Eagle", "пистолету Desert Eagle", "пистолет Desert Eagle", "пистолетом Desert Eagle", "пистолете Desert Eagle")
+	gender = MALE
+	desc = "Поддельный Desert Eagle с колёсиком сбоку для смены маскировки."
 	icon_state = "deagle"
 	item_state = "deagle"
 	w_class = SIZE_SMALL

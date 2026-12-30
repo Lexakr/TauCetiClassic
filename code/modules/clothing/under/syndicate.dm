@@ -1,6 +1,8 @@
 /obj/item/clothing/under/syndicate
 	name = "tactical turtleneck"
-	desc = "It's some non-descript, slightly suspicious looking, civilian clothing."
+	cases = list("тактическая водолазка", "тактической водолазки", "тактической водолазке", "тактическую водолазку", "тактической водолазкой", "тактической водолазке")
+	gender = FEMALE
+	desc = "Ничем не примечательная, но слегка подозрительная гражданская одежда."
 	icon_state = "syndicate"
 	item_state = "syndicate"
 	has_sensor = 0
@@ -10,10 +12,14 @@
 
 /obj/item/clothing/under/syndicate/combat
 	name = "combat turtleneck"
+	cases = list("боевая водолазка", "боевой водолазки", "боевой водолазке", "боевую водолазку", "боевой водолазкой", "боевой водолазке")
+	gender = FEMALE
 
 /obj/item/clothing/under/syndicate/tacticool
 	name = "tacticool turtleneck"
-	desc = "Just looking at it makes you want to buy an SKS, go into the woods, and -operate-."
+	cases = list("тактикульская водолазка", "тактикульской водолазки", "тактикульской водолазке", "тактикульскую водолазку", "тактикульской водолазкой", "тактикульской водолазке")
+	gender = FEMALE
+	desc = "Один взгляд на неё вызывает непреодолимое желание купить СКС, уйти в лес и «проводить спецоперации»."
 	icon_state = "tactifool"
 	item_state = "tactifool"
 	siemens_coefficient = 1
