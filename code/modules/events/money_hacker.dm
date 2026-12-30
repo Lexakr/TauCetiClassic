@@ -11,10 +11,10 @@
 		kill()
 
 /datum/event/money_hacker/announce()
-	var/message = "A brute force hack has been detected (in progress since [worldtime2text()]). The target of the attack is: Financial account #[affected_account.account_number], \
-	without intervention this attack will succeed in approximately 10 minutes. Required intervention: temporary suspension of affected accounts until the attack has ceased. \
-	Notifications will be sent as updates occur.<br>"
-	var/my_department = "[station_name()] firewall subroutines"
+	var/message = "Обнаружена попытка подбора пароля (атака продолжается с [worldtime2text()]). Цель атаки: финансовый счёт №[affected_account.account_number]. \
+	Без вмешательства взлом завершится примерно через 10 минут. Требуемые меры: временно приостановить обслуживание затронутого счёта до прекращения атаки. \
+	Обновления будут отправляться по мере поступления.<br>"
+	var/my_department = "Подсистемы межсетевого экрана станции [station_name_ru()]"
 	for(var/obj/machinery/message_server/MS in message_servers)
 		if(!MS.active)
 			continue
@@ -30,7 +30,7 @@
 	var/message
 	if(affected_account && !affected_account.suspended)
 		//hacker wins
-		message = "The hack attempt has succeeded."
+		message = "Попытка взлома завершилась успешно."
 
 		//subtract the money
 		var/lost = affected_account.money * 0.8 + (rand(2,4) - 2) / 10
@@ -38,24 +38,24 @@
 
 		//create a taunting log entry
 		var/datum/transaction/T = new()
-		T.target_name = pick("","yo brotha from anotha motha","el Presidente","chieF smackDowN")
-		T.purpose = pick("Ne$ ---ount fu%ds init*&lisat@*n","PAY BACK YOUR MUM","Funds withdrawal","pWnAgE","l33t hax","liberationez")
-		T.amount = pick("","([rand(0,99999)])","alla money","9001$","HOLLA HOLLA GET DOLLA","([lost])")
-		var/date1 = "31 December, 1999"
-		var/date2 = "[num2text(rand(1,31))] [pick("January","February","March","April","May","June","July","August","September","October","November","December")], [rand(1000,3000)]"
+		T.target_name = pick("","братуха от другой мамки","эль Президенте","глАвНыЙ нАгИбАтОр")
+		T.purpose = pick("Н3 ---ёт ср%дств иниц*&лизац@*я","ВЕРНИ ДОЛГ МАМКЕ","Снятие средств","П0вНяШкА","элитный взлом","освобождение")
+		T.amount = pick("","([rand(0,99999)])","все бабки","9001$","ДЕНЕГ НАМ ДАВАЙ","([lost])")
+		var/date1 = "31 декабря 1999"
+		var/date2 = "[num2text(rand(1,31))] [pick("января","февраля","марта","апреля","мая","июня","июля","августа","сентября","октября","ноября","декабря")] [rand(1000,3000)]"
 		T.date = pick("", current_date_string, date1, date2)
 		var/time1 = rand(0, 99999999)
 		var/time2 = "[round(time1 / 36000)+12]:[(time1 / 600 % 60) < 10 ? add_zero(time1 / 600 % 60, 1) : time1 / 600 % 60]"
 		T.time = pick("", worldtime2text(), time2)
-		T.source_terminal = pick("","[pick("Biesel","New Gibson")] GalaxyNet Terminal #[rand(111,999)]","your mums place","nantrasen high CommanD")
+		T.source_terminal = pick("","Терминал GalaxyNet «[pick("Бисель","Новый Гибсон")]» №[rand(111,999)]","квартира твоей мамки","главный штаб нанатрезен")
 
 		affected_account.transaction_log.Add(T)
 
 	else
 		//crew wins
-		message = "The attack has ceased, the affected accounts can now be brought online."
+		message = "Атака прекращена, работу затронутого счёта можно возобновить."
 
-	var/my_department = "[station_name()] firewall subroutines"
+	var/my_department = "Подсистемы межсетевого экрана станции [station_name_ru()]"
 
 	for(var/obj/machinery/message_server/MS in message_servers)
 		if(!MS.active) continue

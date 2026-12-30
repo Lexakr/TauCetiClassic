@@ -145,7 +145,9 @@ var/global/list/obj/effect/meteor/meteors_dust = list(
 
 /obj/effect/meteor
 	name = "the concept of meteor"
-	desc = "You should probably run instead of gawking at this."
+	cases = list("метеор", "метеора", "метеору", "метеор", "метеором", "метеоре")
+	gender = MALE
+	desc = "Пожалуй, вам стоит бежать, а не глазеть на это."
 	icon = 'icons/obj/meteor.dmi'
 	icon_state = "smallf"
 	density = TRUE
@@ -198,7 +200,7 @@ var/global/list/obj/effect/meteor/meteors_dust = list(
 		//message_admins("<span class='warning'>[src] hit [A] in [T_area] [ADMIN_JMP(T)].</span>")
 		log_game("[src] hit [A] [COORD(T)] in [T_area].")
 		if(ismob(A))
-			visible_message("<span class='red'>[A] has been hit by [src].</span>")
+			visible_message("<span class='red'>В [CASE(A, ACCUSATIVE_CASE)] врезается [CASE(src, NOMINATIVE_CASE)].</span>")
 		ram_turf(get_turf(A))
 		playsound(src, 'sound/effects/meteorimpact.ogg', VOL_EFFECTS_MASTER)
 		get_hit()
@@ -250,7 +252,9 @@ var/global/list/obj/effect/meteor/meteors_dust = list(
 //Dust
 /obj/effect/meteor/dust
 	name = "space dust"
-	desc = "Dust in space."
+	cases = list("космическая пыль", "космической пыли", "космической пыли", "космическую пыль", "космической пылью", "космической пыли")
+	gender = FEMALE
+	desc = "Пыль из космоса."
 	icon_state = "space_dust"
 	pass_flags = PASSTABLE | PASSGRILLE
 	hits = 1
@@ -267,6 +271,8 @@ var/global/list/obj/effect/meteor/meteors_dust = list(
 //Medium-sized
 /obj/effect/meteor/medium
 	name = "meteor"
+	cases = list("метеор", "метеора", "метеору", "метеор", "метеором", "метеоре")
+	gender = MALE
 	dropamt = 3
 
 /obj/effect/meteor/medium/meteor_effect()
@@ -276,6 +282,8 @@ var/global/list/obj/effect/meteor/meteors_dust = list(
 //Large-sized
 /obj/effect/meteor/big
 	name = "big meteor"
+	cases = list("крупный метеор", "крупного метеора", "крупному метеору", "крупный метеор", "крупным метеором", "крупном метеоре")
+	gender = MALE
 	icon_state = "flaming"
 	hits = 6
 	heavy = TRUE

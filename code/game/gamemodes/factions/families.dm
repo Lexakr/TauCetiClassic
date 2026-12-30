@@ -1,6 +1,7 @@
 /datum/faction/gang
 	name = "Super Duper Gang" // Its name will be cnhanged
 	ID = F_FAMILIES
+	cases = list("банда", "банды", "банде", "банду", "бандой", "банде")
 	required_pref = ROLE_FAMILIES
 
 	initroletype = /datum/role/gangster/leader
@@ -71,6 +72,7 @@
 
 /datum/faction/gang/red
 	name = "San Fierro Triad"
+	cases = list("Триада Сан-Фиерро", "Триады Сан-Фиерро", "Триаде Сан-Фиерро", "Триаду Сан-Фиерро", "Триадой Сан-Фиерро", "Триаде Сан-Фиерро")
 	gang_id = "SFT"
 	acceptable_clothes = list(/obj/item/clothing/head/soft/red,
 							/obj/item/clothing/mask/scarf/red,
@@ -85,6 +87,7 @@
 
 /datum/faction/gang/purple
 	name = "Ballas"
+	cases = list("Балласы", "Балласов", "Балласам", "Балласов", "Балласами", "Балласах")
 	gang_id = "B"
 	acceptable_clothes = list(/obj/item/clothing/head/soft/purple,
 							/obj/item/clothing/under/lightpurple,
@@ -100,6 +103,7 @@
 
 /datum/faction/gang/green
 	name = "Grove Street Families"
+	cases = list("Семьи Гроув-Стрит", "Семей Гроув-Стрит", "Семьям Гроув-Стрит", "Семьи Гроув-Стрит", "Семьями Гроув-Стрит", "Семьях Гроув-Стрит")
 	gang_id = "GSF"
 	acceptable_clothes = list(/obj/item/clothing/head/soft/green,
 							/obj/item/clothing/under/lightgreen,
@@ -113,6 +117,7 @@
 
 /datum/faction/gang/russian_mafia
 	name = "Russian Mafia"
+	cases = list("Русская мафия", "Русской мафии", "Русской мафии", "Русскую мафию", "Русской мафией", "Русской мафии")
 	gang_id = "RM"
 	acceptable_clothes = list(/obj/item/clothing/head/soft/red,
 							/obj/item/clothing/mask/scarf/red,
@@ -127,6 +132,7 @@
 
 /datum/faction/gang/italian_mob
 	name = "Italian Mob"
+	cases = list("Итальянская мафия", "Итальянской мафии", "Итальянской мафии", "Итальянскую мафию", "Итальянской мафией", "Итальянской мафии")
 	gang_id = "IM"
 	acceptable_clothes = list(/obj/item/clothing/under/mafia,
 							/obj/item/clothing/head/fedora,
@@ -139,6 +145,7 @@
 
 /datum/faction/gang/tunnel_snakes
 	name = "Tunnel Snakes"
+	cases = list("Туннельные змеи", "Туннельных змей", "Туннельным змеям", "Туннельных змей", "Туннельными змеями", "Туннельных змеях")
 	gang_id = "TS"
 	acceptable_clothes = list(/obj/item/clothing/under/pants/classicjeans,
 							/obj/item/clothing/suit/jacket,
@@ -150,6 +157,7 @@
 
 /datum/faction/gang/vagos
 	name = "Los Santos Vagos"
+	cases = list("Лос-Сантос Вагос", "Лос-Сантос Вагос", "Лос-Сантос Вагос", "Лос-Сантос Вагос", "Лос-Сантос Вагос", "Лос-Сантос Вагос")
 	gang_id = "LSV"
 	acceptable_clothes = list(/obj/item/clothing/head/soft/yellow,
 							/obj/item/clothing/under/color/yellow,
@@ -162,6 +170,7 @@
 
 /datum/faction/gang/henchmen
 	name = "Monarch Crew"
+	cases = list("Команда Монарха", "Команды Монарха", "Команде Монарха", "Команду Монарха", "Командой Монарха", "Команде Монарха")
 	gang_id = "HENCH"
 	acceptable_clothes = list(/obj/item/clothing/head/soft/yellow,
 							/obj/item/clothing/under/henchmen,
@@ -175,6 +184,7 @@
 
 /datum/faction/gang/yakuza
 	name = "Tojo Clan"
+	cases = list("Клан Тодзё", "Клана Тодзё", "Клану Тодзё", "Клан Тодзё", "Кланом Тодзё", "Клане Тодзё")
 	gang_id = "YAK"
 	acceptable_clothes = list(/obj/item/clothing/head/soft/yellow,
 							/obj/item/clothing/under/yakuza,
@@ -190,6 +200,7 @@
 
 /datum/faction/gang/jackbros
 	name = "Jack Bros"
+	cases = list("Братья Джек", "Братьев Джек", "Братьям Джек", "Братьев Джек", "Братьями Джек", "Братьях Джек")
 	gang_id = "JB"
 	acceptable_clothes = list(/obj/item/clothing/head/soft/blue,
 							/obj/item/clothing/under/jackbros,
@@ -204,6 +215,7 @@
 
 /datum/faction/gang/dutch
 	name = "Dutch van der Linde's Gang"
+	cases = list("Банда Датча ван дер Линде", "Банды Датча ван дер Линде", "Банде Датча ван дер Линде", "Банду Датча ван дер Линде", "Бандой Датча ван дер Линде", "Банде Датча ван дер Линде")
 	gang_id = "VDL"
 	acceptable_clothes = list(/obj/item/clothing/head/soft/sec/corp,
 							/obj/item/clothing/under/dutch,

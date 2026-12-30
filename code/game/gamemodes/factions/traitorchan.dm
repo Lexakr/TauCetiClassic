@@ -1,6 +1,7 @@
 /datum/faction/changeling/traitorchan
 	name = TRAITORCHAN
 	ID = TRAITORCHAN
+	cases = list("генокрады-предатели", "генокрадов-предателей", "генокрадам-предателям", "генокрадов-предателей", "генокрадами-предателями", "генокрадах-предателях")
 	logo_state = "synd-logo"
 
 	roletype = /datum/role/changeling/traitor

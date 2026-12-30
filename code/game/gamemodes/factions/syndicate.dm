@@ -134,49 +134,49 @@
 	var/dat = ""
 	var/crew_evacuated = (SSshuttle.location == SHUTTLE_AT_CENTCOM)
 	if      (!disk_rescued &&  SSticker.station_was_nuked &&          !syndies_didnt_escape)
-		dat += "<span class='red'>Syndicate Major Victory!</span>"
-		dat += "<br><b>Gorlex Maradeurs operatives have destroyed [station_name()]!</b>"
+		dat += "<span class='red'>Крупная победа Синдиката!</span>"
+		dat += "<br><b>Оперативники Мародёров Gorlex уничтожили станцию [station_name_ru()]!</b>"
 		SSStatistics.score.roleswon++
 		feedback_add_details("[ID]_success","SUCCESS")
 
 	else if (!disk_rescued &&  SSticker.station_was_nuked &&           syndies_didnt_escape)
-		dat += "<span class='red'>Total Annihilation</span>"
-		dat += "<br><b>Gorlex Maradeurs operatives destroyed [station_name()] but did not leave the area in time and got caught in the explosion.</b> Next time, don't lose the disk!"
+		dat += "<span class='red'>Тотальное уничтожение</span>"
+		dat += "<br><b>Оперативники Мародёров Gorlex уничтожили станцию [station_name_ru()], но не успели покинуть сектор и погибли при взрыве.</b> В следующий раз не теряйте диск!"
 		feedback_add_details("[ID]_success","HALF")
 
 	else if (!disk_rescued && !SSticker.station_was_nuked &&  nuke_off_station && !syndies_didnt_escape)
-		dat += "<span class='red'>Crew Minor Victory</span>"
-		dat += "<br><b>Gorlex Maradeurs operatives secured the authentication disk but blew up something that wasn't [station_name()].</b> Next time, don't lose the disk!"
+		dat += "<span class='red'>Малая победа экипажа</span>"
+		dat += "<br><b>Оперативники Мародёров Gorlex захватили диск аутентификации, но взорвали что-то другое вместо станции [station_name_ru()].</b> В следующий раз не теряйте диск!"
 		feedback_add_details("[ID]_success","HALF")
 
 	else if (!disk_rescued && !SSticker.station_was_nuked &&  nuke_off_station &&  syndies_didnt_escape)
-		dat += "<span class='red'>Gorlex Maradeurs span earned Darwin Award!</span>"
-		dat += "<br><b>Gorlex Maradeurs operatives blew up something that wasn't [station_name()] and got caught in the explosion.</b> Next time, don't lose the disk!"
+		dat += "<span class='red'>Мародёры Gorlex заслужили премию Дарвина!</span>"
+		dat += "<br><b>Оперативники Мародёров Gorlex взорвали что-то другое вместо станции [station_name_ru()] и погибли при взрыве.</b> В следующий раз не теряйте диск!"
 		feedback_add_details("[ID]_success","HALF")
 
 	else if ( disk_rescued                                         && is_operatives_are_dead())
-		dat += "<span class='red'>Crew Major Victory!</span>"
-		dat += "<br><b>The Research Staff has saved the disc and killed the Gorlex Maradeurs Operatives</b>"
+		dat += "<span class='red'>Крупная победа экипажа!</span>"
+		dat += "<br><b>Персонал станции спас диск и ликвидировал оперативников Мародёров Gorlex!</b>"
 		feedback_add_details("[ID]_success","FAIL")
 
 	else if ( disk_rescued                                        )
-		dat += "<span class='red'>Crew Major Victory</span>"
-		dat += "<br><b>The Research Staff has saved the disc and stopped the Gorlex Maradeurs Operatives!</b>"
+		dat += "<span class='red'>Крупная победа экипажа</span>"
+		dat += "<br><b>Персонал станции спас диск и остановил оперативников Мародёров Gorlex!</b>"
 		feedback_add_details("[ID]_success","FAIL")
 
 	else if (!disk_rescued                                         && is_operatives_are_dead())
-		dat += "<span class='red'>Syndicate Minor Victory!</span>"
-		dat += "<br><b>The Research Staff failed to secure the authentication disk but did manage to kill most of the Gorlex Maradeurs Operatives!</b>"
+		dat += "<span class='red'>Малая победа Синдиката!</span>"
+		dat += "<br><b>Персоналу не удалось сохранить диск аутентификации, но удалось ликвидировать большинство оперативников Мародёров Gorlex!</b>"
 		feedback_add_details("[ID]_success","HALF")
 
 	else if (!disk_rescued                                         &&  crew_evacuated)
-		dat += "<span class='red'>Syndicate Minor Victory!</span>"
-		dat += "<br><b>Gorlex Maradeurs operatives recovered the abandoned authentication disk but detonation of [station_name()] was averted.</b> Next time, don't lose the disk!"
+		dat += "<span class='red'>Малая победа Синдиката!</span>"
+		dat += "<br><b>Оперативники Мародёров Gorlex заполучили брошенный диск аутентификации, но подрыв станции [station_name_ru()] удалось предотвратить.</b> В следующий раз не теряйте диск!"
 		feedback_add_details("[ID]_success","HALF")
 
 	else if (!disk_rescued                                         && !crew_evacuated)
-		dat += "<span class='red'>Neutral Victory</span>"
-		dat += "<br><b>Round was mysteriously interrupted!</b>"
+		dat += "<span class='red'>Нейтральная победа</span>"
+		dat += "<br><b>Раунд был загадочным образом прерван!</b>"
 		feedback_add_details("[ID]_success","HALF")
 
 	return dat
@@ -184,7 +184,7 @@
 /datum/faction/nuclear/GetScoreboard()
 	var/dat = ..()
 	if(faction_scoreboard_data)
-		dat += "The operatives bought:"
+		dat += "Оперативники приобрели:"
 		for(var/entry in faction_scoreboard_data)
 			dat += "<br>[entry]"
 		dat += "<br>"
@@ -242,7 +242,7 @@
 	var/foecount = members.len
 	var/crewcount = 0
 	var/diskdat = ""
-	var/bombdat = "Unknown"
+	var/bombdat = "Неизвестно"
 	for(var/mob/living/C in alive_mob_list)
 		if (!C.client || C.stat != DEAD)
 			continue
@@ -253,7 +253,8 @@
 	for (var/obj/machinery/nuclearbomb/NUKE in poi_list)
 		if (NUKE.detonated == 0)
 			continue
-		bombdat = NUKE.loc
+		var/area/nuke_area = get_area(NUKE)
+		bombdat = nuke_area ? C_CASE(nuke_area, NOMINATIVE_CASE) : C_CASE(NUKE.loc, NOMINATIVE_CASE)
 		break
 
 	for(var/obj/item/weapon/disk/nuclear/N in poi_list)
@@ -263,17 +264,19 @@
 		while(!istype(disk_loc, /turf))
 			if(istype(disk_loc, /mob))
 				var/mob/M = disk_loc
-				diskdat += "Carried by [M.real_name] "
+				diskdat += "У [M.real_name] "
 			if(istype(disk_loc, /obj))
 				var/obj/O = disk_loc
-				diskdat += "in \a [O.name] "
+				diskdat += "в [CASE(O, PREPOSITIONAL_CASE)] "
 			disk_loc = disk_loc.loc
-		diskdat += "in [disk_loc.loc]"
+		var/area/disk_area = disk_loc?.loc
+		if(disk_area)
+			diskdat += diskdat ? "в [CASE(disk_area, PREPOSITIONAL_CASE)]" : "В [CASE(disk_area, PREPOSITIONAL_CASE)]"
 		break
 
 	var/nukedpenalty = get_nukedpenalty()
 	if (!diskdat)
-		diskdat = "Uh oh. Something has fucked up! Report this."
+		diskdat = "Не удалось определить (сообщите об ошибке)."
 
 	dat += {"<B><U>Ядерная статистика</U></B><BR>
 	<B>Количество оперативников:</B> [foecount]<BR>

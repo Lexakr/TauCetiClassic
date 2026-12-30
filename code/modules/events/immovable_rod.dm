@@ -18,11 +18,13 @@ In my current plan for it, 'solid' will be defined as anything with density == 1
 	var/turf/endT = get_edge_target_turf(get_random_station_turf(), turn(startside, 180))
 	//rod time!
 	var/obj/O = new /obj/effect/immovable_rod(startT, endT)
-	notify_ghosts("[O.name] is coming!", source=O, action=NOTIFY_ORBIT, header="[O.name]")
+	notify_ghosts("[C_CASE(O, NOMINATIVE_CASE)] приближается!", source = O, action = NOTIFY_ORBIT, header = "[C_CASE(O, NOMINATIVE_CASE)]")
 
 /obj/effect/immovable_rod
 	name = "Immovable Rod"
-	desc = "What the fuck is that?"
+	cases = list("недвижимый стержень", "недвижимого стержня", "недвижимому стержню", "недвижимый стержень", "недвижимым стержнем", "недвижимом стержне")
+	gender = MALE
+	desc = "Что это, чёрт возьми, такое?"
 	icon = 'icons/obj/objects.dmi'
 	icon_state = "immrod"
 	throwforce = 100
@@ -60,7 +62,7 @@ In my current plan for it, 'solid' will be defined as anything with density == 1
 
 	if(prob(10))
 		playsound(src, 'sound/effects/bang.ogg', VOL_EFFECTS_MASTER)
-		audible_message("<span class='danger'>CLANG</span>", "You feel vibrations")
+		audible_message("<span class='danger'>ЗВЯК!</span>", "Вы чувствуете вибрацию.")
 
 	if(clong && prob(25))
 		x = clong.x
@@ -75,13 +77,13 @@ In my current plan for it, 'solid' will be defined as anything with density == 1
 	else if(ismob(clong))
 		if(ishuman(clong))
 			var/mob/living/carbon/human/H = clong
-			H.visible_message("<span class='danger'>[H.name] is penetrated by an immovable rod!</span>" , "<span class='userdanger'>The rod penetrates you!</span>" , "<span class ='danger'>You hear a CLANG!</span>")
+			H.visible_message("<span class='danger'>Недвижимый стержень пронзает [H.name]!</span>", "<span class='userdanger'>Стержень пронзает вас!</span>", "<span class='danger'>Вы слышите громкий лязг!</span>")
 			H.adjustBruteLoss(160)
 		if(clong.density || prob(10))
 			clong.ex_act(EXPLODE_HEAVY)
 	else if(istype(clong, type))
 		var/obj/effect/immovablerod/other = clong
-		visible_message("<span class='danger'>[src] collides with [other]!</span>")
+		visible_message("<span class='danger'>[C_CASE(src, NOMINATIVE_CASE)] сталкивается с [CASE(other, ABLATIVE_CASE)]!</span>")
 		var/datum/effect/effect/system/smoke_spread/smoke = new
 		smoke.set_up(2, get_turf(src))
 		smoke.start()

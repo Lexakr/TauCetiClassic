@@ -23,7 +23,8 @@
 	var/turf/T = pick(turfs)
 	newAnomaly = new anomaly_type(T)
 	if (newAnomaly)
-		notify_ghosts("[newAnomaly] in [get_area(newAnomaly)]!", source=newAnomaly, action=NOTIFY_ORBIT, header="[newAnomaly]")
+		var/area/A = get_area(newAnomaly)
+		notify_ghosts("[C_CASE(newAnomaly, NOMINATIVE_CASE)] в [CASE(A, PREPOSITIONAL_CASE)]!", source = newAnomaly, action = NOTIFY_ORBIT, header = "[C_CASE(newAnomaly, NOMINATIVE_CASE)]")
 
 /datum/event/anomaly/tick()
 	if(QDELETED(newAnomaly))

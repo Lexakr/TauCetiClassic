@@ -61,7 +61,7 @@
 		// Tell them about people they might want to contact.
 		var/mob/living/carbon/human/M = get_nt_opposed()
 		if(M && !isrevhead(M) && !(M in already_considered))
-			to_chat(rev_mob, "Надежные источники сообщают, что [M.real_name], возможно, захочет помочь вам достигнуть целей. Если вам нужна помощь, то можете обратиться к данному сотруднику.")
+			to_chat(rev_mob, "Надёжные источники сообщают, что [M.real_name], возможно, захочет помочь вам достигнуть целей. Если вам нужна помощь, то можете обратиться к данному сотруднику.")
 			rev_mob.mind.store_memory("<b>Потенциальный соратник</b>: [M.real_name]")
 
 /datum/role/rev_leader/RemoveFromRole(datum/mind/M, msg_admins)
@@ -89,7 +89,7 @@
 		to_chat(src, "<span class='warning'>Рядом с вами нет никого, кто мог бы присоединиться к Революции.</span>")
 		return
 
-	var/mob/living/carbon/human/M = input("Select a person to convert", "Viva la revolution!", null) as mob in Possible
+	var/mob/living/carbon/human/M = input("Выберите человека для вербовки", "Да здравствует революция!", null) as mob in Possible
 	if(!isrevhead(src))
 		verbs -= /mob/living/carbon/human/proc/RevConvert
 		for(var/datum/action/RevConvert/A in actions)
@@ -101,7 +101,7 @@
 	else if(ismindprotect(M))
 		to_chat(src, "<span class='bold warning'>[M] под влиянием импланта защиты разума - сначала нужно его извлечь!</span>")
 	else if(jobban_isbanned(M, ROLE_REV) || jobban_isbanned(M, "Syndicate"))
-		to_chat(src, "<span class='bold warning'>[M] в черном списке!</span>")
+		to_chat(src, "<span class='bold warning'>[M] в чёрном списке!</span>")
 	else
 		var/datum/role/rev_leader/lead = mind.GetRole(HEADREV)
 		if(world.time < lead.rev_cooldown)

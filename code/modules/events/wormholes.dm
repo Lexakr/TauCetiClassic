@@ -40,7 +40,9 @@ var/global/list/all_wormholes = list()// So we can pick wormholes to teleport to
 
 /obj/effect/portal/wormhole
 	name = "wormhole"
-	desc = "It looks highly unstable; It could close at any moment."
+	cases = list("червоточина", "червоточины", "червоточине", "червоточину", "червоточиной", "червоточине")
+	gender = FEMALE
+	desc = "Выглядит крайне нестабильной — она может закрыться в любой момент."
 	icon = 'icons/obj/objects.dmi'
 	icon_state = "bluespace_wormhole_enter"
 	failchance = 0

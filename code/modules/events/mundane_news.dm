@@ -13,7 +13,7 @@
 
 	//copy-pasted from the admin verbs to submit new newscaster messages
 	var/datum/feed_message/newMsg = new /datum/feed_message
-	newMsg.author = "[system_name()] Daily"
+	newMsg.author = "Ежедневник [system_name_ru()]"
 	newMsg.is_admin_message = 1
 
 	//see if our location has custom event info for this event
@@ -22,107 +22,125 @@
 		newMsg.body = ""
 		switch(event_type)
 			if(RESEARCH_BREAKTHROUGH)
-				newMsg.body = "A major breakthough in the field of [pick("phoron research","super-compressed materials","nano-augmentation","bluespace research","volatile power manipulation")] \
-				was announced [pick("yesterday","a few days ago","last week","earlier this month")] by a private firm on [affected_dest.name]. \
-				NanoTrasen declined to comment as to whether this could impinge on profits."
+				newMsg.body = "Частная фирма на [affected_dest.name] объявила [pick("вчера", "несколько дней назад", "на прошлой неделе", "в начале месяца")] о крупном прорыве в области [pick("исследований форона", "сверхсжатых материалов", "наноаугментации", "блюспейс-исследований", "управления нестабильной энергией")]. \
+				НаноТрейзен отказалась комментировать, может ли это отразиться на её прибыли."
 
 			if(ELECTION)
-				newMsg.body = "The pre-selection of an additional candidates was announced for the upcoming [pick("supervisors council","advisory board","governership","board of inquisitors")] \
-				election on [affected_dest.name] was announced earlier today, \
-				[pick("media mogul","web celebrity", "industry titan", "superstar", "famed chef", "popular gardener", "ex-army officer", "multi-billionaire")] \
-				[random_name(pick(MALE,FEMALE))]. In a statement to the media they said '[pick("My only goal is to help the [pick("sick","poor","children")]",\
-				"I will maintain NanoTrasen's record profits","I believe in our future","We must return to our moral core","Just like... chill out dudes")]'."
+				var/cand_gender = pick(MALE, FEMALE)
+				var/cand_name = random_name(cand_gender)
+				var/cand_role = cand_gender == FEMALE ? pick("медиамагнат", "звезда сети", "титан индустрии", "суперзвезда", "знаменитый шеф-повар", "популярная садовница", "бывшая офицер армии", "мультимиллиардерша") : pick("медиамагнат", "звезда сети", "титан индустрии", "суперзвезда", "знаменитый шеф-повар", "популярный садовник", "бывший офицер армии", "мультимиллиардер")
+				var/cand_said = cand_gender == FEMALE ? "заявила" : "заявил"
+				newMsg.body = "Сегодня объявили о выдвижении дополнительного кандидата на предстоящие выборы [pick("наблюдательного совета", "консультативного совета", "губернатора", "совета инквизиторов")] на [affected_dest.name] — им стал[cand_gender == FEMALE ? "а" : ""] [cand_role] [cand_name]. \
+				В заявлении для прессы [cand_gender == FEMALE ? "она" : "он"] [cand_said]: «[pick("Моя единственная цель — помогать [pick("больным", "бедным", "детям")]", \
+				"Я сохраню рекордную прибыль НаноТрейзен", "Я верю в наше будущее", "Мы должны вернуться к нашим моральным основам", "Да просто... расслабьтесь, народ")]»."
 
 			if(RESIGNATION)
-				newMsg.body = "NanoTrasen regretfully announces the resignation of [pick("Sector Admiral","Division Admiral","Ship Admiral","Vice Admiral")] [random_name(pick(MALE,FEMALE))]."
+				var/adm_gender = pick(MALE, FEMALE)
+				var/adm_name = random_name(adm_gender)
+				var/adm_pronoun = adm_gender == FEMALE ? "её" : "его"
+				var/adm_they = adm_gender == FEMALE ? "она" : "он"
+				var/adm_cited = adm_gender == FEMALE ? "сослалась" : "сослался"
+				newMsg.body = "НаноТрейзен с сожалением сообщает об отставке [pick("адмирала сектора", "адмирала дивизии", "адмирала флота", "вице-адмирала")] [adm_name]."
 				if(prob(25))
-					var/locstring = pick("Segunda","Salusa","Cepheus","Andromeda","Gruis","Corona","Aquila","Asellus") + " " + pick("I","II","III","IV","V","VI","VII","VIII")
-					newMsg.body += " In a ceremony on [affected_dest.name] this afternoon, they will be awarded the \
-					[pick("Red Star of Sacrifice","Purple Heart of Heroism","Blue Eagle of Loyalty","Green Lion of Ingenuity")] for "
+					var/locstring = pick("Сегунда", "Салуса", "Цефей", "Андромеда", "Журавль", "Корона", "Орёл", "Азеллус") + " " + pick("I", "II", "III", "IV", "V", "VI", "VII", "VIII")
+					newMsg.body += " На сегодняшней церемонии на [affected_dest.name] [adm_pronoun] наградят орденом \
+					«[pick("Красная Звезда Жертвенности", "Пурпурное Сердце Героизма", "Синий Орёл Верности", "Зелёный Лев Изобретательности")]» за "
 					if(prob(33))
-						newMsg.body += "their actions at the Battle of [pick(locstring,"REDACTED")]."
+						newMsg.body += "отвагу в битве при системе [pick(locstring, "«УДАЛЕНО»")]."
 					else if(prob(50))
-						newMsg.body += "their contribution to the colony of [locstring]."
+						newMsg.body += "вклад в развитие колонии [locstring]."
 					else
-						newMsg.body += "their loyal service over the years."
+						newMsg.body += "верную службу на протяжении многих лет."
 				else if(prob(33))
-					newMsg.body += " They are expected to settle down in [affected_dest.name], where they have been granted a handsome pension."
+					newMsg.body += " Ожидается, что [adm_they] поселится на [affected_dest.name], где [adm_gender == FEMALE ? "ей" : "ему"] назначена щедрая пенсия."
 				else if(prob(50))
-					newMsg.body += " The news was broken on [affected_dest.name] earlier today, where they cited reasons of '[pick("health","family","REDACTED")]'"
+					newMsg.body += " Новость стала известна сегодня на [affected_dest.name], при этом в качестве причины [adm_they] [adm_cited] на «[pick("здоровье", "семью", "УДАЛЕНО")]»."
 				else
-					newMsg.body += " Administration Aerospace wishes them the best of luck in their retirement ceremony on [affected_dest.name]."
+					newMsg.body += " Управление аэрокосмических сил желает [adm_gender == FEMALE ? "ей" : "ему"] удачи на церемонии проводов на пенсию на [affected_dest.name]."
 
 			if(CELEBRITY_DEATH)
-				newMsg.body = "It is with regret today that we announce the sudden passing of the "
+				var/celeb_gender = pick(MALE, FEMALE)
+				var/celeb_desc = ""
 				if(prob(33))
-					newMsg.body += "[pick("distinguished","decorated","veteran","highly respected")] \
-					[pick("Ship's Captain","Vice Admiral","Colonel","Lieutenant Colonel")] "
+					celeb_desc = celeb_gender == FEMALE ? "[pick("выдающейся", "заслуженной", "легендарной", "глубокоуважаемой")] [pick("женщины-капитана корабля", "вице-адмирала", "полковника", "подполковника")]" : "[pick("выдающегося", "заслуженного", "легендарного", "глубокоуважаемого")] [pick("капитана корабля", "вице-адмирала", "полковника", "подполковника")]"
 				else if(prob(50))
-					newMsg.body += "[pick("award-winning","popular","highly respected","trend-setting")] \
-					[pick("comedian","singer/songwright","artist","playwright","TV personality","model")] "
+					celeb_desc = celeb_gender == FEMALE ? "[pick("обладательницы множества наград", "популярной", "глубокоуважаемой", "задававшей моду")] [pick("комедиантки", "певицы и автора песен", "художницы", "драматурга", "телеведущей", "модели")]" : "[pick("обладателя множества наград", "популярного", "глубокоуважаемого", "задававшего моду")] [pick("комика", "певца и автора песен", "художника", "драматурга", "телеведущего", "модели")]"
 				else
-					newMsg.body += "[pick("successful","highly respected","ingenious","esteemed")] \
-					[pick("academic","Professor","Doctor","Scientist")] "
+					celeb_desc = celeb_gender == FEMALE ? "[pick("успешной", "глубокоуважаемой", "гениальной", "почитаемой")] [pick("академика", "профессора", "доктора наук", "учёной")]" : "[pick("успешного", "глубокоуважаемого", "гениального", "почитаемого")] [pick("академика", "профессора", "доктора наук", "учёного")]"
 
-				newMsg.body += "[random_name(pick(MALE,FEMALE))] on [affected_dest.name] [pick("last week","yesterday","this morning","two days ago","three days ago")]\
-				[pick(". Assassination is suspected, but the perpetrators have not yet been brought to justice",\
-				" due to Syndicate infiltrators (since captured)",\
-				" during an industrial accident",\
-				" due to [pick("heart failure","kidney failure","liver failure","brain hemorrhage")]")]"
+				newMsg.body = "Сегодня мы с прискорбием сообщаем о скоропостижной кончине [celeb_desc] \
+				[random_name(celeb_gender)] на [affected_dest.name] [pick("на прошлой неделе", "вчера", "сегодня утром", "два дня назад", "три дня назад")]\
+				[pick(". Подозревается убийство, однако виновные пока не найдены.", \
+				" от рук диверсантов Синдиката (преступники уже схвачены).", \
+				" в результате несчастного случая на производстве.", \
+				" из-за [pick("сердечной недостаточности", "почечной недостаточности", "печёночной недостаточности", "кровоизлияния в мозг")].")]"
 
 			if(BARGAINS)
-				newMsg.body += "BARGAINS! BARGAINS! BARGAINS! Commerce Control on [affected_dest.name] wants you to know that everything must go! Across all retail centres, \
-				all goods are being slashed, and all retailors are onboard - so come on over for the \[shopping\] time of your life."
+				newMsg.body += "СКИДКИ! СКИДКИ! СКИДКИ! Торговый контроль на [affected_dest.name] объявляет: распродаём всё подчистую! Во всех торговых центрах \
+				цены обвалены, и все продавцы участвуют в акции — заглядывайте за лучшим шопингом в вашей жизни!"
 
 			if(SONG_DEBUT)
-				newMsg.body += "[pick("Singer","Singer/songwriter","Saxophonist","Pianist","Guitarist","TV personality","Star")] [random_name(pick(MALE,FEMALE))] \
-				announced the debut of their new [pick("single","album","EP","label")] '[pick("Everyone's","Look at the","Baby don't eye those","All of those","Dirty nasty")] \
-				[pick("roses","three stars","starships","nanobots","cyborgs","Skrell","Sren'darr")] \
-				[pick("on Venus","on Reade","on Moghes","in my hand","slip through my fingers","die for you","sing your heart out","fly away")]' \
-				with [pick("pre-puchases available","a release tour","cover signings","a launch concert")] on [affected_dest.name]."
+				var/art_gender = pick(MALE, FEMALE)
+				var/art_role = art_gender == FEMALE ? pick("Певица", "Автор-исполнительница", "Саксофонистка", "Пианистка", "Гитаристка", "Телеведущая", "Звезда") : pick("Певец", "Автор-исполнитель", "Саксофонист", "Пианист", "Гитарист", "Телеведущий", "Звезда")
+				var/art_verb = art_gender == FEMALE ? "объявила" : "объявил"
+				var/song_title = pick(\
+					"Все розы Венеры",\
+					"Посмотри на три звезды в моей руке",\
+					"Не трогай этих киборгов на Могесе",\
+					"Звездолёты ускользают сквозь пальцы",\
+					"Наноботы умирают ради тебя",\
+					"Пой от всего сердца, скрелл",\
+					"Улетай над Ридом",\
+					"Звёзды Срен'дарра"\
+				)
+				newMsg.body += "[art_role] [random_name(art_gender)] [art_verb] о выходе своего нового [pick("сингла", "альбома", "мини-альбома", "релиза")] «[song_title]» — \
+				[pick("предзаказ уже открыт", "в программе гастрольный тур", "запланирована автограф-сессия", "состоится концерт-презентация")] на [affected_dest.name]."
 
 			if(MOVIE_RELEASE)
-				newMsg.body += "From the [pick("desk","home town","homeworld","mind")] of [pick("acclaimed","award-winning","popular","stellar")] \
-				[pick("playwright","author","director","actor","TV star")] [random_name(pick(MALE,FEMALE))] comes the latest sensation: '\
-				[pick("Deadly","The last","Lost","Dead")] [pick("Starships","Warriors","outcasts","Tajarans","Unathi","Skrell")] \
-				[pick("of","from","raid","go hunting on","visit","ravage","pillage","destroy")] \
-				[pick("Moghes","Earth","Biesel","Ahdomai","S'randarr","the Void","the Edge of Space")]'.\
-				. Own it on webcast today, or visit the galactic premier on [affected_dest.name]!"
+				var/dir_gender = pick(MALE, FEMALE)
+				var/dir_role = dir_gender == FEMALE ? "[pick("признанного", "увенчанного наградами", "популярного", "звёздного")] [pick("драматурга", "автора", "режиссёра", "сценариста")]" : "[pick("признанного", "увенчанного наградами", "популярного", "звёздного")] [pick("драматурга", "автора", "режиссёра", "актёра", "телеведущего")]"
+				var/movie_title = "[pick("Смертоносные", "Последние", "Забытые", "Мёртвые")] [pick("звездолёты", "воины", "изгои", "таяране", "унати", "скреллы")] [pick("Могеса", "Земли", "Биселя", "Адомая", "С'рандарра", "Пустоты", "края космоса")]"
+				newMsg.body += "[pick("Из-под пера", "Из родного города", "С родной планеты", "Из воображения")] [dir_role] \
+				[random_name(dir_gender)] выходит новая сенсация: «[movie_title]». \
+				Смотрите в веб-трансляции уже сегодня или посетите галактическую премьеру на [affected_dest.name]!"
 
 			if(BIG_GAME_HUNTERS)
-				newMsg.body += "Game hunters on [affected_dest.name] "
+				newMsg.body += "Охотники на [affected_dest.name] "
 				if(prob(33))
-					newMsg.body += "were surprised when an unusual species experts have since identified as \
-					[pick("a subclass of mammal","a divergent abhuman species","an intelligent species of lemur","organic/cyborg hybrids")] turned up. Believed to have been brought in by \
-					[pick("alien smugglers","early colonists","syndicate raiders","unwitting tourists")], this is the first such specimen discovered in the wild."
+					newMsg.body += "были удивлены, когда наткнулись на необычный вид, который эксперты позже определили как \
+					[pick("подкласс млекопитающих", "ответвление абиочеловеческого вида", "разумный вид лемуров", "гибрид органики и киборга")]. Предположительно, особь завезли \
+					[pick("инопланетные контрабандисты", "первые колонисты", "налётчики Синдиката", "неосторожные туристы")] — это первый случай обнаружения такого существа в дикой природе."
 				else if(prob(50))
-					newMsg.body += "were attacked by a vicious [pick("nas'r","diyaab","samak","predator which has not yet been identified")]\
-					. Officials urge caution, and locals are advised to stock up on armaments."
+					newMsg.body += "подверглись нападению свирепого [pick("нас'ра", "дийяба", "самака", "пока неопознанного хищника")]. \
+					Власти призывают к осторожности и советуют местным жителям запастись оружием."
 				else
-					newMsg.body += "brought in an unusually [pick("valuable","rare","large","vicious","intelligent")] [pick("mammal","predator","farwa","samak")] for inspection \
-					[pick("today","yesterday","last week")]. Speculators suggest they may be tipped to break several records."
+					newMsg.body += "доставили на осмотр [pick("сегодня", "вчера", "на прошлой неделе")] необычайно [pick("ценного", "редкого", "крупного", "свирепого", "умного")] [pick("зверя", "хищника", "фарву", "самака")]. \
+					Знатоки полагают, что трофей может побить сразу несколько рекордов."
 
 			if(GOSSIP)
-				newMsg.body += "[pick("TV host","Webcast personality","Superstar","Model","Actor","Singer")] [random_name(pick(MALE,FEMALE))] "
+				var/star_gender = pick(MALE, FEMALE)
+				var/star_role = star_gender == FEMALE ? pick("Телеведущая", "Звезда веб-каста", "Суперзвезда", "Модель", "Актриса", "Певица") : pick("Телеведущий", "Звезда веб-каста", "Суперзвезда", "Модель", "Актёр", "Певец")
+				var/star_name = random_name(star_gender)
+				newMsg.body += "[star_role] [star_name] "
 				if(prob(33))
-					newMsg.body += "and their partner announced the birth of their [pick("first","second","third")] child on [affected_dest.name] early this morning. \
-					Doctors say the child is well, and the parents are considering "
-					if(prob(50))
-						newMsg.body += capitalize(pick(first_names_female))
-					else
-						newMsg.body += capitalize(pick(first_names_male))
-					newMsg.body += " for the name."
+					var/baby_name = prob(50) ? capitalize(pick(first_names_female)) : capitalize(pick(first_names_male))
+					newMsg.body += "со своим партнёром объявил[star_gender == FEMALE ? "а" : ""] о рождении [pick("первого", "второго", "третьего")] ребёнка этим утром на [affected_dest.name]. \
+					Врачи сообщают, что малыш здоров, а родители рассматривают имя [baby_name]."
 				else if(prob(50))
-					newMsg.body += "announced their [pick("split","break up","marriage","engagement")] with [pick("TV host","webcast personality","superstar","model","actor","singer")] \
-					[random_name(pick(MALE,FEMALE))] at [pick("a society ball","a new opening","a launch","a club")] on [affected_dest.name] yesterday, pundits are shocked."
+					var/other_gender = pick(MALE, FEMALE)
+					var/other_role = other_gender == FEMALE ? pick("телеведущей", "звездой веб-каста", "суперзвездой", "моделью", "актрисой", "певицей") : pick("телеведущим", "звездой веб-каста", "суперзвездой", "моделью", "актёром", "певцом")
+					newMsg.body += "объявил[star_gender == FEMALE ? "а" : ""] о [pick("расставании", "разрыве", "свадьбе", "помолвке")] с [other_role] \
+					[random_name(other_gender)] вчера на [pick("светском балу", "церемонии открытия", "презентации", "вечеринке в клубе")] на [affected_dest.name]. Критики в шоке."
 				else
-					newMsg.body += "is recovering from plastic surgery in a clinic on [affected_dest.name] for the [pick("second","third","fourth")] time, reportedly having made the decision in response to "
-					newMsg.body += pick("unkind comments by an ex.","rumours started by jealous friends.",\
-					"the decision to be dropped by a major sponsor.","a disasterous interview on [system_name()] Tonight.")
+					newMsg.body += "восстанавливается после пластической операции в клинике на [affected_dest.name] уже в [pick("второй", "третий", "четвёртый")] раз — по слухам, из-за "
+					newMsg.body += pick("обидных слов бывшего партнёра.", "сплетен завистливых друзей.", \
+					"отказа крупного спонсора от контракта.", "провального интервью в шоу «[system_name_ru()] Сегодня вечером».")
 			if(TOURISM)
-				newMsg.body += "Tourists are flocking to [affected_dest.name] after the surprise announcement of [pick("major shopping bargains by a wily retailer",\
-				"a huge new ARG by a popular entertainment company","a secret tour by popular artiste [random_name(pick(MALE,FEMALE))]")]. \
-				[system_name()] Daily is offering discount tickets for two to see [random_name(pick(MALE,FEMALE))] live in return for eyewitness reports and up to the minute coverage."
+				var/tour_gender = pick(MALE, FEMALE)
+				var/tour_artist = random_name(tour_gender)
+				newMsg.body += "Туристы стекаются на [affected_dest.name] после неожиданного объявления о [pick("крупных распродажах от предприимчивого торговца", \
+				"масштабной новой ARG-игре от популярной развлекательной компании", "секретном туре популярного артиста [tour_artist]")]. \
+				«Ежедневник [system_name_ru()]» разыгрывает билеты со скидкой на двоих на выступление [tour_artist] в обмен на репортажи очевидцев и свежие новости с места событий."
 
 	for(var/datum/feed_channel/FC in news_network.network_channels)
 		if(FC.channel_name == "[system_name()] Daily")
@@ -137,92 +155,92 @@
 /datum/event/trivial_news/announce()
 	//copy-pasted from the admin verbs to submit new newscaster messages
 	var/datum/feed_message/newMsg = new /datum/feed_message
-	newMsg.author = "Editor Mike Hammers"
+	newMsg.author = "Редактор Майк Хаммерс"
 	//newMsg.is_admin_message = 1
 	var/datum/trade_destination/affected_dest = pick(weighted_mundaneevent_locations)
 	newMsg.body = pick(
-	"Tree stuck in tajaran; firefighters baffled.",\
-	"Armadillos want aardvarks removed from dictionary claims 'here first'.",\
-	"Angel found dancing on pinhead ordered to stop; cited for public nuisance.",\
-	"Letters claim they are better than number; 'Always have been'.",\
-	"Pens proclaim pencils obsolete, 'lead is dead'.",\
-	"Rock and paper sues scissors for discrimination.",\
-	"Steak tell-all book reveals he never liked sitting by potato.",\
-	"Woodchuck stops counting how many times he's chucked 'Never again'.",\
-	"[affected_dest.name] clerk first person able to pronounce '@*$%!'.",\
-	"[affected_dest.name] delis serving boiled paperback dictionaries, 'Adjectives chewy' customers declare.",\
-	"[affected_dest.name] weather deemed 'boring'; meteors and rad storms to be imported.",\
-	"Most [affected_dest.name] security officers prefer cream over sugar.",\
-	"Palindrome speakers conference in [affected_dest.name]; 'Wow!' says Otto.",\
-	"Question mark worshipped as deity by ancient [affected_dest.name] dwellers.",\
-	"Spilled milk causes whole [affected_dest.name] populace to cry.",\
-	"World largest carp patty at display on [affected_dest.name].",\
-	"'Here kitty kitty' no longer preferred tajaran retrieval technique.",\
-	"Man travels 7000 light years to retrieve lost hankie, 'It was my favourite'.",\
-	"New bowling lane that shoots mini-meteors at bowlers very popular.",\
-	"[pick("Unathi","Spacer")] gets tattoo of [system_name()] on chest '[pick("CentComm","star","starship","asteroid")] tickles most'.",\
-	"Skrell marries computer; wedding attended by 100 modems.",\
-	"Chef reports successfully using harmonica as cheese grater.",\
-	"NanoTrasen invents handkerchief that says 'Bless you' after sneeze.",\
-	"Clone accused of posing for other clones's school photo.",\
-	"Clone accused of stealing other clones's employee of the month award.",\
-	"Woman robs station with hair dryer; crewmen love new style.",\
-	"This space for rent.",\
-	"[affected_dest.name] Baker Wins Pickled Crumpet Toss Three Years Running",\
-	"Skrell Scientist Discovers Abacus Can Be Used To Dry Towels",\
-	"Survey: 'Cheese Louise' Voted Best Pizza Restaurant In [system_name()]",\
-	"I Was Framed, jokes [affected_dest.name] artist",\
-	"Mysterious Loud Rumbling Noises In [affected_dest.name] Found To Be Mysterious Loud Rumblings",\
-	"Alien ambassador becomes lost on [affected_dest.name], refuses to ask for directions",\
-	"Swamp Gas Verified To Be Exhalations Of Stars--Movie Stars--Long Passed",\
-	"Tainted Broccoli Weapon Of Choice For Syndicate Assassins",\
-	"Chefs Find Broccoli Effective Tool For Cutting Cheese",\
-	"Broccoli Found To Cause Grumpiness In Monkeys",\
-	"Survey: 80% Of People on [affected_dest.name] Love Clog-Dancing",\
-	"Giant Hairball Has Perfect Grammar But Rolls rr's Too Much, Linguists Say",\
-	"[affected_dest.name] Phonebooks Print All Wrong Numbers; Results In 15 New Marriages",\
-	"Tajaran Burglar Spotted on [affected_dest.name], Mistaken For Dalmatian",\
-	"Gibson Gazette Updates Frequently Absurd, Poll Indicates",\
-	"Esoteric Verbosity Culminates In Communicative Ennui, [affected_dest.name] Academics Note",\
-	"Taj Demand Longer Breaks, Cleaner Litter, Slower Mice",\
-	"Survey: 3 Out Of 5 Skrell Loathe Modern Art",\
-	"Skrell Scientist Discovers Gravity While Falling Down Stairs",\
-	"Boy Saves Tajaran From Tree on [affected_dest.name], Thousands Cheer",\
-	"Shipment Of Apples Overturns, [affected_dest.name] Diner Offers Applesauce Special",\
-	"Spotted Owl Spotted on [affected_dest.name]",\
-	"Humans Everywhere Agree: Purring Tajarans Are Happy Tajarans",\
-	"From The Desk Of Wise Guy Sammy: One Word In This Gazette Is Sdrawkcab",\
-	"From The Desk Of Wise Guy Sammy: It's Hard To Have Too Much Shelf Space",\
-	"From The Desk Of Wise Guy Sammy: Wine And Friendships Get Better With Age",\
-	"From The Desk Of Wise Guy Sammy: The Insides Of Golf Balls Are Mostly Rubber Bands",\
-	"From The Desk Of Wise Guy Sammy: You Don't Have To Fool All The People, Just The Right Ones",\
-	"From The Desk Of Wise Guy Sammy: If You Made The Mess, You Clean It Up",\
-	"From The Desk Of Wise Guy Sammy: It Is Easier To Get Forgiveness Than Permission",\
-	"From The Desk Of Wise Guy Sammy: Check Your Facts Before Making A Fool Of Yourself",\
-	"From The Desk Of Wise Guy Sammy: You Can't Outwait A Bureaucracy",\
-	"From The Desk Of Wise Guy Sammy: It's Better To Yield Right Of Way Than To Demand It",\
-	"From The Desk Of Wise Guy Sammy: A Person Who Likes Cats Can't Be All Bad",\
-	"From The Desk Of Wise Guy Sammy: Help Is The Sunny Side Of Control",\
-	"From The Desk Of Wise Guy Sammy: Two Points Determine A Straight Line",\
-	"From The Desk Of Wise Guy Sammy: Reading Improves The Mind And Lifts The Spirit",\
-	"From The Desk Of Wise Guy Sammy: Better To Aim High And Miss Then To Aim Low And Hit",\
-	"From The Desk Of Wise Guy Sammy: Meteors Often Strike The Same Place More Than Once",\
-	"Tommy B. Saif Sez: Look Both Ways Before Boarding The Shuttle",\
-	"Tommy B. Saif Sez: Hold On; Sudden Stops Sometimes Necessary",\
-	"Tommy B. Saif Sez: Keep Fingers Away From Moving Panels",\
-	"Tommy B. Saif Sez: No Left Turn, Except Shuttles",\
-	"Tommy B. Saif Sez: Return Seats And Trays To Their Proper Upright Position",\
-	"Tommy B. Saif Sez: Eating And Drinking In Docking Bays Is Prohibited",\
-	"Tommy B. Saif Sez: Accept No Substitutes, And Don't Be Fooled By Imitations",\
-	"Tommy B. Saif Sez: Do Not Remove This Tag Under Penalty Of Law",\
-	"Tommy B. Saif Sez: Always Mix Thoroughly When So Instructed",\
-	"Tommy B. Saif Sez: Try To Keep Six Month's Expenses In Reserve",\
-	"Tommy B. Saif Sez: Change Not Given Without Purchase",\
-	"Tommy B. Saif Sez: If You Break It, You Buy It",\
-	"Tommy B. Saif Sez: Reservations Must Be Cancelled 48 Hours Prior To Event To Obtain Refund",\
-	"Doughnuts: Is There Anything They Can't Do",\
-	"If Tin Whistles Are Made Of Tin, What Do They Make Foghorns Out Of?",\
-	"Broccoli discovered to be colonies of tiny aliens with murder on their minds"\
+	"Дерево застряло в таяране; пожарные в недоумении.",\
+	"Броненосцы требуют убрать трубкозубов из словаря, заявляя, что «были первыми».",\
+	"Ангела, танцующего на острие иглы, обязали прекратить и оштрафовали за нарушение общественного порядка.",\
+	"Буквы заявили, что они лучше цифр: «Так было всегда».",\
+	"Ручки объявили карандаши устаревшими: «Грифель мёртв».",\
+	"Камень и бумага подали в суд на ножницы за дискриминацию.",\
+	"В откровенной книге стейк признался, что ему никогда не нравилось лежать рядом с картошкой.",\
+	"Сурок бросил считать, сколько раз перегрыз дерево: «Больше никогда».",\
+	"Клерк с [affected_dest.name] первым смог вслух произнести «@*$%!».",\
+	"Закусочные на [affected_dest.name] подают варёные словари в мягкой обложке; посетители жалуются: «Прилагательные резиновые».",\
+	"Погоду на [affected_dest.name] признали «скучной» — решено импортировать метеоры и радиационные штормы.",\
+	"Большинство офицеров службы безопасности на [affected_dest.name] предпочитают сливки сахару.",\
+	"Конференция любителей палиндромов прошла на [affected_dest.name]; «А роза упала на лапу Азора!» — «Ого!» — сказал Отто.",\
+	"Древние жители [affected_dest.name] поклонялись вопросительному знаку как божеству.",\
+	"Пролитое молоко заставило рыдать всё население [affected_dest.name].",\
+	"На [affected_dest.name] выставлена самая большая в мире котлета из космического карпа.",\
+	"«Кис-кис-кис» больше не является предпочтительным способом выманивания таяран.",\
+	"Мужчина пролетел 7000 световых лет ради потерянного носового платка: «Он был моим любимым».",\
+	"Новый боулинг, стреляющий в игроков мини-метеорами, пользуется бешеной популярностью.",\
+	"[pick("Унати", "Косможитель")] набил татуировку системы [system_name_ru()] на груди: «[pick("Центком", "Звезда", "Звездолёт", "Астероид")] щекочет сильнее всего».",\
+	"Скрелл женился на компьютере; на свадьбе присутствовало 100 модемов.",\
+	"Повар успешно использовал губную гармошку в качестве тёрки для сыра.",\
+	"НаноТрейзен изобрела носовой платок, который говорит «Будьте здоровы!» после чихания.",\
+	"Клона обвинили в том, что он сфотографировался для школьного альбома другого клона.",\
+	"Клона обвинили в краже награды «Сотрудник месяца» у другого клона.",\
+	"Женщина ограбила станцию с помощью фена; экипаж в восторге от новой причёски.",\
+	"Здесь могла быть ваша реклама.",\
+	"Пекарь с [affected_dest.name] третий год подряд выигрывает чемпионат по метанию маринованных пышек.",\
+	"Учёный-скрелл выяснил, что на счётах можно сушить полотенца.",\
+	"Опрос: пиццерия «Сырная Луиза» признана лучшей в системе [system_name_ru()].",\
+	"«Меня подставили!» — шутит художник с [affected_dest.name].",\
+	"Загадочный громкий гул на [affected_dest.name] оказался загадочным громким гулом.",\
+	"Инопланетный посол заблудился на [affected_dest.name], но наотрез отказался спрашивать дорогу.",\
+	"Учёные подтвердили: болотный газ — это выдохи давно ушедших звёзд... кинозвёзд.",\
+	"Отравленная брокколи — излюбленное оружие убийц Синдиката.",\
+	"Повара обнаружили, что брокколи отлично подходит для нарезки сыра.",\
+	"Доказано: брокколи вызывает раздражительность у мартышек.",\
+	"Опрос: 80% жителей [affected_dest.name] обожают чечётку в деревянных башмаках.",\
+	"Гигантский ком шерсти пишет без единой ошибки, но слишком сильно картавит, отмечают лингвисты.",\
+	"Телефонные справочники на [affected_dest.name] напечатали неверные номера — это привело к 15 новым свадьбам.",\
+	"Таяранина-грабителя на [affected_dest.name] приняли за далматинца.",\
+	"Опрос показал: новости «Газеты Гибсона» зачастую абсурдны.",\
+	"Эзотерическая витиеватость ведёт к коммуникативной скуке, отмечают академики [affected_dest.name].",\
+	"Таяране требуют более длинных перерывов, более чистого лотка и более медленных мышей.",\
+	"Опрос: трое из пяти скреллов презирают современное искусство.",\
+	"Учёный-скрелл открыл гравитацию, скатываясь по лестнице.",\
+	"Мальчик спас таяранина с дерева на [affected_dest.name] под аплодисменты тысяч зрителей.",\
+	"Грузовик с яблоками перевернулся — закусочная на [affected_dest.name] объявила день яблочного пюре.",\
+	"На [affected_dest.name] замечена пятнистая сова.",\
+	"Люди по всей галактике согласны: мурлыкающие таяране — счастливые таяране.",\
+	"Из записок умника Сэмми: Одно слово в этой газете написано торобоан.",\
+	"Из записок умника Сэмми: Места на полках много не бывает.",\
+	"Из записок умника Сэмми: Вино и дружба с годами становятся только лучше.",\
+	"Из записок умника Сэмми: Внутри мячей для гольфа в основном резинки.",\
+	"Из записок умника Сэмми: Не обязательно обманывать всех — достаточно обмануть нужных людей.",\
+	"Из записок умника Сэмми: Если вы намусорили — вы и убираете.",\
+	"Из записок умника Сэмми: Проще выпросить прощение, чем разрешение.",\
+	"Из записок умника Сэмми: Проверяйте факты, прежде чем выставить себя на посмешище.",\
+	"Из записок умника Сэмми: Бюрократию не пересидеть.",\
+	"Из записок умника Сэмми: Лучше уступить дорогу, чем требовать её.",\
+	"Из записок умника Сэмми: Человек, любящий кошек, не может быть совсем уж плохим.",\
+	"Из записок умника Сэмми: Помощь — светлая сторона контроля.",\
+	"Из записок умника Сэмми: Две точки определяют прямую.",\
+	"Из записок умника Сэмми: Чтение развивает ум и поднимает дух.",\
+	"Из записок умника Сэмми: Лучше целиться высоко и промахнуться, чем целиться низко и попасть.",\
+	"Из записок умника Сэмми: Метеоры часто бьют в одно и то же место больше одного раза.",\
+	"Томми Безопасник советует: перед посадкой на шаттл смотрите по сторонам.",\
+	"Томми Безопасник советует: держитесь крепче — возможны резкие остановки.",\
+	"Томми Безопасник советует: не суйте пальцы в движущиеся панели.",\
+	"Томми Безопасник советует: поворот налево запрещён всем, кроме шаттлов.",\
+	"Томми Безопасник советует: приведите кресла и столики в вертикальное положение.",\
+	"Томми Безопасник советует: есть и пить в стыковочных отсеках запрещено.",\
+	"Томми Безопасник советует: не соглашайтесь на заменители и остерегайтесь подделок.",\
+	"Томми Безопасник советует: не срывайте эту бирку под страхом наказания по закону.",\
+	"Томми Безопасник советует: всегда тщательно перемешивайте, если это указано в инструкции.",\
+	"Томми Безопасник советует: старайтесь держать в запасе сумму на шесть месяцев жизни.",\
+	"Томми Безопасник советует: сдача без покупки не выдаётся.",\
+	"Томми Безопасник советует: сломали — покупаете.",\
+	"Томми Безопасник советует: для возврата средств бронь нужно отменять за 48 часов до события.",\
+	"Пончики: есть ли хоть что-то, что им не под силу?",\
+	"Если жестяные свистки делают из жести, из чего же делают туманные горны?",\
+	"Выяснилось, что брокколи — это колонии крошечных пришельцев с мыслями об убийстве."\
 	)
 
 	for(var/datum/feed_channel/FC in news_network.network_channels)

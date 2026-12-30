@@ -42,7 +42,7 @@
 	var/position = 0
 	for(var/key in winners_list)
 		position++
-		message += "<br> [position]: [key] - [winners_list[key]] яиц. "
+		message += "<br> [position]: [key] - [winners_list[key]] [pluralize_russian(winners_list[key], "яйцо", "яйца", "яиц")]. "
 		if(position == 1)
 			message += "Победитель!"
 		else if(position == 10)

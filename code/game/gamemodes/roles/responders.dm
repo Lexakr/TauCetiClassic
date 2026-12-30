@@ -43,7 +43,7 @@
 	if(!N)
 		return
 
-	var/nukecode = "ERROR"
+	var/nukecode = "ОШИБКА"
 	for(var/obj/machinery/nuclearbomb/bomb in poi_list)
 		if(!bomb.r_code)
 			continue

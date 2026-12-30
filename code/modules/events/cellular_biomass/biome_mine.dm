@@ -9,7 +9,9 @@
 
 /obj/structure/cellular_biomass/wall/mine
 	name = "Cellular horror"
-	desc = "Monstrum from another dimension. It just keeps spreading!"
+	cases = list("клеточный ужас", "клеточного ужаса", "клеточному ужасу", "клеточный ужас", "клеточным ужасом", "клеточном ужасе")
+	gender = MALE
+	desc = "Чудовище из другого измерения. Оно продолжает расползаться!"
 	icon = 'icons/obj/structures/cellular_biomass/alien.dmi'
 
 /obj/structure/cellular_biomass/grass/mine
@@ -36,7 +38,9 @@
 
 /obj/effect/decal/cleanable/cellular/mine
 	name = "gibs"
-	desc = "Pieces of some kind of alien lifeform."
+	cases = list("останки", "останков", "останкам", "останки", "останками", "останках")
+	gender = PLURAL
+	desc = "Куски какой-то инопланетной формы жизни."
 	icon = 'icons/obj/structures/cellular_biomass/alien.dmi'
 	icon_state = "xeno_1"
 	random_icon_states = list("xeno_1", "xeno_2","xeno_3","xeno_4","xeno_5","xeno_6","xeno_7","xeno_8","xeno_9","xeno_10","xeno_11","xeno_12","xeno_13")

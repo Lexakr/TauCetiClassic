@@ -61,10 +61,10 @@
 
 	var/dat = ..()
 	if(!is_raider_crew_alive())
-		dat += "<b>The Vox Raiders have been wiped out!</b>"
+		dat += "<b>Воксы-налётчики были уничтожены!</b>"
 
 	else if(!is_raider_crew_safe())
-		dat += "<b>The Vox Raiders have left someone behind!</b>"
+		dat += "<b>Воксы-налётчики бросили кого-то из своих!</b>"
 
 	return dat
 

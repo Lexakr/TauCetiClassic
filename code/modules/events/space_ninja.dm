@@ -25,12 +25,12 @@ When I already created about 4 new objectives, this doesn't seem terribly import
 		if(!candidates.len)
 			to_chat(usr, "<span class='warning'>[assign_key]'s mob not found</span>")
 			return
-		candidates = pollCandidates("The spider clan has a special mission for YOU! Would you like to play as space ninja?", ROLE_NINJA, ROLE_NINJA, group = candidates)
+		candidates = pollCandidates("У Клана Паука есть особое задание для ВАС! Хотите сыграть за космического ниндзя?", ROLE_NINJA, ROLE_NINJA, group = candidates)
 		if(!candidates.len)
 			to_chat(usr, "<span class='warning'>The ninja ([assign_key]) did not accept the role in time</span>")
 			return
 	else
-		candidates = pollGhostCandidates("The spider clan has a mission for true space ninja. Would you like to play as one?", ROLE_NINJA, ROLE_NINJA)
+		candidates = pollGhostCandidates("У Клана Паука есть задание для настоящего космического ниндзя. Хотите сыграть эту роль?", ROLE_NINJA, ROLE_NINJA)
 		if(!candidates.len)
 			message_admins("Candidates for Space Ninja not found. Shutting down.")
 			return
@@ -53,8 +53,8 @@ When I already created about 4 new objectives, this doesn't seem terribly import
 	message_admins("[new_ninja] has spawned at [COORD(new_ninja)] [ADMIN_JMP(new_ninja)] [ADMIN_FLW(new_ninja)].")
 
 	if(assign_mission)
-		new_ninja.mind.store_memory("<B>Mission:</B> <span class='warning'>[assign_mission].</span><br>")
-		to_chat(new_ninja, "<span class='notice'>\nYou are an elite mercenary assassin of the Spider Clan, [new_ninja.real_name]. The dreaded <span class='warning'><B>SPACE NINJA</B></span>! You have a variety of abilities at your disposal, thanks to your nano-enhanced cyber armor. Remember your training! \nYour current mission is: <span class='warning'><B>[assign_mission]</B></span></span>")
+		new_ninja.mind.store_memory("<B>Миссия:</B> <span class='warning'>[assign_mission].</span><br>")
+		to_chat(new_ninja, "<span class='notice'><br>Вы — элитный наёмный убийца Клана Паука, [new_ninja.real_name]. Грозный <span class='warning'><B>КОСМИЧЕСКИЙ НИНДЗЯ</B></span>! Благодаря наноусиленной киберброне в вашем распоряжении множество способностей. Помните о своих тренировках!<br>Ваша текущая миссия: <span class='warning'><B>[assign_mission]</B></span></span>")
 	else
 		set_ninja_objectives(new_ninja)
 
@@ -65,8 +65,8 @@ When I already created about 4 new objectives, this doesn't seem terribly import
 /*
  *  DYNAMIC NINJA MISSION GENERATOR.
  */
-#define NANOTRASEN_SIDE  "Nanotrasen"
-#define SYNDICATE_SIDE   "The Syndicate"
+#define NT_SIDE  "НаноТрейзен"
+#define SYNDICATE_SIDE   "Синдикат"
 #define SYNDICATE_ENEMIES_LIST 1
 #define NANOTRASEN_ENEMIES_LIST  2
 #define KILL              1
@@ -82,7 +82,7 @@ When I already created about 4 new objectives, this doesn't seem terribly import
 
 	/*Is the ninja playing for the good or bad guys? Is the ninja helping or hurting the station?
 	Their directives also influence behavior. At least in theory.*/
-	var/side = pick(NANOTRASEN_SIDE, SYNDICATE_SIDE)
+	var/side = pick(NT_SIDE, SYNDICATE_SIDE)
 
 	var/datum/mind/current_mind
 	var/list/xeno_list = list()//Aliens.
@@ -121,12 +121,12 @@ When I already created about 4 new objectives, this doesn't seem terribly import
 		for(var/mob/living/carbon/xenomorph/humanoid/queen/xeno_queen in xeno_list)
 			if(xeno_queen.mind && xeno_queen.stat != DEAD)
 				xeno_queen_list += xeno_queen
-		if(xeno_queen_list.len && side == NANOTRASEN_SIDE)//If there are queen about and the probability is 50.
+		if(xeno_queen_list.len && side == NT_SIDE)//If there are queen about and the probability is 50.
 			for(var/mob/living/carbon/xenomorph/humanoid/queen/xeno_queen in xeno_queen_list)
 				var/datum/objective/target/assassinate/ninja_objective = ninja.AppendObjective(/datum/objective/target/assassinate)
 				//We'll do some manual overrides to properly set it up.
 				ninja_objective.target = xeno_queen.mind
-				ninja_objective.explanation_text = "Kill \the [xeno_queen]."
+				ninja_objective.explanation_text = "Убить [CASE(xeno_queen, ACCUSATIVE_CASE)]."
 
 	if(sent_strike_team && side == SYNDICATE_SIDE && antagonist_list.len)//If a strike team was sent, murder them all like a champ.
 		for(current_mind in antagonist_list)//Search and destroy. Since we already have an antagonist list, they should appear there.
@@ -144,7 +144,7 @@ When I already created about 4 new objectives, this doesn't seem terribly import
 	*/
 	if(!ninja.objectives.objectives.len)//If mission was not set.
 		var/list/current_minds //List being looked on in the following code.
-		var/side_list = (side == NANOTRASEN_SIDE) ? NANOTRASEN_ENEMIES_LIST : SYNDICATE_ENEMIES_LIST//For logic gating.
+		var/side_list = (side == NT_SIDE) ? NANOTRASEN_ENEMIES_LIST : SYNDICATE_ENEMIES_LIST//For logic gating.
 		var/list/hostile_targets = list()//The guys actually picked for the assassination or whatever.
 		var/list/friendly_targets = list()//The guys the ninja must protect.
 
@@ -236,7 +236,7 @@ When I already created about 4 new objectives, this doesn't seem terribly import
 				break
 		if(nuke_code)//If there is a nuke device in world and we got the code.
 			var/datum/objective/nuclear/ninja_objective = ninja.AppendObjective(/datum/objective/nuclear)
-			ninja_objective.explanation_text = "Destroy the station with a nuclear device. The code is [nuke_code]." //Let them know what the code is.
+			ninja_objective.explanation_text = "Уничтожьте станцию с помощью ядерного устройства. Код: [nuke_code]." //Let them know what the code is.
 
 	//Finally add a survival objective since it's usually broad enough for any round type.
 	ninja.AppendObjective(/datum/objective/survive)
@@ -244,8 +244,8 @@ When I already created about 4 new objectives, this doesn't seem terribly import
 	ninja.AnnounceObjectives()
 
 	var/directive = generate_ninja_directive(side)
-	to_chat(new_ninja, "<span class='notice'>\nYou are an elite mercenary assassin of the Spider Clan, [new_ninja.real_name]. The dreaded <span class='warning'><B>SPACE NINJA</B></span>! You have a variety of abilities at your disposal, thanks to your nano-enhanced cyber armor. Remember your training (initialize your suit by right clicking on it)! \nYour current directive is: <span class='warning'><B>[directive]</B></span></span>")
-	new_ninja.mind.store_memory("<B>Directive:</B> <span class='warning'>[directive]</span><br>")
+	to_chat(new_ninja, "<span class='notice'><br>Вы — элитный наёмный убийца Клана Паука, [new_ninja.real_name]. Грозный <span class='warning'><B>КОСМИЧЕСКИЙ НИНДЗЯ</B></span>! Благодаря наноусиленной киберброне в вашем распоряжении множество способностей. Помните о своих тренировках (инициализируйте костюм, нажав по нему правой кнопкой мыши)!<br>Ваша текущая директива: <span class='warning'><B>[directive]</B></span></span>")
+	new_ninja.mind.store_memory("<B>Директива:</B> <span class='warning'>[directive]</span><br>")
 
 /*
 This proc will give the ninja a directive to follow. They are not obligated to do so but it's a fun roleplay reminder.
@@ -253,32 +253,32 @@ Making this random or semi-random will probably not work without it also being i
 As such, it's hard-coded for now. No reason for it not to be, really.
 */
 /proc/generate_ninja_directive(side)
-	var/directive = "[side] is your employer. "//Let them know which side they're on.
-	var/xenorace = pick("Unathi","Tajaran", "Skrellian")
+	var/directive = "Ваш наниматель — [side]. "//Let them know which side they're on.
+	var/xenorace = pick("унати", "таяран", "скреллов")
 	directive += pick(list(
-		"The Spider Clan must not be linked to this operation. Remain hidden and covert when possible.",
-		"[station_name] is financed by an enemy of the Spider Clan. Cause as much structural damage as desired.",
-		"A wealthy animal rights activist has made a request we cannot refuse. Prioritize saving animal lives whenever possible.",
-		"The Spider Clan absolutely cannot be linked to this operation. Eliminate witnesses at your discretion.",
-		"We are currently negotiating with NanoTrasen Central Command. Prioritize saving human lives over ending them.",
-		"We are engaged in a legal dispute over [station_name]. If a laywer is present on board, force their cooperation in the matter.",
-		"A financial backer has made an offer we cannot refuse. Implicate Syndicate involvement in the operation.",
-		"Let no one question the mercy of the Spider Clan. Ensure the safety of all non-essential personnel you encounter.",
-		"A free agent has proposed a lucrative business deal. Implicate Nanotrasen involvement in the operation.",
-		"Our reputation is on the line. Harm as few civilians and innocents as possible.",
-		"Our honor is on the line. Utilize only honorable tactics when dealing with opponents.",
-		"We are currently negotiating with a Syndicate leader. Disguise assassinations as suicide or other natural causes.",
-		"Some disgruntled NanoTrasen employees have been supportive of our operations. Be wary of any mistreatment by command staff.",
-		"A group of [xenorace] radicals have been loyal supporters of the Spider Clan. Favor [xenorace] crew whenever possible.",
-		"The Spider Clan has recently been accused of religious insensitivity. Attempt to speak with the Chaplain and prove these accusations false.",
-		"The Spider Clan has been bargaining with a competing prosthetics manufacturer. Try to shine NanoTrasen prosthetics in a bad light.",
-		"The Spider Clan has recently begun recruiting outsiders. Consider suitable candidates and assess their behavior amongst the crew.",
-		"A cyborg liberation group has expressed interest in our serves. Prove the Spider Clan merciful towards law-bound synthetics.",
-		"There are no special supplemental instructions at this time."
+		"Клан Паука не должен быть связан с этой операцией. Оставайтесь в тени и действуйте скрытно, когда это возможно.",
+		"Станция [station_name_ru()] финансируется врагом Клана Паука. Нанесите максимально возможный структурный ущерб.",
+		"Состоятельный защитник прав животных сделал запрос, от которого мы не можем отказаться. По возможности старайтесь спасать жизни животных.",
+		"Клан Паука ни в коем случае не должен быть связан с этой операцией. Устраняйте свидетелей на своё усмотрение.",
+		"Сейчас мы ведём переговоры с Центкомом НаноТрейзен. Старайтесь сохранять жизни людей, а не отнимать их.",
+		"Мы вовлечены в судебную тяжбу из-за станции [station_name_ru()]. Если на борту есть юрист, заставьте его сотрудничать с нами в этом деле.",
+		"Финансовый покровитель сделал предложение, от которого мы не можем отказаться. Подставьте Синдикат так, чтобы все решили, что это его рук дело.",
+		"Пусть никто не сомневается в милосердии Клана Паука. Обеспечьте безопасность всего неключевого персонала, который встретите.",
+		"Свободный агент предложил выгодную сделку. Подставьте НаноТрейзен так, чтобы все решили, что это её рук дело.",
+		"На кону наша репутация. Причините как можно меньше вреда гражданским и невинным.",
+		"На кону наша честь. Используйте только честные приёмы в бою с противниками.",
+		"Сейчас мы ведём переговоры с лидером Синдиката. Маскируйте убийства под самоубийства или естественные причины.",
+		"Несколько недовольных сотрудников НаноТрейзен поддержали наши операции. Следите за любым несправедливым обращением со стороны командного состава.",
+		"Группа радикалов из числа [xenorace] верно поддерживает Клан Паука. Благоволите членам экипажа из числа [xenorace], когда это возможно.",
+		"Клан Паука недавно обвинили в неуважении к религии. Постарайтесь поговорить со священником и опровергнуть эти обвинения.",
+		"Клан Паука ведёт переговоры с конкурирующим производителем протезов. Постарайтесь выставить протезы НаноТрейзен в дурном свете.",
+		"Клан Паука недавно начал вербовку новичков со стороны. Присмотритесь к подходящим кандидатам и оцените их поведение среди экипажа.",
+		"Группа освобождения киборгов заинтересовалась нашими услугами. Докажите, что Клан Паука милосерден к синтетикам, связанным законами.",
+		"Особых дополнительных указаний на этот раз нет."
 		))
 	return directive
 
-#undef NANOTRASEN_SIDE
+#undef NT_SIDE
 #undef SYNDICATE_SIDE
 #undef SYNDICATE_ENEMIES_LIST
 #undef NANOTRASEN_ENEMIES_LIST

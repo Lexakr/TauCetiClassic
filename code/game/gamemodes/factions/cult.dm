@@ -62,9 +62,9 @@
 	if(global.cult_religion.captured_areas)
 		var/list/zones_name = list()
 		for(var/area/A in global.cult_religion.captured_areas)
-			zones_name += "[A.name]"
+			zones_name += "[C_CASE(A, NOMINATIVE_CASE)]"
 
-		. += "<br>Подконтрольные зоны культа([zones_name.len]): [get_english_list(zones_name)]"
+		. += "<br>Подконтрольные зоны культа ([zones_name.len]): [get_russian_list(zones_name)]"
 
 #define CHECK_LEADER_CD 50
 /datum/faction/cult/process()
@@ -100,7 +100,7 @@
 	var/text = "<b>Культистов улетело:</b> [acolytes_out]"
 	feedback_set("round_end_result", acolytes_out)
 
-	text += "<br><b>Аспекты([religion.aspects.len]):</b>"
+	text += "<br><b>Аспекты ([religion.aspects.len]):</b>"
 	if(!religion.aspects.len)
 		text += "<br>Ни одного аспекта не было выбрано"
 	else
@@ -123,10 +123,10 @@
 /datum/faction/cult/get_scorestat()
 	var/dat = ""
 
-	dat += {"<B><U>CULT STATS</U></B><BR>
+	dat += {"<B><U>Статистика культа</U></B><BR>
 	<B>Всего членов Культа:</B> [religion.members.len]<BR>
 	<B>Захвачено зон:</B> [religion.captured_areas.len - religion.area_types.len]<BR>
-	<B>Накоплено Favor/Piety:</B> [religion.favor]/[religion.piety]<BR>
+	<B>Накоплено Благосклонности/Благочестия:</B> [religion.favor]/[religion.piety]<BR>
 	<B>Рун на станции:</B> [religion.runes.len]<BR>
 	<B>Аномалий уничтожено:</B> [SSStatistics.score.destranomaly]<BR>
 	<HR>"}

@@ -8,29 +8,36 @@
 
 /obj/structure/cellular_biomass/wall/meat
 	name = "Cellular horror"
-	desc = "You don't whant to know what is this..."
-	desc = "Monstrum from another dimension. It just keeps spreading!"
+	cases = list("клеточный ужас", "клеточного ужаса", "клеточному ужасу", "клеточный ужас", "клеточным ужасом", "клеточном ужасе")
+	gender = MALE
+	desc = "Чудовище из другого измерения. Оно продолжает расползаться!"
 	icon = 'icons/obj/structures/cellular_biomass/meatland_cellular.dmi'
 
 /obj/structure/cellular_biomass/grass/meat
 	name = "Cellular horror surface"
-	desc = "You don't whant to know what is this..."
+	cases = list("поверхность клеточного ужаса", "поверхности клеточного ужаса", "поверхности клеточного ужаса", "поверхность клеточного ужаса", "поверхностью клеточного ужаса", "поверхности клеточного ужаса")
+	gender = FEMALE
+	desc = "Вы не хотите знать, что это такое..."
 	icon = 'icons/obj/structures/cellular_biomass/meatland_cellular.dmi'
 
 /obj/structure/cellular_biomass/lair/meat
 	name = "Cellular horror lair"
-	desc = "You don't whant to know what is this..."
+	cases = list("логово клеточного ужаса", "логова клеточного ужаса", "логову клеточного ужаса", "логово клеточного ужаса", "логовом клеточного ужаса", "логове клеточного ужаса")
+	gender = NEUTER
+	desc = "Вы не хотите знать, что это такое..."
 	icon = 'icons/obj/structures/cellular_biomass/meatland_cellular.dmi'
 
 /obj/structure/cellular_biomass/core/meat
 	name = "Cellular horror"
-	desc = "You don't whant to know what is this..."
+	cases = list("клеточный ужас", "клеточного ужаса", "клеточному ужасу", "клеточный ужас", "клеточным ужасом", "клеточном ужасе")
+	gender = MALE
+	desc = "Вы не хотите знать, что это такое..."
 	icon = 'icons/obj/structures/cellular_biomass/meatland_cellular.dmi'
 	light_color = "#710f8c"
 
 /obj/effect/decal/cleanable/cellular/meat
 	name = "horror"
-	desc = "You don't whant to know what is this..."
+	desc = "Вы не хотите знать, что это такое..."
 	icon = 'icons/obj/structures/cellular_biomass/meatland_cellular.dmi'
 	icon_state = "creep_1"
 	random_icon_states = list("creep_1", "creep_2", "creep_3", "creep_4", "creep_5", "creep_6", "creep_7", "creep_8", "creep_9")
@@ -55,9 +62,11 @@
 
 /mob/living/simple_animal/hostile/cellular/meat
 	name = "insane creature"
-	desc = "A sanity-destroying otherthing."
+	cases = list("безумное существо", "безумного существа", "безумному существу", "безумное существо", "безумным существом", "безумном существе")
+	gender = NEUTER
+	desc = "Порождение иного мира, сводящее с ума."
 	icon = 'icons/obj/structures/cellular_biomass/meatland_cellular.dmi'
-	speak_emote = list("gibbers")
+	speak_emote = list("бормочет")
 	attacktext = "brutally chomp"
 	attack_sound = list('sound/weapons/bite.ogg')
 	w_class = SIZE_HUMAN
@@ -102,7 +111,7 @@
 /mob/living/simple_animal/hostile/cellular/meat/death()
 	..()
 	if(prob(80))
-		visible_message("<b>[src]</b> blows apart!")
+		visible_message("<b>[C_CASE(src, NOMINATIVE_CASE)]</b> разрывает на части!")
 		new /obj/effect/gibspawner/generic(src.loc)
 	qdel(src)
 	return

@@ -43,7 +43,7 @@
 		var/datum/objective/target/rp_rev/rev_obj = AppendObjective(/datum/objective/target/rp_rev, TRUE)
 		if(rev_obj)
 			rev_obj.target = head_mind
-			rev_obj.explanation_text = "Capture, convert or exile from station [head_mind.name], the [head_mind.assigned_role]. Assassinate if you have no choice."
+			rev_obj.explanation_text = "Захватите, обратите в революцию или изгоните со станции [job_case(head_mind.assigned_role, ACCUSATIVE_CASE)] [head_mind.name]. Убейте, если не останется другого выбора."
 	return TRUE
 
 /datum/faction/revolution/proc/check_heads_victory()
@@ -78,15 +78,15 @@
 				alive_heads++
 
 		if(alive_heads >= dead_heads)
-			dat += "<span class='green'>The heads of staff were overthrown! The revolutionaries win! It's a clear victory!</span>"
+			dat += "<span class='green'>Главы персонала свергнуты! Революционеры побеждают! Безоговорочная победа!</span>"
 			feedback_add_details("[ID]_success","SUCCESS")
 			SSStatistics.score.roleswon++
 		else
-			dat += "<span class='orange'>The heads of staff were overthrown, but many heads died. The revolutionaries win, but lose support.</span>"
+			dat += "<span class='orange'>Главы персонала свергнуты, но многие из них погибли. Революционеры побеждают, но теряют поддержку.</span>"
 			feedback_add_details("[ID]_success","HALF")
 
 	else
-		dat += "<span class='red'>The heads of staff managed to stop the revolution!</span>"
+		dat += "<span class='red'>Главам персонала удалось остановить революцию!</span>"
 		feedback_add_details("[ID]_success","FAIL")
 	return dat
 
@@ -97,7 +97,7 @@
 		var/datum/objective/target/rp_rev/rev_obj = AppendObjective(/datum/objective/target/rp_rev, TRUE)
 		if(rev_obj)
 			rev_obj.target = M.mind
-			rev_obj.explanation_text = "Capture, convert or exile from station [M.mind.name], the [M.mind.assigned_role]. Assassinate if you have no choice."
+			rev_obj.explanation_text = "Захватите, обратите в революцию или изгоните со станции [job_case(M.mind.assigned_role, ACCUSATIVE_CASE)] [M.mind.name]. Убейте, если не останется другого выбора."
 			AnnounceObjectives()
 
 /datum/faction/revolution/process()
@@ -147,7 +147,7 @@
 			if(!account)
 				continue
 
-			account.change_salary(null, "CentComm", "CentComm", "Admin", force_rate = -50)	//halve the salary of all staff except heads
+			account.change_salary(null, "Центком", "Центком", "Admin", force_rate = -50)	//halve the salary of all staff except heads
 
 	else if(last_command_report == 1 && world.time >= 30 MINUTES)
 		command_report("Согласно статистике, бесконтрольный досуг и сопутствующая ему деятельность пагубно влияют на производительность наших станций. Вам необходимо закрыть голопалубу, театр, бар и любые другие увеселительные заведения. Питание персонала следует организовать посредством торговых автоматов и столовой.")
@@ -156,7 +156,7 @@
 		command_report("У нас есть основания полагать, что вы не проявляете должной преданности НаноТрейзен. Мы настаиваем на том, чтобы все представители командного состава ввели себе имплант лояльности, если это ещё не было сделано. Отказ от прохождения процедуры имплантации расценивается как неподчинение приказам Центрального Командования и карается арестом до конца смены.")
 		last_command_report = 3
 	else if(last_command_report == 3 && world.time >= 60 MINUTES)
-		command_report("Проверенные источники сообщают, что принятые ранее меры оказались недостаточными. Представители командного состава обязаны проследить за тем, чтобы их подчиненные работали максимально усердно и не слонялись без дела. Персоналу запрещено покидать свое рабочее место без согласования с начальством. При нарушении этого запрета кем-либо необходимо накладывать дисциплинарное взыскание, а при рецидиве — заключать под стражу до момента прибытия транспортного шаттла, который доставит нарушителей туда, где им гарантированно найдут применение.")
+		command_report("Проверенные источники сообщают, что принятые ранее меры оказались недостаточными. Представители командного состава обязаны проследить за тем, чтобы их подчинённые работали максимально усердно и не слонялись без дела. Персоналу запрещено покидать своё рабочее место без согласования с начальством. При нарушении этого запрета кем-либо необходимо накладывать дисциплинарное взыскание, а при рецидиве — заключать под стражу до момента прибытия транспортного шаттла, который доставит нарушителей туда, где им гарантированно найдут применение.")
 		last_command_report = 4
 
 /datum/faction/revolution/proc/command_report(message)
@@ -165,12 +165,12 @@
 	for(var/obj/machinery/computer/communications/comm in communications_list)
 		if(!(comm.stat & (BROKEN | NOPOWER)) && comm.prints_intercept)
 			var/obj/item/weapon/paper/intercept = new /obj/item/weapon/paper(comm.loc)
-			intercept.name = "Cent. Com. Announcement"
+			intercept.name = "Оповещение Центкома"
 			intercept.info = message
 			stamp.stamp_paper(intercept)
 			intercept.update_icon()
 
-			comm.messagetitle.Add("Cent. Com. Announcement")
+			comm.messagetitle.Add("Оповещение Центкома")
 			comm.messagetext.Add(message)
 
 	qdel(stamp)
@@ -251,23 +251,23 @@
 	if(!inviter)
 		return FALSE
 	var/datum/role/rev_leader/lead = get_member_by_mind(inviter.mind)
-	var/choice = tgui_alert(possible_rev, "Asked by [inviter]: Do you want to join the revolution?", "Join the Revolution!", list("No!","Yes!"))
-	if(choice == "Yes!")
+	var/choice = tgui_alert(possible_rev, "[inviter] спрашивает: вы хотите присоединиться к революции?", "Присоединиться к революции!", list("Нет!", "Да!"))
+	if(choice == "Да!")
 		if(add_user_to_rev(possible_rev))
-			to_chat(inviter, "<span class='bold_notice'>[possible_rev] has joined the revolution!</span>")
+			to_chat(inviter, "<span class='bold_notice'>[possible_rev] присоединил[VERB2_RU(possible_rev)] к революции!</span>")
 			add_tc_to_headrev(inviter, lead)
 			return TRUE
 		else
-			to_chat(inviter, "<span class='bold warning'>[possible_rev] cannot be converted.</span>")
+			to_chat(inviter, "<span class='bold warning'>Невозможно обратить [possible_rev] в революцию.</span>")
 			return FALSE
-	to_chat(possible_rev, "<span class='warning'>You reject this traitorous cause!</span>")
-	to_chat(inviter, "<span class='bold warning'>[possible_rev] does not support the revolution!</span>")
+	to_chat(possible_rev, "<span class='warning'>Вы отвергаете это предательское дело!</span>")
+	to_chat(inviter, "<span class='bold warning'>[possible_rev] не поддерживает революцию!</span>")
 	lead.rev_cooldown = world.time + 5 SECONDS
 	return FALSE
 
 /datum/faction/revolution/proc/add_user_to_rev(mob/user)
 	if(add_faction_member(src, user, TRUE))
-		to_chat(user, "<span class='notice'>You join the revolution!</span>")
+		to_chat(user, "<span class='notice'>Вы присоединяетесь к революции!</span>")
 		return TRUE
 	return FALSE
 

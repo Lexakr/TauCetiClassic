@@ -16,10 +16,10 @@
 
 /datum/role/shadowling/Greet(greeting, custom)
 	. = ..()
-	to_chat(antag.current, "<b>Вы - Шедоулинг. На данный момент, вы скрываетесь под личиной одного из сотрудников станции [station_name()].</b>")
-	to_chat(antag.current, "<b>В этой слабой оболочке, вы способны лишь: Enthrall - поработить не просвещённого, Hatch - облачиться в свою истинную форму (находится во вкладке Shadowling Evolution в верхней-правой части экрана), и Hivemind Commune - общаться с себе подобными братьями и рабами.</b>")
+	to_chat(antag.current, "<b>Вы - Шедоулинг. На данный момент вы скрываетесь под личиной одного из сотрудников станции [station_name_ru()].</b>")
+	to_chat(antag.current, "<b>В этой слабой оболочке вы способны лишь: Enthrall — поработить непросвещённого, Hatch — облачиться в свою истинную форму (находится во вкладке Shadowling Evolution в правом верхнем углу экрана), и Hivemind Commune — общаться с себе подобными братьями и рабами.</b>")
 	to_chat(antag.current, "<b>Другие Шедоулинги являются вашими братьями и союзниками. Вы должны помогать им, как и они вам, для достижения общей цели.</b>")
-	to_chat(antag.current, "<b>Если вы впервые играете за Шедоулинга, или хотите ознакомится с вашими способностями, перейдите на эту страницу нашей вики - https://wiki.taucetistation.org/Shadowling</b><br>")
+	to_chat(antag.current, "<b>Если вы впервые играете за Шедоулинга или хотите ознакомиться с вашими способностями, перейдите на эту страницу нашей вики - https://wiki.taucetistation.org/Shadowling</b><br>")
 
 /datum/role/shadowling/OnPostSetup(laterole)
 	. = ..()
@@ -46,8 +46,8 @@
 	change_to_maximum_skills = TRUE
 
 /datum/role/thrall/Greet(greeting, custom)
-    . = ..()
-    to_chat(antag.current, "<b>Вы были порабощены Шедоулингом и обязаны выполнять любой приказ, и помогать ему в достижении его целей.</b>")
+	. = ..()
+	to_chat(antag.current, "<b>Вы были порабощены Шедоулингом и обязаны выполнять любой приказ и помогать ему в достижении его целей.</b>")
 
 /datum/role/thrall/OnPreSetup(greeting, custom)
 	. = ..()

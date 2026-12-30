@@ -12,28 +12,36 @@
 
 /obj/structure/cellular_biomass/wall/necro
 	name = "Living mass"
-	desc = "Smells like rotten flesh. Disgusting!"
+	cases = list("живая масса", "живой массы", "живой массе", "живую массу", "живой массой", "живой массе")
+	gender = FEMALE
+	desc = "Пахнет гниющей плотью. Отвратительно!"
 	icon = 'icons/obj/structures/cellular_biomass/necromorphs.dmi'
 
 /obj/structure/cellular_biomass/grass/necro
 	name = "Living mass"
-	desc = "Smells like rotten flesh. Disgusting!"
+	cases = list("живая масса", "живой массы", "живой массе", "живую массу", "живой массой", "живой массе")
+	gender = FEMALE
+	desc = "Пахнет гниющей плотью. Отвратительно!"
 	icon = 'icons/obj/structures/cellular_biomass/necromorphs.dmi'
 
 /obj/structure/cellular_biomass/lair/necro
 	name = "Living mass"
-	desc = "Smells like rotten flesh. Disgusting!"
+	cases = list("живая масса", "живой массы", "живой массе", "живую массу", "живой массой", "живой массе")
+	gender = FEMALE
+	desc = "Пахнет гниющей плотью. Отвратительно!"
 	icon = 'icons/obj/structures/cellular_biomass/necromorphs.dmi'
 
 /obj/structure/cellular_biomass/core/necro
 	name = "Living mass"
-	desc = "Smells like rotten flesh. Disgusting!"
+	cases = list("живая масса", "живой массы", "живой массе", "живую массу", "живой массой", "живой массе")
+	gender = FEMALE
+	desc = "Пахнет гниющей плотью. Отвратительно!"
 	icon = 'icons/obj/structures/cellular_biomass/necromorphs.dmi'
 	light_color = "#996600"
 
 /obj/effect/decal/cleanable/cellular/necro
 	name = "horror"
-	desc = "You don't whant to know what is this..."
+	desc = "Вы не хотите знать, что это такое..."
 	icon = 'icons/obj/structures/cellular_biomass/necromorphs.dmi'
 	icon_state = "xeno_1"
 	random_icon_states = list("xeno_1", "xeno_2","xeno_3","xeno_4","xeno_5","xeno_6","xeno_7","xeno_8","xeno_9","xeno_10","xeno_11","xeno_12","xeno_13")
@@ -59,7 +67,9 @@
 
 /mob/living/simple_animal/hostile/cellular/necro
 	name = "Twisted creature"
-	desc = "This thing is fast!"
+	cases = list("искажённое существо", "искажённого существа", "искажённому существу", "искажённое существо", "искажённым существом", "искажённом существе")
+	gender = NEUTER
+	desc = "Эта тварь быстрая!"
 	icon = 'icons/obj/structures/cellular_biomass/necromorphs.dmi'
 	faction = "necro"
 	w_class = SIZE_HUMAN

@@ -43,8 +43,8 @@
 	var/list/gangs = find_factions_by_type(/datum/faction/gang)
 	for(var/GG in gangs)
 		var/datum/faction/gang/G = GG
-		readable_gang_names += "[G.name]"
-	var/finalized_gang_names = get_english_list(readable_gang_names)
+		readable_gang_names += "[C_CASE(G, NOMINATIVE_CASE)]"
+	var/finalized_gang_names = get_russian_list(readable_gang_names)
 	first_announce.play(finalized_gang_names)
 	sent_announcement = TRUE
 	check_wanted_level() // i like it when the wanted level updates at the same time as the announcement
@@ -71,7 +71,7 @@
 
 	var/report
 	var/highest_point_value = 0
-	var/highest_gang = "Leet Like Jeff K"
+	var/highest_gang = "Неизвестная банда"
 	var/objective_failures = TRUE
 
 	for(var/G in all_gangs)
@@ -84,11 +84,11 @@
 		if(!objective_failures)
 			if(GG.points >= highest_point_value && GG.members.len && GG.IsSuccessful())
 				highest_point_value = GG.points
-				highest_gang = GG.name
+				highest_gang = C_CASE(GG, NOMINATIVE_CASE)
 		else
 			if(GG.points >= highest_point_value && GG.members.len)
 				highest_point_value = GG.points
-				highest_gang = GG.name
+				highest_gang = C_CASE(GG, NOMINATIVE_CASE)
 
 	var/alive_gangsters = 0
 	var/alive_cops = 0
@@ -113,11 +113,11 @@
 
 	if(alive_gangsters > alive_cops)
 		if(!objective_failures)
-			report = "<span class='red'>[highest_gang] побеждает, выполнив свою свою задачу и набрав наибольшее количество очков!</span>"
+			report = "<span class='red'>Банда «[highest_gang]» побеждает, выполнив свою задачу и набрав наибольшее количество очков!</span>"
 		else
-			report = "<span class='red'>[highest_gang] побеждает, набрав наибольшее количество очков!</span>"
+			report = "<span class='red'>Банда «[highest_gang]» побеждает, набрав наибольшее количество очков!</span>"
 	else if(alive_gangsters == alive_cops)
-		report = "<span class='orange'>Легенды гласят, что у НаноТрейзен и семей до сих пор идет конфликт!</span>"
+		report = "<span class='orange'>Легенды гласят, что у НаноТрейзен и семей до сих пор идёт конфликт!</span>"
 	else
 		report = "<span class='green'>НаноТрейзен смогла остановить деятельность банд!</span>"
 

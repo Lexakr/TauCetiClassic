@@ -23,4 +23,4 @@
 
 	if(length(spawned_spiderlings))
 		var/obj/structure/spider/spiderling/S = pick(spawned_spiderlings)
-		notify_ghosts("Spider infestation!", source = S, action = NOTIFY_ORBIT, header = "Spider Infestation")
+		notify_ghosts("Нашествие пауков!", source = S, action = NOTIFY_ORBIT, header = "Нашествие пауков")

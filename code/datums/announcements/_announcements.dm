@@ -215,7 +215,7 @@ var/global/list/announcement_sounds = list(
 				else if(subtitle)
 					P.name = "[subtitle]"
 				else
-					P.name = "Report"
+					P.name = "Отчёт"
 				P.info = replacetext(message, "\n", "<br/>")
 				P.update_icon()
 				C.messagetitle.Add("[P.name]")
@@ -227,7 +227,7 @@ var/global/list/announcement_sounds = list(
 				var/datum/feed_message/newMsg = new /datum/feed_message
 				var/datum/comment_pages/CP = new /datum/comment_pages
 				newMsg.pages += CP
-				newMsg.author = station_name()
+				newMsg.author = station_name_ru()
 				newMsg.body = announce_text
 				FC.messages += newMsg
 				break

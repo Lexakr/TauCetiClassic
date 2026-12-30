@@ -27,13 +27,13 @@
 	if(!antag.current)
 		return
 
-	to_chat(antag.current, "<span class='alert'>You feel tired and bloated.</span>")
+	to_chat(antag.current, "<span class='alert'>Вы чувствуете усталость и тяжесть в теле.</span>")
 
 /datum/role/blob_overmind/proc/stage2()
 	if(!antag.current)
 		return
 
-	to_chat(antag.current, "<span class='alert'>You feel like you are about to burst.</span>")
+	to_chat(antag.current, "<span class='alert'>Вы чувствуете, что вот-вот лопнете.</span>")
 
 /datum/role/blob_overmind/proc/stage3()
 	if(!antag.current)
@@ -69,8 +69,8 @@
 
 	to_chat(antag.current, "<span class='warning'>Ваше тело готово дать начало новому ядру Блоба, которое поглотит эту станцию.</span>")
 	to_chat(antag.current, "<span class='warning'>Найдите хорошее место для создания ядра, после чего возьмите контроль над ядром и разраститесь по всей станции!</span>")
-	to_chat(antag.current, "<span class='warning'>Когда вы найдете подходящее место, ожидайте созревания ядра; это произойдет автоматически и вы никак не можете ускорить данный процесс.</span>")
-	to_chat(antag.current, "<span class='warning'>Если вы покинете сектор станции, или улетите в космос, тогда вы умрете; убедитесь в том, что ваше место имеет достаточно твердой поверхности, чтобы закрепиться на станции.</span>")
+	to_chat(antag.current, "<span class='warning'>Когда вы найдёте подходящее место, ожидайте созревания ядра; это произойдёт автоматически, и вы никак не можете ускорить данный процесс.</span>")
+	to_chat(antag.current, "<span class='warning'>Если вы покинете сектор станции или улетите в космос, тогда вы умрёте; убедитесь в том, что ваше место имеет достаточно твёрдой поверхности, чтобы закрепиться на станции.</span>")
 
 	return TRUE
 

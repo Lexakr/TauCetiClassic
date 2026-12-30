@@ -54,7 +54,7 @@
 /datum/event/economic_event/announce()
 	//copy-pasted from the admin verbs to submit new newscaster messages
 	var/datum/feed_message/newMsg = new /datum/feed_message
-	newMsg.author = "[system_name()] Daily"
+	newMsg.author = "Ежедневник [system_name_ru()]"
 	newMsg.is_admin_message = 1
 
 	//see if our location has custom event info for this event
@@ -62,34 +62,51 @@
 	if(!newMsg.body)
 		switch(event_type)
 			if(RIOTS)
-				newMsg.body = "[pick("Riots have","Unrest has")] broken out on planet [affected_dest.name]. Authorities call for calm, as [pick("various parties","rebellious elements","peacekeeping forces","\'REDACTED\'")] begin stockpiling weaponry and armour. Meanwhile, food and mineral prices are dropping as local industries attempt empty their stocks in expectation of looting."
+				newMsg.body = "На планете [affected_dest.name] вспыхнули [pick("беспорядки", "массовые волнения")]. Власти призывают к спокойствию, пока [pick("различные стороны конфликта", "мятежники", "миротворческие силы", "«УДАЛЕНО»")] спешно закупают оружие и броню. Тем временем цены на продовольствие и минералы падают — местные предприятия пытаются распродать склады, опасаясь мародёрства."
 			if(WILD_ANIMAL_ATTACK)
-				newMsg.body = "Local [pick("wildlife","animal life","fauna")] on planet [affected_dest.name] has been increasing in agression and raiding outlying settlements for food. Big game hunters have been called in to help alleviate the problem, but numerous injuries have already occurred."
+				newMsg.body = "Местная [pick("дикая природа", "живность", "фауна")] на планете [affected_dest.name] проявляет всё большую агрессию и нападает на окраинные поселения в поисках пищи. Для борьбы с проблемой привлечены профессиональные охотники, однако уже зафиксированы многочисленные пострадавшие."
 			if(INDUSTRIAL_ACCIDENT)
-				newMsg.body = "[pick("An industrial accident","A smelting accident","A malfunction","A malfunctioning piece of machinery","Negligent maintenance","A cooleant leak","A ruptured conduit")] at a [pick("factory","installation","power plant","dockyards")] on [affected_dest.name] resulted in severe structural damage and numerous injuries. Repairs are ongoing."
+				newMsg.body = "[pick("Промышленная авария", "Авария в литейном цеху", "Неисправность оборудования", "Халатность при техобслуживании", "Утечка хладагента", "Разгерметизация трубопровода")] [pick("на заводе", "на производственном объекте", "на электростанции", "на верфях")] в районе [affected_dest.name] привела к серьёзным разрушениям и многочисленным травмам. Восстановительные работы продолжаются."
 			if(BIOHAZARD_OUTBREAK)
-				newMsg.body = "[pick("A \'REDACTED\'","A biohazard","An outbreak","A virus")] on [affected_dest.name] has resulted in quarantine, stopping much shipping in the area. Although the quarantine is now lifted, authorities are calling for deliveries of medical supplies to treat the infected, and gas to replace contaminated stocks."
+				newMsg.body = "Из-за [pick("«УДАЛЕНО»", "биологической угрозы", "вспышки заболевания", "неизвестного вируса")] на [affected_dest.name] был введён карантин, что надолго остановило грузоперевозки в секторе. Хотя карантин уже снят, власти запрашивают срочные поставки медикаментов для лечения заражённых и газов на замену загрязнённым запасам."
 			if(PIRATES)
-				newMsg.body = "[pick("Pirates","Criminal elements","A [pick("Syndicate","Donk Co.","Waffle Co.","\'REDACTED\'")] strike force")] have [pick("raided","blockaded","attempted to blackmail","attacked")] [affected_dest.name] today. Security has been tightened, but many valuable minerals were taken."
+				newMsg.body = "[pick("Пираты", "Преступные элементы", "Боевики [pick("Синдиката", "Donk Co.", "Waffle Co.", "«УДАЛЕНО»")]")] сегодня [pick("совершили налёт на", "блокировали", "попытались шантажировать", "атаковали")] [affected_dest.name]. Меры безопасности усилены, но преступники успели похитить множество ценных минералов."
 			if(CORPORATE_ATTACK)
-				newMsg.body = "A small [pick("pirate","Cybersun Industries","Gorlex Marauders","Syndicate")] fleet has precise-jumped into proximity with [affected_dest.name], [pick("for a smash-and-grab operation","in a hit and run attack","in an overt display of hostilities")]. Much damage was done, and security has been tightened since the incident."
+				newMsg.body = "Небольшой флот [pick("пиратов", "Cybersun Industries", "Мародёров Gorlex", "Синдиката")] совершил точечный прыжок вблизи [affected_dest.name] [pick("для молниеносного грабежа", "в ходе диверсионного налёта", "для открытой демонстрации враждебности")]. Нанесён значительный ущерб; после инцидента охрана объекта была усилена."
 			if(ALIEN_RAIDERS)
 				if(prob(20))
-					newMsg.body = "The Tiger Co-operative have raided [affected_dest.name] today, no doubt on orders from their enigmatic masters. Stealing wildlife, farm animals, medical research materials and kidnapping civilians. NanoTrasen authorities are standing by to counter attempts at bio-terrorism."
+					newMsg.body = "Тигриный Кооператив совершил налёт на [affected_dest.name] — несомненно, по приказу своих загадочных хозяев. Похищены дикие и сельскохозяйственные животные, материалы медицинских исследований, а также гражданские лица. Силы НаноТрейзен приведены в готовность для отражения возможных актов биотерроризма."
 				else
-					newMsg.body = "[pick("The alien species designated \'United Exolitics\'","The alien species designated \'REDACTED\'","An unknown alien species")] have raided [affected_dest.name] today, stealing wildlife, farm animals, medical research materials and kidnapping civilians. It seems they desire to learn more about us, so the Navy will be standing by to accomodate them next time they try."
+					newMsg.body = "[pick("Инопланетный вид под обозначением «United Exolitics»", "Инопланетный вид под обозначением «УДАЛЕНО»", "Неизвестный инопланетный вид")] сегодня совершил налёт на [affected_dest.name], похитив диких и сельскохозяйственных животных, медицинские исследовательские образцы и гражданских лиц. Похоже, пришельцы стремятся узнать о нас больше — в следующий раз флот будет готов оказать им тёплый приём."
 			if(AI_LIBERATION)
-				newMsg.body = "A [pick("\'REDACTED\' was detected on","S.E.L.F operative infiltrated","malignant computer virus was detected on","rogue [pick("slicer","hacker")] was apprehended on")] [affected_dest.name] today, and managed to infect [pick("\'REDACTED\'","a sentient sub-system","a class one AI","a sentient defence installation")] before it could be stopped. Many lives were lost as it systematically begin murdering civilians, and considerable work must be done to repair the affected areas."
+				newMsg.body = "Сегодня на [affected_dest.name] [pick("обнаружили «УДАЛЕНО»", "проник агент S.E.L.F.", "выявили вредоносный компьютерный вирус", "задержали сбежавшего хакера")], однако злоумышленникам удалось заразить [pick("«УДАЛЕНО»", "разумную подсистему", "ИИ первого класса", "разумную систему обороны")], прежде чем их успели остановить. Машина успела погубить множество жизней, и на восстановление повреждённых секторов потребуется немало времени."
 			if(MOURNING)
-				newMsg.body = "[pick("The popular","The well-liked","The eminent","The well-known")] [pick("professor","entertainer","singer","researcher","public servant","administrator","ship captain","\'REDACTED\'")], [pick( random_name(pick(MALE,FEMALE)), 40; "\'REDACTED\'" )] has [pick("passed away","committed suicide","been murdered","died in a freakish accident")] on [affected_dest.name] today. The entire planet is in mourning, and prices have dropped for industrial goods as worker morale drops."
+				var/person_gender = pick(MALE, FEMALE)
+				var/person_name = pick(40; random_name(person_gender), 1; "«УДАЛЕНО»")
+				var/title_ru = pick("профессор", "артист", "певец", "исследователь", "государственный служащий", "администратор", "капитан корабля", "«УДАЛЕНО»")
+				var/adj_ru = pick("популярный", "любимый публикой", "выдающийся", "знаменитый")
+				var/death_ru = pick("скончался", "покончил с собой", "был убит", "погиб в результате нелепого несчастного случая")
+				if(person_gender == FEMALE)
+					title_ru = pick("профессор", "артистка", "певица", "исследовательница", "государственная служащая", "администратор", "капитан корабля", "«УДАЛЕНО»")
+					adj_ru = pick("популярная", "любимая публикой", "выдающаяся", "знаменитая")
+					death_ru = pick("скончалась", "покончила с собой", "была убита", "погибла в результате нелепого несчастного случая")
+				if(person_name == "«УДАЛЕНО»")
+					newMsg.body = "Сегодня на [affected_dest.name] трагически оборвалась жизнь одной из самых [pick("популярных", "уважаемых", "выдающихся", "знаменитых")] фигур — «УДАЛЕНО». Вся планета в трауре; цены на промышленные товары снижаются на фоне упадка боевого духа рабочих."
+				else
+					newMsg.body = "Сегодня на [affected_dest.name] [death_ru] [adj_ru] [title_ru] [person_name]. Вся планета в трауре; цены на промышленные товары снижаются на фоне упадка боевого духа рабочих."
 			if(CULT_CELL_REVEALED)
-				newMsg.body = "A [pick("dastardly","blood-thirsty","villanous","crazed")] cult of [pick("The Elder Gods","Nar'sie","an apocalyptic sect","\'REDACTED\'")] has [pick("been discovered","been revealed","revealed themselves","gone public")] on [affected_dest.name] earlier today. Public morale has been shaken due to [pick("certain","several","one or two")] [pick("high-profile","well known","popular")] individuals [pick("performing \'REDACTED\' acts","claiming allegiance to the cult","swearing loyalty to the cult leader","promising to aid to the cult")] before those involved could be brought to justice. The editor reminds all personnel that supernatural myths will not be tolerated on NanoTrasen facilities."
+				newMsg.body = "Сегодня на [affected_dest.name] [pick("обнаружили", "разоблачили", "раскрыли", "предали огласке деятельность")] [pick("коварного", "кровожадного", "злобного", "безумного")] культа [pick("Древних Богов", "Нар-Си", "апокалиптической секты", "«УДАЛЕНО»")]. Общественное спокойствие было подорвано тем, что несколько [pick("влиятельных", "известных", "популярных")] личностей успели [pick("совершить акты «УДАЛЕНО»", "заявить о своей приверженности культу", "присягнуть лидеру культа", "пообещать поддержку культу")], прежде чем их удалось привлечь к ответственности. Редакция напоминает всему персоналу, что сверхъестественные суеверия на объектах НаноТрейзен недопустимы."
 			if(SECURITY_BREACH)
-				newMsg.body = "There was [pick("a security breach in","an unauthorised access in","an attempted theft in","an anarchist attack in","violent sabotage of")] a [pick("high-security","restricted access","classified","\'REDACTED\'")] [pick("\'REDACTED\'","section","zone","area")] this morning. Security was tightened on [affected_dest.name] after the incident, and the editor reassures all NanoTrasen personnel that such lapses are rare."
+				newMsg.body = "Этим утром [pick("произошёл взлом системы безопасности", "зафиксирован несанкционированный доступ", "предотвращена попытка кражи", "совершён анархистский налёт", "проведена дерзкая диверсия")] в [pick("строго охраняемом", "закрытом", "засекреченном", "«УДАЛЕНО»")] [pick("секторе", "отделе", "квартале", "объекте")] на [affected_dest.name]. После инцидента меры безопасности были усилены; редакция заверяет весь персонал НаноТрейзен, что подобные сбои крайне редки."
 			if(ANIMAL_RIGHTS_RAID)
-				newMsg.body = "[pick("Militant animal rights activists","Members of the terrorist group Animal Rights Consortium","Members of the terrorist group \'REDACTED\'")] have [pick("launched a campaign of terror","unleashed a swathe of destruction","raided farms and pastures","forced entry to \'REDACTED\'")] on [affected_dest.name] earlier today, freeing numerous [pick("farm animals","animals","\'REDACTED\'")]. Prices for tame and breeding animals have spiked as a result."
+				newMsg.body = "Сегодня на [affected_dest.name] [pick("радикальные зоозащитники", "члены террористической группировки «Консорциум прав животных»", "члены террористической группировки «УДАЛЕНО»")] [pick("развязали кампанию террора", "оставили за собой полосу разрушений", "совершили налёт на фермы и пастбища", "проникли на объект «УДАЛЕНО»")], освободив множество [pick("сельскохозяйственных животных", "животных", "«УДАЛЕНО»")]. В результате цены на домашних и племенных животных резко выросли."
 			if(FESTIVAL)
-				newMsg.body = "A [pick("festival","week long celebration","day of revelry","planet-wide holiday")] has been declared on [affected_dest.name] by [pick("Governor","Commissioner","General","Commandant","Administrator")] [random_name(pick(MALE,FEMALE))] to celebrate [pick("the birth of their [pick("son","daughter")]","coming of age of their [pick("son","daughter")]","the pacification of rogue military cell","the apprehension of a violent criminal who had been terrorising the planet")]. Massive stocks of food and meat have been bought driving up prices across the planet."
+				var/official_gender = pick(MALE, FEMALE)
+				var/official_name = random_name(official_gender)
+				var/official_title = pick("губернатор", "комиссар", "генерал", "комендант", "администратор")
+				var/declared_verb = official_gender == FEMALE ? "объявила" : "объявил"
+				var/child_ru = pick("сына", "дочери")
+				newMsg.body = "На [affected_dest.name] [official_title] [official_name] [declared_verb] [pick("фестиваль", "недельный праздник", "день торжеств", "общепланетный выходной")] в честь [pick("рождения своего [child_ru]", "совершеннолетия своего [child_ru]", "усмирения мятежной военной ячейки", "поимки опасного преступника, долгое время терроризировавшего планету")]. Были скуплены огромные запасы еды и мяса, что привело к росту цен по всей планете."
 
 	for(var/datum/feed_channel/FC in news_network.network_channels)
 		if(FC.channel_name == "[system_name()] Daily")

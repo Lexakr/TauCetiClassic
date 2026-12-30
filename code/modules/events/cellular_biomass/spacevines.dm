@@ -1,7 +1,9 @@
 // SPACE VINES (Note that this code is very similar to Biomass code)
 /obj/structure/spacevine
 	name = "space vines"
-	desc = "An extremely expansionistic species of vine."
+	cases = list("космические лозы", "космических лоз", "космическим лозам", "космические лозы", "космическими лозами", "космических лозах")
+	gender = PLURAL
+	desc = "Крайне быстро разрастающийся вид лоз."
 	icon = 'icons/effects/spacevines.dmi'
 	icon_state = "Light1"
 	anchored = TRUE
@@ -161,7 +163,7 @@
 /obj/structure/spacevine/buckle_mob(mob/living/M)
 	. = ..()
 	if(.)
-		to_chat(M, "<span class='danger'>The vines [pick("wind", "tangle", "tighten")] around you!</span>")
+		to_chat(M, "<span class='danger'>Лозы [pick("обвиваются вокруг вас", "опутывают вас", "стягиваются вокруг вас")]!</span>")
 
 /obj/structure/spacevine/proc/spread()
 	var/direction = pick(cardinal)

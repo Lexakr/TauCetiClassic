@@ -1,4 +1,5 @@
 /datum/role/abductor
+	cases = list("абдуктор", "абдуктора", "абдуктору", "абдуктора", "абдуктором", "абдукторе")
 	disallow_job = TRUE
 	required_pref = ROLE_ABDUCTOR
 
@@ -12,8 +13,9 @@
 	if(!..())
 		return FALSE
 
-	to_chat(antag.current, "<span class='info'><B>You are an <font color='red'>[name]</font> of [faction.name]!</B></span>")
-	to_chat(antag.current, "<span class='info'>With the help of your teammate, kidnap and experiment on station crew members!</span>")
+	var/faction_text = faction ? " [CASE(faction, GENITIVE_CASE)]" : ""
+	to_chat(antag.current, "<span class='info'><B>Вы — <font color='red'>[CASE(src, NOMINATIVE_CASE)]</font>[faction_text]!</B></span>")
+	to_chat(antag.current, "<span class='info'>Вместе с напарником похищайте членов экипажа станции и проводите над ними эксперименты!</span>")
 
 	return TRUE
 
@@ -52,13 +54,14 @@
 /datum/role/abductor/agent
 	name = "Agent"
 	id = ABDUCTOR_AGENT
+	cases = list("агент", "агента", "агенту", "агента", "агентом", "агенте")
 	skillset_type = /datum/skillset/abductor/agent
 
 /datum/role/abductor/agent/Greet(greeting, custom)
 	if(!..())
 		return FALSE
 
-	to_chat(antag.current, "<span class='info'>Use your stealth technology and equipment to incapacitate humans for your scientist to retrieve.</span>")
+	to_chat(antag.current, "<span class='info'>Используйте технологии скрытности и своё снаряжение, чтобы обездвиживать людей для последующего извлечения вашим учёным.</span>")
 
 	return TRUE
 
@@ -81,13 +84,14 @@
 /datum/role/abductor/scientist
 	name = "Scientist"
 	id = ABDUCTOR_SCI
+	cases = list("учёный", "учёного", "учёному", "учёного", "учёным", "учёном")
 	skillset_type = /datum/skillset/abductor/scientist
 
 /datum/role/abductor/scientist/Greet(greeting, custom)
 	if(!..())
 		return FALSE
 
-	to_chat(antag.current, "<span class='info'>Use your tool and ship consoles to support the agent and retrieve human specimens.</span>")
+	to_chat(antag.current, "<span class='info'>Используйте свои инструменты и корабельные консоли, чтобы помогать агенту и телепортировать подопытных на борт.</span>")
 
 	return TRUE
 
@@ -111,6 +115,7 @@
 /datum/role/abductor/assistant
 	name = "Assistant"
 	id = ABDUCTOR_ASSISTANT
+	cases = list("ассистент", "ассистента", "ассистенту", "ассистента", "ассистентом", "ассистенте")
 	skillset_type = /datum/skillset/abductor/scientist
 
 /datum/role/abductor/assistant/equip_common()
@@ -120,6 +125,6 @@
 	if(!..())
 		return FALSE
 
-	to_chat(antag.current, "<span class='info'>Help your team. Do the operations for them, look for test subjects, or what is the assistant doing there?</span>")
+	to_chat(antag.current, "<span class='info'>Помогайте команде: проводите за них операции, ищите подопытных — или чем там вообще занимается ассистент?</span>")
 
 	return TRUE

@@ -118,8 +118,8 @@
 
 		if(FS_MIDGAME)
 			var/datum/game_mode/gamemode = SSticker.mode
-			gamemode.add_supply_to_cargo(2, "Anti-blob equipment: Personal set", "Cent Comm", "Cent Comm", "", "Blob threat")
-			gamemode.add_supply_to_cargo(1, "Anti-blob equipment: Group supply", "Cent Comm", "Cent Comm", "", "Blob threat")
+			gamemode.add_supply_to_cargo(2, "Anti-blob equipment: Personal set", "Центком", "Центком", "", "Угроза блоба")
+			gamemode.add_supply_to_cargo(1, "Anti-blob equipment: Group supply", "Центком", "Центком", "", "Угроза блоба")
 			var/datum/announcement/centcomm/blob/half/announcement = new()
 			announcement.play()
 
@@ -127,12 +127,12 @@
 			var/datum/announcement/centcomm/blob/critical/announcement = new
 			announcement.play()
 			for(var/mob/camera/blob/B in player_list)
-				to_chat(B, "<span class='blob'>The beings intend to eliminate you with a final suicidal attack, you must stop them quickly or consume the station before this occurs!</span>")
+				to_chat(B, "<span class='blob'>Эти существа намерены уничтожить вас последней самоубийственной атакой — остановите их как можно скорее или поглотите станцию, пока это не произошло!</span>")
 			send_intercept(FS_ENDGAME)
 			if(security_level < SEC_LEVEL_RED)
 				set_security_level("red")
 
-			var/nukecode = "ERROR"
+			var/nukecode = "ОШИБКА"
 			for(var/obj/machinery/nuclearbomb/bomb in poi_list)
 				if(bomb && bomb.r_code)
 					if(is_station_level(bomb.z))
@@ -157,54 +157,54 @@
 
 /datum/faction/blob_conglomerate/proc/send_intercept(report = FS_ACTIVE)
 	var/intercepttext = ""
-	var/interceptname = "Error"
+	var/interceptname = "Ошибка"
 	switch(report)
 		if(FS_ACTIVE)
-			interceptname = "Biohazard Alert"
-			intercepttext = {"<FONT size = 3><B>Nanotrasen Update</B>: Biohazard Alert.</FONT><HR>
-Reports indicate the probable transfer of a biohazardous agent onto [station_name()] during the last crew deployment cycle.
-Preliminary analysis of the organism classifies it as a level 5 biohazard. Its origin is unknown.
-Nanotrasen has issued a directive 7-10 for [station_name()]. The station is to be considered quarantined.
-Orders for all [station_name()] personnel follows:
+			interceptname = "Биологическая угроза"
+			intercepttext = {"<FONT size = 3><B>Сводка НаноТрейзен</B>: Биологическая угроза.</FONT><HR>
+Согласно поступившим отчётам, во время последней ротации экипажа на борт станции [station_name_ru()], вероятно, был занесён биологически опасный агент.
+Предварительный анализ классифицирует организм как биологическую угрозу 5-го уровня. Происхождение неизвестно.
+НаноТрейзен вводит на станции [station_name_ru()] Директиву 7-10. Станция объявляется зоной карантина.
+Предписания для всего персонала станции [station_name_ru()]:
 <ol>
-	<li>Do not leave the quarantine area.</li>
-	<li>Locate any outbreaks of the organism on the station.</li>
-	<li>If found, use any neccesary means to contain the organism.</li>
-	<li>Avoid damage to the capital infrastructure of the station.</li>
+	<li>Не покидать зону карантина.</li>
+	<li>Обнаружить все очаги распространения организма на станции.</li>
+	<li>При обнаружении использовать любые необходимые средства для сдерживания организма.</li>
+	<li>Избегать повреждений критически важной инфраструктуры станции.</li>
 </ol>
-Note in the event of a quarantine breach or uncontrolled spread of the biohazard, the directive 7-10 may be upgraded to a directive 7-12.
-Message ends."}
+Примечание: в случае прорыва карантина или неконтролируемого распространения биоугрозы Директива 7-10 может быть повышена до Директивы 7-12.
+Конец сообщения."}
 
 		if(FS_ENDGAME)
-			var/nukecode = "ERROR"
+			var/nukecode = "ОШИБКА"
 			for(var/obj/machinery/nuclearbomb/bomb in poi_list)
 				if(bomb && bomb.r_code)
 					if(is_station_level(bomb.z))
 						nukecode = bomb.r_code
-			interceptname = "Directive 7-12"
-			intercepttext = {"<FONT size = 3><B>Nanotrasen Update</B>: Biohazard Alert.</FONT><HR>
-Directive 7-12 has been issued for [station_name()].
-The biohazard has grown out of control and will soon reach critical mass.
-Your orders are as follows:
+			interceptname = "Директива 7-12"
+			intercepttext = {"<FONT size = 3><B>Сводка НаноТрейзен</B>: Биологическая угроза.</FONT><HR>
+Для станции [station_name_ru()] введена Директива 7-12.
+Биологическая угроза вышла из-под контроля и вскоре достигнет критической массы.
+Ваши приказы:
 <ol>
-	<li>Secure the Nuclear Authentication Disk.</li>
-	<li>Detonate the Nuke located in the Station's Vault.</li>
+	<li>Обеспечить доступ к диску ядерной аутентификации.</li>
+	<li>Активировать ядерную боеголовку, расположенную в хранилище станции.</li>
 </ol>
-<b>Nuclear Authentication Code:</b> [nukecode]
-Message ends."}
+<b>Код ядерной аутентификации:</b> [nukecode]
+Конец сообщения."}
 
 		if(FS_DEFEATED)
-			interceptname = "Directive 7-12 lifted"
-			intercepttext = {"<Font size = 3><B>Nanotrasen Update</B>: Biohazard contained.</FONT><HR>
-Directive 7-12 has been lifted for [station_name()].
-The biohazard has been contained. Please resume normal station activities.
-Message ends."}
+			interceptname = "Отмена Директивы 7-12"
+			intercepttext = {"<Font size = 3><B>Сводка НаноТрейзен</B>: Биоугроза локализована.</FONT><HR>
+Действие Директивы 7-12 на станции [station_name_ru()] прекращено.
+Биологическая угроза локализована. Пожалуйста, вернитесь к выполнению штатных обязанностей.
+Конец сообщения."}
 	for(var/obj/machinery/computer/communications/comm in communications_list)
 		comm.messagetitle.Add(interceptname)
 		comm.messagetext.Add(intercepttext)
 		if(!(comm.stat & (BROKEN | NOPOWER)) && comm.prints_intercept)
 			var/obj/item/weapon/paper/intercept = new /obj/item/weapon/paper( comm.loc )
-			intercept.name = "paper- [interceptname]"
+			intercept.name = "бумага — [interceptname]"
 			intercept.info = intercepttext
 			intercept.update_icon()
 
@@ -214,7 +214,7 @@ Message ends."}
 	var/dat = ..()
 	var/list/result = check_quarantaine()
 	if (detect_overminds() && (result["numOffStation"] + result["numSpace"]))
-		dat += "<span class='danger'>ИИ не смог установить карантин.</span>"
+		dat += "<span class='danger'>ИИ не смог установить карантин.</span><BR>"
 	else
 		dat += "<span class='good'>ИИ смог установить карантин.</span><BR>"
 	return dat

@@ -121,7 +121,7 @@
 - **Файлы:** `CameraConsole.tsx`, `CrewMonitor.tsx`, `GuestPass.js`, `Fax.tsx`, `Photocopier.js`, `CardPay.js`, `SmartFridge.js`, `GPS.js`, `Safe.js`, `SecureSafe.js`, `Stack.js`, `MiningOreProcessingConsole.js`, `MiningStackingConsole.js`, `MiningVendor.js`, `common/Mining.js`, `Lootcrate.js`, `ReligiousTool.js`, `Canvas.js`, `Minesweeper.js`, `Filteriffic.js`, `Particool.js`.
 - **DoD:** `build_tgui.sh` зелёный.
 
-### `[~]` `WP-1.9` — Анонсы, вводные тексты ролей, фракций и событий *(без целей)*
+### `[x]` `WP-1.9` — Анонсы, вводные тексты ролей, фракций и событий *(без целей)*
 - **Объём:** `code/datums/announcements/` (`5` файлов), `code/game/gamemodes/roles/` (`30` файлов), `code/game/gamemodes/factions/` (`26` файлов), `code/modules/events/` (`84` файла — только видимые игрокам тексты, не трогать техлоги!).
 - **Зависимости:** `WP-0.1`, `WP-0.3a`.
 - **DoD:** Нет сырых `[A.name]` и `[target.assigned_role]` в русских строках.

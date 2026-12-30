@@ -13,6 +13,20 @@
 		"Qerrbalak" = /obj/random/mail/qerrbalak,
 	)
 
+	var/static/list/citizenship_to_ru_name = list(
+		"Mars" = "Марс",
+		"Venus" = "Венера",
+		"Earth" = "Земля",
+		"Bimna" = "Бимна",
+		"Luthien" = "Лютиен",
+		"New Gibson" = "Новый Гибсон",
+		"Reed" = "Рид",
+		"Argelius" = "Аргелиус",
+		"Ahdomai" = "Адомай",
+		"Moghes" = "Могес",
+		"Qerrbalak" = "Керрбалак",
+	)
+
 	var/static/list/job_to_mail_type = list(
 		JOB_VIROLOGIST = list("Венерианский Институт Вирусологии и Микологии", /obj/item/weapon/virusdish/random),
 		JOB_GENETICIST = list("Ассоциация Свободных Генетиков", /obj/random/meds/dna_injector),
@@ -65,8 +79,8 @@
 
 	switch(pick(variants))
 		if("FromHome") //From Home with Love
-			sender_info = citizenship
-			var/citizenship_mail_type = citizenship_to_mail_type[sender_info]
+			sender_info = citizenship_to_ru_name[citizenship] || citizenship
+			var/citizenship_mail_type = citizenship_to_mail_type[citizenship]
 			if(!citizenship_mail_type)
 				citizenship_mail_type = /obj/random/mail/home
 			item_type = PATH_OR_RANDOM_PATH(citizenship_mail_type)
@@ -76,11 +90,11 @@
 			item_type = PATH_OR_RANDOM_PATH(/obj/random/mail/ntsupport)
 
 		if("WrongMail") //Wrong Receiver
-			sender_info = pick(citizenship_to_mail_type)
+			sender_info = citizenship_to_ru_name[pick(citizenship_to_mail_type)]
 			item_type = PATH_OR_RANDOM_PATH(/obj/random/mail/wrongreceiver)
 
 		if("WannaKnowMore?") //Wanna know more?
-			sender_info = "Хочешь знать больше?"
+			sender_info = "Хотите узнать больше?"
 			item_type = PATH_OR_RANDOM_PATH(/obj/random/misc/book)
 
 		if("Love") //Lover
@@ -93,7 +107,7 @@
 			item_type = PATH_OR_RANDOM_PATH(data[2])
 
 		if("Prank") //Prank
-			sender_info = pick(citizenship_to_mail_type)
+			sender_info = citizenship_to_ru_name[pick(citizenship_to_mail_type)]
 			item_type = PATH_OR_RANDOM_PATH(/obj/random/mail/prank)
 
 

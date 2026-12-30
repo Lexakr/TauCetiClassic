@@ -4,7 +4,9 @@
 
 /obj/structure/cellular_biomass
 	name = "basic biomass"
-	desc = "basic biomass"
+	cases = list("обычная биомасса", "обычной биомассы", "обычной биомассе", "обычную биомассу", "обычной биомассой", "обычной биомассе")
+	gender = FEMALE
+	desc = "Обычная биомасса."
 	icon = null
 	icon_state = "null"
 
@@ -104,7 +106,9 @@
 
 /obj/effect/decal/cleanable/cellular
 	name = "horror"
-	desc = "You don't whant to know what is this..."
+	cases = list("ужас", "ужаса", "ужасу", "ужас", "ужасом", "ужасе")
+	gender = MALE
+	desc = "Вы не хотите знать, что это такое..."
 	icon = 'icons/obj/structures/cellular_biomass/meatland_cellular.dmi'
 	icon_state = "creep_1"
 	random_icon_states = list("creep_1", "creep_2", "creep_3", "creep_4", "creep_5", "creep_6", "creep_7", "creep_8", "creep_9")

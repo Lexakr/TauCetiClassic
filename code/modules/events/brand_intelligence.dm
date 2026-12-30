@@ -6,13 +6,13 @@
 	var/list/obj/machinery/vending/vendingMachines = list()
 	var/list/obj/machinery/vending/infectedVendingMachines = list()
 	var/obj/machinery/vending/originMachine
-	var/static/list/rampant_speeches = list("Try our aggressive new marketing strategies!", \
-											"You should buy products to feed your lifestyle obsession!", \
-											"Consume!", \
-											"Your money can buy happiness!", \
-											"Engage direct marketing!", \
-											"Advertising is legalized lying! But don't let that put you off our great deals!", \
-											"You don't want to buy anything? Yeah, well, I didn't want to buy your mom either.")
+	var/static/list/rampant_speeches = list("Оцените наши новые агрессивные маркетинговые стратегии!", \
+											"Покупайте товары, чтобы подпитывать вашу одержимость образом жизни!", \
+											"Потребляйте!", \
+											"Ваши деньги могут купить счастье!", \
+											"Включаем прямой маркетинг!", \
+											"Реклама — это узаконенная ложь! Но пусть это не мешает вам воспользоваться нашими выгодными предложениями!", \
+											"Не хотите ничего покупать? Ну и ладно, я вашу мамашу тоже покупать не хотел.")
 	var/static/list/protected_from_malf = list(/obj/machinery/vending/wallmed1, /obj/machinery/vending/wallmed2)
 
 /datum/event/brand_intelligence/start()

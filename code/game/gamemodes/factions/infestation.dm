@@ -144,7 +144,7 @@
 		win_declared = TRUE
 	else if(data[ALIEN_PERCENT] >= FIRST_HELP_PERCENT && !first_help_sent)
 		var/datum/game_mode/gamemode = SSticker.mode
-		if(gamemode.add_supply_to_cargo(4, "Xeno liquidator", "Cent Comm", "Cent Comm", "", "Xeno threat"))
+		if(gamemode.add_supply_to_cargo(4, "Xeno liquidator", "Центком", "Центком", "", "Угроза ксеноморфов"))
 			if(send_shuttle())
 				var/datum/announcement/centcomm/xeno/first_help/announcement = new()
 				announcement.play()
@@ -155,7 +155,7 @@
 		SSshuttle.fake_recall = TRUE //Quarantine
 	else if(data[ALIEN_PERCENT] >= SECOND_HELP_PERCENT && !second_help_sent)
 		var/datum/game_mode/gamemode = SSticker.mode
-		if(gamemode.add_supply_to_cargo(4, "Xeno arsonist", "Cent Comm", "Cent Comm", "", "Xeno threat"))
+		if(gamemode.add_supply_to_cargo(4, "Xeno arsonist", "Центком", "Центком", "", "Угроза ксеноморфов"))
 			if(send_shuttle())
 				var/datum/announcement/centcomm/xeno/second_help/announcement = new()
 				announcement.play()

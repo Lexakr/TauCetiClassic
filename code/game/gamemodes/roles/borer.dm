@@ -7,9 +7,9 @@
 
 /datum/role/borer/Greet(greeting, custom)
 	. = ..()
-	to_chat(antag.current, "Use your Infest power to crawl into the ear of a host and fuse with their brain.")
-	to_chat(antag.current, "You can only take control temporarily, and at risk of hurting your host, so be clever and careful; your host is encouraged to help you however they can.")
-	to_chat(antag.current, "Talk to your fellow borers with ;")
+	to_chat(antag.current, "Используйте способность Infest (Заразить), чтобы заползти в ухо носителя и слиться с его мозгом.")
+	to_chat(antag.current, "Вы можете перехватывать контроль лишь временно и с риском навредить носителю, поэтому будьте осторожны и хитры; носитель может помогать вам, чем сможет.")
+	to_chat(antag.current, "Для общения с другими борерами используйте префикс ;")
 
 /datum/role/borer/forgeObjectives()
 	if(!..())

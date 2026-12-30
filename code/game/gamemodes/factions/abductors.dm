@@ -24,6 +24,7 @@ var/global/list/scientist_landmarks[MAX_ABDUCTOR_TEAMS]
 /datum/faction/abductors
 	name = F_ABDUCTORS
 	ID = F_ABDUCTORS
+	cases = list("команда абдукторов", "команды абдукторов", "команде абдукторов", "команду абдукторов", "командой абдукторов", "команде абдукторов")
 	required_pref = ROLE_ABDUCTOR
 
 	initroletype = /datum/role/abductor/scientist
@@ -81,6 +82,7 @@ var/global/list/scientist_landmarks[MAX_ABDUCTOR_TEAMS]
 	if(!..())
 		return FALSE
 	name = "Mothership"
+	set_ru_cases(list("материнский корабль", "материнского корабля", "материнскому кораблю", "материнский корабль", "материнским кораблём", "материнском корабле"))
 	return TRUE
 
 /datum/faction/abductors/check_win()

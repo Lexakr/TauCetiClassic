@@ -11,4 +11,4 @@
 
 	var/obj/effect/landmark/L = pick(landmarks_list["replicator"])
 	var/mutable_appearance/rep_overlay = mutable_appearance('icons/mob/replicator.dmi', "replicator")
-	notify_ghosts("Replicator event! Доступна роль в спавнер-меню.", source = L, alert_overlay = rep_overlay, action = NOTIFY_JUMP, header = "Replicator")
+	notify_ghosts("Вторжение репликаторов! Доступна роль в спавнер-меню.", source = L, alert_overlay = rep_overlay, action = NOTIFY_JUMP, header = "Репликатор")

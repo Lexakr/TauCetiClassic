@@ -12,7 +12,7 @@
 
 /datum/announcement/centcomm/admin
 	name = "Centcomm: Admin Stub"
-	message = "\[Введите свое сообщение здесь.\]"
+	message = "\[Введите своё сообщение здесь.\]"
 	flags = ANNOUNCE_ALL
 
 /datum/announcement/centcomm/yesert
@@ -27,7 +27,7 @@
 	subtitle = "Центральное Командование"
 	sound = "noert"
 /datum/announcement/centcomm/noert/New()
-	message = "Внимание! Мы получили запрос на отряд быстрого реагирования. Запрос отклонен. Попытайтесь решить проблемы своими силами."
+	message = "Внимание! Мы получили запрос на отряд быстрого реагирования. Запрос отклонён. Попытайтесь решить проблемы своими силами."
 
 /datum/announcement/centcomm/narsie_summon
 	name = "Central Command Higher Dimensional Affairs"
@@ -35,4 +35,4 @@
 	sound = "portal"
 /datum/announcement/centcomm/narsie_summon/New(mob/user)
 	var/area/A = get_area(user)
-	message = "Зафиксирована блюспейс аномалия в [CASE(A, PREPOSITIONAL_CASE)], возможно раскрытие неизвестного портала."
+	message = "Зафиксирована блюспейс-аномалия в [CASE(A, PREPOSITIONAL_CASE)], возможно раскрытие неизвестного портала."

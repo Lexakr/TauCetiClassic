@@ -21,7 +21,7 @@
 	AddComponent(/datum/component/gamemode/syndicate, TC_num, UPLINK_TYPE_NUCLEAR)
 
 /datum/role/operative/proc/NukeNameAssign(datum/mind/synd_mind)
-	var/choose_name = sanitize_safe(input(synd_mind.current, "You are a Gorlex Maradeurs agent! What is your name?", "Choose a name") as text, MAX_NAME_LEN)
+	var/choose_name = sanitize_safe(input(synd_mind.current, "Вы — агент Мародёров Gorlex! Как вас зовут?", "Выбор имени") as text, MAX_NAME_LEN)
 
 	if(!choose_name)
 		return
@@ -62,8 +62,8 @@
 				code = bombue.r_code
 				break
 		if (code)
-			antag.store_memory("<B>Syndicate Nuclear Bomb Code</B>: [code]", 0)
-			to_chat(antag.current, "The nuclear authorization code is: <B>[code]</B>")
+			antag.store_memory("<B>Код ядерной боеголовки Синдиката</B>: [code]", 0)
+			to_chat(antag.current, "Код активации ядерной боеголовки: <B>[code]</B>")
 		else
 			to_chat(usr, "<span class='warning'>No valid nuke found!</span>")
 
@@ -80,11 +80,11 @@
 	. = ..()
 	var/datum/faction/nuclear/N = faction
 	if (istype(N) && N.nuke_code)
-		antag.store_memory("<B>Syndicate Nuclear Bomb Code</B>: [N.nuke_code]", 0)
-		to_chat(antag.current, "The nuclear authorization code is: <B>[N.nuke_code]</B>")
+		antag.store_memory("<B>Код ядерной боеголовки Синдиката</B>: [N.nuke_code]", 0)
+		to_chat(antag.current, "Код активации ядерной боеголовки: <B>[N.nuke_code]</B>")
 		var/obj/item/weapon/paper/P = new
-		P.info = "The nuclear authorization code is: <b>[N.nuke_code]</b>"
-		P.name = "nuclear bomb code"
+		P.info = "Код активации ядерной боеголовки: <b>[N.nuke_code]</b>"
+		P.name = "код ядерной боеголовки"
 		P.update_icon()
 		var/mob/living/carbon/human/H = antag.current
 		P.loc = H.loc
@@ -102,7 +102,7 @@
 	if(!N)
 		return
 
-	var/nukecode = "ERROR"
+	var/nukecode = "ОШИБКА"
 	for(var/obj/machinery/nuclearbomb/bomb in poi_list)
 		if(!bomb.r_code)
 			continue

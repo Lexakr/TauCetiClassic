@@ -1,7 +1,9 @@
 // BIOMASS (Note that this code is very similar to Space Vine code)
 /obj/effect/biomass
 	name = "biomass"
-	desc = "Space barf from another dimension. It just keeps spreading!"
+	cases = list("биомасса", "биомассы", "биомассе", "биомассу", "биомассой", "биомассе")
+	gender = FEMALE
+	desc = "Космическая слизь из другого измерения. Она продолжает расползаться!"
 	icon = 'icons/obj/biomass.dmi'
 	icon_state = "stage1"
 	anchored = TRUE

@@ -151,7 +151,7 @@
 	if(next_upgrade_at < world.time)
 		upgrades_amount += 1
 		next_upgrade_at = world.time + upgrade_cooldown
-		swarm_chat_message("The Swarm", "Array upgrade capacity incremented. Examine yourself for possible upgrade prospectives.", 5)
+		swarm_chat_message("Рой", "Лимит улучшений массива увеличен. Осмотрите себя, чтобы выбрать перспективу улучшения.", 5)
 
 	if(bandwidth >= max_bandwidth)
 		return
@@ -159,7 +159,7 @@
 	if(materials_consumed >= consumed_materials_until_upgrade)
 		materials_consumed = 0
 		consumed_materials_until_upgrade += REPLICATOR_BANDWIDTH_COST_INCREASE
-		swarm_chat_message("The Swarm", "Ample materials consumed. Bandwidth increased.", 5)
+		swarm_chat_message("Рой", "Поглощено достаточно материалов. Пропускная способность увеличена.", 5)
 		bandwidth++
 
 /datum/faction/replicators/proc/process_fake_disintegration()
@@ -212,27 +212,27 @@
 		announcement.play()
 
 /datum/faction/replicators/proc/send_intercept()
-	var/interceptname = "Reality Hazard Alert"
-	var/intercepttext = {"<FONT size = 3><B>Nanotrasen Update</B>: Reality Hazard Alert.</FONT><HR>
-Reports indicate the probable transfer of a reality distortion agent onto [station_name()] during the last crew deployment cycle.
-Preliminary analysis of the organism classifies it as a level 5 biohazard. Its origin is unknown.
-Nanotrasen has issued a directive 7-10 for [station_name()]. The station is to be considered quarantined.
-Orders for all [station_name()] personnel follows:
+	var/interceptname = "Угроза искажения реальности"
+	var/intercepttext = {"<FONT size = 3><B>Сводка НаноТрейзен</B>: Угроза искажения реальности.</FONT><HR>
+Согласно поступившим отчётам, во время последней ротации экипажа на борт станции [station_name_ru()], вероятно, был занесён агент искажения реальности.
+Предварительный анализ классифицирует организм как биологическую угрозу 5-го уровня. Происхождение неизвестно.
+НаноТрейзен вводит на станции [station_name_ru()] Директиву 7-10. Станция объявляется зоной карантина.
+Предписания для всего персонала станции [station_name_ru()]:
 <ol>
-	<li>Do not leave the quarantine area.</li>
-	<li>Locate any reality distortion outbreaks on the station.</li>
-	<li>If found, use any neccesary means to contain the outbreak.</li>
-	<li>Avoid damage to the capital infrastructure of the station.</li>
+	<li>Не покидать зону карантина.</li>
+	<li>Обнаружить все очаги искажения реальности на станции.</li>
+	<li>При обнаружении использовать любые необходимые средства для локализации очага.</li>
+	<li>Избегать повреждений критически важной инфраструктуры станции.</li>
 </ol>
-Note in the event of a quarantine breach or uncontrolled spread of the biohazard, the directive 7-10 may be upgraded to a directive 7-12.
-Message ends."}
+Примечание: в случае прорыва карантина или неконтролируемого распространения биоугрозы Директива 7-10 может быть повышена до Директивы 7-12.
+Конец сообщения."}
 
 	for(var/obj/machinery/computer/communications/comm in communications_list)
 		comm.messagetitle.Add(interceptname)
 		comm.messagetext.Add(intercepttext)
 		if(!(comm.stat & (BROKEN | NOPOWER)) && comm.prints_intercept)
 			var/obj/item/weapon/paper/intercept = new /obj/item/weapon/paper( comm.loc )
-			intercept.name = "paper- [interceptname]"
+			intercept.name = "бумага — [interceptname]"
 			intercept.info = intercepttext
 			intercept.update_icon()
 
@@ -284,7 +284,7 @@ Message ends."}
 	for(var/mob/M in player_list)
 		M.playsound_local(null, 'sound/AI/DeltaBOOM.ogg', VOL_EFFECTS_MASTER, vary = FALSE, frequency = null, ignore_environment = TRUE)
 
-	to_chat(world, "Reality warp imminent in 10")
+	to_chat(world, "Искажение реальности через 10")
 	for (var/i=9 to 1 step -1)
 		sleep(10)
 		to_chat(world, "[i]")
@@ -334,35 +334,35 @@ Message ends."}
 			first = FALSE
 			node_string += "[area_name] ([node_count])"
 
-	. += "Bandwidth: [bandwidth]/[max_bandwidth]<br>"
-	. += "Generators active: [length(global.replicator_generators)]<br>"
-	. += "Portals active: [length(global.active_transponders)]<br>"
+	. += "Пропускная способность: [bandwidth]/[max_bandwidth]<br>"
+	. += "Активных генераторов: [length(global.replicator_generators)]<br>"
+	. += "Активных порталов: [length(global.active_transponders)]<br>"
 
-	. += "Transponders Destroyed By Crew: [destroyed_transponders]<br>"
-	. += "Generators Destroyed By Crew: [destroyed_generators]<br>"
-	. += "Nodes Destroyed By Crew: [destroyed_nodes]<br>"
-	. += "Catapults Destroyed By Crew: [destroyed_catapults]<br>"
+	. += "Транспондеров уничтожено экипажем: [destroyed_transponders]<br>"
+	. += "Генераторов уничтожено экипажем: [destroyed_generators]<br>"
+	. += "Узлов уничтожено экипажем: [destroyed_nodes]<br>"
+	. += "Катапульт уничтожено экипажем: [destroyed_catapults]<br>"
 
 	if(node_string != "")
-		. += "Nodes unclaimed: [node_string]<br>"
+		. += "Свободные узлы: [node_string]<br>"
 	. += "<br>"
 
 /datum/faction/replicators/custom_member_output()
-	var/score_results = "<FONT size = 2><B>Members:</B></FONT><br><ul>"
+	var/score_results = "<FONT size = 2><B>Участники:</B></FONT><br><ul>"
 	for(var/member_ckey in ckey2info)
 		var/icon/logo = icon('icons/misc/logos.dmi', "replicators")
 		var/datum/replicator_array_info/RAI = ckey2info[member_ckey]
-		score_results += "[bicon(logo, css = "style='position: relative;top:10px;'")]<b>[member_ckey]</b> was <b><span style='color:[RAI.array_color]'>[RAI.presence_name]</span></b>"
-		score_results += "<br><b>Materials Contribution:</b> [RAI.swarms_goodwill]"
-		score_results += "<br><b>Replicated Times:</b> [RAI.replicated_times]"
-		score_results += "<br><b>Placed Mine Triggers:</b> [RAI.mine_triggers]"
-		score_results += "<br><b>Eaten Humans:</b> [RAI.eaten_humans]"
-		score_results += "<br><b>Corridors Constructed:</b> [RAI.corridors_constructed]"
-		score_results += "<br><b>Corridors Crossed Times</b>: [RAI.corridor_crossed_times]"
-		score_results += "<br><b>Replicators Launched:</b> [RAI.replicators_launched]"
-		score_results += "<br><b>Array Replicators Screwed:</b> [RAI.replicators_screwed]"
-		score_results += "<br><b>Objections Received:</b> [RAI.objections_received]"
-		score_results += "<br><b>Upgrades Acquired:</b> [RAI.get_upgrades_string()]"
+		score_results += "[bicon(logo, css = "style='position: relative;top:10px;'")]<b>[member_ckey]</b> — <b><span style='color:[RAI.array_color]'>[RAI.presence_name]</span></b>"
+		score_results += "<br><b>Вклад материалами:</b> [RAI.swarms_goodwill]"
+		score_results += "<br><b>Количество репликаций:</b> [RAI.replicated_times]"
+		score_results += "<br><b>Установлено мин-ловушек:</b> [RAI.mine_triggers]"
+		score_results += "<br><b>Поглощено людей:</b> [RAI.eaten_humans]"
+		score_results += "<br><b>Построено коридоров:</b> [RAI.corridors_constructed]"
+		score_results += "<br><b>Переходов по коридорам:</b> [RAI.corridor_crossed_times]"
+		score_results += "<br><b>Запущено репликаторов:</b> [RAI.replicators_launched]"
+		score_results += "<br><b>Собрано репликаторов массива:</b> [RAI.replicators_screwed]"
+		score_results += "<br><b>Получено возражений:</b> [RAI.objections_received]"
+		score_results += "<br><b>Приобретённые улучшения:</b> [RAI.get_upgrades_string()]"
 		score_results += "<br>"
 	score_results += "</ul>"
 	return score_results

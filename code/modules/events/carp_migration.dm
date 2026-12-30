@@ -30,7 +30,7 @@
 
 	if(length(spawned_carp))
 		var/mob/living/simple_animal/hostile/carp/C = pick(spawned_carp)
-		notify_ghosts("Carp migration!", source = C, action = NOTIFY_ORBIT, header = "Carp Migration")
+		notify_ghosts("Миграция карпов!", source = C, action = NOTIFY_ORBIT, header = "Миграция карпов")
 
 /datum/event/carp_migration/end()
 	for(var/mob/living/simple_animal/hostile/carp/C in spawned_carp)

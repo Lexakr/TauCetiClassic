@@ -76,8 +76,8 @@
 		return FALSE
 
 	antag.current.playsound_local(null, 'sound/antag/ling_aler.ogg', VOL_EFFECTS_MASTER, null, FALSE)
-	to_chat(antag.current, "<span class='danger'>Воспользуйтесь \":g message\" для коммуникации с остальными Генокрадами. Помните: вы поглощаете все образцы ДНК, которые поглотила ваша жертва-генокрад.</span>")
-	to_chat(antag.current, "<span class='notice'>Мы - Генокрад, существа из далёких уголков космоса. У нас есть задачи на этой станции, которые нужно выполнить, используя свою сообразительность и при необходимости свои генетические возможности (возле вкладки Status в правой-верхней части экрана, у вас появилась вкладка - Changelling, в которой можно приобрети и использовать новые мутации).</span>")
+	to_chat(antag.current, "<span class='danger'>Воспользуйтесь \":g сообщение\" для коммуникации с остальными Генокрадами. Помните: вы поглощаете все образцы ДНК, которые поглотила ваша жертва-генокрад.</span>")
+	to_chat(antag.current, "<span class='notice'>Мы - Генокрад, существа из далёких уголков космоса. У нас есть задачи на этой станции, которые нужно выполнить, используя свою сообразительность и при необходимости свои генетические возможности (возле вкладки Status в правом верхнем углу экрана у вас появилась вкладка «Changeling», в которой можно приобрести и использовать новые мутации).</span>")
 	if(antag.current.mind && antag.current.mind.assigned_role == "Clown")
 		to_chat(antag.current, "Вы развились за пределы своей клоунской природы, что позволит вам пользоваться оружием без вреда для вас.")
 		REMOVE_TRAIT(antag.current, TRAIT_CLUMSY, GENETIC_MUTATION_TRAIT)
@@ -113,7 +113,7 @@
 	SEND_SIGNAL(antag.current, COMSIG_CLEAR_MOOD_EVENT, "changeling")
 	M.current.remove_changeling_powers(FALSE)
 	to_chat(antag.current, "<span class ='danger'>Ваш геном слабеет, а вместе с ним и засыпают ваши силы! \
-		ТЫ более не генокрад, и теперь нынешний облик - твой единственный!</span>")
+		Вы более не генокрад, и теперь нынешний облик — ваш единственный!</span>")
 	. = ..()
 
 /datum/role/changeling/proc/changelingRegen()
@@ -137,20 +137,20 @@
 
 /datum/role/changeling/GetScoreboard()
 	. = ..()
-	. += "<br><b>Changeling ID:</b> [changelingID]"
-	. += "<br><b>Genomes Absorbed:</b> [absorbedcount]"
-	. += "<br><b>Stored Essences:</b><br>"
+	. += "<br><b>ID генокрада:</b> [changelingID]"
+	. += "<br><b>Поглощено геномов:</b> [absorbedcount]"
+	. += "<br><b>Хранимые сущности:</b><br>"
 	for(var/mob/living/parasite/essence/E in essences)
 		. += printplayer(E?.mind)
 		. += "<br>"
 	if(purchasedpowers.len)
-		. += "<br><b>[changelingID] used the following abilities: </b>"
+		. += "<br><b>Приобретённые способности [changelingID]: </b>"
 		var/i = 0
 		for(var/obj/effect/proc_holder/changeling/C in purchasedpowers)
 			if(C.genomecost >= 1)
 				. += "<br><b>#[++i]</b>: [C.name]"
 	else
-		. += "<br>Changeling was too autistic and did't buy anything."
+		. += "<br>Генокрад не приобрёл ни одной способности."
 
 /datum/role/changeling/extraPanelButtons()
 	var/dat = ..()
@@ -169,9 +169,9 @@
 			domutcheck(antag.current, null)
 
 /datum/role/changeling/StatPanel()
-	stat(null, "Chemical Storage: [chem_charges]/[chem_storage]")
-	stat(null, "Genetic Damage Time: [geneticdamage]")
-	stat(null, "Absorbed DNA: [absorbedcount]")
+	stat(null, "Запас химикатов: [chem_charges]/[chem_storage]")
+	stat(null, "Время генетического урона: [geneticdamage]")
+	stat(null, "Поглощено ДНК: [absorbedcount]")
 	if(purchasedpowers.len)
 		for(var/P in purchasedpowers)
 			var/obj/effect/proc_holder/changeling/S = P
@@ -187,7 +187,7 @@
 		to_chat(changeling, "<span class='warning'>Поглощение многих генов заставило нас осознать, что мы на полпути к превращению в Мерзость - большую угрозу для всех, даже для нас. Нам следует быть аккуратнее с поглощениями.</span>")
 
 	else if(absorbedamount == OVEREATING_AMOUNT - 1)
-		to_chat(changeling, "<span class='warning'>Мы ощущаем грань, за которой находится еще более отвратительное и невообразимое человеку обличие - <B>это необратимо</B>.</span>")
+		to_chat(changeling, "<span class='warning'>Мы ощущаем грань, за которой находится ещё более отвратительное и невообразимое человеку обличие - <B>это необратимо</B>.</span>")
 
 	else if(absorbedamount == OVEREATING_AMOUNT)
 		to_chat(changeling, "<span class='danger'>Мы ощущаем, как наша плоть мутирует. Мы забываем всё. Новые конечности прорываются наружу, на их концах - смертоносные когти. Мы преобразились. <B>Мы - МЕРЗОСТЬ</B>. Конец близится.</span>")
@@ -203,10 +203,11 @@
 	changeling.real_name = changeling.name
 	geneticpoints += 6
 
-	notify_ghosts("\A [changelingID], changeling as a new abomination, at [get_area(changeling)]!", source = changeling, action = NOTIFY_ORBIT, header = "Abomination")
+	var/area/A = get_area(changeling)
+	notify_ghosts("[changelingID], генокрад в облике Мерзости, в [CASE(A, PREPOSITIONAL_CASE)]!", source = changeling, action = NOTIFY_ORBIT, header = "Мерзость")
 	for(var/mob/M in player_list)
 		if(!isnewplayer(M))
-			to_chat(M, "<font size='7' color='red'><b>A terrible roar is coming from somewhere around the station.</b></font>")
+			to_chat(M, "<font size='7' color='red'><b>Откуда-то со станции доносится ужасающий рёв.</b></font>")
 			M.playsound_local(null, 'sound/antag/abomination_start.ogg', VOL_EFFECTS_VOICE_ANNOUNCEMENT, vary = FALSE, frequency = null, ignore_environment = TRUE)
 
 #undef OVEREATING_AMOUNT

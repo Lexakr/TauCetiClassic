@@ -19,7 +19,7 @@
 
 /datum/role/wizard/Greet(greeting, custom)
 	. = ..()
-	to_chat(antag.current, "<B>Вы - Космический Маг. Космическая Федерация Магов отправила вас выполнить определенные цели:</B>")
+	to_chat(antag.current, "<B>Вы - Космический Маг. Космическая Федерация Магов отправила вас выполнить определённые цели:</B>")
 
 /datum/role/wizard/RemoveFromRole(datum/mind/M, msg_admins)
 	. = ..()
@@ -30,7 +30,7 @@
 	var/wizard_name_second = pick(wizard_second)
 	var/randomname = "[wizard_name_first] [wizard_name_second]"
 
-	var/newname = sanitize_safe(input(wizard_mob, "Вы - Космический Маг. Желаете ли вы изменить свое имя?", "Name change", randomname) as null|text, MAX_NAME_LEN)
+	var/newname = sanitize_safe(input(wizard_mob, "Вы - Космический Маг. Желаете ли вы изменить своё имя?", "Смена имени", randomname) as null|text, MAX_NAME_LEN)
 
 	if(!newname)
 		newname = randomname
@@ -68,7 +68,7 @@
 	wizard_mob.equip_to_slot_or_del(new /obj/item/weapon/teleportation_scroll(wizard_mob), SLOT_R_STORE)
 	wizard_mob.equip_to_slot_or_del(new /obj/item/weapon/spellbook(wizard_mob), SLOT_R_HAND)
 
-	to_chat(wizard_mob, "<span class='info'>Вы были достойны получить в свои руки Книгу Волшебства, открыв её вы найдете большой арсенал различных заклинаний. Выбирайте свои чародейские фокусы с умом.</span>")
+	to_chat(wizard_mob, "<span class='info'>Вы были достойны получить в свои руки Книгу Волшебства — открыв её, вы найдёте большой арсенал различных заклинаний. Выбирайте свои чародейские фокусы с умом.</span>")
 	to_chat(wizard_mob, "<span class='info'>У вас в карманах вы сможете найти Свиток Телепортации, который телепортирует вас в указанное место под покровом дыма. Используйте его при надобности.</span>")
 	wizard_mob.mind.store_memory("<B>Не забудьте приготовить свои заклинания.</B>")
 	wizard_mob.update_icons()
@@ -119,7 +119,7 @@
 /datum/role/wizard/GetScoreboard()
 	. = ..()
 	if(antag.current && antag.current.spell_list?.len)
-		. += "<br><b>[antag.name] used the following spells: </b>"
+		. += "<br><b>Заклинания [antag.name]: </b>"
 		var/i = 1
 		for(var/obj/effect/proc_holder/spell/S in antag.current.spell_list)
 			var/icon/spellicon = icon('icons/hud/actions.dmi', S.action_icon_state)
@@ -161,7 +161,7 @@
 /datum/role/wizard_apprentice/GetScoreboard()
 	. = ..()
 	if(antag.current && antag.current.spell_list?.len)
-		. += "<br><b>[antag.name] used the following spells: </b>"
+		. += "<br><b>Заклинания [antag.name]: </b>"
 		var/i = 1
 		for(var/obj/effect/proc_holder/spell/S in antag.current.spell_list)
 			var/icon/spellicon = icon('icons/hud/actions.dmi', S.action_icon_state)

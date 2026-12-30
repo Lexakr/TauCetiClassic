@@ -11,24 +11,32 @@
 
 /obj/structure/cellular_biomass/wall/nanite
 	name = "Nanomachine cluster"
-	desc = "They look so ... hungry"
+	cases = list("скопление наномашин", "скопления наномашин", "скоплению наномашин", "скопление наномашин", "скоплением наномашин", "скоплении наномашин")
+	gender = NEUTER
+	desc = "Они выглядят такими... голодными."
 	icon = 'icons/obj/structures/cellular_biomass/nanite.dmi'
 
 /obj/structure/cellular_biomass/grass/nanite
 	name = "Wave of nanomachines"
-	desc = "it pulsates..."
+	cases = list("волна наномашин", "волны наномашин", "волне наномашин", "волну наномашин", "волной наномашин", "волне наномашин")
+	gender = FEMALE
+	desc = "Она пульсирует..."
 	icon = 'icons/obj/structures/cellular_biomass/nanite.dmi'
 	plane = FLOOR_PLANE
 
 /obj/structure/cellular_biomass/lair/nanite
 	name = "Wave of nanomachines lair"
-	desc = "They look so ... hungry"
+	cases = list("логово волны наномашин", "логова волны наномашин", "логову волны наномашин", "логово волны наномашин", "логовом волны наномашин", "логове волны наномашин")
+	gender = NEUTER
+	desc = "Они выглядят такими... голодными."
 	icon = 'icons/obj/structures/cellular_biomass/nanite.dmi'
 	plane = FLOOR_PLANE
 
 /obj/structure/cellular_biomass/core/nanite
 	name = "Nanomachine cluster"
-	desc = "They look so ... hungry"
+	cases = list("скопление наномашин", "скопления наномашин", "скоплению наномашин", "скопление наномашин", "скоплением наномашин", "скоплении наномашин")
+	gender = NEUTER
+	desc = "Они выглядят такими... голодными."
 	icon = 'icons/obj/structures/cellular_biomass/nanite.dmi'
 	plane = FLOOR_PLANE
 	light_color = "#8ae6ff"
@@ -36,7 +44,9 @@
 
 /obj/structure/cellular_biomass/cleanable/nanite
 	name = "Wave of nanomachines lair"
-	desc = "They look so ... hungry"
+	cases = list("логово волны наномашин", "логова волны наномашин", "логову волны наномашин", "логово волны наномашин", "логовом волны наномашин", "логове волны наномашин")
+	gender = NEUTER
+	desc = "Они выглядят такими... голодными."
 	icon = 'icons/obj/structures/cellular_biomass/nanite.dmi'
 
 /obj/structure/cellular_biomass/wall/nanite/atom_init()
@@ -63,9 +73,11 @@
 
 /mob/living/simple_animal/hostile/cellular/nanite
 	name = "Nanite hivebot"
-	desc = "A sanity-destroying otherthing."
+	cases = list("нанитный ульебот", "нанитного ульебота", "нанитному ульеботу", "нанитного ульебота", "нанитным ульеботом", "нанитном ульеботе")
+	gender = MALE
+	desc = "Порождение иного мира, сводящее с ума."
 	icon = 'icons/obj/structures/cellular_biomass/nanite.dmi'
-	speak_emote = list("gibbers")
+	speak_emote = list("бормочет")
 	attacktext = "gnaw"
 	attack_sound = list('sound/weapons/circsawhit.ogg')
 	w_class = SIZE_HUMAN
@@ -144,7 +156,7 @@
 			s.start()
 		if(cloning == TRUE)
 			if(health < maxHealth / 2)
-				visible_message("<b>[src]</b> on impact duplicates!")
+				visible_message("<b>[C_CASE(src, NOMINATIVE_CASE)]</b> раздваивается от удара!")
 				var/mob/living/simple_animal/hostile/cellular/nanite/newnanite = new type(src.loc)
 				health = health
 				maxHealth = maxHealth / 2
@@ -201,7 +213,7 @@
 
 /mob/living/simple_animal/hostile/cellular/nanite/death()
 	..()
-	visible_message("<b>[src]</b> blows apart!")
+	visible_message("<b>[C_CASE(src, NOMINATIVE_CASE)]</b> разлетается на части!")
 	new /obj/effect/decal/cleanable/blood/gibs/robot(src.loc)
 	var/datum/effect/effect/system/spark_spread/s = new /datum/effect/effect/system/spark_spread
 	s.set_up(3, 1, src)

@@ -43,10 +43,10 @@
 /datum/role/gangster/Greet(laterole)
 	antag.current.playsound_local(null, 'sound/antag/thatshowfamiliesworks.ogg', VOL_EFFECTS_MASTER, null, FALSE)
 
-	to_chat(antag.current, "<B><font size=6 color=red>Вы все еще командный антагонист. Делай то, что нужно твоей банде!</font></B>")
-	to_chat(antag.current, "<B>Поскольку Вы первый гангстер, ваша форма и баллончик с краской находится в инвентаре!</B>")
-	to_chat(antag.current, "<B><font size=3 color=red>[faction.name] на всю жизнь!</font></B>")
-	to_chat(antag.current, "<B><font size=2 color=red>Помечайте территорию краской, надевай цвета своей банды, и набирай больше гангстеров с помощью Вступительных Наборов!</font></B>")
+	to_chat(antag.current, "<B><font size=6 color=red>Вы всё ещё командный антагонист. Делайте то, что нужно вашей банде!</font></B>")
+	to_chat(antag.current, "<B>Поскольку вы первый гангстер, ваша форма и баллончик с краской находятся в инвентаре!</B>")
+	to_chat(antag.current, "<B><font size=3 color=red>[C_CASE(faction, NOMINATIVE_CASE)] на всю жизнь!</font></B>")
+	to_chat(antag.current, "<B><font size=2 color=red>Помечайте территорию краской, надевайте цвета своей банды и набирайте больше гангстеров с помощью Вступительных Наборов!</font></B>")
 	to_chat(antag.current, "<B><font size=4 color=red>Будьте осторожны, убийства приведут к более решительным действиям НаноТрейзен.</font></B>")
 
 /datum/role/gangster/extraPanelButtons()
@@ -69,7 +69,7 @@
 				)
 				var/equipped = H.equip_in_one_of_slots(O, slots)
 				if(!equipped)
-					to_chat(H, "Unfortunately, you could not bring your [O] to this shift. You will need to find one.")
+					to_chat(H, "К сожалению, вы не смогли взять с собой [CASE(O, ACCUSATIVE_CASE)] на эту смену. Придётся найти замену.")
 					qdel(O)
 
 /datum/role/gangster/proc/equip_gangster_in_inventory()
@@ -85,7 +85,7 @@
 			)
 			var/equipped = H.equip_in_one_of_slots(O, slots)
 			if(!equipped)
-				to_chat(H, "Unfortunately, you could not bring your [O] to this shift. You will need to find one.")
+				to_chat(H, "К сожалению, вы не смогли взять с собой [CASE(O, ACCUSATIVE_CASE)] на эту смену. Придётся найти замену.")
 				qdel(O)
 
 /datum/role/gangster/leader
@@ -105,7 +105,7 @@
 
 /datum/role/traitor/dealer/OnPostSetup(laterole)
 	var/mob/living/carbon/human/H = antag.current
-	notify_ghosts("New gun dealer!", source = H, action = NOTIFY_ORBIT, header = "Gun Dealer")
+	notify_ghosts("Новый торговец оружием!", source = H, action = NOTIFY_ORBIT, header = "Торговец оружием")
 	H.equipOutfit(/datum/outfit/families_traitor)
 	. = ..()
 
@@ -131,7 +131,7 @@
 	G.help_sent = TRUE
 	var/datum/objective/gang/help_gang/HG = AppendObjective(/datum/objective/gang/help_gang)
 	if(HG)
-		HG.explanation_text = "Попытайтесь привести к победе [G.name]"
+		HG.explanation_text = "Попытайтесь привести к победе банду «[C_CASE(G, NOMINATIVE_CASE)]»."
 		HG.my_gang = G
 
 	AppendObjective(/datum/objective/survive)
@@ -141,9 +141,9 @@
 	if(!..())
 		return FALSE
 
-	to_chat(antag.current, "<span class='warning'>Вас экстренно отослал синдикат, чтобы вы успели навести хаос на станции.</span>")
+	to_chat(antag.current, "<span class='warning'>Вас экстренно отослал Синдикат, чтобы вы успели навести хаос на станции.</span>")
 	to_chat(antag.current, "<span class='warning'>У вас есть аплинк с уменьшенным, но более интересным арсеналом. Бандитам это точно понравится.</span>")
 	to_chat(antag.current, "<span class='warning'>С помощью КПК и ИД-карты вы можете связаться с членами банды, не теряя маскировки.</span>")
-	to_chat(antag.current, "<span class='warning'>Вам была выдана система фултон, используя её вы сможете отправить любые ценные вещи(мехи, оружие, машинерия) синдикату и получить дополнительные телекристаллы.</span>")
+	to_chat(antag.current, "<span class='warning'>Вам была выдана система фултон — используя её, вы сможете отправить любые ценные вещи (мехи, оружие, машинерию) Синдикату и получить дополнительные телекристаллы.</span>")
 	to_chat(antag.current, "<span class='warning'>Фултон встроен прямо в ваш аплинк, а аплинк встроен в макет рации НаноТрейзен.</span>")
 	return TRUE

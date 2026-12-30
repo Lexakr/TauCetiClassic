@@ -95,15 +95,15 @@
 	var/icon/logo = get_logo_icon()
 	switch(greeting)
 		if (GREET_ROUNDSTART)
-			to_chat(antag.current, "[bicon(logo, css = "style='position:relative; top:10;'")] <span class='danger'>You are a Syndicate agent, a Traitor.</span>")
+			to_chat(antag.current, "[bicon(logo, css = "style='position:relative; top:10;'")] <span class='danger'>Вы — агент Синдиката, предатель.</span>")
 		if (GREET_AUTOTRAITOR)
-			to_chat(antag.current, "[bicon(logo, css = "style='position:relative; top:10;'")] <span class='danger'>You are now a Traitor.<br>Your memory clears up as you remember your identity as a sleeping agent of the Syndicate. It's time to pay your debt to them. </span>")
+			to_chat(antag.current, "[bicon(logo, css = "style='position:relative; top:10;'")] <span class='danger'>Теперь вы — предатель.<br>Ваша память проясняется: вы вспоминаете, что являетесь спящим агентом Синдиката. Пришло время отплатить им свой долг.</span>")
 		if (GREET_LATEJOIN)
-			to_chat(antag.current, "[bicon(logo, css = "style='position:relative; top:10;'")] <span class='danger'>You are a Traitor.<br>As a Syndicate agent, your goal is to infiltrate the crew and accomplish your objectives at all costs.</span>")
+			to_chat(antag.current, "[bicon(logo, css = "style='position:relative; top:10;'")] <span class='danger'>Вы — предатель.<br>Как агент Синдиката, вы должны внедриться в экипаж и выполнить свои цели любой ценой.</span>")
 		if (GREET_SYNDBEACON)
-			to_chat(antag.current, "[bicon(logo, css = "style='position:relative; top:10;'")] <span class='danger'>You have joined the ranks of the Syndicate and thus became a traitor to the Nanotrasen!</span>")
+			to_chat(antag.current, "[bicon(logo, css = "style='position:relative; top:10;'")] <span class='danger'>Вы вступили в ряды Синдиката и стали предателем НаноТрейзен!</span>")
 		else
-			to_chat(antag.current, "[bicon(logo, css = "style='position:relative; top:10;'")] <span class='danger'>You are a Traitor.</span>")
+			to_chat(antag.current, "[bicon(logo, css = "style='position:relative; top:10;'")] <span class='danger'>Вы — предатель.</span>")
 
 	return TRUE
 
@@ -147,7 +147,7 @@
 
 /datum/role/traitor/syndcall/Greet(greeting, custom)
 	..()
-	to_chat(antag.current, "<span class='userdanger'> <B>ATTENTION:</B> You hear a call from the Syndicate...</span>")
+	to_chat(antag.current, "<span class='userdanger'><B>ВНИМАНИЕ:</B> Вы слышите зов Синдиката...</span>")
 
 /datum/role/traitor/syndcall/OnPostSetup(laterole)
 	. = ..()

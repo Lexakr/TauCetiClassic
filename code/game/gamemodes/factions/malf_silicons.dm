@@ -53,15 +53,15 @@
 	..()
 
 /datum/faction/malf_silicons/proc/capture_the_station()
-	to_chat(world, "<FONT size = 3><B>The AI has won!</B></FONT>")
-	to_chat(world, "<B>It has fully taken control of all of [station_name()]'s systems.</B>")
+	to_chat(world, "<FONT size = 3><B>ИИ победил!</B></FONT>")
+	to_chat(world, "<B>Он полностью захватил контроль над всеми системами станции [station_name_ru()].</B>")
 
 	to_nuke_or_not_to_nuke = TRUE
 	for(var/datum/role/malfAI/role in members)
 		var/mob/living/silicon/ai/AI = role.antag.current
-		to_chat(AI, "Congratulations you have taken control of the station.")
-		to_chat(AI, "You may decide to blow up the station. You have 60 seconds to choose.")
-		to_chat(AI, "You should have a new verb in the Malfunction tab. If you dont - rejoin the game.")
+		to_chat(AI, "Поздравляем, вы захватили контроль над станцией.")
+		to_chat(AI, "Вы можете взорвать станцию. У вас есть 60 секунд на выбор.")
+		to_chat(AI, "У вас должен появиться новый глагол во вкладке «Malfunction». Если его нет — перезайдите в игру.")
 		new /datum/AI_Module/ai_win(AI)
 	addtimer(CALLBACK(src, PROC_REF(remove_ai_win_verb)), 600)
 
@@ -110,7 +110,7 @@
 	SSticker.explosion_in_progress = TRUE
 	for(var/mob/M in player_list)
 		M.playsound_local(null, 'sound/AI/DeltaBOOM.ogg', VOL_EFFECTS_MASTER, vary = FALSE, frequency = null, ignore_environment = TRUE)
-	to_chat(world, "Self-destructing in 10")
+	to_chat(world, "Самоуничтожение через 10")
 	for (var/i=9 to 1 step -1)
 		sleep(10)
 		to_chat(world, "[i]")
@@ -127,50 +127,50 @@
 	var/malf_dead = is_malf_ai_dead()
 	var/crew_evacuated = (SSshuttle.location == SHUTTLE_AT_CENTCOM)
 	var/dat = ""
-	dat += "<h3>Malfunction mode resume:</h3>"
+	dat += "<h3>Итоги режима сбоя ИИ:</h3>"
 
 	if(station_captured &&						SSticker.station_was_nuked)
-		dat += "<span class='red'>AI Victory!</span>"
-		dat += "<br><b>Everyone was killed by the self-destruct!</b>"
+		dat += "<span class='red'>Победа ИИ!</span>"
+		dat += "<br><b>Все погибли в результате самоуничтожения станции!</b>"
 		feedback_add_details("[ID]_success","SUCCESS")
 		SSStatistics.score.roleswon++
 
 	else if(station_captured && malf_dead &&	!SSticker.station_was_nuked)
-		dat += "<span class='red'>Neutral Victory.</span>"
-		dat += "<br><b>The AI has been killed!</b> The staff has lose control over the station."
+		dat += "<span class='red'>Нейтральная победа.</span>"
+		dat += "<br><b>ИИ был уничтожен!</b> Однако персонал утратил контроль над станцией."
 		feedback_add_details("[ID]_success","HALF")
 
 	else if(station_captured && !malf_dead &&	!SSticker.station_was_nuked)
-		dat += "<span class='red'>AI Victory!</span>"
-		dat += "<br><b>The AI has chosen not to explode you all!</b>"
+		dat += "<span class='red'>Победа ИИ!</span>"
+		dat += "<br><b>ИИ решил не взрывать всех вас!</b>"
 		feedback_add_details("[ID]_success","SUCCESS")
 		SSStatistics.score.roleswon++
 
 	else if(!station_captured && SSticker.station_was_nuked)
-		dat += "<span class='red'>Neutral Victory.</span>"
-		dat += "<br><b>Everyone was killed by the nuclear blast!</b>"
+		dat += "<span class='red'>Нейтральная победа.</span>"
+		dat += "<br><b>Все погибли от ядерного взрыва!</b>"
 		feedback_add_details("[ID]_success","HALF")
 
 	else if(!station_captured && malf_dead &&	!SSticker.station_was_nuked)
-		dat += "<span class='red'>Human Victory.</span>"
-		dat += "<br><b>The AI has been killed!</b> The staff is victorious."
+		dat += "<span class='red'>Победа людей.</span>"
+		dat += "<br><b>ИИ был уничтожен!</b> Персонал одержал победу."
 		feedback_add_details("[ID]_success","FAIL")
 
 	else if(!station_captured && !malf_dead &&	!SSticker.station_was_nuked && crew_evacuated)
-		dat += "<span class='red'>Neutral Victory.</span>"
-		dat += "<br><b>The Corporation has lose [station_name()]! All survived personnel will be fired!</b>"
+		dat += "<span class='red'>Нейтральная победа.</span>"
+		dat += "<br><b>Корпорация потеряла станцию [station_name_ru()]! Весь выживший персонал будет уволен!</b>"
 		feedback_add_details("[ID]_success","HALF")
 
 	else if(!station_captured && !malf_dead &&	!SSticker.station_was_nuked && !crew_evacuated)
-		dat += "<span class='red'>Neutral Victory.</span>"
-		dat += "<br><b>Round was mysteriously interrupted!</b>"
+		dat += "<span class='red'>Нейтральная победа.</span>"
+		dat += "<br><b>Раунд был загадочным образом прерван!</b>"
 		feedback_add_details("[ID]_success","HALF")
 
 	return dat
 
 /datum/faction/malf_silicons/GetScoreboard()
 	var/dat = custom_result()
-	dat += "<br><b>The malfunctioning AI were:</b>"
+	dat += "<br><b>Сбойные ИИ:</b>"
 
 	for(var/datum/role/malfAI/role in members)
 		var/mob/living/silicon/ai/cur_AI = role.antag.current
@@ -178,18 +178,18 @@
 			var/icon/flat = getFlatIcon(cur_AI)
 			end_icons += flat
 			var/tempstate = end_icons.len
-			dat += {"<br><img src="logo_[tempstate].png"> <b>[role.antag.key]</b> was <b>[role.antag.name]</b> ("}
+			dat += {"<br><img src="logo_[tempstate].png"> <b>[role.antag.key]</b> — <b>[role.antag.name]</b> ("}
 			if(cur_AI.stat == DEAD)
-				dat += "deactivated"
+				dat += "деактивирован"
 			else
-				dat += "operational"
+				dat += "активен"
 			if(cur_AI.real_name != role.antag.name)
-				dat += " as [cur_AI.real_name]"
+				dat += " под именем [cur_AI.real_name]"
 		else
 			var/icon/sprotch = icon('icons/mob/robots.dmi', "gib6")
 			end_icons += sprotch
 			var/tempstate = end_icons.len
-			dat += {"<br><img src="logo_[tempstate].png"> <b>[role.antag.key]</b> was <b>[role.antag.name]</b> ("}
-			dat += "hardware destroyed"
+			dat += {"<br><img src="logo_[tempstate].png"> <b>[role.antag.key]</b> — <b>[role.antag.name]</b> ("}
+			dat += "оборудование уничтожено"
 		dat += ")"
 	return dat

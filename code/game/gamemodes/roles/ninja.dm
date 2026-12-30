@@ -53,7 +53,7 @@
 					var/datum/objective/target/protect/ninja_objective = AppendObjective(/datum/objective/target/protect)
 					if(ninja_objective)
 						ninja_objective.target = objective_p.target
-						ninja_objective.explanation_text = "Protect [objective_p.target.current.real_name], the [objective_p.target.assigned_role]."
+						ninja_objective.explanation_text = "Защитите [job_case(objective_p.target.assigned_role, ACCUSATIVE_CASE)] [objective_p.target.current.real_name]."
 
 				if(istype(objective_p, /datum/objective/steal))
 					var/datum/objective/steal/ninja_objective = AppendObjective(/datum/objective/steal)
@@ -75,15 +75,15 @@
 			var/datum/objective/target/assassinate/ninja_objective = AppendObjective(/datum/objective/target/assassinate)
 			if(ninja_objective)
 				ninja_objective.target = second_ninja.antag
-				ninja_objective.explanation_text = "Assassinate [second_ninja.antag.current.real_name], the [second_ninja.antag.special_role]."
+				ninja_objective.explanation_text = "Устраните вражеского ниндзя — [second_ninja.antag.current.real_name]."
 
 	return TRUE
 
 /datum/role/ninja/Greet(greeting, custom)
 	. = ..()
-	var/directive = generate_ninja_directive("heel") //Only hired by antags, not NT
-	to_chat(antag.current, "<span class = 'info'><B>You are <font color='red'>Ninja</font>!</B></span>")
-	to_chat(antag.current, "You are an elite mercenary assassin of the Spider Clan, [antag.current.real_name]. You have a variety of abilities at your disposal, thanks to your nano-enhanced cyber armor")
-	to_chat(antag.current, "Your current directive is: <span class = 'red'><B>[directive]</B></span>")
-	to_chat(antag.current, "<span class = 'info'>Try your best to adhere to this.</span>")
-	antag.store_memory("<B>Directive:</B> <span class='red'>[directive]</span><br>")
+	var/directive = generate_ninja_directive("Синдикат")
+	to_chat(antag.current, "<span class = 'info'><B>Вы — <font color='red'>Ниндзя</font>!</B></span>")
+	to_chat(antag.current, "Вы — элитный наёмный убийца Клана Паука, [antag.current.real_name]. Благодаря вашей наноусиленной киберброне в вашем распоряжении множество способностей.")
+	to_chat(antag.current, "Ваша текущая директива: <span class = 'red'><B>[directive]</B></span>")
+	to_chat(antag.current, "<span class = 'info'>Постарайтесь по возможности придерживаться её.</span>")
+	antag.store_memory("<B>Директива:</B> <span class='red'>[directive]</span><br>")
