@@ -1,12 +1,14 @@
 /datum/reagent/toxin
 	name = "Toxin"
 	id = "toxin"
-	description = "A toxic chemical."
+	cases = list("токсин", "токсина", "токсину", "токсин", "токсином", "токсине")
+	gender = MALE
+	description = "Токсичное химическое вещество."
 	reagent_state = LIQUID
 	color = "#cf3600" // rgb: 207, 54, 0
 	var/toxpwr = 0.7 // Toxins are really weak, but without being treated, last very long.
 	custom_metabolism = 0.1
-	taste_message = "bitterness"
+	taste_message = "горечи"
 	flags = list(IS_ORGANIC = TRUE)
 
 	// Most toxins use "ticks" to determine their effect. The list is initialized here to be used there later.
@@ -27,7 +29,9 @@
 /datum/reagent/toxin/amatoxin
 	name = "Amatoxin"
 	id = "amatoxin"
-	description = "A powerful poison derived from certain species of mushroom."
+	cases = list("аматоксин", "аматоксина", "аматоксину", "аматоксин", "аматоксином", "аматоксине")
+	gender = MALE
+	description = "Сильный яд, получаемый из некоторых видов грибов."
 	reagent_state = LIQUID
 	color = "#792300" // rgb: 121, 35, 0
 	toxpwr = 1
@@ -36,7 +40,9 @@
 /datum/reagent/toxin/mutagen
 	name = "Unstable mutagen"
 	id = "mutagen"
-	description = "Might cause unpredictable mutations. Keep away from children."
+	cases = list("нестабильный мутаген", "нестабильного мутагена", "нестабильному мутагену", "нестабильный мутаген", "нестабильным мутагеном", "нестабильном мутагене")
+	gender = MALE
+	description = "Может вызывать непредсказуемые мутации. Беречь от детей."
 	reagent_state = LIQUID
 	color = "#13bc5e" // rgb: 19, 188, 94
 	toxpwr = 0
@@ -67,7 +73,9 @@
 /datum/reagent/toxin/phoron
 	name = "Phoron"
 	id = "phoron"
-	description = "Phoron in its liquid form."
+	cases = list("форон", "форона", "форону", "форон", "фороном", "фороне")
+	gender = MALE
+	description = "Форон в жидкой форме."
 	reagent_state = LIQUID
 	color = "#ef0097" // rgb: 231, 27, 0
 	toxpwr = 3
@@ -115,7 +123,9 @@
 /datum/reagent/toxin/lexorin
 	name = "Lexorin"
 	id = "lexorin"
-	description = "Lexorin temporarily stops respiration. Causes tissue damage."
+	cases = list("лексорин", "лексорина", "лексорину", "лексорин", "лексорином", "лексорине")
+	gender = MALE
+	description = "Лексорин временно останавливает дыхание. Вызывает повреждение тканей."
 	reagent_state = LIQUID
 	color = "#c8a5dc" // rgb: 200, 165, 220
 	toxpwr = 0
@@ -139,7 +149,9 @@
 /datum/reagent/toxin/slimejelly
 	name = "Slime Jelly"
 	id = "slimejelly"
-	description = "A gooey semi-liquid produced from one of the deadliest lifeforms in existence. SO REAL."
+	cases = list("слаймовое желе", "слаймового желе", "слаймовому желе", "слаймовое желе", "слаймовым желе", "слаймовом желе")
+	gender = NEUTER
+	description = "Липкая полужидкая субстанция, производимая одной из самых смертоносных форм жизни во вселенной. КАК НАСТОЯЩАЯ."
 	reagent_state = LIQUID
 	color = "#801e28" // rgb: 128, 30, 40
 	toxpwr = 0
@@ -159,7 +171,9 @@
 /datum/reagent/toxin/cyanide //Fast and Lethal
 	name = "Cyanide"
 	id = "cyanide"
-	description = "A highly toxic chemical."
+	cases = list("цианид", "цианида", "цианиду", "цианид", "цианидом", "цианиде")
+	gender = MALE
+	description = "Крайне токсичное химическое вещество."
 	reagent_state = LIQUID
 	color = "#cf3600" // rgb: 207, 54, 0
 	toxpwr = 4
@@ -190,7 +204,9 @@
 /datum/reagent/toxin/minttoxin
 	name = "Mint Toxin"
 	id = "minttoxin"
-	description = "Useful for dealing with undesirable customers."
+	cases = list("мятный токсин", "мятного токсина", "мятному токсину", "мятный токсин", "мятным токсином", "мятном токсине")
+	gender = MALE
+	description = "Полезен для расправы с нежелательными клиентами."
 	reagent_state = LIQUID
 	color = "#cf3600" // rgb: 207, 54, 0
 	toxpwr = 0
@@ -207,7 +223,9 @@
 /datum/reagent/toxin/carpotoxin
 	name = "Carpotoxin"
 	id = "carpotoxin"
-	description = "A deadly neurotoxin produced by the dreaded space carp."
+	cases = list("карпотоксин", "карпотоксина", "карпотоксину", "карпотоксин", "карпотоксином", "карпотоксине")
+	gender = MALE
+	description = "Смертельный нейротоксин, вырабатываемый грозным космическим карпом."
 	reagent_state = LIQUID
 	color = "#003333" // rgb: 0, 51, 51
 	toxpwr = 2
@@ -216,7 +234,9 @@
 /datum/reagent/toxin/zombiepowder
 	name = "Zombie Powder"
 	id = "zombiepowder"
-	description = "A strong neurotoxin that puts the subject into a death-like state."
+	cases = list("зомби-порошок", "зомби-порошка", "зомби-порошку", "зомби-порошок", "зомби-порошком", "зомби-порошке")
+	gender = MALE
+	description = "Сильный нейротоксин, вводящий субъекта в состояние, подобное смерти."
 	reagent_state = SOLID
 	color = "#669900" // rgb: 102, 153, 0
 	toxpwr = 0.5
@@ -253,7 +273,9 @@
 /datum/reagent/toxin/mindbreaker
 	name = "Mindbreaker Toxin"
 	id = "mindbreaker"
-	description = "A powerful hallucinogen, it can cause fatal effects in users."
+	cases = list("токсин-мозголом", "токсина-мозголома", "токсину-мозголому", "токсин-мозголом", "токсином-мозголомом", "токсине-мозголоме")
+	gender = MALE
+	description = "Мощный галлюциноген, способный вызывать смертельные последствия у употребивших его."
 	reagent_state = LIQUID
 	color = "#b31008" // rgb: 139, 166, 233
 	toxpwr = 0
@@ -271,7 +293,9 @@
 /datum/reagent/toxin/plantbgone
 	name = "Plant-B-Gone"
 	id = "plantbgone"
-	description = "A harmful toxic mixture to kill plantlife. Do not ingest!"
+	cases = list("гербицид", "гербицида", "гербициду", "гербицид", "гербицидом", "гербициде")
+	gender = MALE
+	description = "Вредная токсичная смесь для уничтожения растительности. Не принимать внутрь!"
 	reagent_state = LIQUID
 	color = "#49002e" // rgb: 73, 0, 46
 	toxpwr = 1
@@ -353,7 +377,9 @@
 /datum/reagent/toxin/stoxin
 	name = "Sleep Toxin"
 	id = "stoxin"
-	description = "An effective hypnotic used to treat insomnia."
+	cases = list("снотворный токсин", "снотворного токсина", "снотворному токсину", "снотворный токсин", "снотворным токсином", "снотворном токсине")
+	gender = MALE
+	description = "Эффективное снотворное, применяемое для лечения бессонницы."
 	reagent_state = LIQUID
 	color = "#e895cc" // rgb: 232, 149, 204
 	toxpwr = 0
@@ -391,7 +417,9 @@
 /datum/reagent/toxin/chloralhydrate
 	name = "Chloral Hydrate"
 	id = "chloralhydrate"
-	description = "A powerful sedative."
+	cases = list("хлоралгидрат", "хлоралгидрата", "хлоралгидрату", "хлоралгидрат", "хлоралгидратом", "хлоралгидрате")
+	gender = MALE
+	description = "Мощное седативное средство."
 	reagent_state = SOLID
 	color = "#000067" // rgb: 0, 0, 103
 	toxpwr = 0
@@ -424,7 +452,9 @@
 /datum/reagent/toxin/potassium_chloride
 	name = "Potassium Chloride"
 	id = "potassium_chloride"
-	description = "A delicious salt that stops the heart when injected into cardiac muscle."
+	cases = list("хлорид калия", "хлорида калия", "хлориду калия", "хлорид калия", "хлоридом калия", "хлориде калия")
+	gender = MALE
+	description = "Вкусная соль, останавливающая сердце при введении в сердечную мышцу."
 	reagent_state = SOLID
 	color = "#ffffff" // rgb: 255,255,255
 	toxpwr = 0
@@ -450,7 +480,9 @@
 /datum/reagent/toxin/potassium_chlorophoride
 	name = "Potassium Chlorophoride"
 	id = "potassium_chlorophoride"
-	description = "A specific chemical based on Potassium Chloride to stop the heart for surgery. Not safe to eat!"
+	cases = list("хлорофорид калия", "хлорофорида калия", "хлорофориду калия", "хлорофорид калия", "хлорофоридом калия", "хлорофориде калия")
+	gender = MALE
+	description = "Особое химическое вещество на основе хлорида калия для остановки сердца во время операции. Непригодно для употребления в пищу!"
 	reagent_state = SOLID
 	color = "#ffffff" // rgb: 255,255,255
 	toxpwr = 2
@@ -476,7 +508,9 @@
 /datum/reagent/toxin/beer2	//disguised as normal beer for use by emagged brobots
 	name = "Beer"
 	id = "beer2"
-	description = "An alcoholic beverage made from malted grains, hops, yeast, and water. The fermentation appears to be incomplete." //If the players manage to analyze this, they deserve to know something is wrong.
+	cases = list("пиво", "пива", "пиву", "пиво", "пивом", "пиве")
+	gender = NEUTER
+	description = "Алкогольный напиток из солодового зерна, хмеля, дрожжей и воды. Похоже, брожение не завершено." //If the players manage to analyze this, they deserve to know something is wrong.
 	reagent_state = LIQUID
 	color = "#fbbf0d" // rgb: 251, 191, 13
 	custom_metabolism = 0.15 // Sleep toxins should always be consumed pretty fast
@@ -506,7 +540,9 @@
 /datum/reagent/toxin/mutetoxin //the new zombie powder. @ TG Port
 	name = "Mute Toxin"
 	id = "mutetoxin"
-	description = "A toxin that temporarily paralyzes the vocal cords."
+	cases = list("токсин немоты", "токсина немоты", "токсину немоты", "токсин немоты", "токсином немоты", "токсине немоты")
+	gender = MALE
+	description = "Токсин, временно парализующий голосовые связки."
 	color = "#f0f8ff" // rgb: 240, 248, 255
 	custom_metabolism = 0.4
 	toxpwr = 0
@@ -522,7 +558,9 @@
 /datum/reagent/toxin/acid
 	name = "Sulphuric acid"
 	id = "sacid"
-	description = "A very corrosive mineral acid with the molecular formula H2SO4."
+	cases = list("серная кислота", "серной кислоты", "серной кислоте", "серную кислоту", "серной кислотой", "серной кислоте")
+	gender = FEMALE
+	description = "Очень едкая минеральная кислота с молекулярной формулой H2SO4."
 	reagent_state = LIQUID
 	color = "#db5008" // rgb: 219, 80, 8
 	toxpwr = 1
@@ -601,7 +639,9 @@
 /datum/reagent/toxin/acid/polyacid
 	name = "Polytrinic acid"
 	id = "pacid"
-	description = "Polytrinic acid is a an extremely corrosive chemical substance."
+	cases = list("политриновая кислота", "политриновой кислоты", "политриновой кислоте", "политриновую кислоту", "политриновой кислотой", "политриновой кислоте")
+	gender = FEMALE
+	description = "Политриновая кислота — чрезвычайно едкое химическое вещество."
 	reagent_state = LIQUID
 	color = "#8e18a9" // rgb: 142, 24, 169
 	toxpwr = 2
@@ -612,10 +652,12 @@
 /datum/reagent/toxin/nicotine
 	name = "Nicotine"
 	id = "nicotine"
-	description = "A highly addictive stimulant extracted from the tobacco plant."
+	cases = list("никотин", "никотина", "никотину", "никотин", "никотином", "никотине")
+	gender = MALE
+	description = "Стимулятор, вызывающий сильное привыкание, получаемый из табака."
 	color = "#60a584"      // rgb: 96, 165, 132
 	custom_metabolism = 0.005
-	taste_message = "smoke"
+	taste_message = "дыма"
 	overdose = 1.2           // ~33 minutes if smoking regular cigs
 	toxpwr = 0
 
@@ -675,7 +717,9 @@
 /datum/reagent/alphaamanitin
 	name = "Alpha-amanitin"
 	id = "alphaamanitin"
-	description = "Deadly rapidly degrading toxin derived from certain species of mushrooms."
+	cases = list("альфа-аманитин", "альфа-аманитина", "альфа-аманитину", "альфа-аманитин", "альфа-аманитином", "альфа-аманитине")
+	gender = MALE
+	description = "Смертельный быстро распадающийся токсин, получаемый из некоторых видов грибов."
 	color = "#792300" //rgb: 121, 35, 0
 	custom_metabolism = 0.5
 	flags = list(IS_ORGANIC = TRUE)
@@ -692,7 +736,9 @@
 /datum/reagent/aflatoxin
 	name = "Aflatoxin"
 	id = "aflatoxin"
-	description = "Deadly toxin delayed action. Causes general poisoning and damage the structure of DNA."
+	cases = list("афлатоксин", "афлатоксина", "афлатоксину", "афлатоксин", "афлатоксином", "афлатоксине")
+	gender = MALE
+	description = "Смертельный токсин отложенного действия. Вызывает общее отравление и повреждает структуру ДНК."
 	reagent_state = LIQUID
 	color = "#792300" //rgb: 59, 8, 5
 	custom_metabolism = 0.05
@@ -716,11 +762,13 @@
 /datum/reagent/chefspecial	//From VG. Only for traitors
 	name = "Chef's Special"
 	id = "chefspecial"
-	description = "An extremely toxic chemical that will surely end in death."
+	cases = list("фирменный соус шефа", "фирменного соуса шефа", "фирменному соусу шефа", "фирменный соус шефа", "фирменным соусом шефа", "фирменном соусе шефа")
+	gender = MALE
+	description = "Чрезвычайно токсичное химическое вещество, гарантированно приводящее к смерти."
 	reagent_state = LIQUID
 	color = "#792300" //rgb: 207, 54, 0
 	custom_metabolism = 0.01
-	taste_message = "DEATH"
+	taste_message = "СМЕРТИ"
 
 	data = list()
 
@@ -743,11 +791,13 @@
 /datum/reagent/sanguisacid
 	name = "Sanguis Acid"
 	id = "sanguisacid"
-	description = "A toxin that burns the blood in the body causes hematemesis. Only works on humanoids."
+	cases = list("сангвис-кислота", "сангвис-кислоты", "сангвис-кислоте", "сангвис-кислоту", "сангвис-кислотой", "сангвис-кислоте")
+	gender = FEMALE
+	description = "Токсин, выжигающий кровь в организме и вызывающий кровавую рвоту. Действует только на гуманоидов."
 	reagent_state = LIQUID
 	color = "#861102"
 	custom_metabolism = 0.05
-	taste_message = "bitter blood"
+	taste_message = "горькой крови"
 
 /datum/reagent/sanguisacid/on_general_digest(mob/living/carbon/human/H)
 	. = ..()
@@ -772,11 +822,13 @@
 /datum/reagent/bonebreaker
 	name = "BB EX-01"
 	id = "bonebreaker"
-	description = "Experimental poison of unknown origin. When introduced into the body of a living being, the poison relaxes the structure of the bones, and then breaks them."
+	cases = list("BB EX-01", "BB EX-01", "BB EX-01", "BB EX-01", "BB EX-01", "BB EX-01")
+	gender = MALE
+	description = "Экспериментальный яд неизвестного происхождения. Попадая в организм живого существа, он размягчает структуру костей, а затем ломает их."
 	reagent_state = LIQUID
 	color = "#3d3549"
 	custom_metabolism = 0.1
-	taste_message = "something disgusting"
+	taste_message = "чего-то отвратительного"
 	data = list()
 
 /datum/reagent/bonebreaker/on_general_digest(mob/living/carbon/human/H)
@@ -806,7 +858,9 @@
 /datum/reagent/dioxin
 	name = "Dioxin"
 	id = "dioxin"
-	description = "A powerful poison with a cumulative effect."
+	cases = list("диоксин", "диоксина", "диоксину", "диоксин", "диоксином", "диоксине")
+	gender = MALE
+	description = "Мощный яд с накопительным эффектом."
 	reagent_state = LIQUID
 	color = "#792300" //rgb: 207, 54, 0
 	custom_metabolism = 0 //No metabolism
@@ -851,7 +905,9 @@
 /datum/reagent/mulligan
 	name = "Mulligan Toxin"
 	id = "mulligan"
-	description = "This toxin will rapidly change the DNA of human beings. Commonly used by Syndicate spies and assassins in need of an emergency ID change."
+	cases = list("токсин «Маллиган»", "токсина «Маллиган»", "токсину «Маллиган»", "токсин «Маллиган»", "токсином «Маллиган»", "токсине «Маллиган»")
+	gender = MALE
+	description = "Этот токсин стремительно изменяет ДНК человека. Обычно используется шпионами и убийцами Синдиката для экстренной смены личности."
 	reagent_state = LIQUID
 	color = "#5eff3b" //RGB: 94, 255, 59
 	custom_metabolism = 1000
@@ -875,7 +931,9 @@
 /datum/reagent/slimetoxin
 	name = "Mutation Toxin"
 	id = "mutationtoxin"
-	description = "A corruptive toxin produced by slimes."
+	cases = list("мутационный токсин", "мутационного токсина", "мутационному токсину", "мутационный токсин", "мутационным токсином", "мутационном токсине")
+	gender = MALE
+	description = "Разрушительный токсин, вырабатываемый слаймами."
 	reagent_state = LIQUID
 	color = "#13bc5e" // rgb: 19, 188, 94
 	overdose = REAGENTS_OVERDOSE
@@ -919,7 +977,9 @@
 /datum/reagent/aslimetoxin
 	name = "Advanced Mutation Toxin"
 	id = "amutationtoxin"
-	description = "An advanced corruptive toxin produced by slimes."
+	cases = list("улучшенный мутационный токсин", "улучшенного мутационного токсина", "улучшенному мутационному токсину", "улучшенный мутационный токсин", "улучшенным мутационным токсином", "улучшенном мутационном токсине")
+	gender = MALE
+	description = "Улучшенный разрушительный токсин, вырабатываемый слаймами."
 	reagent_state = LIQUID
 	color = "#13bc5e" // rgb: 19, 188, 94
 	overdose = REAGENTS_OVERDOSE
@@ -961,7 +1021,9 @@
 /datum/reagent/space_drugs
 	name = "Space drugs"
 	id = "space_drugs"
-	description = "An illegal chemical compound used as drug."
+	cases = list("космические наркотики", "космических наркотиков", "космическим наркотикам", "космические наркотики", "космическими наркотиками", "космических наркотиках")
+	gender = PLURAL
+	description = "Нелегальное химическое соединение, используемое в качестве наркотика."
 	reagent_state = LIQUID
 	color = "#60a584" // rgb: 96, 165, 132
 	custom_metabolism = REAGENTS_METABOLISM * 0.5
@@ -989,10 +1051,12 @@
 /datum/reagent/ambrosium
 	name = "Ambrosium"
 	id = "ambrosium"
-	description = "Reagent isolated from ambrosia vulgaris. Its has narcotic and toxic effect."
+	cases = list("амброзиум", "амброзиума", "амброзиуму", "амброзиум", "амброзиумом", "амброзиуме")
+	gender = MALE
+	description = "Реагент, выделенный из амброзии обыкновенной. Оказывает наркотическое и токсическое действие."
 	reagent_state = LIQUID
 	color = "#003b08"
-	taste_message = "hash"
+	taste_message = "гашиша"
 	custom_metabolism = REAGENTS_METABOLISM * 0.5
 	overdose = REAGENTS_OVERDOSE
 
@@ -1015,7 +1079,9 @@
 /datum/reagent/jenkem
 	name = "Space jenkem"
 	id = "jenkem"
-	description = "A homemade illegal chemical compound used by the poor as a substitute for better quality drugs. Very toxic."
+	cases = list("космический дженкем", "космического дженкема", "космическому дженкему", "космический дженкем", "космическим дженкемом", "космическом дженкеме")
+	gender = MALE
+	description = "Кустарное нелегальное химическое соединение, используемое бедняками как заменитель более качественных наркотиков. Очень токсично."
 	reagent_state = LIQUID
 	color = "#3f2020"
 	custom_metabolism = 0.4
@@ -1040,7 +1106,9 @@
 /datum/reagent/serotrotium
 	name = "Serotrotium"
 	id = "serotrotium"
-	description = "A chemical compound that promotes concentrated production of the serotonin neurotransmitter in humans."
+	cases = list("серотротий", "серотротия", "серотротию", "серотротий", "серотротием", "серотротии")
+	gender = MALE
+	description = "Химическое соединение, стимулирующее интенсивную выработку нейромедиатора серотонина у людей."
 	reagent_state = LIQUID
 	color = "#202040" // rgb: 20, 20, 40
 	custom_metabolism = REAGENTS_METABOLISM * 0.25
@@ -1061,7 +1129,9 @@
 /datum/reagent/cryptobiolin
 	name = "Cryptobiolin"
 	id = "cryptobiolin"
-	description = "Cryptobiolin causes confusion and dizzyness."
+	cases = list("криптобиолин", "криптобиолина", "криптобиолину", "криптобиолин", "криптобиолином", "криптобиолине")
+	gender = MALE
+	description = "Криптобиолин вызывает спутанность сознания и головокружение."
 	reagent_state = LIQUID
 	color = "#000055" // rgb: 200, 165, 220
 	overdose = REAGENTS_OVERDOSE
@@ -1082,7 +1152,9 @@
 /datum/reagent/impedrezene
 	name = "Impedrezene"
 	id = "impedrezene"
-	description = "Impedrezene is a narcotic that impedes one's ability by slowing down the higher brain cell functions."
+	cases = list("импедрезен", "импедрезена", "импедрезену", "импедрезен", "импедрезеном", "импедрезене")
+	gender = MALE
+	description = "Импедрезен — наркотик, угнетающий способности человека за счёт замедления высших функций клеток мозга."
 	reagent_state = LIQUID
 	color = "#c8a5dc" // rgb: 200, 165, 220
 	overdose = REAGENTS_OVERDOSE
@@ -1109,7 +1181,9 @@
 /datum/reagent/laughbidiol
 	name = "Laughbidiol"
 	id = "laughbidiol"
-	description = "Extract from laughweed"
+	cases = list("смехбидиол", "смехбидиола", "смехбидиолу", "смехбидиол", "смехбидиолом", "смехбидиоле")
+	gender = MALE
+	description = "Экстракт смехтравы."
 	reagent_state = LIQUID
 	color = "#3d9e29"
 	custom_metabolism = REAGENTS_METABOLISM * 0.5

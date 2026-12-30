@@ -2,9 +2,11 @@
 	data = list()
 	name = "Blood"
 	id = "blood"
+	cases = list("кровь", "крови", "крови", "кровь", "кровью", "крови")
+	gender = FEMALE
 	reagent_state = LIQUID
 	color = "#c80000" // rgb: 200, 0, 0
-	taste_message = "<span class='warning'>blood</span>"
+	taste_message = "<span class='warning'>крови</span>"
 
 /datum/reagent/blood/reaction_mob(mob/M, method=TOUCH, volume)
 	var/datum/reagent/blood/self = src
@@ -68,11 +70,13 @@
 /datum/reagent/lube
 	name = "Space Lube"
 	id = "lube"
-	description = "Lubricant is a substance introduced between two moving surfaces to reduce the friction and wear between them. giggity."
+	cases = list("космическая смазка", "космической смазки", "космической смазке", "космическую смазку", "космической смазкой", "космической смазке")
+	gender = FEMALE
+	description = "Смазка — вещество, вводимое между двумя движущимися поверхностями для снижения трения и износа между ними. Гиггити."
 	reagent_state = LIQUID
 	color = "#009ca8" // rgb: 0, 156, 168
 	overdose = REAGENTS_OVERDOSE
-	taste_message = "oil"
+	taste_message = "масла"
 
 	needed_aspects = list(ASPECT_WACKY = 1)
 
@@ -86,11 +90,13 @@
 /datum/reagent/plasticide
 	name = "Plasticide"
 	id = "plasticide"
-	description = "Liquid plastic, do not eat."
+	cases = list("пластицид", "пластицида", "пластициду", "пластицид", "пластицидом", "пластициде")
+	gender = MALE
+	description = "Жидкий пластик, не употреблять в пищу."
 	reagent_state = LIQUID
 	color = "#cf3600" // rgb: 207, 54, 0
 	custom_metabolism = 0.01
-	taste_message = "plastic"
+	taste_message = "пластика"
 
 /datum/reagent/plasticide/on_general_digest(mob/living/M)
 	. = ..()
@@ -103,25 +109,31 @@
 /datum/reagent/glycerol
 	name = "Glycerol"
 	id = "glycerol"
-	description = "Glycerol is a simple polyol compound. Glycerol is sweet-tasting and of low toxicity."
+	cases = list("глицерин", "глицерина", "глицерину", "глицерин", "глицерином", "глицерине")
+	gender = MALE
+	description = "Глицерин — простейший трёхатомный спирт. Обладает сладким вкусом и низкой токсичностью."
 	reagent_state = LIQUID
 	color = "#808080" // rgb: 128, 128, 128
-	taste_message = "sweetness"
+	taste_message = "сладости"
 	custom_metabolism = 0.01
 
 /datum/reagent/nitroglycerin
 	name = "Nitroglycerin"
 	id = "nitroglycerin"
-	description = "Nitroglycerin is a heavy, colorless, oily, explosive liquid obtained by nitrating glycerol."
+	cases = list("нитроглицерин", "нитроглицерина", "нитроглицерину", "нитроглицерин", "нитроглицерином", "нитроглицерине")
+	gender = MALE
+	description = "Нитроглицерин — тяжёлая бесцветная маслянистая взрывоопасная жидкость, получаемая путём нитрования глицерина."
 	reagent_state = LIQUID
 	color = "#808080" // rgb: 128, 128, 128
-	taste_message = "oil" // Wait. Is it really oil though? Or does it here mean oil, as in "?????"?
+	taste_message = "масла" // Wait. Is it really oil though? Or does it here mean oil, as in "?????"?
 	custom_metabolism = 0.01
 
 /datum/reagent/thermite
 	name = "Thermite"
 	id = "thermite"
-	description = "Thermite produces an aluminothermic reaction known as a thermite reaction. Can be used to melt walls."
+	cases = list("термит", "термита", "термиту", "термит", "термитом", "термите")
+	gender = MALE
+	description = "Термит запускает алюмотермическую реакцию, известную как термитная реакция. Может использоваться для прожигания стен."
 	reagent_state = SOLID
 	color = "#673910" // rgb: 103, 57, 16
 
@@ -143,7 +155,9 @@
 /datum/reagent/virus_food
 	name = "Virus Food"
 	id = "virusfood"
-	description = "A mixture of water, milk, and oxygen. Virus cells can use this mixture to reproduce."
+	cases = list("питательная среда", "питательной среды", "питательной среде", "питательную среду", "питательной средой", "питательной среде")
+	gender = FEMALE
+	description = "Смесь воды, молока и кислорода. Вирусы могут использовать эту смесь для размножения."
 	reagent_state = LIQUID
 	nutriment_factor = 2 * REAGENTS_METABOLISM
 	color = "#899613" // rgb: 137, 150, 19
@@ -162,11 +176,13 @@
 /datum/reagent/fuel
 	name = "Welding fuel"
 	id = "fuel"
-	description = "Required for welders. Flamable."
+	cases = list("сварочное топливо", "сварочного топлива", "сварочному топливу", "сварочное топливо", "сварочным топливом", "сварочном топливе")
+	gender = NEUTER
+	description = "Необходимо для сварочных аппаратов. Огнеопасно."
 	reagent_state = LIQUID
 	color = "#660000" // rgb: 102, 0, 0
 	overdose = REAGENTS_OVERDOSE
-	taste_message = "motor oil"
+	taste_message = "моторного масла"
 
 /datum/reagent/fuel/reaction_obj(obj/O, volume)
 	var/turf/the_turf = get_turf(O)
@@ -194,11 +210,13 @@
 /datum/reagent/space_cleaner
 	name = "Space cleaner"
 	id = "cleaner"
-	description = "A compound used to clean things. Now with 50% more sodium hypochlorite!"
+	cases = list("космический очиститель", "космического очистителя", "космическому очистителю", "космический очиститель", "космическим очистителем", "космическом очистителе")
+	gender = MALE
+	description = "Средство для очистки поверхностей. Теперь на 50% больше гипохлорита натрия!"
 	reagent_state = LIQUID
 	color = "#a5f0ee" // rgb: 165, 240, 238
 	overdose = REAGENTS_OVERDOSE
-	taste_message = "floor cleaner"
+	taste_message = "средства для мытья полов"
 
 /datum/reagent/space_cleaner/on_general_digest(mob/living/M)
 	. = ..()
@@ -276,7 +294,9 @@
 /datum/reagent/fluorosurfactant//foam precursor
 	name = "Fluorosurfactant"
 	id = "fluorosurfactant"
-	description = "A perfluoronated sulfonic acid that forms a foam when mixed with water."
+	cases = list("фторсурфактант", "фторсурфактанта", "фторсурфактанту", "фторсурфактант", "фторсурфактантом", "фторсурфактанте")
+	gender = MALE
+	description = "Перфторированная сульфокислота, образующая пену при смешивании с водой."
 	reagent_state = LIQUID
 	color = "#9e6b38" // rgb: 158, 107, 56
 	taste_message = null
@@ -284,7 +304,9 @@
 /datum/reagent/foaming_agent // Metal foaming agent. This is lithium hydride. Add other recipes (e.g. LiH + H2O -> LiOH + H2) eventually.
 	name = "Foaming agent"
 	id = "foaming_agent"
-	description = "A agent that yields metallic foam when mixed with light metal and a strong acid."
+	cases = list("пенообразователь", "пенообразователя", "пенообразователю", "пенообразователь", "пенообразователем", "пенообразователе")
+	gender = MALE
+	description = "Реагент, образующий металлическую пену при смешивании с лёгким металлом и сильной кислотой."
 	reagent_state = SOLID
 	color = "#664b63" // rgb: 102, 75, 99
 	taste_message = null
@@ -292,10 +314,12 @@
 /datum/reagent/ammonia
 	name = "Ammonia"
 	id = "ammonia"
-	description = "A caustic substance commonly used in fertilizer or household cleaners."
+	cases = list("аммиак", "аммиака", "аммиаку", "аммиак", "аммиаком", "аммиаке")
+	gender = MALE
+	description = "Едкое вещество, обычно используемое в удобрениях или бытовых чистящих средствах."
 	reagent_state = GAS
 	color = "#404030" // rgb: 64, 64, 48
-	taste_message = "floor cleaner"
+	taste_message = "средства для мытья полов"
 
 /datum/reagent/ammonia/reaction_obj(obj/O, volume)
 	if(istype(O, /obj/machinery/camera))
@@ -306,14 +330,18 @@
 /datum/reagent/ultraglue
 	name = "Ultra Glue"
 	id = "glue"
-	description = "An extremely powerful bonding agent."
+	cases = list("ультраклей", "ультраклея", "ультраклею", "ультраклей", "ультраклеем", "ультраклее")
+	gender = MALE
+	description = "Чрезвычайно сильное связующее вещество."
 	color = "#ffffcc" // rgb: 255, 255, 204
 	taste_message = null
 
 /datum/reagent/diethylamine
 	name = "Diethylamine"
 	id = "diethylamine"
-	description = "A secondary amine, mildly corrosive."
+	cases = list("диэтиламин", "диэтиламина", "диэтиламину", "диэтиламин", "диэтиламином", "диэтиламине")
+	gender = MALE
+	description = "Вторичный амин, умеренно едкий."
 	reagent_state = LIQUID
 	color = "#604030" // rgb: 96, 64, 48
 
@@ -355,21 +383,25 @@
 /datum/reagent/luminophore_temp //Temporary holder of vars used in mixing colors
 	name = "Luminophore"
 	id = "luminophore"
-	description = "Uh, some kind of drink."
+	cases = list("люминофор", "люминофора", "люминофору", "люминофор", "люминофором", "люминофоре")
+	gender = MALE
+	description = "Хм, какой-то напиток."
 	reagent_state = LIQUID
 	nutriment_factor = 0.2
 	color = "#ffffff"
 	custom_metabolism = 0.2
-	taste_message = "bitterness"
+	taste_message = "горечи"
 
 /datum/reagent/luminophore
 	name = "Luminophore"
 	id = "luminophore"
-	description = "Uh, some kind of drink."
+	cases = list("люминофор", "люминофора", "люминофору", "люминофор", "люминофором", "люминофоре")
+	gender = MALE
+	description = "Хм, какой-то напиток."
 	reagent_state = LIQUID
 	color = "#ffffff"
 	custom_metabolism = 0.2
-	taste_message = "bitterness"
+	taste_message = "горечи"
 
 /datum/reagent/luminophore/on_general_digest(mob/living/M)
 	. = ..()
@@ -387,31 +419,37 @@
 /datum/reagent/nanites2
 	name = "Friendly Nanites"
 	id = "nanites2"
-	description = "Friendly microscopic construction robots."
+	cases = list("дружелюбные наниты", "дружелюбных нанитов", "дружелюбным нанитам", "дружелюбных нанитов", "дружелюбными нанитами", "дружелюбных нанитах")
+	gender = PLURAL
+	description = "Дружелюбные микроскопические строительные роботы."
 	reagent_state = LIQUID
 	color = "#535e66" //rgb: 83, 94, 102
-	taste_message = "nanomachines, son"
+	taste_message = "наномашин, сынок"
 
 /datum/reagent/nanobots
 	name = "Nanobots"
 	id = "nanobots"
-	description = "Microscopic robots intended for use in humans. Must be loaded with further chemicals to be useful."
+	cases = list("наноботы", "наноботов", "наноботам", "наноботов", "наноботами", "наноботах")
+	gender = PLURAL
+	description = "Микроскопические роботы, предназначенные для использования в организме человека. Для пользы их необходимо загрузить дополнительными химикатами."
 	reagent_state = LIQUID
 	color = "#3e3959" //rgb: 62, 57, 89
-	taste_message = "nanomachines, son"
+	taste_message = "наномашин, сынок"
 
 //Great healing powers. Metabolizes extremely slowly, but gets used up when it heals damage.
 //Dangerous in amounts over 5 units, healing that occurs while over 5 units adds to a counter. That counter affects gib chance. Guaranteed gib over 20 units.
 /datum/reagent/mednanobots
 	name = "Medical Nanobots"
 	id = "mednanobots"
-	description = "Microscopic robots intended for use in humans. Configured for rapid healing upon infiltration into the body."
+	cases = list("медицинские наноботы", "медицинских наноботов", "медицинским наноботам", "медицинских наноботов", "медицинскими наноботами", "медицинских наноботах")
+	gender = PLURAL
+	description = "Микроскопические роботы, предназначенные для использования в организме человека. Настроены на быстрое исцеление при попадании в тело."
 	reagent_state = LIQUID
 	color = "#593948" //rgb: 89, 57, 72
 	custom_metabolism = 0.005
 	var/spawning_horror = 0
 	var/percent_machine = 0
-	taste_message = "nanomachines, son"
+	taste_message = "наномашин, сынок"
 
 	data = list()
 
@@ -552,16 +590,20 @@
 /datum/reagent/paint
 	name = "Paint"
 	id = "paint_"
+	cases = list("краска", "краски", "краске", "краску", "краской", "краске")
+	gender = FEMALE
 	reagent_state = LIQUID
 	data = list("r_color"=128,"g_color"=128,"b_color"=128)
-	description = "This paint will only adhere to floor tiles."
+	description = "Эта краска ложится только на напольную плитку."
 	color = "#808080"
 	color_weight = 20
-	taste_message = "strong liquid colour"
+	taste_message = "насыщенного жидкого красителя"
 
 /datum/reagent/paint/red
 	name = "Red Paint"
 	id = "paint_red"
+	cases = list("красная краска", "красной краски", "красной краске", "красную краску", "красной краской", "красной краске")
+	gender = FEMALE
 	color = "#fe191a"
 	data = list("r_color"=254,"g_color"=25,"b_color"=26)
 
@@ -569,41 +611,55 @@
 	name = "Green Paint"
 	color = "#18a31a"
 	id = "paint_green"
+	cases = list("зелёная краска", "зелёной краски", "зелёной краске", "зелёную краску", "зелёной краской", "зелёной краске")
+	gender = FEMALE
 	data = list("r_color"=24,"g_color"=163,"b_color"=26)
 
 /datum/reagent/paint/blue
 	name = "Blue Paint"
 	color = "#247cff"
 	id = "paint_blue"
+	cases = list("синяя краска", "синей краски", "синей краске", "синюю краску", "синей краской", "синей краске")
+	gender = FEMALE
 	data = list("r_color"=36,"g_color"=124,"b_color"=255)
 
 /datum/reagent/paint/yellow
 	name = "Yellow Paint"
 	color = "#fdfe7d"
 	id = "paint_yellow"
+	cases = list("жёлтая краска", "жёлтой краски", "жёлтой краске", "жёлтую краску", "жёлтой краской", "жёлтой краске")
+	gender = FEMALE
 	data = list("r_color"=253,"g_color"=254,"b_color"=125)
 
 /datum/reagent/paint/violet
 	name = "Violet Paint"
 	color = "#cc0099"
 	id = "paint_violet"
+	cases = list("фиолетовая краска", "фиолетовой краски", "фиолетовой краске", "фиолетовую краску", "фиолетовой краской", "фиолетовой краске")
+	gender = FEMALE
 	data = list("r_color"=253,"g_color"=254,"b_color"=125)
 
 /datum/reagent/paint/black
 	name = "Black Paint"
 	color = "#333333"
 	id = "paint_black"
+	cases = list("чёрная краска", "чёрной краски", "чёрной краске", "чёрную краску", "чёрной краской", "чёрной краске")
+	gender = FEMALE
 	data = list("r_color"=51,"g_color"=51,"b_color"=51)
 
 /datum/reagent/paint/white
 	name = "White Paint"
 	color = "#f0f8ff"
 	id = "paint_white"
+	cases = list("белая краска", "белой краски", "белой краске", "белую краску", "белой краской", "белой краске")
+	gender = FEMALE
 	data = list("r_color"=240,"g_color"=248,"b_color"=255)
 
 /datum/reagent/paint/custom
 	name = "Custom Paint"
 	id = "paint_custom"
+	cases = list("смешанная краска", "смешанной краски", "смешанной краске", "смешанную краску", "смешанной краской", "смешанной краске")
+	gender = FEMALE
 
 /datum/reagent/paint/reaction_turf(turf/T, volume)
 	. = ..()
@@ -693,7 +749,9 @@
 /datum/reagent/paint_remover
 	name = "Paint Remover"
 	id = "paint_remover"
-	description = "Paint remover is used to remove floor paint from floor tiles."
+	cases = list("растворитель краски", "растворителя краски", "растворителю краски", "растворитель краски", "растворителем краски", "растворителе краски")
+	gender = MALE
+	description = "Растворитель краски используется для удаления краски с напольной плитки."
 	reagent_state = 2
 	color = "#808080"
 
@@ -734,12 +792,14 @@
 /datum/reagent/paint/hair_dye
 	name = "Hair Dye"
 	id = "whitehairdye"
-	description = "A compound used to dye hair. Any hair."
+	cases = list("краска для волос", "краски для волос", "краске для волос", "краску для волос", "краской для волос", "краске для волос")
+	gender = FEMALE
+	description = "Состав для окрашивания волос. Любых волос."
 	data = list("r_color"=255,"g_color"=255,"b_color"=255)
 	reagent_state = LIQUID
 	color = "#ffffff" // to see rgb just look into data!
 	color_weight = 10
-	taste_message = "liquid colour"
+	taste_message = "жидкого красителя"
 
 /*
 TODO: Convert everything to custom hair dye. ~ Luduk.
@@ -748,51 +808,67 @@ TODO: Convert everything to custom hair dye. ~ Luduk.
 /datum/reagent/paint/hair_dye/red
 	name = "Red Hair Dye"
 	id = "redhairdye"
+	cases = list("красная краска для волос", "красной краски для волос", "красной краске для волос", "красную краску для волос", "красной краской для волос", "красной краске для волос")
+	gender = FEMALE
 	data = list("r_color"=255,"g_color"=0,"b_color"=0)
 	color = "#ff0000"
 
 /datum/reagent/paint/hair_dye/green
 	name = "Green Hair Dye"
 	id = "greenhairdye"
+	cases = list("зелёная краска для волос", "зелёной краски для волос", "зелёной краске для волос", "зелёную краску для волос", "зелёной краской для волос", "зелёной краске для волос")
+	gender = FEMALE
 	data = list("r_color"=0,"g_color"=255,"b_color"=0)
 	color = "#00ff00"
 
 /datum/reagent/paint/hair_dye/blue
 	name = "Blue Hair Dye"
 	id = "bluehairdye"
+	cases = list("синяя краска для волос", "синей краски для волос", "синей краске для волос", "синюю краску для волос", "синей краской для волос", "синей краске для волос")
+	gender = FEMALE
 	data = list("r_color"=0,"g_color"=0,"b_color"=255)
 	color = "#0000ff"
 
 /datum/reagent/paint/hair_dye/black
 	name = "Black Hair Dye"
 	id = "blackhairdye"
+	cases = list("чёрная краска для волос", "чёрной краски для волос", "чёрной краске для волос", "чёрную краску для волос", "чёрной краской для волос", "чёрной краске для волос")
+	gender = FEMALE
 	data = list("r_color"=0,"g_color"=0,"b_color"=0)
 	color = "#000000"
 
 /datum/reagent/paint/hair_dye/brown
 	name = "Brown Hair Dye"
 	id = "brownhairdye"
+	cases = list("коричневая краска для волос", "коричневой краски для волос", "коричневой краске для волос", "коричневую краску для волос", "коричневой краской для волос", "коричневой краске для волос")
+	gender = FEMALE
 	data = list("r_color"=50,"g_color"=0,"b_color"=0)
 	color = "#500000"
 
 /datum/reagent/paint/hair_dye/blond
 	name = "Blond Hair Dye"
 	id = "blondhairdye"
+	cases = list("светлая краска для волос", "светлой краски для волос", "светлой краске для волос", "светлую краску для волос", "светлой краской для волос", "светлой краске для волос")
+	gender = FEMALE
 	data = list("r_color"=255,"g_color"=225,"b_color"=135)
 	color = "#ffe187"
 
 /datum/reagent/paint/hair_dye/custom
 	name = "Custom Hair Dye"
 	id = "customhairdye"
+	cases = list("смешанная краска для волос", "смешанной краски для волос", "смешанной краске для волос", "смешанную краску для волос", "смешанной краской для волос", "смешанной краске для волос")
+	gender = FEMALE
 
 /datum/reagent/hair_growth_accelerator
 	name = "Hair Growth Accelerator"
 	id = "hair_growth_accelerator"
+	cases = list("ускоритель роста волос", "ускорителя роста волос", "ускорителю роста волос", "ускоритель роста волос", "ускорителем роста волос", "ускорителе роста волос")
+	gender = MALE
 	data = list("bald_hair_styles_list"=list("Bald", "Balding Hair", "Skinhead", "Unathi Horns", "Tajaran Ears"),"shaved_facial_hair_styles_list"=list("Shaved"),"allowed_races"=list(HUMAN, UNATHI, TAJARAN))
-	description = "A substance for the bald. Renews hair. Apply to head or groin."
+	description = "Средство для лысых. Восстанавливает волосы. Наносить на голову или пах."
 	reagent_state = LIQUID
 	color = "#efc769" // rgb: 239, 199, 105
-	taste_message = "hairs inside me"
+	taste_message = "растущих внутри волос"
 
 /datum/reagent/hair_growth_accelerator/reaction_mob(mob/M, method = TOUCH, volume)
 	if(volume >= 1 && ishuman(M))
@@ -832,9 +908,11 @@ TODO: Convert everything to custom hair dye. ~ Luduk.
 /datum/reagent/ectoplasm
 	name = "Ectoplasm"
 	id = "ectoplasm"
-	description = "A spooky scary substance to explain ghosts and stuff."
+	cases = list("эктоплазма", "эктоплазмы", "эктоплазме", "эктоплазму", "эктоплазмой", "эктоплазме")
+	gender = FEMALE
+	description = "Жутковатая субстанция, объясняющая существование призраков и всякой чертовщины."
 	reagent_state = LIQUID
-	taste_message = "spooky ghosts"
+	taste_message = "жутких призраков"
 	color = "#ffa8e4" // rgb: 255, 168, 228
 
 	data = list()
@@ -887,9 +965,11 @@ TODO: Convert everything to custom hair dye. ~ Luduk.
 /datum/reagent/aqueous_foam
 	name = "Aqueous Film Forming Foam"
 	id = "aqueous_foam"
-	description = "Smothers the fire and seals in the flammable vapours."
+	cases = list("водная плёнкообразующая пена", "водной плёнкообразующей пены", "водной плёнкообразующей пене", "водную плёнкообразующую пену", "водной плёнкообразующей пеной", "водной плёнкообразующей пене")
+	gender = FEMALE
+	description = "Тушит огонь и блокирует воспламеняющиеся пары."
 	reagent_state = LIQUID
-	taste_message = "fire repellant"
+	taste_message = "огнетушащего состава"
 	color = "#c2eaed" // rgb: 194, 234, 237
 
 /datum/reagent/aqueous_foam/reaction_turf(turf/T, method=TOUCH, volume)
@@ -907,12 +987,14 @@ TODO: Convert everything to custom hair dye. ~ Luduk.
 
 /datum/reagent/consumable/drink/liquidelectricity
 	name = "Liquid Electricity"
-	description = "The blood of some aliens, and the stuff that keeps them going. It works like an energy drink."
+	description = "Кровь некоторых пришельцев и то, что поддерживает в них жизнь. Действует как энергетический напиток."
 	id = "liquidelectricity"
+	cases = list("жидкое электричество", "жидкого электричества", "жидкому электричеству", "жидкое электричество", "жидким электричеством", "жидком электричестве")
+	gender = NEUTER
 	nutriment_factor = 1.25
 	taste_strength = 5
 	color = "#97ee63"
-	taste_message = "pure electricity"
+	taste_message = "чистого электричества"
 
 /datum/reagent/consumable/drink/liquidelectricity/on_general_digest(mob/living/M)
 	. = ..()

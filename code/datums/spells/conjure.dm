@@ -143,7 +143,9 @@
 /datum/reagent/toxin/harvester
 	name = "Harvester Toxin"
 	id = "harvester"
-	description = "A toxic cloud."
+	cases = list("токсин жнеца", "токсина жнеца", "токсину жнеца", "токсин жнеца", "токсином жнеца", "токсине жнеца")
+	gender = MALE
+	description = "Токсичное облако."
 	color = "#9c3636"
 	toxpwr = 0
 	custom_metabolism = 1

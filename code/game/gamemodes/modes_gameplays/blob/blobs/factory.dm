@@ -231,7 +231,9 @@
 /datum/reagent/toxin/spore
 	name = "Spore Toxin"
 	id = "spore"
-	description = "A toxic spore cloud which blocks vision when ingested."
+	cases = list("споровый токсин", "спорового токсина", "споровому токсину", "споровый токсин", "споровым токсином", "споровом токсине")
+	gender = MALE
+	description = "Токсичное облако спор, затуманивающее зрение при попадании в организм."
 	color = "#9acd32"
 	toxpwr = 0.5
 
