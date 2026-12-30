@@ -116,12 +116,13 @@ export const CameraConsole = (_, context: any) => {
               <Stack.Item>
                 <Stack fill>
                   <Stack.Item grow mx="5px" mt="8px" mb="2px">
-                    <b>Camera: </b>
+                    <b>Камера: </b>
                     {(activeCamera && activeCamera.name) || '—'}
                   </Stack.Item>
                   <Stack.Item>
                     <Button
                       icon="chevron-left"
+                      tooltip="Предыдущая камера"
                       disabled={!prevCameraName}
                       onClick={() =>
                         act('switch_camera', {
@@ -133,6 +134,7 @@ export const CameraConsole = (_, context: any) => {
                   <Stack.Item>
                     <Button
                       icon="chevron-right"
+                      tooltip="Следующая камера"
                       disabled={!nextCameraName}
                       onClick={() =>
                         act('switch_camera', {
@@ -256,7 +258,7 @@ export const CameraConsoleListContent = (props, context) => {
           autoFocus
           fluid
           mt={1}
-          placeholder="Search for a camera"
+          placeholder="Поиск камеры"
           onInput={(_: Event, value: string) => setSearchText(value)}
         />
       </Stack.Item>

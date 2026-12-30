@@ -81,7 +81,8 @@ var/global/list/GPS_list = list()
 	if(!tracking)
 		return data
 	var/turf/T = get_turf(src)
-	data["area"] = get_area(src)
+	var/area/A = get_area(src)
+	data["area"] = A ? C_CASE(A, NOMINATIVE_CASE) : null
 	data["position"] = POS_VECTOR(T)
 
 	// Saved location
@@ -103,7 +104,8 @@ var/global/list/GPS_list = list()
 
 		var/list/signal = list("tag" = G.gpstag, "area" = null, "position" = null)
 		if(!G.emped)
-			signal["area"] = get_area(G)
+			var/area/GA = get_area(G)
+			signal["area"] = GA ? C_CASE(GA, NOMINATIVE_CASE) : null
 			signal["position"] = POS_VECTOR(GT)
 		signals += list(signal)
 	data["signals"] = signals

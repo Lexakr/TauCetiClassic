@@ -26,7 +26,7 @@
 /obj/machinery/mineral/stacking_unit_console/tgui_interact(mob/user, datum/tgui/ui)
 	ui = SStgui.try_update_ui(user, src, ui)
 	if(!ui)
-		ui = new(user, src, "MiningStackingConsole", name)
+		ui = new(user, src, "MiningStackingConsole", name == initial(name) ? "Консоль укладчика" : name)
 		ui.open()
 
 /obj/machinery/mineral/stacking_unit_console/tgui_data(mob/user)

@@ -13,15 +13,15 @@ export const SmartFridge = (props, context) => {
         {!!secure && (
           <NoticeBox>
             {locked === -1
-              ? "Sec.re ACC_** //):securi_nt.diag=>##'or 1=1'%($..."
-              : 'Secure Access: Please have your identification ready.'}
+              ? "Защ.щ ДОС_** //):безоп_нт.diag=>##'or 1=1'%($..."
+              : 'Защищённый доступ: пожалуйста, приготовьте вашу ID-карту.'}
           </NoticeBox>
         )}
-        <Section title="Storage">
+        <Section title="Хранилище">
           {contents.length ? (
             <LabeledList>
               {contents.map((item) => (
-                <LabeledList.Item label="Vend" key={item.vend}>
+                <LabeledList.Item label="Выдать" key={item.vend}>
                   <Flex align="center" justify="space-between">
                     <Flex.Item width="25%">
                       <Button
@@ -72,7 +72,7 @@ export const SmartFridge = (props, context) => {
                       )}
                       {item.quantity > 1 && (
                         <Button
-                          content="All"
+                          content="Все"
                           icon="circle-down"
                           onClick={() =>
                             act('vend', {
@@ -84,8 +84,8 @@ export const SmartFridge = (props, context) => {
                       )}
                     </Flex.Item>
                     <Flex.Item>{item.display_name}</Flex.Item>
-                    <Flex.Item italic width="20%" textAlign="right">
-                      {item.quantity + ' available'}
+                    <Flex.Item italic width="22%" textAlign="right">
+                      {`${item.quantity} в наличии`}
                     </Flex.Item>
                   </Flex>
                   <LabeledList.Divider />
@@ -93,7 +93,7 @@ export const SmartFridge = (props, context) => {
               ))}
             </LabeledList>
           ) : (
-            'No products loaded.'
+            'Хранилище пусто.'
           )}
         </Section>
       </Window.Content>

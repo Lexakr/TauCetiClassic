@@ -370,7 +370,7 @@
 	// Open the window
 	ui = SStgui.try_update_ui(user, src, ui)
 	if(!ui)
-		ui = new(user, src, "MiningVendor", name)
+		ui = new(user, src, "MiningVendor", name == initial(name) ? "Автомат шахтёрского снаряжения" : name)
 		ui.open()
 		ui.set_autoupdate(FALSE)
 

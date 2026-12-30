@@ -9,21 +9,55 @@ import {
   Input,
   Table,
 } from '../components';
+import { formatMoney } from '../format';
 import { Window } from '../layouts';
 import { MiningUser } from './common/Mining';
 import { classes } from 'common/react';
 
+const DEFAULT_SORT = 'По алфавиту';
+
 const sortTypes = {
-  'Alphabetical': (a, b) => a - b,
-  'By availability': (a, b) => -(a.affordable - b.affordable),
-  'By price': (a, b) => a.price - b.price,
+  'По алфавиту': (a, b) => a - b,
+  'По доступности': (a, b) => -(a.affordable - b.affordable),
+  'По цене': (a, b) => a.price - b.price,
+};
+
+const CATEGORY_LABELS = {
+  Gear: 'Снаряжение',
+  Consumables: 'Расходники',
+  Upgrades: 'Улучшения',
+  Miscellaneous: 'Разное',
+};
+
+const ITEM_LABELS = {
+  'GPS Device': 'GPS-навигатор',
+  Stimpack: 'Стимпак',
+  'lipozine pill': 'Таблетка липозина',
+  'leporazine autoinjector': 'Автоинъектор лепоразина',
+  'Stimpack Bundle': 'Набор стимпаков',
+  'Space first-aid kit': 'Космическая аптечка',
+  'Standart capsule': 'Стандартная капсула',
+  'Improved capsule': 'Улучшенная капсула',
+  'Elite capsule(Bar)': 'Элитная капсула (бар)',
+  'Accelerator resources upgrade': 'Улучшение ускорителя: ресурсы',
+  'Accelerator damage upgrade': 'Улучшение ускорителя: урон',
+  'Accelerator recharge upgrade': 'Улучшение ускорителя: перезарядка',
+  'Accelerator range upgrade': 'Улучшение ускорителя: дальность',
+  'Expander for accelerator': 'Расширитель ускорителя',
+  Chili: 'Острый чили',
+  Vodka: 'Водка',
+  Soap: 'Мыло',
+  'Alien toy': 'Игрушечный лицехват',
+  'Point card': 'Карта очков',
+  'Space cash': 'Космические кредиты',
+  'Mining voucher': 'Шахтёрский ваучер',
 };
 
 export const MiningVendor = (props, context) => {
   return (
-    <Window width={410} height={450}>
+    <Window width={430} height={450}>
       <Window.Content className="Layout__content--flexColumn" scrollable>
-        <MiningUser insertIdText="Please insert an ID in order to make purchases." />
+        <MiningUser insertIdText="Вставьте ID-карту, чтобы совершать покупки." />
         <MiningVendorSearch />
         <MiningVendorItems />
       </Window.Content>
@@ -39,7 +73,7 @@ const MiningVendorItems = (props, context) => {
   const [sortOrder, _setSortOrder] = useLocalState(
     context,
     'sort',
-    'Alphabetical'
+    DEFAULT_SORT
   );
   const [descending, _setDescending] = useLocalState(
     context,
@@ -47,7 +81,8 @@ const MiningVendorItems = (props, context) => {
     false
   );
   const searcher = createSearch(searchText, (item) => {
-    return item[0];
+    const displayName = ITEM_LABELS[item[0]] || item[0];
+    return `${displayName} ${item[0]}`;
   });
 
   let has_contents = false;
@@ -80,7 +115,7 @@ const MiningVendorItems = (props, context) => {
       {has_contents ? (
         contents
       ) : (
-        <Box color="label">No items matching your criteria was found!</Box>
+        <Box color="label">Подходящих товаров не найдено!</Box>
       )}
     </Flex.Item>
   );
@@ -88,7 +123,11 @@ const MiningVendorItems = (props, context) => {
 
 const MiningVendorSearch = (props, context) => {
   const [_searchText, setSearchText] = useLocalState(context, 'search', '');
-  const [_sortOrder, setSortOrder] = useLocalState(context, 'sort', '');
+  const [sortOrder, setSortOrder] = useLocalState(
+    context,
+    'sort',
+    DEFAULT_SORT
+  );
   const [descending, setDescending] = useLocalState(
     context,
     'descending',
@@ -99,15 +138,15 @@ const MiningVendorSearch = (props, context) => {
       <Flex width="100%">
         <Flex.Item grow="1" mr="0.5rem">
           <Input
-            placeholder="Search by item name.."
+            placeholder="Поиск по названию..."
             width="100%"
             autoFocus
             onInput={(_e, value) => setSearchText(value)}
           />
         </Flex.Item>
-        <Flex.Item basis="30%">
+        <Flex.Item basis="35%">
           <Dropdown
-            selected="Alphabetical"
+            selected={sortOrder}
             options={Object.keys(sortTypes)}
             width="100%"
             lineHeight="19px"
@@ -118,7 +157,7 @@ const MiningVendorSearch = (props, context) => {
           <Button
             icon={descending ? 'arrow-down' : 'arrow-up'}
             height="19px"
-            tooltip={descending ? 'Descending order' : 'Ascending order'}
+            tooltip={descending ? 'По убыванию' : 'По возрастанию'}
             tooltipPosition="bottom-start"
             ml="0.5rem"
             onClick={() => setDescending(!descending)}
@@ -133,7 +172,7 @@ const MiningVendorItemsCategory = (properties, context) => {
   const { act, data } = useBackend(context);
   const { title, items, ...rest } = properties;
   return (
-    <Collapsible open title={title} {...rest}>
+    <Collapsible open title={CATEGORY_LABELS[title] || title} {...rest}>
       {items.map((item) => (
         <Table key={item.name}>
           <Table.Cell collapsing>
@@ -145,13 +184,13 @@ const MiningVendorItemsCategory = (properties, context) => {
               }}
             />
           </Table.Cell>
-          <Table.Cell>{item.name}</Table.Cell>
+          <Table.Cell>{ITEM_LABELS[item.name] || item.name}</Table.Cell>
           <Table.Cell collapsing textAlign="center">
             <Button
               fluid
               icon="certificate"
               disabled={!data.has_id || data.id.points < item.price}
-              content={item.price.toLocaleString('en-US')}
+              content={formatMoney(item.price)}
               onClick={() =>
                 act('purchase', {
                   cat: title,

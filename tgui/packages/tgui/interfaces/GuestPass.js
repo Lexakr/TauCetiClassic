@@ -1,4 +1,5 @@
 import { Fragment } from 'inferno';
+import { pluralizeRussian } from 'common/string';
 import { useBackend } from '../backend';
 import { Box, Button, LabeledList, Section, Tabs } from '../components';
 import { Window } from '../layouts';
@@ -14,32 +15,34 @@ export const GuestPass = (props, context) => {
             icon="id-card"
             selected={!data.showlogs}
             onClick={() => act('mode', { mode: 0 })}>
-            Issue Pass
+            Выдать пропуск
           </Tabs.Tab>
           <Tabs.Tab
             icon="scroll"
             selected={data.showlogs}
             onClick={() => act('mode', { mode: 1 })}>
-            Records ({data.issue_log.length})
+            Журнал ({data.issue_log.length})
           </Tabs.Tab>
         </Tabs>
-        <Section title="Authorization">
+        <Section title="Авторизация">
           <LabeledList>
-            <LabeledList.Item label="ID Card">
+            <LabeledList.Item label="ID-карта">
               <Button
                 icon={data.scan_name ? 'eject' : 'id-card'}
                 selected={data.scan_name}
                 content={data.scan_name ? data.scan_name : '-----'}
-                tooltip={data.scan_name ? 'Eject ID' : 'Insert ID'}
+                tooltip={
+                  data.scan_name ? 'Извлечь ID-карту' : 'Вставить ID-карту'
+                }
                 onClick={() => act('scan')}
               />
             </LabeledList.Item>
           </LabeledList>
         </Section>
         {!data.showlogs && (
-          <Section title="Issue Guest Pass">
+          <Section title="Выдача гостевого пропуска">
             <LabeledList>
-              <LabeledList.Item label="Issue To">
+              <LabeledList.Item label="Получатель">
                 <Button
                   icon="pencil-alt"
                   content={data.giv_name ? data.giv_name : '-----'}
@@ -47,7 +50,7 @@ export const GuestPass = (props, context) => {
                   onClick={() => act('giv_name')}
                 />
               </LabeledList.Item>
-              <LabeledList.Item label="Reason">
+              <LabeledList.Item label="Причина">
                 <Button
                   icon="pencil-alt"
                   content={data.reason ? data.reason : '-----'}
@@ -55,10 +58,19 @@ export const GuestPass = (props, context) => {
                   onClick={() => act('reason')}
                 />
               </LabeledList.Item>
-              <LabeledList.Item label="Duration">
+              <LabeledList.Item label="Длительность">
                 <Button
                   icon="pencil-alt"
-                  content={data.duration ? data.duration : '-----'}
+                  content={
+                    data.duration
+                      ? `${data.duration} ${pluralizeRussian(
+                          data.duration,
+                          'минута',
+                          'минуты',
+                          'минут'
+                        )}`
+                      : '-----'
+                  }
                   disabled={!data.scan_name}
                   onClick={() => act('duration')}
                 />
@@ -99,7 +111,7 @@ export const GuestPass = (props, context) => {
           </Section>
         )}
         {!!data.showlogs && (
-          <Section title="Issuance Log">
+          <Section title="Журнал выдачи">
             {(!!data.issue_log.length && (
               <Fragment>
                 <LabeledList>
@@ -109,12 +121,12 @@ export const GuestPass = (props, context) => {
                 </LabeledList>
                 <Button
                   icon="print"
-                  content={'Print'}
+                  content="Печать"
                   disabled={!data.scan_name}
                   onClick={() => act('print')}
                 />
               </Fragment>
-            )) || <Box>None.</Box>}
+            )) || <Box>Записей нет.</Box>}
           </Section>
         )}
       </Window.Content>

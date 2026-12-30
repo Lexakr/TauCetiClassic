@@ -1,5 +1,7 @@
+import { pluralizeRussian } from 'common/string';
 import { useBackend } from '../../backend';
 import { Box, Button, NoticeBox } from '../../components';
+import { formatMoney } from '../../format';
 
 export const MiningUser = (props, context) => {
   const { act, data } = useBackend(context);
@@ -15,12 +17,12 @@ export const MiningUser = (props, context) => {
             style={{
               float: 'left',
             }}>
-            Logged in as {id.name}.<br />
-            You have {id.points.toLocaleString('en-US')} points.
+            Авторизован: {id.name}.<br />У вас {formatMoney(id.points)}{' '}
+            {pluralizeRussian(id.points, 'очко', 'очка', 'очков')}.
           </Box>
           <Button
             icon="eject"
-            content="Eject ID"
+            content="Извлечь ID"
             style={{
               float: 'right',
             }}

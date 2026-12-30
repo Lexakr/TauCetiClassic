@@ -1,4 +1,4 @@
-import { toTitleCase, capitalize, createSearch } from 'common/string';
+import { createSearch, pluralizeRussian } from 'common/string';
 import { useBackend, useSharedState } from '../backend';
 import {
   BlockQuote,
@@ -12,6 +12,20 @@ import {
   Input,
 } from '../components';
 import { Window } from '../layouts';
+
+const capitalizeFirst = (str) =>
+  typeof str === 'string' && str.length
+    ? str.charAt(0).toUpperCase() + str.slice(1)
+    : str;
+
+const ENCYCLOPEDIA_CATEGORY_LABELS = {
+  RITES: 'Обряды',
+  SECTS: 'Секты',
+  ASPECTS: 'Аспекты',
+  'GOD SPELLS': 'Заклинания бога',
+  'HOLY REAGENTS': 'Святые реагенты',
+  'FAITH REACTIONS': 'Реакции веры',
+};
 
 const ASPECT2COLOR = [];
 
@@ -49,19 +63,19 @@ export const ReligiousTool = (props, context) => {
           <Stack direction="raw" width="100%">
             <Stack.Item grow>
               <Tabs.Tab fluid selected={tab === 1} onClick={() => setTab(1)}>
-                Religion <Icon name="place-of-worship" />
+                Религия <Icon name="place-of-worship" />
               </Tabs.Tab>
             </Stack.Item>
             {!sects && (
               <Stack.Item grow>
                 <Tabs.Tab fluid selected={tab === 2} onClick={() => setTab(2)}>
-                  Rites <Icon name="pray" />
+                  Обряды <Icon name="pray" />
                 </Tabs.Tab>
               </Stack.Item>
             )}
             <Stack.Item grow>
               <Tabs.Tab fluid selected={tab === 3} onClick={() => setTab(3)}>
-                Encyclopedia <Icon name="book-open" />
+                Энциклопедия <Icon name="book-open" />
               </Tabs.Tab>
             </Stack.Item>
           </Stack>
@@ -75,11 +89,11 @@ export const ReligiousTool = (props, context) => {
 const GetInfoItem = (title, list) => {
   let listItems = null;
   if (!list.length) {
-    listItems = <Box color="gray">Nothing.</Box>;
+    listItems = <Box color="gray">Нет.</Box>;
   } else {
     listItems = list.map((elem) => (
       <li key={elem}>
-        <Box inline>{toTitleCase(elem)}</Box>
+        <Box inline>{capitalizeFirst(elem)}</Box>
       </li>
     ));
   }
@@ -117,12 +131,12 @@ const ReligionTab = (props, context) => {
       <Box>
         <Stack mt={2}>
           <Stack.Item width="100%" height={22}>
-            <Section title="Resources" fill={1}>
+            <Section title="Ресурсы" fill={1}>
               <Box textAlign="left" ml={3}>
                 <ui>
                   <li>
                     <Box inline color="yellow">
-                      Favor: {favor} / {max_favor}
+                      Милость: {favor} / {max_favor}
                       <span style={{ 'color': 'gray', 'font-size': '8pt' }}>
                         {' '}
                         (+{passive_favor_gain})
@@ -131,7 +145,7 @@ const ReligionTab = (props, context) => {
                   </li>
                   <li>
                     <Box inline color="pink">
-                      Piety: {piety}
+                      Благочестие: {piety}
                     </Box>
                   </li>
                 </ui>
@@ -139,16 +153,16 @@ const ReligionTab = (props, context) => {
             </Section>
           </Stack.Item>
           <Stack.Item width="100%" height={22}>
-            <Section title="Aspects" fill={1}>
+            <Section title="Аспекты" fill={1}>
               <Box textAlign="left">{GetAspectBox('', aspects)}</Box>
             </Section>
           </Stack.Item>
-          {GetInfoItem('Techs', techs)}
+          {GetInfoItem('Технологии', techs)}
         </Stack>
         <Stack>
-          {GetInfoItem('God Spells', god_spells)}
-          {GetInfoItem('Holy Reagents', holy_reagents)}
-          {GetInfoItem('Faith Reactions', faith_reactions)}
+          {GetInfoItem('Заклинания бога', god_spells)}
+          {GetInfoItem('Святые реагенты', holy_reagents)}
+          {GetInfoItem('Реакции веры', faith_reactions)}
         </Stack>
       </Box>
     </Section>
@@ -184,20 +198,20 @@ const GetCostsBox = (favor, piety, need_br = true) => {
   }
   return (
     <Box>
-      <Box bold>Costs:</Box>
+      <Box bold>Стоимость:</Box>
       <Box ml={3}>
         <ui>
           {!!favor && (
             <li>
               <Box inline color="yellow">
-                {favor} favor
+                {favor} милости
               </Box>
             </li>
           )}
           {!!piety && (
             <li>
               <Box inline color="pink">
-                {piety} piety
+                {piety} благочестия
               </Box>
             </li>
           )}
@@ -213,7 +227,7 @@ const SectSelectTab = (props, context) => {
   const { sects, holds_religious_tool } = data;
 
   return (
-    <Section fill height={51} scrollable title="Sect Select">
+    <Section fill height={51} scrollable title="Выбор секты">
       <Stack vertical>
         {sects.map((sect) => (
           <Collapsible
@@ -226,9 +240,18 @@ const SectSelectTab = (props, context) => {
                   <Box bold>{sect.desc}</Box>
                   <Box>
                     {sect.aspect_preset || sect.aspects_count ? <br /> : ''}
-                    {GetAspectBox('Aspects:', sect.aspect_preset)}
+                    {GetAspectBox('Аспекты:', sect.aspect_preset)}
                     {sect.aspects_count && (
-                      <Box>You can choose {sect.aspects_count} aspects.</Box>
+                      <Box>
+                        Вы можете выбрать {sect.aspects_count}{' '}
+                        {pluralizeRussian(
+                          sect.aspects_count,
+                          'аспект',
+                          'аспекта',
+                          'аспектов'
+                        )}
+                        .
+                      </Box>
                     )}
                   </Box>
                 </Box>
@@ -244,7 +267,7 @@ const SectSelectTab = (props, context) => {
                     path: sect.path,
                   })
                 }>
-                {sect.aspects_count ? 'Create' : 'Select'} {sect.name}
+                {sect.aspects_count ? 'Создать:' : 'Выбрать:'} {sect.name}
               </Button>
             </Stack.Item>
           </Collapsible>
@@ -269,7 +292,7 @@ const Encyclopedia = (props, context) => {
             key={category}
             selected={cat === category}
             onClick={() => setCat(category)}>
-            {toTitleCase(category)}
+            {ENCYCLOPEDIA_CATEGORY_LABELS[category] || category}
           </Tabs.Tab>
         ))}
       </Tabs>
@@ -308,7 +331,7 @@ const ERitesTab = (props, context) => {
       <Input
         autoFocus
         fluid
-        placeholder="Search for..."
+        placeholder="Поиск..."
         onInput={(e, v) => setSearchText(v)}
         mb={1}
       />
@@ -318,13 +341,22 @@ const ERitesTab = (props, context) => {
             <Box>{rite.desc.replace(/<[/]?i>/g, '')}</Box>
             <br />
             <Box>
-              <b>Length:</b> {rite.ritual_length / 10} seconds.
+              <b>Длительность:</b> {rite.ritual_length / 10}{' '}
+              {pluralizeRussian(
+                rite.ritual_length / 10,
+                'секунда',
+                'секунды',
+                'секунд'
+              )}
+              .
             </Box>
             <Box color={rite.can_talismaned ? 'green' : 'red'}>
-              Can{rite.can_talismaned ? '' : "'t"} be talismaned.
+              {rite.can_talismaned
+                ? 'Можно записать в талисман.'
+                : 'Нельзя записать в талисман.'}
             </Box>
             {!rite.needed_aspects ? '' : <br />}
-            {GetAspectBox('Needed Aspects:', rite.needed_aspects, false)}
+            {GetAspectBox('Необходимые аспекты:', rite.needed_aspects, false)}
             {(!!rite.favor_cost || !!rite.piety_cost) && <br />}
             {GetCostsBox(rite.favor_cost, rite.piety_cost, false)}
             <Box>
@@ -333,7 +365,7 @@ const ERitesTab = (props, context) => {
                   <Box bold>
                     {' '}
                     <br />
-                    Tips:
+                    Подсказки:
                   </Box>
                   <Box ml={3}>
                     <ui>
@@ -375,7 +407,7 @@ const ESectsTab = (props, context) => {
       <Input
         autoFocus
         fluid
-        placeholder="Search for..."
+        placeholder="Поиск..."
         onInput={(e, v) => setSearchText(v)}
         mb={1}
       />
@@ -384,9 +416,18 @@ const ESectsTab = (props, context) => {
           <BlockQuote>
             <Box>{sect.desc}</Box>
             <br />
-            {GetAspectBox('Aspect Preset:', sect.aspect_preset, false)}
+            {GetAspectBox('Набор аспектов:', sect.aspect_preset, false)}
             {sect.aspects_count && (
-              <Box>You can choose {sect.aspects_count} aspects.</Box>
+              <Box>
+                Вы можете выбрать {sect.aspects_count}{' '}
+                {pluralizeRussian(
+                  sect.aspects_count,
+                  'аспект',
+                  'аспекта',
+                  'аспектов'
+                )}
+                .
+              </Box>
             )}
           </BlockQuote>
         </Section>
@@ -416,7 +457,7 @@ const EAspectsTab = (props, context) => {
       <Input
         autoFocus
         fluid
-        placeholder="Search for..."
+        placeholder="Поиск..."
         onInput={(e, v) => setSearchText(v)}
         mb={1}
       />
@@ -463,16 +504,24 @@ const ESpellsTab = (props, context) => {
       <Input
         autoFocus
         fluid
-        placeholder="Search for..."
+        placeholder="Поиск..."
         onInput={(e, v) => setSearchText(v)}
         mb={1}
       />
       {items.map((spell) => (
         <Section key={spell.name} title={spell.name}>
           <BlockQuote>
-            {GetAspectBox('Needed Aspects:', spell.needed_aspects)}
+            {GetAspectBox('Необходимые аспекты:', spell.needed_aspects)}
             {GetCostsBox(spell.favor_cost)}
-            <Box>Cooldown: {spell.charge_max / 10} seconds</Box>
+            <Box>
+              Перезарядка: {spell.charge_max / 10}{' '}
+              {pluralizeRussian(
+                spell.charge_max / 10,
+                'секунда',
+                'секунды',
+                'секунд'
+              )}
+            </Box>
           </BlockQuote>
         </Section>
       ))}
@@ -502,14 +551,18 @@ const EReagentsTab = (props, context) => {
       <Input
         autoFocus
         fluid
-        placeholder="Search for..."
+        placeholder="Поиск..."
         onInput={(e, v) => setSearchText(v)}
         mb={1}
       />
       {items.map((reagent) => (
         <Section key={reagent.name} title={reagent.name}>
           <BlockQuote>
-            {GetAspectBox('Needed Aspects:', reagent.needed_aspects, false)}
+            {GetAspectBox(
+              'Необходимые аспекты:',
+              reagent.needed_aspects,
+              false
+            )}
           </BlockQuote>
         </Section>
       ))}
@@ -527,7 +580,7 @@ const EReactionsTab = (props, context) => {
 
   const testSearch = createSearch(
     searchText,
-    (reaction) => reaction.convertable_id + ' to ' + reaction.result_id
+    (reaction) => reaction.convertable_id + ' → ' + reaction.result_id
   );
 
   const items =
@@ -542,24 +595,28 @@ const EReactionsTab = (props, context) => {
       <Input
         autoFocus
         fluid
-        placeholder="Search for..."
+        placeholder="Поиск..."
         onInput={(e, v) => setSearchText(v)}
         mb={1}
       />
       {items.map((reaction) => (
         <Section
           key={
-            capitalize(reaction.convertable_id) +
-            ' to ' +
-            capitalize(reaction.result_id)
+            capitalizeFirst(reaction.convertable_id) +
+            ' → ' +
+            capitalizeFirst(reaction.result_id)
           }
           title={
-            capitalize(reaction.convertable_id) +
-            ' to ' +
-            capitalize(reaction.result_id)
+            capitalizeFirst(reaction.convertable_id) +
+            ' → ' +
+            capitalizeFirst(reaction.result_id)
           }>
           <BlockQuote>
-            {GetAspectBox('Needed Aspects:', reaction.needed_aspects, false)}
+            {GetAspectBox(
+              'Необходимые аспекты:',
+              reaction.needed_aspects,
+              false
+            )}
             {reaction.favor_cost ? <br /> : ''}
             {GetCostsBox(reaction.favor_cost, 0, false)}
           </BlockQuote>
@@ -589,7 +646,7 @@ const RiteTab = (props, context) => {
       <Input
         autoFocus
         fluid
-        placeholder="Search for..."
+        placeholder="Поиск..."
         onInput={(e, v) => setSearchText(v)}
         mb={1}
       />
@@ -613,15 +670,15 @@ const RiteTab = (props, context) => {
                         rite_name: rite.name,
                       })
                     }>
-                    Invoke
+                    Провести
                   </Button>
                   <Button
                     fontColor="white"
                     tooltip={
                       rite.favor_cost * 2 +
-                      ' favor' +
+                      ' милости' +
                       (rite.piety_cost > 0
-                        ? ' ' + rite.piety_cost + ' piety'
+                        ? ', ' + rite.piety_cost + ' благочестия'
                         : '')
                     }
                     disabled={
@@ -636,28 +693,28 @@ const RiteTab = (props, context) => {
                         rite_name: rite.name,
                       })
                     }>
-                    Talismaning
+                    В талисман
                   </Button>
                 </>
               }>
               <Box color={favor < rite.favor_cost ? 'red' : 'yellow'} mb={0.5}>
-                <Icon name="star" /> Costs: {rite.favor_cost} favor
+                <Icon name="star" /> Стоимость: {rite.favor_cost} милости
                 {rite.piety_cost > 0
-                  ? ' and ' + rite.piety_cost + ' piety'
+                  ? ' и ' + rite.piety_cost + ' благочестия'
                   : ''}
                 .
               </Box>
               <BlockQuote>
                 <Box>{rite.desc}</Box>
                 <br />
-                <Box>Power: {rite.power}</Box>
+                <Box>Сила: {rite.power}</Box>
                 <Box>
                   {!!rite.tips.length && (
                     <Box>
                       <Box bold>
                         {' '}
                         <br />
-                        Tips:
+                        Подсказки:
                       </Box>
                       <Box ml={3}>
                         <ui>

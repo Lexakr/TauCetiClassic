@@ -117,7 +117,7 @@
 - **Файлы:** `Smes.js`, `Canister.js`, `GasPump.js`, `PortablePump.js`, `PortableScrubber.js`, `common/PortableAtmos.js`, `SpaceHeater.js`, `Tank.js`, `TransferValve.js`, `SamplerPipe.js`, `DisposalUnit.js`, `AccessAirlockController.tsx`, `AdvancedAirlockController.tsx`, `AirlockController.tsx`, `common/AirlockControllerBase.tsx`, `AirlockElectronics.tsx`.
 - **DoD:** `build_tgui.sh` зелёный.
 
-### `[ ]` `WP-1.8` — TGUI Batch 4: СБ, карго, шахтёры, гражданка и утилиты (~21 файл)
+### `[x]` `WP-1.8` — TGUI Batch 4: СБ, карго, шахтёры, гражданка и утилиты (~21 файл)
 - **Файлы:** `CameraConsole.tsx`, `CrewMonitor.tsx`, `GuestPass.js`, `Fax.tsx`, `Photocopier.js`, `CardPay.js`, `SmartFridge.js`, `GPS.js`, `Safe.js`, `SecureSafe.js`, `Stack.js`, `MiningOreProcessingConsole.js`, `MiningStackingConsole.js`, `MiningVendor.js`, `common/Mining.js`, `Lootcrate.js`, `ReligiousTool.js`, `Canvas.js`, `Minesweeper.js`, `Filteriffic.js`, `Particool.js`.
 - **DoD:** `build_tgui.sh` зелёный.
 

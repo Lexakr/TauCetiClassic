@@ -13,6 +13,7 @@
 // -----------------------------
 /obj/item/weapon/storage/secure
 	name = "secstorage"
+	var/ui_title = "Защищённое хранилище"
 	var/icon_locking = "secureb"
 	var/icon_sparking = "securespark"
 	var/icon_opened = "secure0"
@@ -129,7 +130,7 @@
 /obj/item/weapon/storage/secure/tgui_interact(mob/user, datum/tgui/ui = null)
 	ui = SStgui.try_update_ui(user, src, ui)
 	if(!ui)
-		ui = new(user, src, "SecureSafe", name)
+		ui = new(user, src, "SecureSafe", name == initial(name) ? ui_title : name)
 		ui.open()
 
 /obj/item/weapon/storage/secure/tgui_data(mob/user)
@@ -186,6 +187,7 @@
 // -----------------------------
 /obj/item/weapon/storage/secure/briefcase
 	name = "secure briefcase"
+	ui_title = "Защищённый дипломат"
 	icon = 'icons/obj/storage.dmi'
 	icon_state = "secure"
 	item_state = "secure-r"
@@ -245,6 +247,7 @@
 
 /obj/item/weapon/storage/secure/safe
 	name = "secure safe"
+	ui_title = "Защищённый сейф"
 	icon = 'icons/obj/storage.dmi'
 	icon_state = "safe"
 	icon_opened = "safe0"

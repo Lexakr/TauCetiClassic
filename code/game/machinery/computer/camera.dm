@@ -8,6 +8,7 @@
 
 /obj/machinery/computer/security
 	name = "security camera monitor"
+	var/ui_title = "Монитор камер наблюдения"
 	desc = "Used to access the various cameras on the station."
 	icon_state = "cameras"
 	state_broken_preset = "securityb"
@@ -75,7 +76,7 @@
 			playsound(src, 'sound/machines/terminal_on.ogg', VOL_EFFECTS_MASTER, 25, FALSE)
 			use_power(active_power_usage)
 
-		ui = new(user, src, "CameraConsole", name)
+		ui = new(user, src, "CameraConsole", name == initial(name) ? ui_title : name)
 		ui.open()
 		cam_screen.show_to(user.client)
 
@@ -271,6 +272,7 @@
 
 /obj/machinery/computer/security/telescreen
 	name = "Telescreen"
+	ui_title = "Телеэкран"
 	desc = "Used for watching an empty arena."
 	icon = 'icons/obj/objects.dmi'
 	icon_state = "telescreen"
@@ -290,6 +292,7 @@
 
 /obj/machinery/computer/security/telescreen/entertainment
 	name = "entertainment monitor"
+	ui_title = "Развлекательный монитор"
 	desc = "Damn, why do they never have anything interesting on these things?"
 	icon = 'icons/obj/status_display.dmi'
 	icon_state = "entertainment"
@@ -328,6 +331,7 @@
 
 /obj/machinery/computer/security/mining
 	name = "outpost camera monitor"
+	ui_title = "Монитор камер аванпоста"
 	desc = "Used to access the various cameras on the outpost."
 	icon_state = "miningcameras"
 	network = list("MINE")
@@ -335,6 +339,7 @@
 
 /obj/machinery/computer/security/engineering
 	name = "alarms monitoring cameras"
+	ui_title = "Монитор камер тревог"
 	desc = "Used to monitor fires and breaches."
 	icon_state = "engineeringcameras"
 	state_broken_preset = "powerb"
@@ -345,12 +350,14 @@
 
 /obj/machinery/computer/security/engineering/drone
 	name = "drone monitoring cameras"
+	ui_title = "Монитор камер дронов"
 	desc = "Used to monitor drones and engineering borgs."
 	network = list("Engineering Robots")
 	circuit = /obj/item/weapon/circuitboard/security/engineering/drone
 
 /obj/machinery/computer/security/nuclear
 	name = "head mounted camera monitor"
+	ui_title = "Монитор нашлемных камер"
 	desc = "Used to access the built-in cameras in helmets."
 	icon_state = "syndicam"
 	state_broken_preset = "tcbossb"
@@ -361,12 +368,14 @@
 
 /obj/machinery/computer/security/nuclear/shiv
 	name = "pilot camera monitor"
+	ui_title = "Монитор камер пилота"
 	desc = "Console used by fighter pilot to monitor the battlefield."
 	network = list("shiv")
 	circuit = /obj/item/weapon/circuitboard/security/nuclear/shiv
 
 /obj/machinery/computer/security/abductor_ag
 	name = "agent observation monitor"
+	ui_title = "Монитор наблюдения за агентом"
 	desc = "Used to access the cameras in agent helmet."
 	icon = 'icons/obj/abductor.dmi'
 	icon_state = "camera"
@@ -386,6 +395,7 @@
 
 /obj/machinery/computer/security/abductor_hu
 	name = "human observation monitor"
+	ui_title = "Монитор наблюдения за людьми"
 	desc = "Shows how subjects are living."
 	icon = 'icons/obj/abductor.dmi'
 	icon_state = "camera_alt"
@@ -397,6 +407,7 @@
 
 /obj/machinery/computer/security/bodycam
 	name = "bodycam monitoring computer"
+	ui_title = "Монитор нагрудных камер"
 	desc = "Used to access the security body cameras."
 	icon_state = "laptop_security"
 	state_broken_preset = "laptopb"

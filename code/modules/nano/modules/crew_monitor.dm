@@ -9,7 +9,7 @@
 /obj/crew_monitor_module/tgui_interact(mob/user, datum/tgui/ui)
 	ui = SStgui.try_update_ui(user, src, ui)
 	if(!ui)
-		ui = new(user, src, "CrewMonitor", "Crew Monitoring Computer")
+		ui = new(user, src, "CrewMonitor", "Консоль мониторинга экипажа")
 		ui.open()
 
 /obj/crew_monitor_module/tgui_data(mob/user)
@@ -43,9 +43,11 @@
 		var/list/crewmemberData = list("dead"=FALSE)
 
 		crewmemberData["sensorType"] = tracking_sensor
-		crewmemberData["name"] = H.get_authentification_name(if_no_id="Unknown")
-		crewmemberData["rank"] = H.get_authentification_rank(if_no_id="Unknown", if_no_job="No Job")
-		crewmemberData["assignment"] = H.get_assignment(if_no_id="Unknown", if_no_job="No Job")
+		var/raw_rank = H.get_authentification_rank(if_no_id = "Неизвестно", if_no_job = "Без должности")
+		var/raw_assignment = H.get_assignment(if_no_id = "Неизвестно", if_no_job = "Без должности")
+		crewmemberData["name"] = H.get_authentification_name(if_no_id = "Неизвестно")
+		crewmemberData["rank"] = job_ru_title(raw_rank)
+		crewmemberData["assignment"] = job_ru_title(raw_assignment)
 		crewmemberData["ref"] = "\ref[H]"
 
 		if(tracking_sensor >= SUIT_SENSOR_BINARY)
@@ -62,7 +64,7 @@
 		if(tracking_sensor >= SUIT_SENSOR_TRACKING)
 			var/area/A = get_area(H)
 			crewmemberData["position"] = list(
-				"area" = html_decode(A.name),
+				"area" = html_decode(C_CASE(A, NOMINATIVE_CASE)),
 				"x" = atom_position.x,
 				"y" = atom_position.y,
 				"z" = atom_position.z

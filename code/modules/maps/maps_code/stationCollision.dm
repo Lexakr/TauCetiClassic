@@ -156,6 +156,7 @@ var/global/sc_safecode5 = "[rand(0,9)]"
  */
 /obj/item/weapon/storage/secure/safe/sc_ssafe
 	name = "Captain's secure safe"
+	ui_title = "Защищённый сейф Капитана"
 
 /obj/item/weapon/storage/secure/safe/sc_ssafe/atom_init()
 	. = ..()

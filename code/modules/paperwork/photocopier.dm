@@ -23,7 +23,7 @@
 /obj/machinery/photocopier/tgui_interact(mob/user, datum/tgui/ui, datum/tgui/parent_ui)
 	ui = SStgui.try_update_ui(user, src, ui)
 	if(!ui)
-		ui = new(user, src, "Photocopier", name)
+		ui = new(user, src, "Photocopier", name == initial(name) ? "Фотокопир" : name)
 		ui.open()
 
 /obj/machinery/photocopier/tgui_data(mob/user, datum/tgui/ui, datum/tgui_state/state)

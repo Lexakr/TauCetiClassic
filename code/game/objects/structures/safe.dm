@@ -4,6 +4,7 @@
 //SAFES
 /obj/structure/safe
 	name = "safe"
+	var/ui_title = "Сейф"
 	desc = "A huge chunk of metal with a dial embedded in it. Fine print on the dial reads \"Scarborough Arms - 2 tumbler safe, guaranteed thermite resistant, explosion resistant, and assistant resistant.\""
 	icon = 'icons/obj/structures.dmi'
 	icon_state = "safe"
@@ -98,7 +99,7 @@
 /obj/structure/safe/tgui_interact(mob/user, datum/tgui/ui)
 	ui = SStgui.try_update_ui(user, src, ui)
 	if(!ui)
-		ui = new(user, src, "Safe", name)
+		ui = new(user, src, "Safe", name == initial(name) ? ui_title : name)
 		ui.open()
 
 /obj/structure/safe/tgui_data(mob/user)
@@ -111,7 +112,7 @@
 		var/list/contents_names = list()
 		data["contents"] = contents_names
 		for(var/obj/O in contents)
-			contents_names[++contents_names.len] = list("name" = O.name, "sprite" = O.icon_state)
+			contents_names[++contents_names.len] = list("name" = C_CASE(O, NOMINATIVE_CASE), "sprite" = O.icon_state)
 			user << browse_rsc(icon(O.icon, O.icon_state), "[O.icon_state].png")
 
 	return data
@@ -213,6 +214,7 @@
 //FLOOR SAFES
 /obj/structure/safe/floor
 	name = "floor safe"
+	ui_title = "Напольный сейф"
 	icon_state = "floorsafe"
 	density = FALSE
 	layer = SAFEDOOR_LAYER

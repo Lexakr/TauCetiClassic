@@ -59,7 +59,7 @@
 /obj/machinery/mineral/processing_unit_console/tgui_interact(mob/user, datum/tgui/ui)
 	ui = SStgui.try_update_ui(user, src, ui)
 	if(!ui)
-		ui = new(user, src, "MiningOreProcessingConsole", name)
+		ui = new(user, src, "MiningOreProcessingConsole", name == initial(name) ? "Консоль переработки руды" : name)
 		ui.open()
 
 /obj/machinery/mineral/processing_unit_console/tgui_data(mob/user, datum/tgui/ui, datum/tgui_state/state)
@@ -109,14 +109,14 @@
 			var/ore = params["ore"]
 			var/new_setting = params["set"]
 			if(new_setting == null)
-				new_setting = input("What setting do you wish to use for processing [ore]]?") as null|anything in list("Smelting","Compressing","Alloying","Nothing")
+				new_setting = input("Выберите режим обработки для [ore]:") as null|anything in list("Плавка", "Прессование", "Сплавление", "Не обрабатывать")
 				if(!new_setting)
 					return
 				switch(new_setting)
-					if("Nothing") new_setting = PROCESS_NONE
-					if("Smelting") new_setting = PROCESS_SMELT
-					if("Compressing") new_setting = PROCESS_COMPRESS
-					if("Alloying") new_setting = PROCESS_ALLOY
+					if("Не обрабатывать") new_setting = PROCESS_NONE
+					if("Плавка") new_setting = PROCESS_SMELT
+					if("Прессование") new_setting = PROCESS_COMPRESS
+					if("Сплавление") new_setting = PROCESS_ALLOY
 			machine.ores_processing[ore] = new_setting
 			. = TRUE
 		if("power")

@@ -46,7 +46,7 @@
 	var/list/grid
 	var/canvas_color = "#ffffff" //empty canvas color
 	var/used = FALSE
-	var/painting_name = "Untitled Artwork" //Painting name, this is set after framing.
+	var/painting_name = "Без названия" //Painting name, this is set after framing.
 	var/finalized = FALSE //Blocks
 	var/icon_generated = FALSE
 	var/icon/generated_icon
@@ -113,7 +113,7 @@
 /obj/item/canvas/tgui_interact(mob/user, datum/tgui/ui)
 	ui = SStgui.try_update_ui(user, src, ui)
 	if(!ui)
-		ui = new(user, src, "Canvas", name)
+		ui = new(user, src, "Canvas", C_CASE(src, NOMINATIVE_CASE))
 		ui.set_autoupdate(FALSE)
 		ui.open()
 

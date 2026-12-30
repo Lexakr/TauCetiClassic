@@ -36,17 +36,36 @@ const pauseEvent = (e: MouseEvent) => {
   return false;
 };
 
-const createAbbreviation = (text: string): string => {
-  const words = text.split(' ');
+const JOB_ABBREVIATIONS: Record<string, string> = {
+  'Глава Персонала': 'ГП',
+  'Глава Службы Безопасности': 'ГСБ',
+  'Научный руководитель': 'НР',
+  'Главный врач': 'ГВ',
+  'Главный инженер': 'ГИ',
+  'Агент внутренних дел': 'АВД',
+  'Офицер службы безопасности': 'Офицер СБ',
+  'Кадет службы безопасности': 'Кадет СБ',
+  'Офицер Blueshield': 'Blueshield',
+  'Станционный инженер': 'Инженер',
+  'Атмосферный техник': 'Атмостех',
+  'Технический ассистент': 'Техассистент',
+  'Научный ассистент': 'Науч. асс.',
+  'Без должности': 'Без должности',
+};
 
-  if (words.length <= 1 || (words.length <= 3 && text.length < 10)) {
+const createAbbreviation = (text: string): string => {
+  if (!text) {
     return text;
   }
-
-  const abbreviation =
-    words.map((word) => word.charAt(0).toUpperCase()).join('.') + '.';
-
-  return abbreviation;
+  const trimmed = text.trim();
+  if (JOB_ABBREVIATIONS[trimmed]) {
+    return JOB_ABBREVIATIONS[trimmed];
+  }
+  const words = trimmed.split(/\s+/).filter(Boolean);
+  if (words.length <= 1 || (words.length <= 3 && trimmed.length < 12)) {
+    return trimmed;
+  }
+  return words.map((word) => word.charAt(0).toUpperCase()).join('.') + '.';
 };
 
 type CrewIcon = {
@@ -233,16 +252,16 @@ const CrewMonitorDataContent = (
         <Input
           fluid
           onInput={(e, value) => setSearchText(value)}
-          placeholder="Search.."
+          placeholder="Поиск..."
         />
       </Stack.Item>
       <Stack.Item grow>
         <Section fill scrollable textAlign="center">
           <Table>
             <Table.Row header>
-              <Table.Cell width="45%">Name</Table.Cell>
-              <Table.Cell>Status</Table.Cell>
-              <Table.Cell width="45%">Location</Table.Cell>
+              <Table.Cell width="45%">Имя</Table.Cell>
+              <Table.Cell>Статус</Table.Cell>
+              <Table.Cell width="45%">Местоположение</Table.Cell>
             </Table.Row>
             {crewMembers.map((crewMember: CrewMember) => {
               const { icon, color } = pickCrewIcon(crewMember);
@@ -291,11 +310,11 @@ const CrewMonitorDataContent = (
                             <VitalsDisplay vitals={crewMember.vitals} />
                           ) : crewMember.dead ? (
                             <Box inline color="bad">
-                              Dead
+                              Мёртв
                             </Box>
                           ) : (
                             <Box inline color="good">
-                              Alive
+                              Жив
                             </Box>
                           )
                         }>
@@ -312,7 +331,7 @@ const CrewMonitorDataContent = (
                         </Box>
                       </Tooltip>
                     ) : (
-                      'N/A'
+                      'Н/Д'
                     )}
                   </Table.Cell>
                 </Table.Row>

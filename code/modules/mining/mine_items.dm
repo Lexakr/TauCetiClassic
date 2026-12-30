@@ -1104,6 +1104,7 @@ var/global/mining_shuttle_location = 0 // 0 = station 13, 1 = mining station
 //Survival Storage Unit
 /obj/machinery/smartfridge/survival_pod
 	name = "survival pod storage"
+	ui_title = "Хранилище капсулы выживания"
 	desc = "A heated storage unit."
 	icon_state = "donkvendor"
 	icon = 'icons/obj/survival_pod_vendor.dmi'
@@ -1119,6 +1120,7 @@ var/global/mining_shuttle_location = 0 // 0 = station 13, 1 = mining station
 
 /obj/machinery/smartfridge/survival_pod/empty
 	name = "dusty survival pod storage"
+	ui_title = "Пыльное хранилище капсулы выживания"
 	desc = "A heated storage unit. This one's seen better days."
 
 /obj/machinery/smartfridge/survival_pod/empty/atom_init_late()

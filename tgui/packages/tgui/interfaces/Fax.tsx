@@ -20,6 +20,21 @@ type Data = {
   allDepartments: string[];
 };
 
+const DEPARTMENT_LABELS: Record<string, string> = {
+  'Central Command': 'Центральное Командование',
+  "Captain's Office": 'Кабинет Капитана',
+  Bridge: 'Мостик',
+  'Internal Affairs': 'Отдел внутренних дел',
+  Velocity: 'НТС Велосити',
+  'HoS Office': 'Кабинет ГСБ',
+  'CE Office': 'Кабинет ГИ',
+  'CMO Office': 'Кабинет ГВ',
+  'RD Office': 'Кабинет НР',
+  'HoP Office': 'Кабинет ГП',
+  'Chief Engineer Office': 'Кабинет Главного инженера',
+  Unknown: 'Неизвестно',
+};
+
 export const Fax = (props, context) => {
   const { act, data } = useBackend<Data>(context);
   const {
@@ -32,6 +47,21 @@ export const Fax = (props, context) => {
     destination,
     allDepartments,
   } = data;
+
+  const getDepartmentLabel = (dept: string) => DEPARTMENT_LABELS[dept] || dept;
+  const labelToDept = new Map<string, string>();
+  const departmentOptions = allDepartments.map((dept) => {
+    let label = getDepartmentLabel(dept);
+    if (labelToDept.has(label) && labelToDept.get(label) !== dept) {
+      label = dept;
+    }
+    labelToDept.set(label, dept);
+    return label;
+  });
+  const selectedLabel =
+    Array.from(labelToDept.entries()).find(
+      ([, dept]) => dept === destination
+    )?.[0] || getDepartmentLabel(destination);
 
   let paperIcon = '';
   switch (paperType) {
@@ -51,7 +81,7 @@ export const Fax = (props, context) => {
       <Window.Content>
         <Stack width="100%" textAlign="base">
           <Stack.Item grow bold={1}>
-            Confirm identity:
+            Подтверждение личности:
           </Stack.Item>
           <Stack.Item>
             <Button
@@ -61,38 +91,40 @@ export const Fax = (props, context) => {
               color={!scan ? 'default' : authenticated ? 'green' : 'red'}
               tooltip={
                 !scan
-                  ? 'Insert the ID-card'
+                  ? 'Вставьте ID-карту'
                   : authenticated
-                    ? 'Access granted'
-                    : 'Access denied'
+                    ? 'Доступ разрешён'
+                    : 'Доступ запрещён'
               }
             />
           </Stack.Item>
         </Stack>
         <Stack mt={1} width="100%" textAlign="base">
           <Stack.Item grow bold={1}>
-            Sending to:
+            Получатель:
           </Stack.Item>
           <Stack.Item>
             <Dropdown
-              minWidth={12}
+              minWidth={18}
               textAlign="base"
-              selected={destination}
-              options={allDepartments}
-              onSelected={(dept) => act('setDestination', { to: dept })}
+              selected={selectedLabel}
+              options={departmentOptions}
+              onSelected={(label) =>
+                act('setDestination', { to: labelToDept.get(label) || label })
+              }
             />
           </Stack.Item>
         </Stack>
         <Stack>
           <Stack.Item width="100%" textAlign="base" mt={1} bold={1}>
-            Currently sending:
+            Вложение:
           </Stack.Item>
           <Stack.Item>
             <Button
               mt={1}
               icon={paperIcon}
-              content={paper ? paperName : 'Nothing'}
-              tooltip={!paper ? 'Add attachment' : 'Remove attachment'}
+              content={paper ? paperName : 'Нет'}
+              tooltip={!paper ? 'Вставить документ' : 'Извлечь документ'}
               onClick={() => act('paperinteraction')}
             />
           </Stack.Item>
@@ -101,7 +133,7 @@ export const Fax = (props, context) => {
           <Divider />
           <Button
             icon="fa-solid fa-paper-plane"
-            content={'Send message'}
+            content="Отправить сообщение"
             onClick={() => act('send')}
             disabled={sendCooldown || !paper || !authenticated}
           />

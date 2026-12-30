@@ -134,7 +134,7 @@
 
 		var/list/reagent_info = list()
 
-		reagent_info[REAGENT_NAME]    = R.name
+		reagent_info[REAGENT_NAME]    = C_CASE(R, NOMINATIVE_CASE)
 		reagent_info[REAGENT_ASPECTS] = R.needed_aspects
 
 		encyclopedia[HOLY_REAGS_CAT] += list(reagent_info)
@@ -147,8 +147,10 @@
 
 		var/list/reaction_info = list()
 
-		reaction_info[REACTION_CONVERTABLE] = FR.convertable_id
-		reaction_info[REACTION_RESULT]      = FR.result_id
+		var/datum/reagent/conv = global.chemical_reagents_list[FR.convertable_id]
+		var/datum/reagent/res = global.chemical_reagents_list[FR.result_id]
+		reaction_info[REACTION_CONVERTABLE] = conv ? C_CASE(conv, NOMINATIVE_CASE) : FR.convertable_id
+		reaction_info[REACTION_RESULT]      = res ? C_CASE(res, NOMINATIVE_CASE) : FR.result_id
 		reaction_info[REACITON_COST]        = FR.favor_cost
 		reaction_info[REACTION_ASPECTS]     = FR.needed_aspects
 

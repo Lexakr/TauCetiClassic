@@ -1,4 +1,5 @@
 import { round } from 'common/math';
+import { pluralizeRussian } from 'common/string';
 import { useBackend } from '../backend';
 import {
   Box,
@@ -24,7 +25,7 @@ export const Stack = (props, context) => {
   return (
     <Window width={400} height={720}>
       <Window.Content scrollable>
-        <Section title={'Amount: ' + amount}>
+        <Section title={'Количество: ' + amount}>
           <RecipeList recipes={recipes} />
         </Section>
       </Window.Content>
@@ -141,7 +142,7 @@ const Recipe = (props, context) => {
   let buttonName = title;
   buttonName += ' (';
   buttonName += req_amount + ' ';
-  buttonName += 'sheet' + (req_amount > 1 ? 's' : '');
+  buttonName += pluralizeRussian(req_amount, 'лист', 'листа', 'листов');
   buttonName += ')';
 
   if (res_amount > 1) {

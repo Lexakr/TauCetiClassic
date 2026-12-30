@@ -1,4 +1,4 @@
-import { toTitleCase } from 'common/string';
+import { pluralizeRussian, toTitleCase } from 'common/string';
 import { useBackend, useLocalState } from '../backend';
 import {
   Box,
@@ -21,37 +21,37 @@ export const MiningOreProcessingConsole = (props, context) => {
   const { unclaimedPoints, ores, showAllOres, power, speed, ore_values } = data;
 
   return (
-    <Window width={400} height={500}>
+    <Window width={440} height={500}>
       <Window.Content scrollable>
         <MiningUser
           insertIdText={
             <Box>
               <Button icon="arrow-right" mr={1} onClick={() => act('insert')}>
-                Insert ID
+                Вставить ID
               </Button>
-              in order to claim points.
+              чтобы забрать очки.
             </Box>
           }
         />
         <Section
-          title="Status"
+          title="Состояние"
           buttons={
             <Button
               icon="power-off"
               selected={power}
               onClick={() => act('power')}>
-              {power ? 'Processing' : 'Disabled'}
+              {power ? 'Работает' : 'Выключено'}
             </Button>
           }>
           <LabeledList>
             <LabeledList.Item
-              label="Current unclaimed points"
+              label="Неполученные очки"
               buttons={
                 <Button
                   disabled={unclaimedPoints < 1}
                   icon="download"
                   onClick={() => act('claim')}>
-                  Claim
+                  Забрать
                 </Button>
               }>
               <AnimatedNumber value={unclaimedPoints} />
@@ -66,11 +66,34 @@ export const MiningOreProcessingConsole = (props, context) => {
 
 // ORDER IS IMPORTANT HERE.
 const processingOptions = [
-  'Not Processing',
-  'Smelting',
-  'Compressing',
-  'Alloying',
+  'Не обрабатывать',
+  'Плавка',
+  'Прессование',
+  'Сплавление',
 ];
+
+const ORE_LABELS = {
+  uranium: 'Уран',
+  hematite: 'Гематит',
+  coal: 'Уголь',
+  sand: 'Песок',
+  phoron: 'Форон',
+  silver: 'Серебро',
+  gold: 'Золото',
+  diamond: 'Алмаз',
+  platinum: 'Платина',
+  hydrogen: 'Водород',
+  bananium: 'Бананиум',
+  slag: 'Шлак',
+  glass: 'Стекло',
+  iron: 'Железо',
+  steel: 'Сталь',
+  'phoron glass': 'Фороновое стекло',
+  plasteel: 'Пласталь',
+  osmium: 'Осмий',
+};
+
+const getOreLabel = (ore) => ORE_LABELS[ore] || toTitleCase(ore);
 
 // Higher in the list == closer to top
 // This is just kind of an arbitrary list to sort by because
@@ -97,13 +120,13 @@ const MOPCOres = (props, context) => {
   const { ores, showAllOres, ore_values } = data;
   return (
     <Section
-      title="Ore Processing Controls"
+      title="Управление переработкой руды"
       buttons={
         <Button
           icon={showAllOres ? 'toggle-on' : 'toggle-off'}
           selected={showAllOres}
           onClick={() => act('showAllOres')}>
-          {showAllOres ? 'All Ores' : 'Ores in Machine'}
+          {showAllOres ? 'Вся руда' : 'Руда в машине'}
         </Button>
       }>
       <LabeledList>
@@ -111,10 +134,10 @@ const MOPCOres = (props, context) => {
           ores.sort().map((ore) => (
             <LabeledList.Item
               key={ore.ore}
-              label={toTitleCase(ore.ore)}
+              label={getOreLabel(ore.ore)}
               buttons={
                 <Dropdown
-                  width="120px"
+                  width="140px"
                   color={
                     (ore.processing === 0 && 'red') ||
                     (ore.processing === 1 && 'green') ||
@@ -137,19 +160,24 @@ const MOPCOres = (props, context) => {
             </LabeledList.Item>
           ))) || (
           <Box color="bad" textAlign="center">
-            No ores in machine.
+            В машине нет руды.
           </Box>
         )}
       </LabeledList>
       <Section>
         <LabeledList>
-          <Collapsible title="Mineral Value List">
+          <Collapsible title="Ценность минералов">
             {ore_values.length &&
               ore_values.sort().map((item) => (
                 <LabeledList.Item
                   key={item.name}
-                  label={toTitleCase(item.name)}>
-                  {item.amount} points
+                  label={getOreLabel(item.name)}>
+                  {`${item.amount} ${pluralizeRussian(
+                    item.amount,
+                    'очко',
+                    'очка',
+                    'очков'
+                  )}`}
                 </LabeledList.Item>
               ))}
           </Collapsible>

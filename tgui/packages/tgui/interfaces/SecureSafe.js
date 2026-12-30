@@ -22,6 +22,13 @@ const NukeKeypad = (props, context) => {
                 key={key}
                 mb="6px"
                 content={key}
+                tooltip={
+                  key === 'R'
+                    ? 'Сброс / Запереть'
+                    : key === 'E'
+                      ? 'Ввод'
+                      : undefined
+                }
                 textAlign="center"
                 fontSize="40px"
                 height="50px"
@@ -54,24 +61,24 @@ export const SecureSafe = (props, context) => {
         <Box m="6px">
           {new_code && (
             <NoticeBox textAlign="center" info={1}>
-              ENTER NEW 5-DIGIT PASSCODE.
+              ВВЕДИТЕ НОВЫЙ 5-ЗНАЧНЫЙ КОД.
             </NoticeBox>
           )}
           {!!emagged && (
             <NoticeBox textAlign="center" danger={1}>
-              LOCKING SYSTEM ERROR - 1701
+              ОШИБКА СИСТЕМЫ ЗАМКА — 1701
             </NoticeBox>
           )}
           {!!l_setshort && (
             <NoticeBox textAlign="center" danger={1}>
-              ALERT: MEMORY SYSTEM ERROR - 6040 201
+              ТРЕВОГА: ОШИБКА ПАМЯТИ — 6040 201
             </NoticeBox>
           )}
           <Section height="60px">
             <Box textAlign="center" position="center" fontSize="35px">
-              {(code && code) || (
+              {(code && (code === 'ERROR' ? 'ОШИБКА' : code)) || (
                 <Box textColor={locked ? 'red' : 'green'}>
-                  {locked ? 'LOCKED' : 'UNLOCKED'}
+                  {locked ? 'ЗАКРЫТО' : 'ОТКРЫТО'}
                 </Box>
               )}
             </Box>

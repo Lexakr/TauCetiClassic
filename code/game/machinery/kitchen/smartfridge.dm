@@ -2,6 +2,7 @@
 */
 /obj/machinery/smartfridge
 	name = "SmartFridge"
+	var/ui_title = "Умный холодильник"
 	icon = 'icons/obj/vending.dmi'
 	icon_state = "smartfridge"
 	layer = 2.9
@@ -71,6 +72,7 @@
 
 /obj/machinery/smartfridge/seeds
 	name = "MegaSeed Servitor"
+	ui_title = "Хранилище семян «МегаСемя»"
 	desc = "When you need seeds fast!"
 	content_overlay = "smartfridge-petri"
 
@@ -81,6 +83,7 @@
 
 /obj/machinery/smartfridge/chemistry
 	name = "smart chemical storage"
+	ui_title = "Умное хранилище химикатов"
 	desc = "A refrigerated storage unit for medicine storage."
 	content_overlay = "smartfridge-chem"
 
@@ -99,6 +102,7 @@
 
 /obj/machinery/smartfridge/secure/extract
 	name = "Slime Extract Storage"
+	ui_title = "Хранилище экстрактов слаймов"
 	desc = "A refrigerated storage unit for slime extracts."
 	req_access = list(access_xenobiology)
 	content_overlay = "smartfridge-slime"
@@ -110,6 +114,7 @@
 
 /obj/machinery/smartfridge/secure/medbay
 	name = "Refrigerated Medicine Storage"
+	ui_title = "Холодильник медикаментов"
 	desc = "A refrigerated storage unit for storing medicine and chemicals."
 	req_one_access = list(access_medical, access_chemistry)
 	content_overlay = "smartfridge-chem"
@@ -125,6 +130,7 @@
 
 /obj/machinery/smartfridge/secure/virology
 	name = "Refrigerated Virus Storage"
+	ui_title = "Холодильник образцов вирусов"
 	desc = "A refrigerated storage unit for storing viral material."
 	req_access = list(access_virology)
 	content_overlay = "smartfridge-viro"
@@ -138,12 +144,14 @@
 
 /obj/machinery/smartfridge/chemistry/virology
 	name = "Smart Virus Storage"
+	ui_title = "Умное хранилище вирусов"
 	desc = "A refrigerated storage unit for volatile sample storage."
 	content_overlay = "smartfridge-viro"
 
 
 /obj/machinery/smartfridge/drinks
 	name = "Drink Showcase"
+	ui_title = "Витрина напитков"
 	desc = "A refrigerated storage unit for tasty tasty alcohol."
 	content_overlay = "smartfridge-drink"
 
@@ -153,6 +161,7 @@
 
 /obj/machinery/smartfridge/secure/bluespace
 	name = "Bluespace Storage"
+	ui_title = "Блюспейс-хранилище"
 	desc = "Очень вместительное хранилище вещей с гравировкой BB-tech"
 	icon_state = "bluespace"
 	icon_on = "bluespace"
@@ -309,7 +318,7 @@
 /obj/machinery/smartfridge/tgui_interact(mob/user, datum/tgui/ui)
 	ui = SStgui.try_update_ui(user, src, ui)
 	if(!ui)
-		ui = new(user, src, "SmartFridge", name)
+		ui = new(user, src, "SmartFridge", name == initial(name) ? ui_title : name)
 		ui.open()
 
 /obj/machinery/smartfridge/tgui_data(mob/user)

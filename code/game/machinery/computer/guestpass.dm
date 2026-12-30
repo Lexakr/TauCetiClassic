@@ -10,7 +10,7 @@
 	customizable_view = FORDBIDDEN_VIEW
 
 	var/temp_access = list() // to prevent agent cards stealing access as permanent
-	var/reason = "NOT SPECIFIED"
+	var/reason = "НЕ УКАЗАНО"
 	var/expiration_time = 0
 
 	required_skills = list(/datum/skill/command = SKILL_LEVEL_NOVICE)
@@ -45,8 +45,8 @@
 
 	var/obj/item/weapon/card/id/scan
 	var/list/accesses = list()
-	var/giv_name = "NOT SPECIFIED"
-	var/reason = "NOT SPECIFIED"
+	var/giv_name = "НЕ УКАЗАНО"
+	var/reason = "НЕ УКАЗАНО"
 	var/duration = 5
 	var/next_print = 0
 
@@ -83,7 +83,7 @@
 /obj/machinery/computer/guestpass/tgui_interact(mob/user, datum/tgui/ui = null)
 	ui = SStgui.try_update_ui(user, src, ui)
 	if(!ui)
-		ui = new(user, src, "GuestPass",  name, 500, 850)
+		ui = new(user, src, "GuestPass", name == initial(name) ? "Терминал гостевых пропусков" : name, 500, 850)
 		ui.open()
 
 /obj/machinery/computer/guestpass/tgui_data(mob/user)
@@ -98,15 +98,15 @@
 		data["grantableList"] = scan ? scan.access : list()
 	data["canprint"] = FALSE
 	if(!scan)
-		data["printmsg"] = "No card inserted."
+		data["printmsg"] = "Карта не вставлена."
 	else if(!length(scan.access))
-		data["printmsg"] = "Card has no access."
+		data["printmsg"] = "На карте нет доступов."
 	else if(!length(accesses))
-		data["printmsg"] = "No access types selected."
+		data["printmsg"] = "Не выбраны типы доступа."
 	else if(next_print > world.time)
-		data["printmsg"] = "Busy for [(round((next_print - world.time) / 10))]s.."
+		data["printmsg"] = "Занято ([round((next_print - world.time) / 10)] с)..."
 	else
-		data["printmsg"] = "Print Pass"
+		data["printmsg"] = "Напечатать пропуск"
 		data["canprint"] = TRUE
 
 	data["selectedAccess"] = accesses ? accesses : list()
@@ -145,15 +145,15 @@
 		return // everything below here requires card auth
 	switch(action)
 		if("giv_name")
-			var/nam = sanitize(input("Person pass is issued to", "Name", giv_name) as text | null)
+			var/nam = sanitize(input("Имя получателя пропуска", "Получатель", giv_name) as text | null)
 			if(nam)
 				giv_name = nam
 		if("reason")
-			var/reas = sanitize(input("Reason why pass is issued", "Reason", reason) as text | null)
+			var/reas = sanitize(input("Причина выдачи пропуска", "Причина", reason) as text | null)
 			if(reas)
 				reason = reas
 		if("duration")
-			var/dur = input("Duration (in minutes) during which pass is valid (up to 60 minutes).", "Duration") as num | null
+			var/dur = input("Срок действия пропуска в минутах (до 60 минут).", "Длительность") as num | null
 			if(dur)
 				if(dur > 0 && dur <= 60)
 					duration = dur
@@ -173,7 +173,7 @@
 			if(next_print > world.time)
 				return
 			var/number = add_zero("[rand(0, 9999)]", 4)
-			var/entry = "\[[worldtime2text()]] Pass #[number] issued by [scan.registered_name] ([scan.assignment]) to [giv_name]. Reason: [reason]. Grants access to following areas: "
+			var/entry = "\[[worldtime2text()]] Пропуск №[number] выдан [scan.registered_name] ([job_ru_title(scan.assignment)]) для [giv_name]. Причина: [reason]. Предоставляет доступ: "
 			for(var/i in 1 to length(accesses))
 				var/A = accesses[i]
 				if(A)
@@ -186,7 +186,7 @@
 			pass.reason = reason
 			pass.name = "guest pass #[number]"
 			next_print = world.time + 10 SECONDS
-			entry += ". Expires at [time_stamp("hh:mm:ss", pass.expiration_time)]."
+			entry += ". Действителен до [time_stamp("hh:mm:ss", pass.expiration_time)]."
 			internal_log += entry
 		if("access")
 			var/A = text2num(params["access"])

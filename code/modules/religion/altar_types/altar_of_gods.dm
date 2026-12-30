@@ -166,7 +166,7 @@
 	else
 		data["sects"] = null
 		data["name"] = religion.name
-		data["deities"] = get_english_list(religion.deity_names)
+		data["deities"] = get_english_list(religion.deity_names, nothing_text = "нет", and_text = " и ")
 		data["favor"] = religion.favor
 		data["piety"] = religion.piety
 		data["max_favor"] = religion.max_favor
@@ -376,14 +376,19 @@
 /obj/structure/altar_of_gods/proc/get_reagents_list()
 	var/list/reagents = list()
 	for(var/reagent_name in religion.holy_reagents)
-		reagents += reagent_name
+		var/datum/reagent/R = global.chemical_reagents_list[religion.holy_reagents[reagent_name]]
+		reagents += R ? C_CASE(R, NOMINATIVE_CASE) : reagent_name
 	return reagents
 
 /obj/structure/altar_of_gods/proc/get_reactions_list()
 	var/list/reactions = list()
 	for(var/reaction_name in religion.faith_reactions)
 		var/datum/faith_reaction/FR = religion.faith_reactions[reaction_name]
-		reactions += "[FR.convertable_id] to [FR.result_id]"
+		var/datum/reagent/conv = global.chemical_reagents_list[FR.convertable_id]
+		var/datum/reagent/res = global.chemical_reagents_list[FR.result_id]
+		var/conv_name = conv ? C_CASE(conv, NOMINATIVE_CASE) : FR.convertable_id
+		var/res_name = res ? C_CASE(res, NOMINATIVE_CASE) : FR.result_id
+		reactions += "[conv_name] → [res_name]"
 	return reactions
 
 /obj/structure/altar_of_gods/attackby(obj/item/C, mob/user, params)

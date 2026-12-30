@@ -45,7 +45,7 @@ var/global/list/alldepartments = list("Central Command")
 /obj/machinery/faxmachine/tgui_interact(mob/user, datum/tgui/ui)
 	ui = SStgui.try_update_ui(user, src, ui)
 	if(!ui)
-		ui = new(user, src, "Fax", name)
+		ui = new(user, src, "Fax", name == initial(name) ? "Факс-аппарат" : name)
 		ui.open()
 
 /obj/machinery/faxmachine/tgui_data(mob/user)
@@ -53,7 +53,7 @@ var/global/list/alldepartments = list("Central Command")
 		"scan" = scan?.name,
 		"authenticated" = authenticated,
 		"sendCooldown" = sendcooldown,
-		"paperName" = tofax?.name,
+		"paperName" = tofax ? C_CASE(tofax, NOMINATIVE_CASE) : null,
 		"paper" = tofax,
 		"destination" = dptdest
 	)

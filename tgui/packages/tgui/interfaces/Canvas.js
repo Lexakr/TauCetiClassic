@@ -71,7 +71,7 @@ class PaintCanvas extends Component {
           e.preventDefault();
           this.clickwrapper(e, 'fill');
         }}>
-        Canvas failed to render.
+        Не удалось отобразить холст.
       </canvas>
     );
   }
@@ -103,7 +103,7 @@ export const Canvas = (props, context) => {
           <Box width="80%" textAlign="center">
             <Box width="50%" inline position="absolute" left="5px">
               <Box width="50%" inline>
-                Draw size:
+                Размер:
               </Box>
               <Slider
                 width="50%"
@@ -121,7 +121,8 @@ export const Canvas = (props, context) => {
               {!data.finalized && (
                 <Button.Confirm
                   onClick={() => act('finalize')}
-                  content="Finalize"
+                  content="Завершить"
+                  confirmContent="Точно?"
                 />
               )}
               {data.name}
