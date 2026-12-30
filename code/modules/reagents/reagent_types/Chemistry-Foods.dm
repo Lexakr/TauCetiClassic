@@ -1,6 +1,8 @@
 /datum/reagent/consumable
 	name = "Consumable"
 	id = "consumable"
+	cases = list("пищевой продукт", "пищевого продукта", "пищевому продукту", "пищевой продукт", "пищевым продуктом", "пищевом продукте")
+	gender = MALE
 	custom_metabolism = FOOD_METABOLISM
 	nutriment_factor = 0.25
 	taste_message = null
@@ -31,12 +33,14 @@
 /datum/reagent/nutriment
 	name = "Nutriment"
 	id = "nutriment"
-	description = "All the vitamins, minerals, and carbohydrates the body needs in pure form."
+	cases = list("нутриенты", "нутриентов", "нутриентам", "нутриенты", "нутриентами", "нутриентах")
+	gender = PLURAL
+	description = "Все витамины, минералы и углеводы, необходимые организму, в чистом виде."
 	reagent_state = SOLID
 	nutriment_factor = 8 // 1 nutriment reagent is 10 nutrition actually, which is confusing, but it works.
 	custom_metabolism = FOOD_METABOLISM * 2 // It's balanced so you gain the nutrition, but slightly faster.
 	color = "#664330" // rgb: 102, 67, 48
-	taste_message = "bland food"
+	taste_message = "пресной еды"
 
 /datum/reagent/nutriment/on_general_digest(mob/living/M)
 	. = ..()
@@ -57,9 +61,11 @@
 /datum/reagent/nutriment/protein // Meat-based protein, digestable by carnivores and omnivores, worthless to herbivores
 	name = "Protein"
 	id = "protein"
-	description = "Various essential proteins and fats commonly found in animal flesh and blood."
+	cases = list("белок", "белка", "белку", "белок", "белком", "белке")
+	gender = MALE
+	description = "Различные незаменимые белки и жиры, обычно содержащиеся в мясе и крови животных."
 	diet_flags = DIET_MEAT
-	taste_message = "meat"
+	taste_message = "мяса"
 
 /datum/reagent/nutriment/protein/on_skrell_digest(mob/living/M)
 	M.adjustToxLoss(2 * FOOD_METABOLISM)
@@ -68,23 +74,29 @@
 /datum/reagent/nutriment/plantmatter // Plant-based biomatter, digestable by herbivores and omnivores, worthless to carnivores
 	name = "Plant-matter"
 	id = "plantmatter"
-	description = "Vitamin-rich fibers and natural sugars commonly found in fresh produce."
+	cases = list("растительная материя", "растительной материи", "растительной материи", "растительную материю", "растительной материей", "растительной материи")
+	gender = FEMALE
+	description = "Богатые витаминами волокна и природные сахара, обычно содержащиеся в свежих плодах."
 	diet_flags = DIET_PLANT
-	taste_message = "plant matter"
+	taste_message = "растительности"
 
 /datum/reagent/nutriment/dairy // Milk-based biomatter.
 	name = "dairy"
 	id = "dairy"
-	description = "A tasty substance that comes out of cows who eat lotsa grass"
+	cases = list("молочные продукты", "молочных продуктов", "молочным продуктам", "молочные продукты", "молочными продуктами", "молочных продуктах")
+	gender = PLURAL
+	description = "Вкусная субстанция, которую дают коровы, съевшие много травы."
 	diet_flags = DIET_DAIRY
-	taste_message = "dairy"
+	taste_message = "молочных продуктов"
 
 /datum/reagent/consumable/sprinkles
 	name = "Sprinkles"
 	id = "sprinkles"
-	description = "Multi-colored little bits of sugar, commonly found on donuts. Loved by cops."
+	cases = list("кондитерская посыпка", "кондитерской посыпки", "кондитерской посыпке", "кондитерскую посыпку", "кондитерской посыпкой", "кондитерской посыпке")
+	gender = FEMALE
+	description = "Разноцветные сахарные крошки, которыми обычно посыпают пончики. Любимое лакомство копов."
 	color = "#ff00ff" // rgb: 255, 0, 255
-	taste_message = "sweetness"
+	taste_message = "сладости"
 
 /datum/reagent/consumable/sprinkles/on_general_digest(mob/living/M)
 	. = ..()
@@ -97,7 +109,9 @@
 /datum/reagent/consumable/syndicream
 	name = "Cream filling"
 	id = "syndicream"
-	description = "Delicious cream filling of a mysterious origin. Tastes criminally good."
+	cases = list("кремовая начинка", "кремовой начинки", "кремовой начинке", "кремовую начинку", "кремовой начинкой", "кремовой начинке")
+	gender = FEMALE
+	description = "Вкуснейшая кремовая начинка загадочного происхождения. Преступно хороша на вкус."
 	color = "#ab7878" // rgb: 171, 120, 120
 
 /datum/reagent/consumable/syndicream/on_general_digest(mob/living/M)
@@ -115,8 +129,10 @@
 /datum/reagent/consumable/strangejam
 	name = "Strange Jam"
 	id = "strangejam"
-	description = "A shimmering substance extracted from happy tajaran children."
-	taste_message = "happiness"
+	cases = list("странный джем", "странного джема", "странному джему", "странный джем", "странным джемом", "странном джеме")
+	gender = MALE
+	description = "Мерцающая субстанция, добытая из счастливых таяранских детей."
+	taste_message = "счастья"
 	color = "#9e1023" // rgb: 158, 16, 35
 
 /datum/reagent/consumable/strangejam/on_general_digest(mob/living/M)
@@ -131,40 +147,48 @@
 /datum/reagent/consumable/soysauce
 	name = "Soysauce"
 	id = "soysauce"
-	description = "A salty sauce made from the soy plant."
+	cases = list("соевый соус", "соевого соуса", "соевому соусу", "соевый соус", "соевым соусом", "соевом соусе")
+	gender = MALE
+	description = "Солёный соус, приготовленный из сои."
 	reagent_state = LIQUID
 	nutriment_factor = 0.5
 	color = "#792300" // rgb: 121, 35, 0
-	taste_message = "salt"
+	taste_message = "соли"
 	diet_flags = DIET_MEAT
 
 /datum/reagent/consumable/ketchup
 	name = "Ketchup"
 	id = "ketchup"
-	description = "Ketchup, catsup, whatever. It's tomato paste."
+	cases = list("кетчуп", "кетчупа", "кетчупу", "кетчуп", "кетчупом", "кетчупе")
+	gender = MALE
+	description = "Кетчуп, томатный соус — как ни назови, это томатная паста."
 	reagent_state = LIQUID
 	nutriment_factor = 1.25
 	color = "#731008" // rgb: 115, 16, 8
-	taste_message = "ketchup"
+	taste_message = "кетчупа"
 	diet_flags = DIET_PLANT
 
 /datum/reagent/consumable/flour
 	name = "Flour"
 	id = "flour"
-	description = "This is what you rub all over yourself to pretend to be a ghost."
+	cases = list("мука", "муки", "муке", "муку", "мукой", "муке")
+	gender = FEMALE
+	description = "Именно этим обмазываются с ног до головы, чтобы притворяться привидением."
 	reagent_state = LIQUID
 	nutriment_factor = 0.1
 	color = "#f5eaea" // rgb: 245, 234, 234
-	taste_message = "flour"
+	taste_message = "муки"
 	diet_flags = DIET_PLANT
 
 /datum/reagent/consumable/capsaicin
 	name = "Capsaicin Oil"
 	id = "capsaicin"
-	description = "This is what makes chilis hot."
+	cases = list("капсаициновое масло", "капсаицинового масла", "капсаициновому маслу", "капсаициновое масло", "капсаициновым маслом", "капсаициновом масле")
+	gender = NEUTER
+	description = "Именно это делает перец чили острым."
 	reagent_state = LIQUID
 	color = "#b31008" // rgb: 179, 16, 8
-	taste_message = "<span class='warning'>HOTNESS</span>"
+	taste_message = "<span class='warning'>ЖГУЧЕЙ ОСТРОТЫ</span>"
 
 /datum/reagent/consumable/capsaicin/on_general_digest(mob/living/M)
 	. = ..()
@@ -193,10 +217,12 @@
 /datum/reagent/consumable/condensedcapsaicin
 	name = "Condensed Capsaicin"
 	id = "condensedcapsaicin"
-	description = "A chemical agent used for self-defense and in police work."
+	cases = list("концентрированный капсаицин", "концентрированного капсаицина", "концентрированному капсаицину", "концентрированный капсаицин", "концентрированным капсаицином", "концентрированном капсаицине")
+	gender = MALE
+	description = "Химическое вещество, применяемое для самообороны и в работе полиции."
 	reagent_state = LIQUID
 	color = "#b31008" // rgb: 179, 16, 8
-	taste_message = "<span class='userdanger'>PURE FIRE</span>"
+	taste_message = "<span class='userdanger'>ЧИСТОГО ОГНЯ</span>"
 
 /datum/reagent/consumable/condensedcapsaicin/reaction_mob(mob/living/M, method=TOUCH, volume)
 	if(!isliving(M))
@@ -261,10 +287,12 @@
 /datum/reagent/consumable/frostoil
 	name = "Frost Oil"
 	id = "frostoil"
-	description = "A special oil that noticably chills the body. Extracted from Ice Peppers."
+	cases = list("морозное масло", "морозного масла", "морозному маслу", "морозное масло", "морозным маслом", "морозном масле")
+	gender = NEUTER
+	description = "Особое масло, заметно охлаждающее тело. Добывается из ледяного перца."
 	reagent_state = LIQUID
 	color = "#b31008" // rgb: 139, 166, 233
-	taste_message = "<font color='lightblue'>cold</font>"
+	taste_message = "<font color='lightblue'>холода</font>"
 	diet_flags = DIET_PLANT
 
 /datum/reagent/consumable/frostoil/on_general_digest(mob/living/M)
@@ -289,39 +317,47 @@
 /datum/reagent/consumable/sodiumchloride
 	name = "Table Salt"
 	id = "sodiumchloride"
-	description = "A salt made of sodium chloride. Commonly used to season food."
+	cases = list("поваренная соль", "поваренной соли", "поваренной соли", "поваренную соль", "поваренной солью", "поваренной соли")
+	gender = FEMALE
+	description = "Соль из хлорида натрия. Обычно используется для приправы блюд."
 	reagent_state = SOLID
 	color = "#ffffff" // rgb: 255,255,255
 	overdose = REAGENTS_OVERDOSE
-	taste_message = "salt"
+	taste_message = "соли"
 
 /datum/reagent/consumable/blackpepper
 	name = "Black Pepper"
 	id = "blackpepper"
-	description = "A powder ground from peppercorns. *AAAACHOOO*"
+	cases = list("чёрный перец", "чёрного перца", "чёрному перцу", "чёрный перец", "чёрным перцем", "чёрном перце")
+	gender = MALE
+	description = "Порошок из молотых горошин перца. *АПЧХИ*"
 	reagent_state = SOLID
 	// no color (ie, black)
-	taste_message = "pepper"
+	taste_message = "перца"
 	diet_flags = DIET_PLANT
 
 /datum/reagent/consumable/coco
 	name = "Coco Powder"
 	id = "coco"
-	description = "A fatty, bitter paste made from coco beans."
+	cases = list("какао-порошок", "какао-порошка", "какао-порошку", "какао-порошок", "какао-порошком", "какао-порошке")
+	gender = MALE
+	description = "Жирная горьковатая паста из какао-бобов."
 	reagent_state = SOLID
 	nutriment_factor = 2.5
 	color = "#302000" // rgb: 48, 32, 0
-	taste_message = "cocoa"
+	taste_message = "какао"
 	diet_flags = DIET_PLANT
 
 /datum/reagent/consumable/hot_coco
 	name = "Hot Chocolate"
 	id = "hot_coco"
-	description = "Made with love! And cocoa beans."
+	cases = list("горячий шоколад", "горячего шоколада", "горячему шоколаду", "горячий шоколад", "горячим шоколадом", "горячем шоколаде")
+	gender = MALE
+	description = "Сделан с любовью! И из какао-бобов."
 	reagent_state = LIQUID
 	nutriment_factor = 0.25
 	color = "#403010" // rgb: 64, 48, 16
-	taste_message = "chocolate"
+	taste_message = "шоколада"
 	diet_flags = DIET_PLANT
 
 /datum/reagent/consumable/hot_coco/on_general_digest(mob/living/M)
@@ -334,7 +370,9 @@
 /datum/reagent/consumable/psilocybin
 	name = "Psilocybin"
 	id = "psilocybin"
-	description = "A strong psycotropic derived from certain species of mushroom."
+	cases = list("псилоцибин", "псилоцибина", "псилоцибину", "псилоцибин", "псилоцибином", "псилоцибине")
+	gender = MALE
+	description = "Сильное психотропное вещество, получаемое из некоторых видов грибов."
 	color = "#e700e7" // rgb: 231, 0, 231
 	overdose = REAGENTS_OVERDOSE
 	custom_metabolism = FOOD_METABOLISM * 0.5
@@ -380,11 +418,13 @@
 /datum/reagent/consumable/cornoil
 	name = "Corn Oil"
 	id = "cornoil"
-	description = "An oil derived from various types of corn."
+	cases = list("кукурузное масло", "кукурузного масла", "кукурузному маслу", "кукурузное масло", "кукурузным маслом", "кукурузном масле")
+	gender = NEUTER
+	description = "Масло, получаемое из различных сортов кукурузы."
 	reagent_state = LIQUID
 	nutriment_factor = 0.5
 	color = "#302000" // rgb: 48, 32, 0
-	taste_message = "oil"
+	taste_message = "масла"
 	diet_flags = DIET_PLANT
 
 /datum/reagent/consumable/cornoil/reaction_turf(turf/simulated/T, volume)
@@ -404,7 +444,9 @@
 /datum/reagent/consumable/enzyme
 	name = "Universal Enzyme"
 	id = "enzyme"
-	description = "A universal enzyme used in the preperation of certain chemicals and foods."
+	cases = list("универсальный фермент", "универсального фермента", "универсальному ферменту", "универсальный фермент", "универсальным ферментом", "универсальном ферменте")
+	gender = MALE
+	description = "Универсальный фермент, используемый при приготовлении некоторых химикатов и блюд."
 	reagent_state = LIQUID
 	color = "#365e30" // rgb: 54, 94, 48
 	overdose = REAGENTS_OVERDOSE
@@ -413,11 +455,13 @@
 /datum/reagent/consumable/dry_ramen
 	name = "Dry Ramen"
 	id = "dry_ramen"
-	description = "Space age food, since August 25, 1958. Contains dried noodles, couple tiny vegetables, and chicken flavored chemicals that boil in contact with water."
+	cases = list("сухой рамен", "сухого рамена", "сухому рамену", "сухой рамен", "сухим раменом", "сухом рамене")
+	gender = MALE
+	description = "Еда космической эры с 25 августа 1958 года. Содержит сушёную лапшу, пару крошечных овощей и химикаты со вкусом курицы, закипающие при контакте с водой."
 	reagent_state = SOLID
 	nutriment_factor = 0.5
 	color = "#302000" // rgb: 48, 32, 0
-	taste_message = "dry ramen coated with what might just be your tears"
+	taste_message = "сухого рамена, сдобренного, похоже, вашими слезами"
 
 /datum/reagent/consumable/dry_ramen/on_general_digest(mob/living/M)
 	. = ..()
@@ -429,11 +473,13 @@
 /datum/reagent/consumable/hot_ramen
 	name = "Hot Ramen"
 	id = "hot_ramen"
-	description = "The noodles are boiled, the flavors are artificial, just like being back in school."
+	cases = list("горячий рамен", "горячего рамена", "горячему рамену", "горячий рамен", "горячим раменом", "горячем рамене")
+	gender = MALE
+	description = "Лапша сварена, ароматизаторы искусственные — прямо как в школьные годы."
 	reagent_state = LIQUID
 	nutriment_factor = 1
 	color = "#302000" // rgb: 48, 32, 0
-	taste_message = "ramen"
+	taste_message = "рамена"
 
 /datum/reagent/consumable/hot_ramen/on_general_digest(mob/living/M)
 	. = ..()
@@ -446,11 +492,13 @@
 /datum/reagent/consumable/hell_ramen
 	name = "Spicy Ramen"
 	id = "hell_ramen"
-	description = "Space age food, since August 25, 1958. Contains dried noodles, couple tiny vegetables, and spicy flavored chemicals that boil in contact with water."
+	cases = list("острый рамен", "острого рамена", "острому рамену", "острый рамен", "острым раменом", "остром рамене")
+	gender = MALE
+	description = "Еда космической эры с 25 августа 1958 года. Содержит сушёную лапшу, пару крошечных овощей и острые химикаты, закипающие при контакте с водой."
 	reagent_state = LIQUID
 	nutriment_factor = 1
 	color = "#302000" // rgb: 48, 32, 0
-	taste_message = "dry ramen with SPICY flavor"
+	taste_message = "сухого ОСТРОГО рамена"
 
 /datum/reagent/consumable/hell_ramen/on_general_digest(mob/living/M)
 	. = ..()
@@ -463,11 +511,13 @@
 /datum/reagent/consumable/hot_hell_ramen
 	name = "Hot Spicy Ramen"
 	id = "hot_hell_ramen"
-	description = "The noodles are boiled, the flavors are artificial, just like being back in school."
+	cases = list("горячий острый рамен", "горячего острого рамена", "горячему острому рамену", "горячий острый рамен", "горячим острым раменом", "горячем остром рамене")
+	gender = MALE
+	description = "Лапша сварена, ароматизаторы искусственные — прямо как в школьные годы."
 	reagent_state = LIQUID
 	nutriment_factor = 1
 	color = "#302000" // rgb: 48, 32, 0
-	taste_message = "SPICY ramen"
+	taste_message = "ОСТРОГО рамена"
 
 /datum/reagent/consumable/hot_hell_ramen/on_general_digest(mob/living/M)
 	. = ..()
@@ -480,39 +530,47 @@
 /datum/reagent/consumable/rice
 	name = "Rice"
 	id = "rice"
-	description = "Enjoy the great taste of nothing."
+	cases = list("рис", "риса", "рису", "рис", "рисом", "рисе")
+	gender = MALE
+	description = "Насладитесь великолепным вкусом ничего."
 	reagent_state = SOLID
 	nutriment_factor = 2
 	color = "#ffffff" // rgb: 0, 0, 0
-	taste_message = "rice"
+	taste_message = "риса"
 	diet_flags = DIET_PLANT
 
 /datum/reagent/consumable/cherryjelly
 	name = "Cherry Jelly"
 	id = "cherryjelly"
-	description = "Totally the best. Only to be spread on foods with excellent lateral symmetry."
+	cases = list("вишнёвое желе", "вишнёвого желе", "вишнёвому желе", "вишнёвое желе", "вишнёвым желе", "вишнёвом желе")
+	gender = NEUTER
+	description = "Бесспорно лучшее. Намазывать только на блюда с идеальной двусторонней симметрией."
 	reagent_state = LIQUID
 	nutriment_factor = 2
 	color = "#801e28" // rgb: 128, 30, 40
-	taste_message = "cherry jelly"
+	taste_message = "вишнёвого желе"
 	diet_flags = DIET_PLANT
 
 /datum/reagent/consumable/egg
 	name = "Egg"
 	id = "egg"
-	description = "A runny and viscous mixture of clear and yellow fluids."
+	cases = list("яйцо", "яйца", "яйцу", "яйцо", "яйцом", "яйце")
+	gender = NEUTER
+	description = "Текучая и вязкая смесь прозрачной и жёлтой жидкостей."
 	reagent_state = LIQUID
 	nutriment_factor = 1
 	color = "#f0c814"
-	taste_message = "eggs"
+	taste_message = "яиц"
 	diet_flags = DIET_MEAT
 
 /datum/reagent/consumable/cheese
 	name = "Cheese"
 	id = "cheese"
-	description = "Some cheese. Pour it out to make it solid."
+	cases = list("сыр", "сыра", "сыру", "сыр", "сыром", "сыре")
+	gender = MALE
+	description = "Немного сыра. Вылейте его, чтобы он затвердел."
 	reagent_state = SOLID
 	nutriment_factor = 1
 	color = "#ffff00"
-	taste_message = "cheese"
+	taste_message = "сыра"
 	diet_flags = DIET_DAIRY
