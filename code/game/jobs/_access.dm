@@ -262,7 +262,7 @@
 		if(access_cargo)
 			return "Грузовой отсек"
 		if(access_recycler)
-			return "Утилизация"
+			return "Мусорщик"
 		if(access_detective)
 			return "Детектив"
 		if(access_cargoshop)

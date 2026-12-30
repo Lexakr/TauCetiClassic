@@ -97,6 +97,7 @@
 	// --- D. Gender macros for all 4 genders ---
 	var/list/genders = list(MALE, FEMALE, NEUTER, PLURAL)
 	var/list/exp_anymorph = list("полон", "полна", "полно", "полны")
+	var/list/exp_anymorph_empty = list("", "", "", "и")
 	var/list/exp_verb = list("", "а", "о", "и")
 	var/list/exp_verb2 = list("ся", "ась", "ось", "ись")
 	var/list/exp_they = list("он", "она", "оно", "они")
@@ -116,7 +117,7 @@
 	for(var/gi in 1 to length(genders))
 		B.gender = genders[gi]
 		assert_eq(errors, "ANYMORPH([B.gender])", ANYMORPH(B, "полон", "полна", "полно", "полны"), exp_anymorph[gi])
-		assert_eq(errors, "ANYMORPH empty([B.gender])", ANYMORPH(B, "", "", "", "и"), exp_verb[gi])
+		assert_eq(errors, "ANYMORPH empty([B.gender])", ANYMORPH(B, "", "", "", "и"), exp_anymorph_empty[gi])
 		assert_eq(errors, "VERB_RU([B.gender])", VERB_RU(B), exp_verb[gi])
 		assert_eq(errors, "VERB2_RU([B.gender])", VERB2_RU(B), exp_verb2[gi])
 		assert_eq(errors, "THEY_RU([B.gender])", THEY_RU(B), exp_they[gi])

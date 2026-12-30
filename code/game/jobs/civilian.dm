@@ -113,8 +113,8 @@
 
 /datum/job/recycler
 	title = JOB_RECYCLER
-	ru_title = "Утилизатор"
-	cases = list("утилизатор", "утилизатора", "утилизатору", "утилизатора", "утилизатором", "утилизаторе")
+	ru_title = "Мусорщик"
+	cases = list("мусорщик", "мусорщика", "мусорщику", "мусорщика", "мусорщиком", "мусорщике")
 	departments = list(DEP_CIVILIAN)
 	order = CREW_INTEND_EMPLOYEE(4)
 	total_positions = 2
