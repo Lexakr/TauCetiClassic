@@ -160,7 +160,7 @@
 	if(usr == occupant || contents.Find(usr))	//If the user is inside the tube...
 		if(usr.stat == DEAD)	//and he's not dead....
 			return
-		to_chat(usr, "<span class='notice'>Процедура открытия активирована. Это займет около минуты.</span>")
+		to_chat(usr, "<span class='notice'>Процедура открытия активирована. Это займёт около минуты.</span>")
 		sleep(600)
 		if(!src || !usr || (!occupant && !contents.Find(usr)))	//Check if someone's released/replaced/bombed him already
 			return

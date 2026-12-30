@@ -40,7 +40,7 @@
 /obj/machinery/computer/centrifuge/tgui_interact(mob/user, datum/tgui/ui)
 	ui = SStgui.try_update_ui(user, src, ui)
 	if(!ui)
-		ui = new(user, src, "IsolationCentrifuge", name)
+		ui = new(user, src, "IsolationCentrifuge", "Изолирующая центрифуга")
 		ui.open()
 
 /obj/machinery/computer/centrifuge/tgui_data(mob/user)
@@ -51,9 +51,9 @@
 	data["busy"] = null
 
 	if (curing)
-		data["busy"] = "Isolating antibodies..."
+		data["busy"] = "Изоляция антител..."
 	else if (isolating)
-		data["busy"] = "Isolating pathogens..."
+		data["busy"] = "Изоляция патогенов..."
 	else
 		data["sample_inserted"] = !!sample
 

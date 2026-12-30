@@ -1,4 +1,5 @@
 import { toFixed } from 'common/math';
+import { pluralizeRussian } from 'common/string';
 import { useBackend } from '../backend';
 import {
   Box,
@@ -26,21 +27,27 @@ export const ChemDispenser = (_, context) => {
   } = data;
 
   const DISPENSE_AMOUNTS = [5, 10, 20, 30, 40];
+  const energyValue = toFixed(energy);
 
   return (
-    <Window width={420} height={650}>
+    <Window width={440} height={650}>
       <Window.Content>
-        <Section title={'Status'}>
+        <Section title="Состояние">
           <LabeledList>
-            <LabeledList.Item label="Energy">
+            <LabeledList.Item label="Энергия">
               <ProgressBar value={energy / maxEnergy}>
-                {toFixed(energy) + ' units'}
+                {`${energyValue} ${pluralizeRussian(
+                  energyValue,
+                  'юнит',
+                  'юнита',
+                  'юнитов'
+                )}`}
               </ProgressBar>
             </LabeledList.Item>
           </LabeledList>
         </Section>
         <Section
-          title={'Dispense'}
+          title="Выдача"
           buttons={
             <>
               {DISPENSE_AMOUNTS.map((amountSel) => (
@@ -78,7 +85,7 @@ export const ChemDispenser = (_, context) => {
               disabled={!isBeakerLoaded}
               key={chemical.id}
               icon={'tint'}
-              width={'130px'}
+              width={'132px'}
               lineHeight={1.75}
               content={chemical.title}
               onClick={() =>
@@ -90,34 +97,44 @@ export const ChemDispenser = (_, context) => {
           ))}
         </Section>
         <Section
-          title={(glass ? 'Glass' : 'Beaker') + ' contents'}
+          title={glass ? 'Содержимое стакана' : 'Содержимое мензурки'}
           buttons={
             <Button
-              content={'Eject beaker'}
+              content={glass ? 'Извлечь стакан' : 'Извлечь мензурку'}
               icon={'eject'}
               disabled={!isBeakerLoaded}
               onClick={() => act('eject_beaker')}
             />
           }>
           <LabeledList>
-            <LabeledList.Item label={glass ? 'Glass' : 'Beaker'}>
+            <LabeledList.Item label={glass ? 'Стакан' : 'Мензурка'}>
               {(isBeakerLoaded && (
                 <>
                   <AnimatedNumber initial={0} value={beakerCurrentVolume} />/
-                  {beakerMaxVolume} units
+                  {beakerMaxVolume}{' '}
+                  {pluralizeRussian(beakerMaxVolume, 'юнит', 'юнита', 'юнитов')}
                 </>
               )) ||
-                'No ' + (glass ? 'glass' : 'beaker')}
+                (glass ? 'Стакан не установлен' : 'Мензурка не установлена')}
             </LabeledList.Item>
-            <LabeledList.Item label="Contents">
+            <LabeledList.Item label="Содержимое">
               <Box color="label">
-                {(!isBeakerLoaded && 'N/A') ||
-                  (beakerContents.length === 0 && 'Nothing')}
+                {(!isBeakerLoaded && 'Нет данных') ||
+                  (beakerContents.length === 0 && 'Пусто')}
               </Box>
               {beakerContents.map((chemical) => (
                 <Box key={chemical.name} color="label">
-                  <AnimatedNumber initial={0} value={chemical.volume} /> units
-                  of {chemical.name}
+                  <AnimatedNumber initial={0} value={chemical.volume}>
+                    {(formatted) =>
+                      `${formatted} ${pluralizeRussian(
+                        formatted,
+                        'юнит',
+                        'юнита',
+                        'юнитов'
+                      )}`
+                    }
+                  </AnimatedNumber>{' '}
+                  — {chemical.name}
                 </Box>
               ))}
             </LabeledList.Item>

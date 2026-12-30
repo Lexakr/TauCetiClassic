@@ -109,7 +109,7 @@
 - **Файлы:** `AlertModal.js`, `ListInput.js`, `ProfileSettings.js` (добивка), `EmotePanelEditor.js`, `InteractionPanel.tsx` (ревью — уже RU), `Orbit.js`, `Vote.tsx` (ревью), `CustomAnnounce.js`, `MafiaPanel.js` (добивка), `BloomEdit.js` (добивка), `NoticeBoard.js`.
 - **DoD:** `build_tgui.sh` зелёный; `act()`/`data.*` не изменены.
 
-### `[~]` `WP-1.6` — TGUI Batch 2: медицина, вирусология, генетика и наука (~8 файлов)
+### `[x]` `WP-1.6` — TGUI Batch 2: медицина, вирусология, генетика и наука (~8 файлов)
 - **Файлы:** `ChemDispenser.js`, `DiseaseSplicer.js`, `DishIncubator.js`, `IsolationCentrifuge.js`, `DnaModifier.js` *(портирован из NanoUI в `#14267`!)*, `BodyScanner.js` (ревью), `Cryo.js` (ревью), `VendingConsole.tsx`. *(Заметка: `Autolathe.js` завершать вместе с `WP-4.1`.)*
 - **DoD:** `build_tgui.sh` зелёный; термины согласованы с `#12174` и глоссарием.
 

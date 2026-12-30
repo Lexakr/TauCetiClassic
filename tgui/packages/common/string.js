@@ -179,3 +179,32 @@ export const buildQueryString = (obj) =>
   Object.keys(obj)
     .map((key) => encodeURIComponent(key) + '=' + encodeURIComponent(obj[key]))
     .join('&');
+
+/**
+ * Returns the grammatically correct Russian word form for a number.
+ * Mirrors /proc/pluralize_russian(): fractional values always use `two`.
+ */
+export const pluralizeRussian = (n, one, two, five = two) => {
+  if (typeof n === 'string' && n.indexOf('.') !== -1) {
+    return two;
+  }
+  const num = Number(n);
+  if (isNaN(num) || !isFinite(num)) {
+    return five;
+  }
+  if (Math.floor(num) !== num) {
+    return two;
+  }
+  const mod100 = Math.abs(num) % 100;
+  if (mod100 >= 5 && mod100 <= 20) {
+    return five;
+  }
+  const mod10 = mod100 % 10;
+  if (mod10 === 1) {
+    return one;
+  }
+  if (mod10 >= 2 && mod10 <= 4) {
+    return two;
+  }
+  return five;
+};

@@ -63,7 +63,7 @@
 /obj/machinery/disease2/incubator/tgui_interact(mob/user, datum/tgui/ui)
 	ui = SStgui.try_update_ui(user, src, ui)
 	if(!ui)
-		ui = new(user, src, "DishIncubator", name)
+		ui = new(user, src, "DishIncubator", "Инкубатор вирусов")
 		ui.open()
 
 /obj/machinery/disease2/incubator/tgui_data(mob/user)

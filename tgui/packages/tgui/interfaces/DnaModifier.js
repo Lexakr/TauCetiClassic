@@ -1,3 +1,4 @@
+import { pluralizeRussian } from 'common/string';
 import { useBackend } from '../backend';
 import {
   AnimatedNumber,
@@ -17,9 +18,9 @@ import {
 import { Window } from '../layouts';
 
 const PATIENT_STATS = [
-  { color: 'good', label: 'conscious' },
-  { color: 'average', label: 'unconscious' },
-  { color: 'bad', label: 'dead' },
+  { color: 'good', label: 'в сознании' },
+  { color: 'average', label: 'без сознания' },
+  { color: 'bad', label: 'мёртв' },
 ];
 
 const DNA_BLOCK_ACTIONS = { SE: 'selectSEBlock', UI: 'selectUIBlock' };
@@ -31,22 +32,25 @@ const DATA_BOX_STYLE = {
 const DATA_BOX_BG = 'rgba(10, 10, 10, 0.5)';
 
 const dnaDataTypeLabel = (type) =>
-  type === 'ui' ? 'Unique identifier' : 'Structural enzymes';
+  type === 'ui' ? 'Уникальный идентификатор' : 'Структурные ферменты';
 
 const dnaDataDescription = (buf) =>
-  dnaDataTypeLabel(buf.type) + (buf.ue ? ' + unique enzymes' : '');
+  dnaDataTypeLabel(buf.type) + (buf.ue ? ' + уникальные ферменты' : '');
 
-const INJECTOR_TOOLTIP = 'Preparing the next injector...';
+const formatRecordLabel = (label) =>
+  label && label !== 'Empty' ? label : 'Без метки';
+
+const INJECTOR_TOOLTIP = 'Подготовка следующего инъектора...';
 
 export const DnaModifier = (props, context) => {
   const { act, data } = useBackend(context);
   const { selectedMenuKey, irradiating, hasScanner } = data;
   return (
-    <Window resizable width={640} height={530}>
+    <Window resizable width={680} height={540}>
       <Window.Content scrollable={selectedMenuKey === 3 && !irradiating}>
         {!hasScanner ? (
           <Box bold color="bad" fontSize="24px" textAlign="center" mt={5}>
-            No scanner detected! Please, place a scanner next to the console.
+            Сканер не обнаружен! Установите сканер рядом с консолью.
           </Box>
         ) : (
           <>
@@ -56,25 +60,25 @@ export const DnaModifier = (props, context) => {
                 icon="dna"
                 selected={selectedMenuKey === 1}
                 onClick={() => act('selectMenuKey', { menu: 1 })}>
-                Modify U.I.
+                Изменить У.И.
               </Tabs.Tab>
               <Tabs.Tab
                 icon="dna"
                 selected={selectedMenuKey === 2}
                 onClick={() => act('selectMenuKey', { menu: 2 })}>
-                Modify S.E.
+                Изменить С.Ф.
               </Tabs.Tab>
               <Tabs.Tab
                 icon="database"
                 selected={selectedMenuKey === 3}
                 onClick={() => act('selectMenuKey', { menu: 3 })}>
-                Transfer buffers
+                Буферы переноса
               </Tabs.Tab>
               <Tabs.Tab
                 icon="flask"
                 selected={selectedMenuKey === 4}
                 onClick={() => act('selectMenuKey', { menu: 4 })}>
-                Chemicals
+                Реагенты
               </Tabs.Tab>
             </Tabs>
             <MainScreen />
@@ -83,8 +87,20 @@ export const DnaModifier = (props, context) => {
       </Window.Content>
       {!!irradiating && (
         <Dimmer textAlign="center">
-          <h1>Irradiating Subject</h1>
-          <h3>For {irradiating} seconds.</h3>
+          <h1>Облучение пациента</h1>
+          <h3>
+            {`${pluralizeRussian(
+              irradiating,
+              'Осталась',
+              'Осталось',
+              'Осталось'
+            )} ${irradiating} ${pluralizeRussian(
+              irradiating,
+              'секунда',
+              'секунды',
+              'секунд'
+            )}.`}
+          </h3>
         </Dimmer>
       )}
     </Window>
@@ -95,26 +111,26 @@ const Scanner = (props, context) => {
   const { data } = useBackend(context);
   const { occupant } = data;
   return (
-    <Section title="Scanner" buttons={<ScannerButtons />}>
+    <Section title="Сканер" buttons={<ScannerButtons />}>
       {!occupant ? (
-        <Box color="average">Cell is unoccupied</Box>
+        <Box color="average">Камера пуста.</Box>
       ) : !occupant.isViableSubject ? (
         <Box color="bad">
-          The occupant&apos;s DNA structure is ruined beyond recognition, please
-          insert a subject with an intact DNA structure.
+          Структура ДНК пациента необратимо разрушена. Поместите пациента с
+          неповреждённой структурой ДНК.
         </Box>
       ) : (
         <Flex align="center">
           <Flex.Item>
             <LabeledList>
-              <LabeledList.Item label="Patient" preserveWhitespace>
+              <LabeledList.Item label="Пациент" preserveWhitespace>
                 {occupant.name}
-                {' - '}
+                {' — '}
                 <Box inline color={PATIENT_STATS[occupant.stat].color}>
                   {PATIENT_STATS[occupant.stat].label}
                 </Box>
               </LabeledList.Item>
-              <LabeledList.Item label="Health">
+              <LabeledList.Item label="Здоровье">
                 <ProgressBar
                   minValue={occupant.minHealth}
                   maxValue={occupant.maxHealth}
@@ -127,7 +143,7 @@ const Scanner = (props, context) => {
                   }}
                 />
               </LabeledList.Item>
-              <LabeledList.Item label="Unique enzymes">
+              <LabeledList.Item label="Уникальные ферменты">
                 {occupant.uniqueEnzymes}
               </LabeledList.Item>
             </LabeledList>
@@ -150,7 +166,7 @@ const Scanner = (props, context) => {
               </Flex.Item>
               <Flex.Item>
                 <LabeledList>
-                  <LabeledList.Item label="Radiation level">
+                  <LabeledList.Item label="Уровень облучения">
                     {occupant.radiationLevel}
                   </LabeledList.Item>
                 </LabeledList>
@@ -172,14 +188,14 @@ const ScannerButtons = (props, context) => {
         selected={!opened}
         icon={opened ? 'door-open' : 'door-closed'}
         onClick={() => act('toggleOpen')}>
-        {opened ? 'Opened' : 'Closed'}
+        {opened ? 'Открыто' : 'Закрыто'}
       </Button>
       <Button
         selected={locked}
         disabled={opened}
         icon={locked ? 'lock' : 'lock-open'}
         onClick={() => act('toggleLock')}>
-        {locked ? 'Locked' : 'Unlocked'}
+        {locked ? 'Заблокировано' : 'Разблокировано'}
       </Button>
     </>
   );
@@ -214,7 +230,7 @@ const EmitterControls = (props, context) => {
       />
       <Box textAlign="center">
         <Box inline preserveWhitespace color="grey" mb={2}>
-          Pulse duration:{' '}
+          Длительность:{' '}
         </Box>
         <AnimatedNumber value={radiationDuration} />
       </Box>
@@ -234,14 +250,14 @@ const EmitterControls = (props, context) => {
       />
       <Box textAlign="center">
         <Box inline preserveWhitespace color="grey" mb={2}>
-          Pulse intensity:{' '}
+          Интенсивность:{' '}
         </Box>
         <AnimatedNumber value={radiationIntensity} />
       </Box>
       {!!showUITarget && (
         <Box textAlign="center">
           <Box inline preserveWhitespace color="grey" mb={2}>
-            Target UI value:{' '}
+            Цель У.И.:{' '}
           </Box>
           <NumberInput
             value={selectedUITarget}
@@ -336,11 +352,9 @@ const DnaModifyScreen = (props, context) => {
       <Stack.Item grow>
         <Section fill title={title}>
           {!occupant ? (
-            <Box color="average">No patient detected</Box>
+            <Box color="average">Пациент не обнаружен.</Box>
           ) : !occupant.isViableSubject ? (
-            <Box color="bad">
-              Subject&apos;s DNA structure is ruined beyond recognition.
-            </Box>
+            <Box color="bad">Структура ДНК пациента необратимо разрушена.</Box>
           ) : (
             <DnaBlocks
               dnaString={occupant[dnaField]}
@@ -353,7 +367,7 @@ const DnaModifyScreen = (props, context) => {
         </Section>
       </Stack.Item>
       <Stack.Item>
-        <Section fill title="Emitter controls" width="180px">
+        <Section fill title="Излучатель" width="205px">
           <EmitterControls showUITarget={showUITarget} />
           <Box textAlign="center">
             <Button
@@ -361,14 +375,14 @@ const DnaModifyScreen = (props, context) => {
               m={1}
               disabled={!occupant?.isViableSubject}
               onClick={() => act(pulseAction)}>
-              Irradiate block
+              Облучить блок
             </Button>
             <Button
               m={1}
               icon="triangle-exclamation"
               disabled={!occupant?.isViableSubject}
               onClick={() => act('pulseRadiation')}>
-              Pulse radiation
+              Импульс радиации
             </Button>
           </Box>
         </Section>
@@ -381,7 +395,7 @@ const TransferBuffersScreen = (props, context) => {
   const { act, data } = useBackend(context);
   const { buffers, occupant, isInjectorReady, hasDisk, disk } = data;
   return (
-    <Section title="Transfer buffers">
+    <Section title="Буферы переноса">
       {buffers.map((buf, index) => (
         <BufferEntry
           key={index}
@@ -405,13 +419,13 @@ const BufferEntry = (props) => {
     <Box mb={3}>
       <Flex mb={1} align="baseline">
         <Flex.Item grow bold preserveWhitespace>
-          {'Buffer ' + bufferId}
+          {'Буфер ' + bufferId}
         </Flex.Item>
         <Flex.Item align="right">
           <Button
             icon="xmark"
             mb={-5}
-            tooltip="Clear buffer"
+            tooltip="Очистить буфер"
             color="bad"
             disabled={!buf.data}
             onClick={() =>
@@ -424,12 +438,12 @@ const BufferEntry = (props) => {
         <LabeledList>
           {buf.data ? (
             <>
-              <LabeledList.Item label="Label">
-                {buf.label}
+              <LabeledList.Item label="Метка">
+                {formatRecordLabel(buf.label)}
                 <Button
                   icon="pen-to-square"
                   ml={1}
-                  tooltip="Change label"
+                  tooltip="Изменить метку"
                   onClick={() =>
                     act('bufferOption', {
                       bufferId,
@@ -438,26 +452,26 @@ const BufferEntry = (props) => {
                   }
                 />
               </LabeledList.Item>
-              <LabeledList.Item label="Subject">
-                {buf.owner || 'Unknown'}
+              <LabeledList.Item label="Субъект">
+                {buf.owner || 'Неизвестно'}
               </LabeledList.Item>
-              <LabeledList.Item label="Stored data">
+              <LabeledList.Item label="Данные">
                 {dnaDataDescription(buf)}
               </LabeledList.Item>
             </>
           ) : (
             <Box color="grey" pl={1}>
-              Empty.
+              Пусто.
             </Box>
           )}
-          <LabeledList.Item label="Options">
+          <LabeledList.Item label="Действия">
             <Button
               icon="download"
               disabled={!hasDisk && !occupant}
               onClick={() =>
                 act('bufferOption', { bufferId, bufferOption: 'loadFrom' })
               }>
-              Load from...
+              Загрузить из...
             </Button>
             <Button
               icon="syringe"
@@ -469,7 +483,7 @@ const BufferEntry = (props) => {
                   bufferOption: 'createInjector',
                 })
               }>
-              Injector
+              Инъектор
             </Button>
             <Button
               icon="syringe"
@@ -482,7 +496,7 @@ const BufferEntry = (props) => {
                   createBlockInjector: 1,
                 })
               }>
-              Block injector
+              Блочный инъектор
             </Button>
             <Button
               icon="radiation"
@@ -490,7 +504,7 @@ const BufferEntry = (props) => {
               onClick={() =>
                 act('bufferOption', { bufferId, bufferOption: 'transfer' })
               }>
-              Transfer to occupant
+              Перенести пациенту
             </Button>
             <Button
               icon="floppy-disk"
@@ -498,7 +512,7 @@ const BufferEntry = (props) => {
               onClick={() =>
                 act('bufferOption', { bufferId, bufferOption: 'saveDisk' })
               }>
-              Export to disk
+              На дискету
             </Button>
           </LabeledList.Item>
         </LabeledList>
@@ -513,14 +527,14 @@ const DataDiskSection = (props) => {
     <Box>
       <Flex mb={1} align="baseline">
         <Flex.Item grow bold preserveWhitespace>
-          Data disk
+          ДНК-дискета
         </Flex.Item>
         <Flex.Item align="right">
           <Button
             icon="eject"
             mb={-5}
             mr={1}
-            tooltip="Eject disk"
+            tooltip="Извлечь дискету"
             disabled={!hasDisk}
             onClick={() => act('ejectDisk')}
           />
@@ -529,7 +543,7 @@ const DataDiskSection = (props) => {
           <Button
             icon="xmark"
             mb={-5}
-            tooltip="Wipe disk"
+            tooltip="Очистить дискету"
             color="bad"
             disabled={!disk?.data}
             onClick={() => act('wipeDisk')}
@@ -541,22 +555,24 @@ const DataDiskSection = (props) => {
           {!!hasDisk &&
             (disk?.data ? (
               <>
-                <LabeledList.Item label="Label">{disk.label}</LabeledList.Item>
-                <LabeledList.Item label="Subject">
-                  {disk.owner || 'Unknown'}
+                <LabeledList.Item label="Метка">
+                  {formatRecordLabel(disk.label)}
                 </LabeledList.Item>
-                <LabeledList.Item label="Stored data">
+                <LabeledList.Item label="Субъект">
+                  {disk.owner || 'Неизвестно'}
+                </LabeledList.Item>
+                <LabeledList.Item label="Данные">
                   {dnaDataDescription(disk)}
                 </LabeledList.Item>
               </>
             ) : (
               <Box color="grey" pl={1}>
-                Disk is blank.
+                Дискета пуста.
               </Box>
             ))}
           {!hasDisk && (
             <Box color="grey" pl={1}>
-              No disk inserted.
+              Дискета не вставлена.
             </Box>
           )}
         </LabeledList>
@@ -571,28 +587,33 @@ const ChemicalsScreen = (props, context) => {
   return (
     <Section
       fill
-      title="Chemicals injection"
+      title="Введение реагентов"
       buttons={
         <Button
           icon="eject"
           disabled={!beaker}
           onClick={() => act('ejectBeaker')}>
-          Eject beaker
+          Извлечь мензурку
         </Button>
       }>
       {!beaker ? (
-        <Box color="average">No beaker detected</Box>
+        <Box color="average">Мензурка не обнаружена.</Box>
       ) : (
         <LabeledList>
-          <LabeledList.Item label={beaker.label || 'Beaker'}>
+          <LabeledList.Item label={beaker.label || 'Мензурка'}>
             <ProgressBar
               value={beaker.volume}
               maxValue={beaker.maxVolume}
               maxWidth={20}>
-              {beaker.volume}/{beaker.maxVolume}
+              {`${beaker.volume}/${beaker.maxVolume} ${pluralizeRussian(
+                beaker.maxVolume,
+                'юнит',
+                'юнита',
+                'юнитов'
+              )}`}
             </ProgressBar>
           </LabeledList.Item>
-          <LabeledList.Item label="Inject">
+          <LabeledList.Item label="Ввести">
             <NumberInput
               inline
               value={injectAmount}
@@ -603,6 +624,7 @@ const ChemicalsScreen = (props, context) => {
             <Button
               inline
               icon="syringe"
+              tooltip="Ввести реагенты"
               disabled={!injectAmount || !occupant}
               onClick={() => act('injectRejuvenators')}
             />
@@ -623,14 +645,14 @@ const SCREEN_COMPONENTS = {
 const SCREEN_PARAMS = {
   1: {
     dnaType: 'UI',
-    title: 'Modify unique identifier',
+    title: 'Изменение уникального идентификатора',
     dnaField: 'uniqueIdentity',
     pulseAction: 'pulseUIRadiation',
     showUITarget: true,
   },
   2: {
     dnaType: 'SE',
-    title: 'Modify structural enzymes',
+    title: 'Изменение структурных ферментов',
     dnaField: 'structuralEnzymes',
     pulseAction: 'pulseSERadiation',
     showUITarget: false,

@@ -44,7 +44,7 @@
 /obj/machinery/computer/diseasesplicer/tgui_interact(mob/user, datum/tgui/ui)
 	ui = SStgui.try_update_ui(user, src, ui)
 	if(!ui)
-		ui = new(user, src, "DiseaseSplicer", name)
+		ui = new(user, src, "DiseaseSplicer", "Сплайсер вирусов")
 		ui.open()
 
 /obj/machinery/computer/diseasesplicer/tgui_data(mob/user)
@@ -55,31 +55,31 @@
 	data["busy"] = null
 
 	if (memorybank)
-		data["buffer"] = list("name" = (analysed ? memorybank.effect.name : "Unknown Symptom"))
+		data["buffer"] = list("name" = (analysed ? memorybank.effect.name : "Неизвестный симптом"))
 	if (species_buffer)
-		data["species_buffer"] = analysed ? jointext(species_buffer, ", ") : "Unknown Species"
+		data["species_buffer"] = analysed ? jointext(species_buffer, ", ") : "Неизвестные виды"
 
 	if (splicing)
-		data["busy"] = "Splicing..."
+		data["busy"] = "Выполняется сплайсинг..."
 	else if (scanning)
-		data["busy"] = "Scanning..."
+		data["busy"] = "Сканирование..."
 	else if (burning)
-		data["busy"] = "Copying data to disk..."
+		data["busy"] = "Запись данных на дискету..."
 	else if (dish)
 		if (dish.virus2)
 			if (dish.virus2.affected_species)
-				data["affected_species"] = dish.analysed ? jointext(dish.virus2.affected_species, ", ") : "Unknown"
+				data["affected_species"] = dish.analysed ? jointext(dish.virus2.affected_species, ", ") : "Неизвестно"
 
 			var/list/effects[0]
 			for(var/i in 1 to dish.virus2.effects.len)
 				var/datum/disease2/effectholder/e = dish.virus2.effects[i]
-				effects.Add(list(list("name" = (dish.analysed ? e.effect.name : "Unknown"), "stage" = (i), "reference" = "\ref[e]")))
+				effects.Add(list(list("name" = (dish.analysed ? e.effect.name : "Неизвестно"), "stage" = (i), "reference" = "\ref[e]")))
 			data["effects"] = effects
 			data["can_splice"] = (effects.len < dish.virus2.max_symptoms)
 		else
-			data["info"] = "No virus detected."
+			data["info"] = "Вирус не обнаружен."
 	else
-		data["info"] = "No dish loaded."
+		data["info"] = "Чашка не загружена."
 
 	return data
 

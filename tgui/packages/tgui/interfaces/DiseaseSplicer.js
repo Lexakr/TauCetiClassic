@@ -1,4 +1,3 @@
-import { map } from 'common/collections';
 import { useBackend } from '../backend';
 import {
   Box,
@@ -9,10 +8,11 @@ import {
   Section,
 } from '../components';
 import { Window } from '../layouts';
+import { translateSpeciesList } from './common/Species';
 
 export const DiseaseSplicer = (props, context) => {
   const { act, data } = useBackend(context);
-  const effects = data.effects || {};
+  const effects = data.effects || [];
   const {
     affected_species,
     busy,
@@ -23,14 +23,14 @@ export const DiseaseSplicer = (props, context) => {
     species_buffer,
   } = data;
   return (
-    <Window width={480} height={400}>
+    <Window width={480} height={420}>
       {!busy ? (
-        <Window.Content>
+        <Window.Content scrollable>
           <Section
-            title="Virus dish"
+            title="Чашка с вирусом"
             buttons={
               <Button
-                content="Eject"
+                content="Извлечь"
                 icon="eject"
                 disabled={!dish_inserted}
                 onClick={() => act('eject')}
@@ -39,10 +39,10 @@ export const DiseaseSplicer = (props, context) => {
             {dish_inserted && effects.length ? (
               <Box>
                 <NoticeBox>
-                  CAUTION: Reverse engineering will destroy the viral sample.
+                  ВНИМАНИЕ: извлечение генома уничтожит вирусный образец.
                 </NoticeBox>
                 <LabeledList>
-                  <LabeledList.Item label="Symptoms">
+                  <LabeledList.Item label="Симптомы">
                     <Flex direction="column">
                       {effects.map((E) => (
                         <Flex.Item mb="0.5em" key={E.reference}>
@@ -50,7 +50,7 @@ export const DiseaseSplicer = (props, context) => {
                           <Button
                             ml="1em"
                             icon="arrow-right-arrow-left"
-                            tooltip="Take genome"
+                            tooltip="Извлечь геном"
                             onClick={() =>
                               act('grab', {
                                 index: E.reference,
@@ -61,50 +61,56 @@ export const DiseaseSplicer = (props, context) => {
                       ))}
                     </Flex>
                   </LabeledList.Item>
-                  <LabeledList.Item label="Affected species">
-                    {affected_species}
+                  <LabeledList.Item label="Поражаемые виды">
+                    {translateSpeciesList(affected_species)}
                     <Button
                       ml="1em"
                       icon="arrow-right-arrow-left"
-                      tooltip="Take genome"
+                      tooltip="Извлечь геном"
                       onClick={() => act('affected_species')}
                     />
                   </LabeledList.Item>
                 </LabeledList>
               </Box>
             ) : (
-              <Box color="average">No dish loaded.</Box>
+              <Box color="average">
+                {dish_inserted
+                  ? info || 'Вирус не обнаружен.'
+                  : info || 'Чашка не загружена.'}
+              </Box>
             )}
           </Section>
-          <Section title="Storage">
+          <Section title="Хранилище">
             <LabeledList>
-              <LabeledList.Item label="Memory buffer">
+              <LabeledList.Item label="Буфер памяти">
                 {buffer
                   ? buffer.name
                   : species_buffer
-                    ? species_buffer
-                    : 'Empty'}
+                    ? translateSpeciesList(species_buffer)
+                    : 'Пусто'}
               </LabeledList.Item>
             </LabeledList>
             <Button
               mr="0.5em"
               mt="0.5em"
               icon="floppy-disk"
-              content="Save to disk"
+              content="Сохранить на дискету"
               disabled={!buffer && !species_buffer}
               onClick={() => act('disk')}
             />
             <Button
               mt="0.5em"
               icon="pencil"
-              content="Splice symptom"
+              content="Встроить в образец"
               disabled={(!buffer && !species_buffer) || !dish_inserted}
               onClick={() => act('splice')}
             />
           </Section>
         </Window.Content>
       ) : (
-        <NoticeBox info>{busy}</NoticeBox>
+        <Window.Content>
+          <NoticeBox info>{busy}</NoticeBox>
+        </Window.Content>
       )}
     </Window>
   );

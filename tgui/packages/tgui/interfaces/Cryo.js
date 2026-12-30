@@ -1,3 +1,4 @@
+import { pluralizeRussian } from 'common/string';
 import { Fragment } from 'inferno';
 import { useBackend } from '../backend';
 import {
@@ -97,11 +98,11 @@ const CryoContent = (props, context) => {
             </LabeledList.Item>
             <LabeledList.Item label="Температура">
               <AnimatedNumber value={Math.round(occupant.bodyTemperature)} />
-              {' K'}
+              {' К'}
             </LabeledList.Item>
             <LabeledList.Divider />
             {damageTypes.map((damageType) => (
-              <LabeledList.Item key={damageType.id} label={damageType.label}>
+              <LabeledList.Item key={damageType.type} label={damageType.label}>
                 <ProgressBar
                   value={occupant[damageType.type] / 100}
                   ranges={{ bad: [0.25, Infinity] }}>
@@ -146,7 +147,7 @@ const CryoContent = (props, context) => {
             <LabeledList.Item
               label="Температура воздуха"
               color={cellTemperatureStatus}>
-              <AnimatedNumber value={cellTemperature} /> K
+              <AnimatedNumber value={cellTemperature} /> К
             </LabeledList.Item>
           ) : (
             <LabeledList.Item label="Состояние воздуха" color="bad">
@@ -171,7 +172,20 @@ const CryoBeaker = (props, context) => {
         {beakerVolume ? (
           <AnimatedNumber
             value={beakerVolume}
-            format={(v) => Math.round(v) + ' юнитов осталось'}
+            format={(v) => {
+              const rounded = Math.round(v);
+              return `${pluralizeRussian(
+                rounded,
+                'Остался',
+                'Осталось',
+                'Осталось'
+              )} ${rounded} ${pluralizeRussian(
+                rounded,
+                'юнит',
+                'юнита',
+                'юнитов'
+              )}`;
+            }}
           />
         ) : (
           'Сосуд пуст'

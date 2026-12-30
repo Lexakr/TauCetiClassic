@@ -9,24 +9,23 @@ import {
   Section,
 } from '../components';
 import { Window } from '../layouts';
+import { translateSpeciesList } from './common/Species';
 
 const VirusDish = (props, context) => {
   const { act, data } = useBackend(context);
   const { affected_species, analysed, effects, infection_rate } = props;
 
   if (!analysed) {
-    return (
-      <Box color="average">Unable to get any information from database.</Box>
-    );
+    return <Box color="average">Не удалось получить данные из базы.</Box>;
   }
   return (
     <Box>
       <Box inline color="label" bold preserveWhitespace my={1}>
-        Infection rate:{' '}
+        Заразность:{' '}
       </Box>
       <Box inline>{infection_rate}</Box>
       <Box color="label" bold my={1}>
-        Symptoms:
+        Симптомы:
       </Box>
       {effects.map((item) => (
         <Flex key={item.reference}>
@@ -36,7 +35,7 @@ const VirusDish = (props, context) => {
           <Flex.Item>
             <Button
               icon="circle-question"
-              tooltip="Symptom info"
+              tooltip="Информация о симптоме"
               mb={1}
               onClick={() =>
                 act('info', {
@@ -48,9 +47,9 @@ const VirusDish = (props, context) => {
         </Flex>
       ))}
       <Box color="label" bold my={1}>
-        Affected species:
+        Поражаемые виды:
       </Box>
-      <Box ml={1}>{affected_species}</Box>
+      <Box ml={1}>{translateSpeciesList(affected_species)}</Box>
     </Box>
   );
 };
@@ -83,7 +82,7 @@ export const DishIncubator = (props, context) => {
     return (
       <Window>
         <Window.Content>
-          <NoticeBox>The Incubator is currently busy...</NoticeBox>
+          <NoticeBox>Инкубатор занят...</NoticeBox>
         </Window.Content>
       </Window>
     );
@@ -94,7 +93,7 @@ export const DishIncubator = (props, context) => {
         <Window.Content>
           <Section title={symptomname}>{symptomdesc}</Section>
           <Button icon="arrow-left-long" onClick={() => act('back')}>
-            Back
+            Назад
           </Button>
         </Window.Content>
       </Window>
@@ -102,17 +101,17 @@ export const DishIncubator = (props, context) => {
   }
   return (
     <Window
-      width={360}
+      width={410}
       height={
         380 +
         (chemicals_inserted ? 80 : 0) +
         (dish_inserted && analysed ? 240 : 0)
       }>
-      <Window.Content>
+      <Window.Content scrollable>
         <Box>
-          <Section title="Environmental Conditions">
+          <Section title="Условия среды">
             <LabeledList>
-              <LabeledList.Item label="Virus Food">
+              <LabeledList.Item label="Питательная среда">
                 <Flex justify="flex-end">
                   <Flex.Item grow={1}>
                     <ProgressBar maxValue={supply_cap} value={food_supply}>
@@ -121,7 +120,7 @@ export const DishIncubator = (props, context) => {
                   </Flex.Item>
                   <Flex.Item>
                     <Button
-                      tooltip="Inject food"
+                      tooltip="Ввести питательную среду"
                       icon="syringe"
                       mx={1}
                       disabled={food_supply < 1 || !dish_inserted}
@@ -130,7 +129,7 @@ export const DishIncubator = (props, context) => {
                   </Flex.Item>
                 </Flex>
               </LabeledList.Item>
-              <LabeledList.Item label="Toxin">
+              <LabeledList.Item label="Токсин">
                 <Flex justify="flex-end">
                   <Flex.Item grow={1}>
                     <ProgressBar maxValue={supply_cap} value={toxin_supply}>
@@ -139,7 +138,7 @@ export const DishIncubator = (props, context) => {
                   </Flex.Item>
                   <Flex.Item>
                     <Button
-                      tooltip="Inject toxin"
+                      tooltip="Ввести токсин"
                       icon="syringe"
                       mx={1}
                       disabled={toxin_supply < 1 || !dish_inserted}
@@ -148,7 +147,7 @@ export const DishIncubator = (props, context) => {
                   </Flex.Item>
                 </Flex>
               </LabeledList.Item>
-              <LabeledList.Item label="Synaptizine">
+              <LabeledList.Item label="Синаптизин">
                 <Flex justify="flex-end">
                   <Flex.Item grow={1}>
                     <ProgressBar
@@ -159,7 +158,7 @@ export const DishIncubator = (props, context) => {
                   </Flex.Item>
                   <Flex.Item>
                     <Button
-                      tooltip="Inject synaptizine"
+                      tooltip="Ввести синаптизин"
                       icon="syringe"
                       mx={1}
                       disabled={synaptizine_supply < 1 || !dish_inserted}
@@ -168,7 +167,7 @@ export const DishIncubator = (props, context) => {
                   </Flex.Item>
                 </Flex>
               </LabeledList.Item>
-              <LabeledList.Item label="Phoron">
+              <LabeledList.Item label="Форон">
                 <Flex justify="flex-end">
                   <Flex.Item grow={1}>
                     <ProgressBar maxValue={supply_cap} value={phoron_supply}>
@@ -177,7 +176,7 @@ export const DishIncubator = (props, context) => {
                   </Flex.Item>
                   <Flex.Item>
                     <Button
-                      tooltip="Inject phoron"
+                      tooltip="Ввести форон"
                       icon="syringe"
                       mx={1}
                       disabled={phoron_supply < 1 || !dish_inserted}
@@ -186,7 +185,7 @@ export const DishIncubator = (props, context) => {
                   </Flex.Item>
                 </Flex>
               </LabeledList.Item>
-              <LabeledList.Item label="Sleep-Toxin">
+              <LabeledList.Item label="Снотворный токсин">
                 <Flex justify="flex-end">
                   <Flex.Item grow={1}>
                     <ProgressBar
@@ -197,7 +196,7 @@ export const DishIncubator = (props, context) => {
                   </Flex.Item>
                   <Flex.Item>
                     <Button
-                      tooltip="Inject sleep-toxin"
+                      tooltip="Ввести снотворный токсин"
                       icon="syringe"
                       mx={1}
                       disabled={sleeptoxin_supply < 1 || !dish_inserted}
@@ -208,7 +207,7 @@ export const DishIncubator = (props, context) => {
               </LabeledList.Item>
             </LabeledList>
             <Button
-              content="Irradiate"
+              content="Облучить"
               icon="radiation"
               my={1}
               disabled={!dish_inserted}
@@ -216,37 +215,37 @@ export const DishIncubator = (props, context) => {
             />
           </Section>
           <Section
-            title="Chemicals"
+            title="Реагенты"
             buttons={
               <Button
-                content="Eject chemicals"
+                content="Извлечь ёмкость"
                 icon="eject"
                 disabled={!chemicals_inserted}
                 onClick={() => act('ejectchem')}
               />
             }>
             {!chemicals_inserted ? (
-              <Box color="average">No chemicals inserted.</Box>
+              <Box color="average">Реагенты не загружены.</Box>
             ) : (
               <LabeledList>
-                <LabeledList.Item label="Volume">
+                <LabeledList.Item label="Объём">
                   <ProgressBar
                     value={chemical_volume}
                     maxValue={max_chemical_volume}>
                     {chemical_volume}/{max_chemical_volume}
                   </ProgressBar>
                 </LabeledList.Item>
-                <LabeledList.Item label="Breeding environment">
-                  <Box class={can_breed_virus ? 'good' : 'average'}>
+                <LabeledList.Item label="Среда размножения">
+                  <Box color={can_breed_virus ? 'good' : 'average'}>
                     {!dish_inserted
-                      ? 'N/A'
+                      ? 'Нет данных'
                       : can_breed_virus
-                        ? 'Suitable'
-                        : 'No hemolytic samples detected'}
+                        ? 'Подходит'
+                        : 'Образцы крови не обнаружены'}
                   </Box>
                   {!!blood_already_infected && (
                     <Box color="bad" bold italic>
-                      CAUTION: Viral infection detected in blood sample.
+                      ВНИМАНИЕ: в образце крови обнаружена вирусная инфекция.
                     </Box>
                   )}
                 </LabeledList.Item>
@@ -254,7 +253,7 @@ export const DishIncubator = (props, context) => {
             )}
             {!!chemicals_inserted && (
               <Button
-                content="Breed virus"
+                content="Размножить вирус"
                 icon="viruses"
                 disabled={!can_breed_virus || !dish_inserted}
                 my={1}
@@ -263,17 +262,17 @@ export const DishIncubator = (props, context) => {
             )}
           </Section>
           <Section
-            title="Virus Dish"
+            title="Чашка с вирусом"
             buttons={
               <Button
-                content="Eject dish"
+                content="Извлечь чашку"
                 icon="eject"
                 disabled={!dish_inserted}
                 onClick={() => act('ejectdish')}
               />
             }>
             {!dish_inserted ? (
-              <Box color="average">No dish loaded.</Box>
+              <Box color="average">Чашка не загружена.</Box>
             ) : (
               <VirusDish
                 analysed={analysed}

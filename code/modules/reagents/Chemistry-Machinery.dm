@@ -9,7 +9,7 @@
 	icon_state = "dispenser"
 	use_power = NO_POWER_USE
 	idle_power_usage = 40
-	var/ui_title = "Chem Dispenser 5000"
+	var/ui_title = "Химдиспенсер 5000"
 	var/energy = 100
 	var/max_energy = 100
 	var/amount = 30
@@ -93,7 +93,7 @@
 	var/beakerCurrentVolume = 0
 	if(beaker?.reagents?.reagent_list.len)
 		for(var/datum/reagent/R in beaker.reagents.reagent_list)
-			beakerContents.Add(list(list("name" = R.name, "volume" = R.volume))) // list in a list because Byond merges the first list...
+			beakerContents.Add(list(list("name" = C_CASE(R, NOMINATIVE_CASE), "volume" = R.volume))) // list in a list because Byond merges the first list...
 			beakerCurrentVolume += R.volume
 	data["beakerContents"] = beakerContents
 
@@ -108,7 +108,7 @@
 	for (var/re in dispensable_reagents)
 		var/datum/reagent/temp = chemical_reagents_list[re]
 		if(temp)
-			chemicals.Add(list(list("title" = temp.name, "id" = temp.id))) // list in a list because Byond merges the first list...
+			chemicals.Add(list(list("title" = C_CASE(temp, NOMINATIVE_CASE), "id" = temp.id))) // list in a list because Byond merges the first list...
 	data["chemicals"] = chemicals
 	return data
 
@@ -300,7 +300,7 @@
 	icon_state = "soda_dispenser"
 	name = "soda fountain"
 	desc = "A drink fabricating machine, capable of producing many sugary drinks with just one touch."
-	ui_title = "Soda Dispens-o-matic"
+	ui_title = "Автомат газировки"
 	energy = 100
 	accept_glass = 1
 	max_energy = 100
@@ -315,7 +315,7 @@
 /obj/machinery/chem_dispenser/beer
 	icon_state = "booze_dispenser"
 	name = "booze dispenser"
-	ui_title = "Booze Portal 9001"
+	ui_title = "Алкопортал 9001"
 	energy = 100
 	accept_glass = 1
 	max_energy = 100

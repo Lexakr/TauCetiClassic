@@ -18,7 +18,7 @@ ADD_TO_GLOBAL_LIST(/obj/machinery/computer/vending, vending_consoles)
 	ui = SStgui.try_update_ui(user, src, ui)
 
 	if(!ui)
-		ui = new(user, src, "VendingConsole", name)
+		ui = new(user, src, "VendingConsole", "Мониторинг вендинговых аппаратов")
 		ui.open()
 
 /obj/machinery/computer/vending/tgui_static_data(mob/user)
@@ -43,7 +43,7 @@ ADD_TO_GLOBAL_LIST(/obj/machinery/computer/vending, vending_consoles)
 		if((Vend.stat & BROKEN) || !(Vend.seller_account_number == global.cargo_account.account_number))
 			vending_status = 3
 
-		vending_data += list(list("name" = Vend.name, "status" = vending_status, "load" = amount_percent, "x" = Vend.x, "y" = Vend.y))
+		vending_data += list(list("name" = C_CASE(Vend, NOMINATIVE_CASE), "status" = vending_status, "load" = amount_percent, "x" = Vend.x, "y" = Vend.y))
 
 	data["vendingMachines"] = vending_data
 

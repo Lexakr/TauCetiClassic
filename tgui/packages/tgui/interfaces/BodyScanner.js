@@ -15,8 +15,8 @@ import {
 import { Window } from '../layouts';
 
 const stats = [
-  ['good', 'Стабильное'],
-  ['average', 'Критическое'],
+  ['good', 'В сознании'],
+  ['average', 'Без сознания'],
   ['bad', 'Мёртв'],
 ];
 
@@ -136,7 +136,7 @@ const BodyScannerMainOccupant = (props, context) => {
               Открыть копию отчёта
             </Button>
             <Button icon="print" onClick={() => act('print_p')}>
-              Распечатать отчет
+              Распечатать отчёт
             </Button>
             <Button icon="user-slash" onClick={() => act('ejectify')}>
               Извлечь
@@ -313,7 +313,7 @@ const BodyScannerMainOrgansExternal = (props) => {
                 width="33%">
                 {o.name}
               </Table.Cell>
-              <Table.Cell textAlign="center" q>
+              <Table.Cell textAlign="center">
                 <ProgressBar
                   min="0"
                   max={o.maxHealth}
@@ -357,7 +357,7 @@ const BodyScannerMainOrgansExternal = (props) => {
                   </Box>
                   <Box color="average">
                     {reduceOrganStatus([
-                      !!o.lungRuptured && 'Разрыв легкого',
+                      !!o.lungRuptured && 'Разрыв лёгкого',
                       !!o.status.broken && o.status.broken,
                       !!o.germ_level && o.germ_level,
                       !!o.open && 'Открытый разрез',

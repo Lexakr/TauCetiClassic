@@ -340,7 +340,7 @@
 /obj/machinery/computer/scan_consolenew/proc/start_irradiate(duration, action_type, buffer_id = 0)
 	var/static/list/valid_radiate_keys = list("pulseRadiation", "pulseUIRadiation", "pulseSERadiation", "transfer")
 	if(!(action_type in valid_radiate_keys))
-		audible_message("<span class='warning'>Something went wrong during irradiation process! Please contact technical support.</span>")
+		audible_message("<span class='warning'>Во время облучения произошла ошибка! Обратитесь в техническую поддержку.</span>")
 		return
 
 	irradiating = TRUE
@@ -473,7 +473,7 @@
 /obj/machinery/computer/scan_consolenew/tgui_interact(mob/user, datum/tgui/ui)
 	ui = SStgui.try_update_ui(user, src, ui)
 	if(!ui)
-		ui = new(user, src, "DnaModifier", name)
+		ui = new(user, src, "DnaModifier", "Консоль модификатора ДНК")
 		ui.open()
 
 /obj/machinery/computer/scan_consolenew/tgui_static_data(mob/user)
@@ -559,25 +559,25 @@
 /obj/machinery/computer/scan_consolenew/proc/buffer_load_from(bufferId, datum/tgui/ui)
 	var/list/sources = list()
 	if(!isnull(connected.occupant))
-		sources += list("Subject U.I.", "Subject U.I. + U.E.", "Subject S.E.")
+		sources += list("У.И. пациента", "У.И. + У.Ф. пациента", "С.Ф. пациента")
 	if(!isnull(disk) && !isnull(disk.buf))
-		sources += "Disk"
+		sources += "Дискета"
 
 	if(!sources.len)
 		return FALSE
 
-	var/choice = tgui_input_list(ui.user, "Choose DNA source", "Load from...", sources)
+	var/choice = tgui_input_list(ui.user, "Выберите источник ДНК", "Загрузить из...", sources)
 	if(isnull(choice))
 		return FALSE
 
 	switch(choice)
-		if("Subject U.I.")
-			return load_buffer_from_occupant(bufferId, DNA2_BUF_UI, "Unique identifier")
-		if("Subject U.I. + U.E.")
-			return load_buffer_from_occupant(bufferId, DNA2_BUF_UI|DNA2_BUF_UE, "Unique identifier + unique enzymes")
-		if("Subject S.E.")
-			return load_buffer_from_occupant(bufferId, DNA2_BUF_SE, "Structural enzymes")
-		if("Disk")
+		if("У.И. пациента")
+			return load_buffer_from_occupant(bufferId, DNA2_BUF_UI, "Уникальный идентификатор")
+		if("У.И. + У.Ф. пациента")
+			return load_buffer_from_occupant(bufferId, DNA2_BUF_UI|DNA2_BUF_UE, "Уникальный идентификатор + уникальные ферменты")
+		if("С.Ф. пациента")
+			return load_buffer_from_occupant(bufferId, DNA2_BUF_SE, "Структурные ферменты")
+		if("Дискета")
 			if(!disk || !disk.buf)
 				return FALSE
 			buffers[bufferId] = disk.buf
@@ -585,7 +585,7 @@
 
 /obj/machinery/computer/scan_consolenew/proc/buffer_change_label(bufferId)
 	var/datum/dna2/record/buf = buffers[bufferId]
-	var/text = sanitize_safe(input(usr, "New Label:", "Edit Label", input_default(buf.name)) as text|null, MAX_NAME_LEN)
+	var/text = sanitize_safe(input(usr, "Новая метка:", "Изменить метку", input_default(buf.name)) as text|null, MAX_NAME_LEN)
 	buf.name = text
 	buffers[bufferId] = buf
 	return TRUE
@@ -598,7 +598,7 @@
 
 /obj/machinery/computer/scan_consolenew/proc/buffer_create_injector(bufferId, list/params, datum/tgui/ui)
 	if(!injector_ready || waiting_for_user_input)
-		audible_message("<span class='warning'>DNA replicator is not ready yet!</span>")
+		audible_message("<span class='warning'>Репликатор ДНК ещё не готов!</span>")
 		return TRUE
 
 	var/success = FALSE
@@ -611,7 +611,7 @@
 			selectedbuf = buf.dna.SE
 		else
 			selectedbuf = buf.dna.UI
-		var/blk = tgui_input_list(ui.user, "Select block", "Block injector", all_dna_blocks(selectedbuf))
+		var/blk = tgui_input_list(ui.user, "Выберите блок", "Блочный инъектор", all_dna_blocks(selectedbuf))
 		success = setInjectorBlock(I, blk, buf)
 	else
 		I.buf = buf
@@ -621,22 +621,22 @@
 	if(success)
 		I.forceMove(loc)
 		I.name += " ([buf.name])"
-		audible_message("<span class='notice'>Injector created.</span>")
+		audible_message("<span class='notice'>Инъектор создан.</span>")
 		injector_ready = FALSE
 		VARSET_IN(src, injector_ready, TRUE, INJECTOR_RESTORE_TIME)
 	else
-		audible_message("<span class='warning'>Injector creation was aborted due to unknown error!</span>")
+		audible_message("<span class='warning'>Создание инъектора прервано из-за неизвестной ошибки!</span>")
 	return TRUE
 
 /obj/machinery/computer/scan_consolenew/proc/buffer_save_disk(bufferId)
 	if(isnull(disk) || disk.read_only)
-		audible_message("<span class='warning'>Invalid disk! Check if it's in read only mode or try another one.</span>")
+		audible_message("<span class='warning'>Недействительная дискета! Проверьте защиту от записи или используйте другую.</span>")
 		return FALSE
 
 	var/datum/dna2/record/buf = buffers[bufferId]
 	disk.buf = buf
 	disk.name = "data disk - '[buf.dna.real_name]'"
-	audible_message("<span class='notice'>Data saved.</span>")
+	audible_message("<span class='notice'>Данные сохранены.</span>")
 	return TRUE
 
 /obj/machinery/computer/scan_consolenew/tgui_act(action, list/params, datum/tgui/ui)

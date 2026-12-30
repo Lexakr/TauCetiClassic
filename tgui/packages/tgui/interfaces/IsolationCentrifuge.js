@@ -1,4 +1,3 @@
-import { map } from 'common/collections';
 import { useBackend } from '../backend';
 import {
   Box,
@@ -10,54 +9,63 @@ import {
 } from '../components';
 import { Window } from '../layouts';
 
+const SPREAD_TYPE_LABELS = {
+  Airborne: 'Воздушно-капельный',
+  Contact: 'Контактный',
+  Blood: 'Через кровь',
+  Remissive: 'Ремиссия',
+};
+
 export const IsolationCentrifuge = (props, context) => {
   const { act, data } = useBackend(context);
-  const pathogens = data.pathogens || {};
+  const pathogens = data.pathogens || [];
   const { antibodies, busy, is_antibody_sample, sample_inserted } = data;
   return (
-    <Window width={380} height={210}>
-      <Window.Content>
+    <Window width={430} height={230}>
+      <Window.Content scrollable>
         {!busy ? (
           sample_inserted ? (
             <Section
-              title={is_antibody_sample ? 'Antibody Sample' : 'Blood sample'}
+              title={is_antibody_sample ? 'Образец антител' : 'Образец крови'}
               buttons={
                 <Button
-                  content="Eject"
+                  content="Извлечь"
                   icon="eject"
                   disabled={!sample_inserted}
                   onClick={() => act('sample')}
                 />
               }>
               <Button
-                content="Print report"
+                content="Распечатать отчёт"
                 icon="print"
                 mb="0.5em"
-                disabled={!(pathogens || antibodies)}
+                disabled={!pathogens.length && !antibodies}
                 onClick={() => act('print')}
               />
               <LabeledList>
-                <LabeledList.Item label="Antibodies">
-                  {antibodies || 'None'}
+                <LabeledList.Item label="Антитела">
+                  {antibodies || 'Отсутствуют'}
                   {!!antibodies && (
                     <Button
                       ml="1em"
                       icon="eye-dropper"
-                      tooltip="Isolate antibodies"
+                      tooltip="Изолировать антитела"
                       onClick={() => act('antibody')}
                     />
                   )}
                 </LabeledList.Item>
-                <LabeledList.Item label="Pathogens">
+                <LabeledList.Item label="Патогены">
                   {pathogens.length ? (
                     <Flex direction="column">
                       {pathogens.map((P) => (
                         <Flex.Item mb="0.5em" key={P.reference}>
-                          {P.name + ' (' + P.spread_type + ')'}
+                          {`${P.name} (${
+                            SPREAD_TYPE_LABELS[P.spread_type] || P.spread_type
+                          })`}
                           <Button
                             ml="1em"
                             icon="eye-dropper"
-                            tooltip="Isolate strain"
+                            tooltip="Изолировать штамм"
                             onClick={() =>
                               act('isolate', {
                                 index: P.reference,
@@ -68,13 +76,13 @@ export const IsolationCentrifuge = (props, context) => {
                       ))}
                     </Flex>
                   ) : (
-                    'None'
+                    'Отсутствуют'
                   )}
                 </LabeledList.Item>
               </LabeledList>
             </Section>
           ) : (
-            <Box color="average">No vial detected.</Box>
+            <Box color="average">Пробирка не обнаружена.</Box>
           )
         ) : (
           <NoticeBox info>{busy}</NoticeBox>

@@ -477,7 +477,7 @@
 
 		if(istype(IO, /obj/item/organ/internal/lungs))
 			if(occupant.is_lung_ruptured())
-				organ_status = "Разрыв легкого:"
+				organ_status = "Разрыв лёгкого:"
 
 		if(IO.germ_level >= INFECTION_LEVEL_ONE)
 			infection = "[get_germ_level_name(IO.germ_level)]:"
@@ -485,7 +485,7 @@
 			infection = "Не обнаружено:"
 
 		dat += "<tr>"
-		dat += "<td>[C_CASE(IO, NOMINATIVE_CASE)]</td><td>N/A</td><td>[IO.damage]</td><td>[infection][organ_status]|[mech]</td><td></td>"
+		dat += "<td>[C_CASE(IO, NOMINATIVE_CASE)]</td><td>—</td><td>[IO.damage]</td><td>[infection][organ_status]|[mech]</td><td></td>"
 		dat += "</tr>"
 
 	dat += "</table>"
