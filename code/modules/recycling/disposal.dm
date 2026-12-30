@@ -299,7 +299,7 @@
 /obj/machinery/disposal/tgui_interact(mob/user, datum/tgui/ui)
 	ui = SStgui.try_update_ui(user, src, ui)
 	if(!ui)
-		ui = new(user, src, "DisposalUnit", name)
+		ui = new(user, src, "DisposalUnit", name == initial(name) ? "Утилизатор" : name)
 		ui.open()
 
 /obj/machinery/disposal/tgui_data(mob/user)

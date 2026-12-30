@@ -113,7 +113,7 @@
 - **Файлы:** `ChemDispenser.js`, `DiseaseSplicer.js`, `DishIncubator.js`, `IsolationCentrifuge.js`, `DnaModifier.js` *(портирован из NanoUI в `#14267`!)*, `BodyScanner.js` (ревью), `Cryo.js` (ревью), `VendingConsole.tsx`. *(Заметка: `Autolathe.js` завершать вместе с `WP-4.1`.)*
 - **DoD:** `build_tgui.sh` зелёный; термины согласованы с `#12174` и глоссарием.
 
-### `[ ]` `WP-1.7` — TGUI Batch 3: инженерка, атмосферика и шлюзы (~16 файлов)
+### `[x]` `WP-1.7` — TGUI Batch 3: инженерка, атмосферика и шлюзы (~16 файлов)
 - **Файлы:** `Smes.js`, `Canister.js`, `GasPump.js`, `PortablePump.js`, `PortableScrubber.js`, `common/PortableAtmos.js`, `SpaceHeater.js`, `Tank.js`, `TransferValve.js`, `SamplerPipe.js`, `DisposalUnit.js`, `AccessAirlockController.tsx`, `AdvancedAirlockController.tsx`, `AirlockController.tsx`, `common/AirlockControllerBase.tsx`, `AirlockElectronics.tsx`.
 - **DoD:** `build_tgui.sh` зелёный.
 

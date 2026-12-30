@@ -54,7 +54,7 @@ export const AirlockControllerBase = (
         <Stack vertical fill>
           {statusItems?.length && (
             <Stack.Item>
-              <Section title="Status">
+              <Section title="Состояние">
                 <LabeledList>
                   {statusItems.map((statusItem, i) => (
                     <LabeledList.Item
@@ -70,13 +70,13 @@ export const AirlockControllerBase = (
           {children && (
             <Stack.Item grow>
               <Section
-                title="Commands"
+                title="Управление"
                 buttons={
                   // eslint-disable-next-line eqeqeq
                   abortEnabled != null && (
                     <Button
                       icon="exclamation-circle"
-                      content="Abort"
+                      content="Прервать"
                       disabled={!abortEnabled}
                       color="red"
                       onClick={() => act('abort')}
@@ -118,10 +118,10 @@ export const AirlockControllerPressureIndicator = (
           &nbsp;
         </ProgressBar>
       </Stack.Item>
-      <Stack.Item width="4.5rem">
+      <Stack.Item width="5.5rem">
         <AnimatedNumber
           value={value}
-          format={(value: number) => `${value.toFixed()} kPa`}
+          format={(value: number) => `${value.toFixed()} кПа`}
         />
       </Stack.Item>
     </Stack>

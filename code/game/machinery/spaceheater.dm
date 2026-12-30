@@ -132,7 +132,7 @@
 /obj/machinery/space_heater/tgui_interact(mob/user, datum/tgui/ui)
 	ui = SStgui.try_update_ui(user, src, ui)
 	if(!ui)
-		ui = new(user, src, "SpaceHeater", name)
+		ui = new(user, src, "SpaceHeater", name == initial(name) ? "Терморегулятор" : name)
 		ui.open()
 
 /obj/machinery/space_heater/tgui_data()
@@ -141,7 +141,7 @@
 	data["on"] = on
 	data["mode"] = capitalize(setMode)
 	data["hasPowercell"] = !!cell
-	data["powercellName"] = isnull(cell) ? "" : cell.name
+	data["powercellName"] = isnull(cell) ? "" : C_CASE(cell, NOMINATIVE_CASE)
 	data["powerLevel"] = isnull(cell) ? 0 : round(cell.percent(), 1)
 	data["targetTemp"] = round(targetTemperature - T0C, 1)
 	data["minTemp"] = max(settableTemperatureMedian - settableTemperatureRange - T0C, TCMB - T0C)

@@ -8,29 +8,29 @@ export const DisposalUnit = (props, context) => {
   let stateText;
   if (data.mode === 2) {
     stateColor = 'good';
-    stateText = 'Ready';
+    stateText = 'Готов';
   } else if (data.mode === 0) {
     stateColor = 'bad';
-    stateText = 'Off';
+    stateText = 'Выключен';
   } else if (data.mode < 0) {
     stateColor = 'bad';
-    stateText = 'N/A';
+    stateText = 'Обесточен';
   } else if (data.mode === 1) {
     stateColor = 'average';
-    stateText = 'Pressurizing';
+    stateText = 'Накачка давления';
   } else {
     stateColor = 'average';
-    stateText = 'Idle';
+    stateText = 'Ожидание';
   }
   return (
-    <Window width={300} height={180}>
+    <Window width={340} height={185}>
       <Window.Content>
         <Section>
           <LabeledList>
-            <LabeledList.Item label="State" color={stateColor}>
+            <LabeledList.Item label="Состояние" color={stateColor}>
               {stateText}
             </LabeledList.Item>
-            <LabeledList.Item label="Pressure">
+            <LabeledList.Item label="Давление">
               <ProgressBar
                 ranges={{
                   bad: [-Infinity, 0],
@@ -42,43 +42,43 @@ export const DisposalUnit = (props, context) => {
                 maxValue={100}
               />
             </LabeledList.Item>
-            <LabeledList.Item label="Handle">
+            <LabeledList.Item label="Рычаг смыва">
               <Button
                 icon="toggle-off"
                 disabled={data.isAI || data.panel_open}
-                content="Disengaged"
+                content="Сброшен"
                 selected={data.flushing ? null : 'selected'}
                 onClick={() => act('handle-0')}
               />
               <Button
                 icon="toggle-on"
                 disabled={data.isAI || data.panel_open}
-                content="Engaged"
+                content="Взведён"
                 selected={data.flushing ? 'selected' : null}
                 onClick={() => act('handle-1')}
               />
             </LabeledList.Item>
-            <LabeledList.Item label="Power">
+            <LabeledList.Item label="Питание">
               <Button
                 icon="toggle-off"
                 disabled={data.mode === -1}
-                content="Off"
+                content="Выкл."
                 selected={data.mode ? null : 'selected'}
                 onClick={() => act('pump-0')}
               />
               <Button
                 icon="toggle-on"
                 disabled={data.mode === -1}
-                content="On"
+                content="Вкл."
                 selected={data.mode ? 'selected' : null}
                 onClick={() => act('pump-1')}
               />
             </LabeledList.Item>
-            <LabeledList.Item label="Eject">
+            <LabeledList.Item label="Выброс">
               <Button
                 icon="sign-out-alt"
                 disabled={data.isAI}
-                content="Eject Contents"
+                content="Выбросить содержимое"
                 onClick={() => act('eject')}
               />
             </LabeledList.Item>

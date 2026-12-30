@@ -2,13 +2,27 @@ import { useBackend } from '../backend';
 import { NumberInput, Stack, Section, Input } from '../components';
 import { Window } from '../layouts';
 
+const GAS_NAMES = {
+  phoron: 'Форон',
+  oxygen: 'Кислород',
+  nitrogen: 'Азот',
+  carbon_dioxide: 'Углекислый газ',
+  sleeping_agent: 'Закись азота',
+  hydrogen: 'Водород',
+  deuterium: 'Дейтерий',
+  tritium: 'Тритий',
+  helium: 'Гелий',
+  watervapor: 'Водяной пар',
+  fractol: 'Фрактол',
+};
+
 export const SamplerPipe = (props, context) => {
   const { act, data } = useBackend(context);
   const { gases, nodeName, locked } = data;
   return (
-    <Window title="Atmospherics Alet System" width={300} height={400}>
+    <Window title="Атмосферное оповещение" width={320} height={400}>
       <Window.Content>
-        <Section title={'Node name'}>
+        <Section title={'Имя узла'}>
           <Input
             disabled={locked}
             fluid
@@ -16,11 +30,11 @@ export const SamplerPipe = (props, context) => {
             onChange={(_, n) => act('setName', { name: n })}
           />
         </Section>
-        <Section title={'Gases'}>
+        <Section title={'Газы'}>
           {gases.map((gas) => (
-            <Section key={gas.id} title={gas.name}>
+            <Section key={gas.id} title={GAS_NAMES[gas.id] || gas.name}>
               <Stack>
-                <Stack.Item grow>Lower</Stack.Item>
+                <Stack.Item grow>Нижний порог</Stack.Item>
                 <Stack.Item>
                   <NumberInput
                     disabled={locked}
@@ -36,7 +50,7 @@ export const SamplerPipe = (props, context) => {
                 </Stack.Item>
               </Stack>
               <Stack>
-                <Stack.Item grow>Upper</Stack.Item>
+                <Stack.Item grow>Верхний порог</Stack.Item>
                 <Stack.Item>
                   <NumberInput
                     disabled={locked}

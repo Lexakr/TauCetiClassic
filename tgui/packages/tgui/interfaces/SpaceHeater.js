@@ -10,6 +10,13 @@ import {
 } from '../components';
 import { Window } from '../layouts';
 
+const MODE_LABELS = {
+  Auto: 'Авто',
+  Heat: 'Нагрев',
+  Cool: 'Охлаждение',
+  Standby: 'Ожидание',
+};
+
 export const SpaceHeater = (props, context) => {
   const { act, data } = useBackend(context);
   const {
@@ -25,31 +32,33 @@ export const SpaceHeater = (props, context) => {
     currentTemp,
   } = data;
   return (
-    <Window width={420} height={270}>
+    <Window width={450} height={280}>
       <Window.Content>
         <Section
-          title="Power"
+          title="Питание"
           buttons={
             <Button
               icon={on ? 'power-off' : 'times'}
-              content={on ? 'On' : 'Off'}
+              content={on ? 'Вкл.' : 'Выкл.'}
               selected={on}
               onClick={() => act('power')}
             />
           }>
           <LabeledList>
             {!!open && (
-              <LabeledList.Item label="Powercell">
+              <LabeledList.Item label="Аккумулятор">
                 <Button
                   content={powercellName ? powercellName : '-----'}
                   tooltip={
-                    hasPowercell ? 'Eject powercell' : 'Insert powercell'
+                    hasPowercell
+                      ? 'Извлечь аккумулятор'
+                      : 'Вставить аккумулятор'
                   }
                   onClick={() => act('operateCell')}
                 />
               </LabeledList.Item>
             )}
-            <LabeledList.Item label="Stored energy">
+            <LabeledList.Item label="Запас энергии">
               <ProgressBar
                 ranges={{
                   good: [50, Infinity],
@@ -63,13 +72,18 @@ export const SpaceHeater = (props, context) => {
             </LabeledList.Item>
           </LabeledList>
         </Section>
-        <Section title="Thermostat">
+        <Section title="Термостат">
           <LabeledControls>
-            <LabeledControls.Item label="Current temperature">
-              <AnimatedNumber value={currentTemp} />
-              {currentTemp !== 'N/A' && '℃'}
+            <LabeledControls.Item label="Текущая температура">
+              {currentTemp === 'N/A' ? (
+                'Н/Д'
+              ) : (
+                <>
+                  <AnimatedNumber value={currentTemp} />℃
+                </>
+              )}
             </LabeledControls.Item>
-            <LabeledControls.Item label="Target temperature">
+            <LabeledControls.Item label="Целевая температура">
               <Knob
                 size={2}
                 value={targetTemp}
@@ -82,11 +96,19 @@ export const SpaceHeater = (props, context) => {
                   })
                 }
               />
-              <AnimatedNumber value={targetTemp} />
-              {targetTemp !== 'N/A' && '℃'}
+              {targetTemp === 'N/A' ? (
+                'Н/Д'
+              ) : (
+                <>
+                  <AnimatedNumber value={targetTemp} />℃
+                </>
+              )}
             </LabeledControls.Item>
-            <LabeledControls.Item label="Operational mode">
-              <Button content={mode} onClick={() => act('mode')} />
+            <LabeledControls.Item label="Режим работы">
+              <Button
+                content={MODE_LABELS[mode] || mode}
+                onClick={() => act('mode')}
+              />
             </LabeledControls.Item>
           </LabeledControls>
         </Section>

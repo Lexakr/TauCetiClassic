@@ -8,7 +8,7 @@
 /obj/machinery/embedded_controller/radio/advanced_airlock_controller/tgui_interact(mob/user, datum/tgui/ui)
 	ui = SStgui.try_update_ui(user, src, ui)
 	if(!ui)
-		ui = new(user, src, "AdvancedAirlockController", name)
+		ui = new(user, src, "AdvancedAirlockController", name == initial(name) ? "Продвинутый контроллер шлюза" : name)
 		ui.open()
 
 /obj/machinery/embedded_controller/radio/advanced_airlock_controller/tgui_data(mob/user)
@@ -56,7 +56,7 @@
 /obj/machinery/embedded_controller/radio/airlock_controller/tgui_interact(mob/user, datum/tgui/ui)
 	ui = SStgui.try_update_ui(user, src, ui)
 	if(!ui)
-		ui = new(user, src, "AirlockController", name)
+		ui = new(user, src, "AirlockController", name == initial(name) ? "Контроллер шлюза" : name)
 		ui.open()
 
 /obj/machinery/embedded_controller/radio/airlock_controller/tgui_data()
@@ -113,7 +113,7 @@
 /obj/machinery/embedded_controller/radio/access_controller/tgui_interact(mob/user, datum/tgui/ui)
 	ui = SStgui.try_update_ui(user, src, ui)
 	if(!ui)
-		ui = new(user, src, "AccessAirlockController", name)
+		ui = new(user, src, "AccessAirlockController", name == initial(name) ? "Контроллер доступа" : name)
 		ui.open()
 
 /obj/machinery/embedded_controller/radio/access_controller/tgui_data(mob/user)

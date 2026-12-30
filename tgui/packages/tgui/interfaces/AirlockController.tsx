@@ -22,12 +22,12 @@ export const AirlockController = (_, context) => {
 
   return (
     <AirlockControllerBase
-      width={350}
+      width={420}
       height={208}
       abortEnabled={processing}
       statusItems={[
         {
-          title: 'Chamber pressure',
+          title: 'Давление в камере',
           children: (
             <AirlockControllerPressureIndicator value={chamberPressure} />
           ),
@@ -40,7 +40,7 @@ export const AirlockController = (_, context) => {
               mb={1}
               fluid
               icon="step-backward"
-              content="Cycle to Exterior"
+              content="Цикл наружу"
               disabled={processing}
               onClick={() => act('cycleExterior')}
             />
@@ -50,7 +50,7 @@ export const AirlockController = (_, context) => {
               mb={1}
               fluid
               icon="step-forward"
-              content="Cycle to Interior"
+              content="Цикл внутрь"
               disabled={processing}
               onClick={() => act('cycleInterior')}
             />
@@ -61,7 +61,8 @@ export const AirlockController = (_, context) => {
             <Button
               fluid
               icon="warning"
-              content="Force exterior door"
+              content="Внешняя (принуд.)"
+              tooltip="Принудительно открыть или закрыть внешнюю дверь"
               color={
                 interiorStatus.state === DoorOpen.Open
                   ? 'red'
@@ -76,7 +77,8 @@ export const AirlockController = (_, context) => {
             <Button
               fluid
               icon="warning"
-              content="Force interior door"
+              content="Внутренняя (принуд.)"
+              tooltip="Принудительно открыть или закрыть внутреннюю дверь"
               color={
                 exteriorStatus.state === DoorOpen.Open
                   ? 'red'

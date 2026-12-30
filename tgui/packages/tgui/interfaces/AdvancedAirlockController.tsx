@@ -29,24 +29,24 @@ export const AdvancedAirlockController = (_, context) => {
 
   return (
     <AirlockControllerBase
-      width={350}
+      width={420}
       height={285}
       abortEnabled={processing}
       statusItems={[
         {
-          title: 'External pressure',
+          title: 'Внешнее давление',
           children: (
             <AirlockControllerPressureIndicator value={externalPressure} />
           ),
         },
         {
-          title: 'Chamber pressure',
+          title: 'Давление в камере',
           children: (
             <AirlockControllerPressureIndicator value={chamberPressure} />
           ),
         },
         {
-          title: 'Internal pressure',
+          title: 'Внутреннее давление',
           children: (
             <AirlockControllerPressureIndicator value={internalPressure} />
           ),
@@ -59,7 +59,7 @@ export const AdvancedAirlockController = (_, context) => {
               fluid
               mb={1}
               icon="step-backward"
-              content="Cycle to Exterior"
+              content="Цикл наружу"
               disabled={processing}
               onClick={() => act('cycleExterior')}
             />
@@ -69,7 +69,7 @@ export const AdvancedAirlockController = (_, context) => {
               fluid
               mb={1}
               icon="step-forward"
-              content="Cycle to Interior"
+              content="Цикл внутрь"
               disabled={processing}
               onClick={() => act('cycleInterior')}
             />
@@ -81,7 +81,8 @@ export const AdvancedAirlockController = (_, context) => {
               fluid
               mb={1}
               icon="warning"
-              content="Force exterior door"
+              content="Внешняя (принуд.)"
+              tooltip="Принудительно открыть или закрыть внешнюю дверь"
               color={processing ? 'yellow' : null}
               onClick={() => act('forceExterior')}
             />
@@ -91,7 +92,8 @@ export const AdvancedAirlockController = (_, context) => {
               fluid
               mb={1}
               icon="warning"
-              content="Force interior door"
+              content="Внутренняя (принуд.)"
+              tooltip="Принудительно открыть или закрыть внутреннюю дверь"
               color={processing ? 'yellow' : null}
               onClick={() => act('forceInterior')}
             />
@@ -102,7 +104,7 @@ export const AdvancedAirlockController = (_, context) => {
             <Button
               fluid
               icon="refresh"
-              content="Purge"
+              content="Продувка"
               disabled={processing}
               color={purge && 'green'}
               onClick={() => act('purge')}
@@ -112,7 +114,7 @@ export const AdvancedAirlockController = (_, context) => {
             <Button
               fluid
               icon={secure ? 'lock' : 'unlock'}
-              content="Secure"
+              content="Блокировка"
               disabled={processing}
               color={secure && 'green'}
               onClick={() => act('secure')}

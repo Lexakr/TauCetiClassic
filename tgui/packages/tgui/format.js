@@ -66,6 +66,57 @@ export const formatPower = (value, minBase1000 = 0) => {
   return formatSiUnit(value, minBase1000, 'W');
 };
 
+const SI_SYMBOLS_RU = [
+  'ф',
+  'п',
+  'н',
+  'мк',
+  'м',
+  ' ',
+  'к',
+  'М',
+  'Г',
+  'Т',
+  'П',
+  'Э',
+  'З',
+  'И',
+  'Р',
+  'Кв',
+];
+
+const SI_BASE_INDEX_RU = SI_SYMBOLS_RU.indexOf(' ');
+
+export const formatRuSiUnit = (
+  value,
+  minBase1000 = -SI_BASE_INDEX_RU,
+  unit = ''
+) => {
+  if (typeof value !== 'number' || !Number.isFinite(value)) {
+    return value;
+  }
+  const realBase10 = Math.floor(Math.log10(value));
+  const base10 = Math.floor(Math.max(minBase1000 * 3, realBase10));
+  const realBase1000 = Math.floor(realBase10 / 3);
+  const base1000 = Math.floor(base10 / 3);
+  const symbolIndex = clamp(
+    SI_BASE_INDEX_RU + base1000,
+    0,
+    SI_SYMBOLS_RU.length - 1
+  );
+  const symbol = SI_SYMBOLS_RU[symbolIndex];
+  const scaledNumber = value / Math.pow(1000, base1000);
+  const scaledPrecision =
+    realBase1000 > minBase1000 ? 2 + base1000 * 3 - base10 : 0;
+  const finalString =
+    toFixed(scaledNumber, scaledPrecision) + ' ' + symbol + unit;
+  return finalString.trim();
+};
+
+export const formatRuPower = (value, minBase1000 = 0) => {
+  return formatRuSiUnit(value, minBase1000, 'Вт');
+};
+
 export const formatMoney = (value, precision = 0) => {
   if (!Number.isFinite(value)) {
     return value;

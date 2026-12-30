@@ -105,7 +105,7 @@
 /obj/item/weapon/tank/tgui_interact(mob/user, datum/tgui/ui)
 	ui = SStgui.try_update_ui(user, src, ui)
 	if(!ui)
-		ui = new(user, src, "Tank", name)
+		ui = new(user, src, "Tank", C_CASE(src, NOMINATIVE_CASE))
 		ui.open()
 
 

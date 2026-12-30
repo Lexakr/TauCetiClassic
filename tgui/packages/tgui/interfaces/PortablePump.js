@@ -13,24 +13,27 @@ export const PortablePump = (props, context) => {
     max_pressure,
   } = data;
   return (
-    <Window width={300} height={405}>
+    <Window width={330} height={410}>
       <Window.Content>
         <PortableBasicInfo />
         <Section
-          title="Pump"
+          title="Насос"
           buttons={
             <Button
               icon={direction ? 'sign-in-alt' : 'sign-out-alt'}
-              content={direction ? 'In' : 'Out'}
+              content={direction ? 'Всасывание' : 'Выпуск'}
+              tooltip={
+                direction ? 'Закачка газа в насос' : 'Выпуск газа из насоса'
+              }
               selected={direction}
               onClick={() => act('direction')}
             />
           }>
           <LabeledList>
-            <LabeledList.Item label="Output">
+            <LabeledList.Item label="Целевое давление">
               <NumberInput
                 value={target_pressure}
-                unit="kPa"
+                unit="кПа"
                 width="75px"
                 minValue={min_pressure}
                 maxValue={max_pressure}
@@ -42,9 +45,10 @@ export const PortablePump = (props, context) => {
                 }
               />
             </LabeledList.Item>
-            <LabeledList.Item label="Presets">
+            <LabeledList.Item label="Пресеты">
               <Button
                 icon="minus"
+                tooltip="Минимум"
                 disabled={target_pressure === min_pressure}
                 onClick={() =>
                   act('pressure', {
@@ -54,6 +58,7 @@ export const PortablePump = (props, context) => {
               />
               <Button
                 icon="sync"
+                tooltip="Сбросить"
                 disabled={target_pressure === default_pressure}
                 onClick={() =>
                   act('pressure', {
@@ -63,6 +68,7 @@ export const PortablePump = (props, context) => {
               />
               <Button
                 icon="plus"
+                tooltip="Максимум"
                 disabled={target_pressure === max_pressure}
                 onClick={() =>
                   act('pressure', {

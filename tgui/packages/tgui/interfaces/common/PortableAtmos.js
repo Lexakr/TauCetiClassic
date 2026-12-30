@@ -25,32 +25,32 @@ export const PortableBasicInfo = (props, context) => {
   return (
     <>
       <Section
-        title="Status"
+        title="Состояние"
         buttons={
           <Button
             icon={on ? 'power-off' : 'times'}
-            content={on ? 'On' : 'Off'}
+            content={on ? 'Вкл.' : 'Выкл.'}
             selected={on}
             onClick={() => act('power')}
           />
         }>
         <LabeledList>
-          <LabeledList.Item label="Pressure">
+          <LabeledList.Item label="Давление">
             <AnimatedNumber value={pressure} />
-            {' kPa'}
+            {' кПа'}
           </LabeledList.Item>
-          <LabeledList.Item label="Port" color={connected ? 'good' : 'average'}>
-            {connected ? 'Connected' : 'Not Connected'}
+          <LabeledList.Item label="Порт" color={connected ? 'good' : 'average'}>
+            {connected ? 'Подключён' : 'Отключён'}
           </LabeledList.Item>
         </LabeledList>
       </Section>
-      <Section title="Cell">
+      <Section title="Аккумулятор">
         <LabeledList>
-          <LabeledList.Item label="Load">
+          <LabeledList.Item label="Нагрузка">
             <AnimatedNumber value={power_draw} />
-            {' W'}
+            {' Вт'}
           </LabeledList.Item>
-          <LabeledList.Item label="Charge">
+          <LabeledList.Item label="Заряд">
             <ProgressBar
               ranges={{
                 bad: [-Infinity, 0.1],
@@ -63,26 +63,26 @@ export const PortableBasicInfo = (props, context) => {
         </LabeledList>
       </Section>
       <Section
-        title="Holding Tank"
+        title="Вставленный баллон"
         minHeight="82px"
         buttons={
           <Button
             icon="eject"
-            content="Eject"
+            content="Извлечь"
             disabled={!holding}
             onClick={() => act('eject')}
           />
         }>
         {holding ? (
           <LabeledList>
-            <LabeledList.Item label="Label">{holding.name}</LabeledList.Item>
-            <LabeledList.Item label="Pressure">
+            <LabeledList.Item label="Название">{holding.name}</LabeledList.Item>
+            <LabeledList.Item label="Давление">
               <AnimatedNumber value={holding.pressure} />
-              {' kPa'}
+              {' кПа'}
             </LabeledList.Item>
           </LabeledList>
         ) : (
-          <Box color="average">No holding tank</Box>
+          <Box color="average">Баллон не вставлен</Box>
         )}
       </Section>
     </>

@@ -8,7 +8,7 @@ import {
   Section,
   Slider,
 } from '../components';
-import { formatPower } from '../format';
+import { formatRuPower } from '../format';
 import { Window } from '../layouts';
 
 // Common power multiplier
@@ -35,9 +35,9 @@ export const Smes = (props, context) => {
   const outputState =
     (outputting && 'good') || (charge > 0 && 'average') || 'bad';
   return (
-    <Window width={340} height={350}>
+    <Window width={380} height={350}>
       <Window.Content>
-        <Section title="Stored Energy">
+        <Section title="Запас энергии">
           <ProgressBar
             fractionDigits={1}
             value={capacityPercent * 0.01}
@@ -48,25 +48,25 @@ export const Smes = (props, context) => {
             }}
           />
         </Section>
-        <Section title="Input">
+        <Section title="Вход">
           <LabeledList>
             <LabeledList.Item
-              label="Charge Mode"
+              label="Режим зарядки"
               buttons={
                 <Button
                   icon={inputAttempt ? 'sync-alt' : 'times'}
                   selected={inputAttempt}
                   onClick={() => act('tryinput')}>
-                  {inputAttempt ? 'Auto' : 'Off'}
+                  {inputAttempt ? 'Авто' : 'Выкл.'}
                 </Button>
               }>
               <Box color={inputState}>
-                {(capacityPercent >= 100 && 'Fully Charged') ||
-                  (inputting && 'Charging') ||
-                  'Not Charging'}
+                {(capacityPercent >= 100 && 'Полный заряд') ||
+                  (inputting && 'Заряжается') ||
+                  'Не заряжается'}
               </Box>
             </LabeledList.Item>
-            <LabeledList.Item label="Target Input">
+            <LabeledList.Item label="Целевой вход">
               <Flex inline width="100%">
                 <Flex.Item>
                   <Button
@@ -96,7 +96,7 @@ export const Smes = (props, context) => {
                     maxValue={inputLevelMax / POWER_MUL}
                     step={5}
                     stepPixelSize={4}
-                    format={(value) => formatPower(value * POWER_MUL, 1)}
+                    format={(value) => formatRuPower(value * POWER_MUL, 1)}
                     onDrag={(e, value) =>
                       act('input', {
                         target: value * POWER_MUL,
@@ -126,32 +126,32 @@ export const Smes = (props, context) => {
                 </Flex.Item>
               </Flex>
             </LabeledList.Item>
-            <LabeledList.Item label="Available">
-              {formatPower(inputAvailable)}
+            <LabeledList.Item label="Доступно">
+              {formatRuPower(inputAvailable)}
             </LabeledList.Item>
           </LabeledList>
         </Section>
-        <Section title="Output">
+        <Section title="Выход">
           <LabeledList>
             <LabeledList.Item
-              label="Output Mode"
+              label="Режим выхода"
               buttons={
                 <Button
                   icon={outputAttempt ? 'power-off' : 'times'}
                   selected={outputAttempt}
                   onClick={() => act('tryoutput')}>
-                  {outputAttempt ? 'On' : 'Off'}
+                  {outputAttempt ? 'Вкл.' : 'Выкл.'}
                 </Button>
               }>
               <Box color={outputState}>
                 {outputting
-                  ? 'Sending'
+                  ? 'Подаётся'
                   : charge > 0
-                    ? 'Not Sending'
-                    : 'No Charge'}
+                    ? 'Не подаётся'
+                    : 'Нет заряда'}
               </Box>
             </LabeledList.Item>
-            <LabeledList.Item label="Target Output">
+            <LabeledList.Item label="Целевой выход">
               <Flex inline width="100%">
                 <Flex.Item>
                   <Button
@@ -180,7 +180,7 @@ export const Smes = (props, context) => {
                     maxValue={outputLevelMax / POWER_MUL}
                     step={5}
                     stepPixelSize={4}
-                    format={(value) => formatPower(value * POWER_MUL, 1)}
+                    format={(value) => formatRuPower(value * POWER_MUL, 1)}
                     onDrag={(e, value) =>
                       act('output', {
                         target: value * POWER_MUL,
@@ -210,8 +210,8 @@ export const Smes = (props, context) => {
                 </Flex.Item>
               </Flex>
             </LabeledList.Item>
-            <LabeledList.Item label="Outputting">
-              {formatPower(outputUsed)}
+            <LabeledList.Item label="Отдаётся">
+              {formatRuPower(outputUsed)}
             </LabeledList.Item>
           </LabeledList>
         </Section>

@@ -8,15 +8,15 @@ export const PortableScrubber = (props, context) => {
   const filter_types = data.filter_types || [];
   const { target_rate, default_rate, min_rate, max_rate } = data;
   return (
-    <Window width={300} height={405}>
+    <Window width={330} height={410}>
       <Window.Content>
         <PortableBasicInfo />
-        <Section title="Scrubber">
+        <Section title="Скруббер">
           <LabeledList>
-            <LabeledList.Item label="Volume Rate">
+            <LabeledList.Item label="Расход газа">
               <NumberInput
                 value={target_rate}
-                unit="L/s"
+                unit="л/с"
                 width="75px"
                 minValue={min_rate}
                 maxValue={max_rate}
@@ -28,9 +28,10 @@ export const PortableScrubber = (props, context) => {
                 }
               />
             </LabeledList.Item>
-            <LabeledList.Item label="Presets">
+            <LabeledList.Item label="Пресеты">
               <Button
                 icon="minus"
+                tooltip="Минимум"
                 disabled={target_rate === min_rate}
                 onClick={() =>
                   act('rate', {
@@ -40,6 +41,7 @@ export const PortableScrubber = (props, context) => {
               />
               <Button
                 icon="sync"
+                tooltip="Сбросить"
                 disabled={target_rate === default_rate}
                 onClick={() =>
                   act('rate', {
@@ -49,6 +51,7 @@ export const PortableScrubber = (props, context) => {
               />
               <Button
                 icon="plus"
+                tooltip="Максимум"
                 disabled={target_rate === max_rate}
                 onClick={() =>
                   act('rate', {

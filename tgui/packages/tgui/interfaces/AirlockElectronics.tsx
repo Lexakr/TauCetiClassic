@@ -12,6 +12,11 @@ type Data = {
   accesses: string[];
 };
 
+const OPERATOR_LABELS: Record<string, string> = {
+  None: 'нет',
+  Unknown: 'неизвестно',
+};
+
 export const AirLockMainSection = (props, context) => {
   const { act, data } = useBackend<Data>(context);
   const {
@@ -23,21 +28,25 @@ export const AirLockMainSection = (props, context) => {
     lastOperator,
   } = data;
 
+  const operatorDisplay = lastOperator
+    ? OPERATOR_LABELS[lastOperator] || lastOperator
+    : 'нет';
+
   return (
-    <Section title="Main">
-      <NoticeBox info>Last operator: {lastOperator}.</NoticeBox>
+    <Section title="Основное">
+      <NoticeBox info>Последний оператор: {operatorDisplay}.</NoticeBox>
       <LabeledList>
-        <LabeledList.Item label="Access Required">
+        <LabeledList.Item label="Требуемый доступ">
           <Button
             icon={oneAccess ? 'unlock' : 'lock'}
-            content={oneAccess ? 'One' : 'All'}
+            content={oneAccess ? 'Один из выбранных' : 'Все выбранные'}
             onClick={() => act('one_access')}
           />
         </LabeledList.Item>
-        <LabeledList.Item label="Unrestricted Access">
+        <LabeledList.Item label="Свободный проход">
           <Button
             icon={unres_direction & 1 ? 'check-square-o' : 'square-o'}
-            content="North"
+            content="Север"
             selected={unres_direction & 1}
             onClick={() =>
               act('direc_set', {
@@ -47,7 +56,7 @@ export const AirLockMainSection = (props, context) => {
           />
           <Button
             icon={unres_direction & 2 ? 'check-square-o' : 'square-o'}
-            content="South"
+            content="Юг"
             selected={unres_direction & 2}
             onClick={() =>
               act('direc_set', {
@@ -57,7 +66,7 @@ export const AirLockMainSection = (props, context) => {
           />
           <Button
             icon={unres_direction & 4 ? 'check-square-o' : 'square-o'}
-            content="East"
+            content="Восток"
             selected={unres_direction & 4}
             onClick={() =>
               act('direc_set', {
@@ -67,7 +76,7 @@ export const AirLockMainSection = (props, context) => {
           />
           <Button
             icon={unres_direction & 8 ? 'check-square-o' : 'square-o'}
-            content="West"
+            content="Запад"
             selected={unres_direction & 8}
             onClick={() =>
               act('direc_set', {
@@ -76,7 +85,7 @@ export const AirLockMainSection = (props, context) => {
             }
           />
         </LabeledList.Item>
-        <LabeledList.Item label="Airlock Name">
+        <LabeledList.Item label="Название шлюза">
           <Input
             fluid
             maxLength={30}
@@ -116,7 +125,7 @@ export const AirLockMainSection = (props, context) => {
 
 export const AirlockElectronics = (props, context) => {
   return (
-    <Window width={420} height={550}>
+    <Window width={460} height={560}>
       <Window.Content scrollable>
         <AirLockMainSection />
       </Window.Content>

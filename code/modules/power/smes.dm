@@ -368,7 +368,7 @@
 /obj/machinery/power/smes/tgui_interact(mob/user, datum/tgui/ui)
 	ui = SStgui.try_update_ui(user, src, ui)
 	if(!ui)
-		ui = new(user, src, "Smes", name)
+		ui = new(user, src, "Smes", name == initial(name) ? "Накопитель энергии (СМЭС)" : name)
 		ui.open()
 
 /obj/machinery/power/smes/tgui_data(mob/user)

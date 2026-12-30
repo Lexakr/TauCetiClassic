@@ -15,7 +15,7 @@ export const Tank = (props, context) => {
       <Window.Content>
         <Section>
           <LabeledList>
-            <LabeledList.Item label="Pressure">
+            <LabeledList.Item label="Давление">
               <ProgressBar
                 value={data.tankPressure / 1013}
                 ranges={{
@@ -23,12 +23,13 @@ export const Tank = (props, context) => {
                   average: [0.15, 0.35],
                   bad: [-Infinity, 0.15],
                 }}>
-                {data.tankPressure + ' kPa'}
+                {data.tankPressure + ' кПа'}
               </ProgressBar>
             </LabeledList.Item>
-            <LabeledList.Item label="Pressure Regulator">
+            <LabeledList.Item label="Регулятор давления">
               <Button
                 icon="fast-backward"
+                tooltip="Минимум"
                 disabled={data.ReleasePressure === data.minReleasePressure}
                 onClick={() =>
                   act('pressure', {
@@ -39,8 +40,8 @@ export const Tank = (props, context) => {
               <NumberInput
                 animated
                 value={parseFloat(data.releasePressure)}
-                width="65px"
-                unit="kPa"
+                width="68px"
+                unit="кПа"
                 minValue={data.minReleasePressure}
                 maxValue={data.maxReleasePressure}
                 onChange={(e, value) =>
@@ -51,6 +52,7 @@ export const Tank = (props, context) => {
               />
               <Button
                 icon="fast-forward"
+                tooltip="Максимум"
                 disabled={data.ReleasePressure === data.maxReleasePressure}
                 onClick={() =>
                   act('pressure', {
@@ -61,6 +63,7 @@ export const Tank = (props, context) => {
               <Button
                 icon="undo"
                 content=""
+                tooltip="Сбросить"
                 disabled={data.ReleasePressure === data.defaultReleasePressure}
                 onClick={() =>
                   act('pressure', {
@@ -71,6 +74,11 @@ export const Tank = (props, context) => {
               <Button
                 icon={data.connected ? 'toggle-on' : 'toggle-off'}
                 content=""
+                tooltip={
+                  data.connected
+                    ? 'Отключить подачу в маску'
+                    : 'Включить подачу в маску'
+                }
                 selected={data.connected ? 'selected' : null}
                 onClick={() => act('internal')}
               />

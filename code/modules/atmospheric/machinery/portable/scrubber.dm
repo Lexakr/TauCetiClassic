@@ -99,7 +99,7 @@
 /obj/machinery/portable_atmospherics/powered/scrubber/tgui_interact(mob/user, datum/tgui/ui)
 	ui = SStgui.try_update_ui(user, src, ui)
 	if(!ui)
-		ui = new(user, src, "PortableScrubber", name)
+		ui = new(user, src, "PortableScrubber", name == initial(name) ? "Переносной скруббер" : name)
 		ui.open()
 
 /obj/machinery/portable_atmospherics/powered/scrubber/tgui_data()
@@ -117,7 +117,7 @@
 
 	if(holding)
 		data["holding"] = list()
-		data["holding"]["name"] = holding.name
+		data["holding"]["name"] = C_CASE(holding, NOMINATIVE_CASE)
 		data["holding"]["pressure"] = round(holding.air_contents.return_pressure())
 	else
 		data["holding"] = null

@@ -51,7 +51,7 @@
 /obj/item/weapon/airlock_electronics/tgui_interact(mob/user, datum/tgui/ui)
 	ui = SStgui.try_update_ui(user, src, ui)
 	if(!ui)
-		ui = new(user, src, "AirlockElectronics", name)
+		ui = new(user, src, "AirlockElectronics", name == initial(name) ? "Электроника шлюза" : name)
 		ui.open()
 
 /obj/item/weapon/airlock_electronics/tgui_static_data(mob/user)

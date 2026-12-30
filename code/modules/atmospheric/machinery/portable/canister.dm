@@ -353,7 +353,7 @@ update_flag
 /obj/machinery/portable_atmospherics/canister/tgui_interact(mob/user, datum/tgui/ui)
 	ui = SStgui.try_update_ui(user, src, ui)
 	if(!ui)
-		ui = new(user, src, "Canister", name)
+		ui = new(user, src, "Canister", "Газовая канистра")
 		ui.open()
 
 /obj/machinery/portable_atmospherics/canister/tgui_data()
@@ -371,7 +371,7 @@ update_flag
 	data["hasHoldingTank"] = holding ? 1 : 0
 	if (holding)
 		data["holdingTank"] = list()
-		data["holdingTank"]["name"] = holding.name
+		data["holdingTank"]["name"] = C_CASE(holding, NOMINATIVE_CASE)
 		data["holdingTank"]["tankPressure"] = round(holding.air_contents.return_pressure())
 	return data
 
@@ -398,7 +398,7 @@ update_flag
 					"\[CAUTION\]" = "yellow", \
 					"\[H2\]" = "purple", \
 				)
-				var/label = input("Choose canister label", "Gas canister") as null|anything in colors
+				var/label = input("Выберите маркировку канистры", "Газовая канистра") as null|anything in colors
 				if (label)
 					src.canister_color = colors[label]
 					src.icon_state = colors[label]

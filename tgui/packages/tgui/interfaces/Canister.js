@@ -11,8 +11,35 @@ import {
   Section,
   Tooltip,
 } from '../components';
-import { formatSiUnit } from '../format';
+import { formatRuSiUnit } from '../format';
 import { Window } from '../layouts';
+
+const CANISTER_LABEL_MAP = {
+  CAUTION: 'ОСТОРОЖНО',
+  N2O: 'N2O',
+  Anesthetic: 'Анестетик',
+  N2: 'N2',
+  'N2 (Cooling)': 'N2 (охлажд.)',
+  O2: 'O2',
+  'O2 (Cryo)': 'O2 (крио)',
+  Phoron: 'Форон',
+  CO2: 'CO2',
+  H2: 'H2',
+  Air: 'Воздух',
+  'Toxin (Bio)': 'Токсин (био)',
+};
+
+const formatCanisterName = (name) => {
+  if (typeof name !== 'string') {
+    return name;
+  }
+  const match = name.match(/^canister:?\s*\[(.+)\]$/i);
+  if (!match) {
+    return name;
+  }
+  const label = match[1];
+  return `Канистра: [${CANISTER_LABEL_MAP[label] || label}]`;
+};
 
 export const Canister = (props, context) => {
   const { act, data } = useBackend(context);
@@ -30,37 +57,37 @@ export const Canister = (props, context) => {
     holdingTank,
   } = data;
   return (
-    <Window width={300} height={232}>
+    <Window width={350} height={232}>
       <Window.Content>
         <Section
-          title={name}
+          title={formatCanisterName(name)}
           buttons={
             <Button
               icon="pencil-alt"
-              content="Relabel"
+              content="Маркировка"
               disabled={!canLabel}
               onClick={() => act('relabel')}
             />
           }>
           <LabeledControls>
-            <LabeledControls.Item minWidth="66px" label="Pressure">
+            <LabeledControls.Item minWidth="74px" label="Давление">
               <AnimatedNumber
                 value={tankPressure}
                 format={(value) => {
                   if (value < 10000) {
-                    return toFixed(value) + ' kPa';
+                    return toFixed(value) + ' кПа';
                   }
-                  return formatSiUnit(value * 1000, 1, 'Pa');
+                  return formatRuSiUnit(value * 1000, 1, 'Па');
                 }}
               />
             </LabeledControls.Item>
-            <LabeledControls.Item label="Regulator">
+            <LabeledControls.Item label="Регулятор">
               <Box position="relative" left="-8px">
                 <Knob
                   size={1.25}
                   color={!!valveOpen && 'yellow'}
                   value={releasePressure}
-                  unit="kPa"
+                  unit="кПа"
                   minValue={minReleasePressure}
                   maxValue={maxReleasePressure}
                   step={5}
@@ -78,6 +105,7 @@ export const Canister = (props, context) => {
                   right="-20px"
                   color="transparent"
                   icon="fast-forward"
+                  tooltip="Максимум"
                   onClick={() =>
                     act('pressure', {
                       pressure: maxReleasePressure,
@@ -91,6 +119,7 @@ export const Canister = (props, context) => {
                   right="-20px"
                   color="transparent"
                   icon="undo"
+                  tooltip="Сбросить"
                   onClick={() =>
                     act('pressure', {
                       pressure: defaultReleasePressure,
@@ -99,20 +128,20 @@ export const Canister = (props, context) => {
                 />
               </Box>
             </LabeledControls.Item>
-            <LabeledControls.Item label="Valve">
+            <LabeledControls.Item label="Клапан">
               <Button
                 my={0.5}
-                width="50px"
+                width="64px"
                 lineHeight={2}
                 fontSize="11px"
                 color={
                   valveOpen ? (hasHoldingTank ? 'caution' : 'danger') : null
                 }
-                content={valveOpen ? 'Open' : 'Closed'}
+                content={valveOpen ? 'Открыт' : 'Закрыт'}
                 onClick={() => act('valve')}
               />
             </LabeledControls.Item>
-            <LabeledControls.Item mr={1} label="Port">
+            <LabeledControls.Item mr={1} label="Порт">
               <Box position="relative">
                 <Icon
                   size={1.25}
@@ -120,7 +149,7 @@ export const Canister = (props, context) => {
                   color={portConnected ? 'good' : 'bad'}
                 />
                 <Tooltip
-                  content={portConnected ? 'Connected' : 'Disconnected'}
+                  content={portConnected ? 'Подключён' : 'Отключён'}
                   position="top"
                 />
               </Box>
@@ -128,28 +157,28 @@ export const Canister = (props, context) => {
           </LabeledControls>
         </Section>
         <Section
-          title="Holding Tank"
+          title="Вставленный баллон"
           buttons={
             !!hasHoldingTank && (
               <Button
                 icon="eject"
                 color={valveOpen && 'danger'}
-                content="Eject"
+                content="Извлечь"
                 onClick={() => act('eject')}
               />
             )
           }>
           {!!hasHoldingTank && (
             <LabeledList>
-              <LabeledList.Item label="Label">
+              <LabeledList.Item label="Название">
                 {holdingTank.name}
               </LabeledList.Item>
-              <LabeledList.Item label="Pressure">
-                <AnimatedNumber value={holdingTank.tankPressure} /> kPa
+              <LabeledList.Item label="Давление">
+                <AnimatedNumber value={holdingTank.tankPressure} /> кПа
               </LabeledList.Item>
             </LabeledList>
           )}
-          {!hasHoldingTank && <Box color="average">No Holding Tank</Box>}
+          {!hasHoldingTank && <Box color="average">Баллон не вставлен</Box>}
         </Section>
       </Window.Content>
     </Window>

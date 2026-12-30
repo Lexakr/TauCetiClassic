@@ -71,15 +71,15 @@
 /obj/item/device/transfer_valve/tgui_interact(mob/user, datum/tgui/ui)
 	ui = SStgui.try_update_ui(user, src, ui)
 	if(!ui)
-		ui = new(user, src, "TransferValve", name)
+		ui = new(user, src, "TransferValve", name == initial(name) ? "Перепускной клапан" : name)
 		ui.open()
 
 /obj/item/device/transfer_valve/tgui_data(mob/user)
 	// this is the data which will be sent to the ui
 	var/list/data = list(
-	"attachmentOne" = tank_one ? tank_one.name : null,
-	"attachmentTwo" = tank_two ? tank_two.name : null,
-	"valveAttachment" = attached_device ? attached_device.name : null,
+	"attachmentOne" = tank_one ? C_CASE(tank_one, NOMINATIVE_CASE) : null,
+	"attachmentTwo" = tank_two ? C_CASE(tank_two, NOMINATIVE_CASE) : null,
+	"valveAttachment" = attached_device ? C_CASE(attached_device, NOMINATIVE_CASE) : null,
 	"valveOpen" =  valve_open
 	)
 	return data

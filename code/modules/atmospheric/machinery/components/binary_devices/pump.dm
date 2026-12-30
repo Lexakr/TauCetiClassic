@@ -125,7 +125,7 @@ Thus, the two variables affect pump operation are set in New():
 /obj/machinery/atmospherics/components/binary/pump/tgui_interact(mob/user, datum/tgui/ui)
 	ui = SStgui.try_update_ui(user, src, ui)
 	if(!ui)
-		ui = new(user, src, "GasPump", name)
+		ui = new(user, src, "GasPump", name == initial(name) ? "Газовый насос" : name)
 		ui.open()
 
 /obj/machinery/atmospherics/components/binary/pump/tgui_data(mob/user)

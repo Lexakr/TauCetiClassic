@@ -9,43 +9,43 @@ export const TransferValve = (props, context) => {
     <Window width={400} height={180}>
       <Window.Content>
         <Section
-          title="Valve"
+          title="Клапан"
           buttons={
             <Button
               icon={valveOpen ? 'toggle-on' : 'toggle-off'}
-              content={valveOpen ? 'Opened' : 'Closed'}
-              tooltip={valveOpen ? 'Close' : 'Open'}
+              content={valveOpen ? 'Открыт' : 'Закрыт'}
+              tooltip={valveOpen ? 'Закрыть клапан' : 'Открыть клапан'}
               disabled={!attachmentOne || !attachmentTwo}
               selected={valveOpen}
               onClick={() => act('open')}
             />
           }>
           <LabeledList>
-            <LabeledList.Item label="Left tank">
+            <LabeledList.Item label="Левый баллон">
               <Button
-                content={!attachmentTwo ? 'None' : attachmentTwo}
-                tooltip={!attachmentTwo ? 'Attach' : 'Detach'}
+                content={!attachmentTwo ? 'Отсутствует' : attachmentTwo}
+                tooltip={!attachmentTwo ? 'Присоединить' : 'Отсоединить'}
                 onClick={() => act('leftTank')}
               />
             </LabeledList.Item>
-            <LabeledList.Item label="Valve attachment">
+            <LabeledList.Item label="Устройство клапана">
               <Button
-                content={!valveAttachment ? 'None' : valveAttachment}
-                tooltip={!valveAttachment ? 'Attach' : 'Detach'}
+                content={!valveAttachment ? 'Отсутствует' : valveAttachment}
+                tooltip={!valveAttachment ? 'Присоединить' : 'Отсоединить'}
                 onClick={() => act('device')}
               />
               {!!valveAttachment && (
                 <Button
-                  tooltip="View"
+                  tooltip="Настроить"
                   icon="gear"
                   onClick={() => act('viewDevice')}
                 />
               )}
             </LabeledList.Item>
-            <LabeledList.Item label="Right tank">
+            <LabeledList.Item label="Правый баллон">
               <Button
-                content={!attachmentOne ? 'None' : attachmentOne}
-                tooltip={!attachmentOne ? 'Attach' : 'Detach'}
+                content={!attachmentOne ? 'Отсутствует' : attachmentOne}
+                tooltip={!attachmentOne ? 'Присоединить' : 'Отсоединить'}
                 onClick={() => act('rightTank')}
               />
             </LabeledList.Item>

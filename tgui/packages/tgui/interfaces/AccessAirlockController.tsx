@@ -20,18 +20,22 @@ export const AccessAirlockController = (_, context) => {
 
   return (
     <AirlockControllerBase
-      width={350}
+      width={430}
       height={200}
       statusItems={[
         {
-          title: 'Exterior Door Status',
+          title: 'Внешняя дверь',
           children:
-            exteriorStatus.state === DoorOpen.Closed ? 'Locked' : 'Open',
+            exteriorStatus.state === DoorOpen.Closed
+              ? 'Заблокирована'
+              : 'Открыта',
         },
         {
-          title: 'Interior Door Status',
+          title: 'Внутренняя дверь',
           children:
-            interiorStatus.state === DoorOpen.Closed ? 'Locked' : 'Open',
+            interiorStatus.state === DoorOpen.Closed
+              ? 'Заблокирована'
+              : 'Открыта',
         },
       ]}>
       <Table>
@@ -41,7 +45,7 @@ export const AccessAirlockController = (_, context) => {
               <Button
                 fluid
                 icon="warning"
-                content="Lock Exterior Door"
+                content="Заблокировать внешнюю"
                 disabled={processing}
                 onClick={() => act('forceExterior')}
               />
@@ -49,7 +53,7 @@ export const AccessAirlockController = (_, context) => {
               <Button
                 fluid
                 icon="step-backward"
-                content="Cycle to Exterior"
+                content="Цикл наружу"
                 disabled={processing}
                 onClick={() => act('cycleExterior')}
               />
@@ -60,7 +64,7 @@ export const AccessAirlockController = (_, context) => {
               <Button
                 fluid
                 icon="warning"
-                content="Lock Interior Door"
+                content="Заблокировать внутреннюю"
                 disabled={processing}
                 onClick={() => act('forceInterior')}
               />
@@ -68,7 +72,7 @@ export const AccessAirlockController = (_, context) => {
               <Button
                 fluid
                 icon="step-forward"
-                content="Cycle to Interior"
+                content="Цикл внутрь"
                 disabled={processing}
                 onClick={() => act('cycleInterior')}
               />
