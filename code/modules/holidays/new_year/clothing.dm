@@ -179,7 +179,9 @@
 
 /obj/item/clothing/suit/storage/labcoat/winterlabcoat
 	name = "winter labcoat"
-	desc = "A heavy jacket made from 'synthetic' animal furs."
+	cases = list("зимний лабораторный халат", "зимнего лабораторного халата", "зимнему лабораторному халату", "зимний лабораторный халат", "зимним лабораторным халатом", "зимнем лабораторном халате")
+	gender = MALE
+	desc = "Тёплая куртка из «синтетического» меха животных."
 	icon_state = "labcoat_emt"
 	item_state = "labcoat_emt"
 	body_parts_covered = UPPER_TORSO|LOWER_TORSO|ARMS

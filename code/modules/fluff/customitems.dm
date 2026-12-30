@@ -72,6 +72,8 @@
 
 /obj/item/clothing/suit/storage/labcoat/custom
 	name = "Custom labcoat"
+	cases = list("особый лабораторный халат", "особого лабораторного халата", "особому лабораторному халату", "особый лабораторный халат", "особым лабораторным халатом", "особом лабораторном халате")
+	gender = MALE
 
 /obj/item/weapon/storage/backpack/custom
 	name = "Custom backpack"

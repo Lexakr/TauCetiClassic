@@ -1,6 +1,8 @@
 /obj/item/clothing/suit/bio_suit/particle_protection
 	name = "particle protection suit"
-	desc = "A suit designed for use in hazardous environment conditions. Not for space works!"
+	cases = list("костюм защиты от частиц", "костюма защиты от частиц", "костюму защиты от частиц", "костюм защиты от частиц", "костюмом защиты от частиц", "костюме защиты от частиц")
+	gender = MALE
+	desc = "Костюм для работы в опасных условиях. Не предназначен для выхода в космос!"
 	icon_state = "particle_protection"
 	item_state = "particle_protection"
 	item_state_world = "particle_protection_w"
@@ -8,7 +10,9 @@
 
 /obj/item/clothing/head/bio_hood/particle_protection
 	name = "particle protection helmet"
-	desc = "A special helmet designed for use in hazardous environment conditions. Not for space works!!"
+	cases = list("шлем защиты от частиц", "шлема защиты от частиц", "шлему защиты от частиц", "шлем защиты от частиц", "шлемом защиты от частиц", "шлеме защиты от частиц")
+	gender = MALE
+	desc = "Специальный шлем для работы в опасных условиях. Не предназначен для выхода в космос!"
 	icon_state = "particle_protection_h"
 	item_state = "particle_protection_h"
 	item_state_world = "particle_protection_h_w"

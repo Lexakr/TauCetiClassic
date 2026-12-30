@@ -220,7 +220,9 @@ var/global/list/tophats_list = list()
 
 /obj/item/clothing/head/wizard/tophat
 	name = "top hat"
-	desc = "You feel as if a bunch of rabbits could fit in it. Or perhaps monkeys."
+	cases = list("цилиндр", "цилиндра", "цилиндру", "цилиндр", "цилиндром", "цилиндре")
+	gender = MALE
+	desc = "Кажется, в него поместится куча кроликов. Или, может быть, обезьян."
 	icon_state = "tophat"
 	item_state = "that"
 

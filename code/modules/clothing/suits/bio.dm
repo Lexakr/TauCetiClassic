@@ -1,8 +1,10 @@
 //Biosuit complete with shoes (in the item sprite)
 /obj/item/clothing/head/bio_hood
 	name = "bio hood"
+	cases = list("капюшон биозащиты", "капюшона биозащиты", "капюшону биозащиты", "капюшон биозащиты", "капюшоном биозащиты", "капюшоне биозащиты")
+	gender = MALE
 	icon_state = "bio"
-	desc = "A hood that protects the head and face from biological comtaminants."
+	desc = "Капюшон, защищающий голову и лицо от биологических загрязнений."
 	permeability_coefficient = 0.01
 	flags = HEADCOVERSEYES|HEADCOVERSMOUTH|PHORONGUARD
 	render_flags = parent_type::render_flags | HIDE_ALL_HAIR
@@ -15,7 +17,9 @@
 
 /obj/item/clothing/suit/bio_suit
 	name = "bio suit"
-	desc = "A suit that protects against biological contamination."
+	cases = list("костюм биозащиты", "костюма биозащиты", "костюму биозащиты", "костюм биозащиты", "костюмом биозащиты", "костюме биозащиты")
+	gender = MALE
+	desc = "Костюм, защищающий от биологических загрязнений."
 	icon_state = "bio"
 	item_state = "bio_suit"
 	w_class = SIZE_NORMAL//bulky item
@@ -87,6 +91,8 @@
 //Plague Dr mask can be found in clothing/masks/gasmask.dm
 /obj/item/clothing/suit/bio_suit/plaguedoctorsuit
 	name = "Plague doctor suit"
-	desc = "It protected doctors from the Black Death, back then. You bet your arse it's gonna help you against viruses."
+	cases = list("костюм чумного доктора", "костюма чумного доктора", "костюму чумного доктора", "костюм чумного доктора", "костюмом чумного доктора", "костюме чумного доктора")
+	gender = MALE
+	desc = "В старину он защищал врачей от чёрной смерти. Можете не сомневаться — от вирусов он вам тоже поможет."
 	icon_state = "plaguedoctor"
 	item_state = "bio_suit"

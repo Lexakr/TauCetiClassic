@@ -1,6 +1,8 @@
 /obj/item/clothing/suit/storage/labcoat
 	name = "labcoat"
-	desc = "A suit that protects against minor chemical spills."
+	cases = list("лабораторный халат", "лабораторного халата", "лабораторному халату", "лабораторный халат", "лабораторным халатом", "лабораторном халате")
+	gender = MALE
+	desc = "Халат, защищающий от небольших пролитий химикатов."
 	icon_state = "labcoat"
 	item_state = "labcoat"
 	blood_overlay_type = "coat"
@@ -38,70 +40,94 @@
 
 /obj/item/clothing/suit/storage/labcoat/red
 	name = "red labcoat"
-	desc = "A suit that protects against minor chemical spills. This one is red."
+	cases = list("красный лабораторный халат", "красного лабораторного халата", "красному лабораторному халату", "красный лабораторный халат", "красным лабораторным халатом", "красном лабораторном халате")
+	gender = MALE
+	desc = "Халат, защищающий от небольших пролитий химикатов. Этот — красный."
 	icon_state = "red_labcoat"
 	item_state = "red_labcoat"
 
 /obj/item/clothing/suit/storage/labcoat/blue
 	name = "blue labcoat"
-	desc = "A suit that protects against minor chemical spills. This one is blue."
+	cases = list("синий лабораторный халат", "синего лабораторного халата", "синему лабораторному халату", "синий лабораторный халат", "синим лабораторным халатом", "синем лабораторном халате")
+	gender = MALE
+	desc = "Халат, защищающий от небольших пролитий химикатов. Этот — синий."
 	icon_state = "blue_labcoat"
 	item_state = "blue_labcoat"
 
 /obj/item/clothing/suit/storage/labcoat/purple
 	name = "purple labcoat"
-	desc = "A suit that protects against minor chemical spills. This one is purple."
+	cases = list("фиолетовый лабораторный халат", "фиолетового лабораторного халата", "фиолетовому лабораторному халату", "фиолетовый лабораторный халат", "фиолетовым лабораторным халатом", "фиолетовом лабораторном халате")
+	gender = MALE
+	desc = "Халат, защищающий от небольших пролитий химикатов. Этот — фиолетовый."
 	icon_state = "purple_labcoat"
 	item_state = "purple_labcoat"
 
 /obj/item/clothing/suit/storage/labcoat/orange
 	name = "orange labcoat"
-	desc = "A suit that protects against minor chemical spills. This one is orange."
+	cases = list("оранжевый лабораторный халат", "оранжевого лабораторного халата", "оранжевому лабораторному халату", "оранжевый лабораторный халат", "оранжевым лабораторным халатом", "оранжевом лабораторном халате")
+	gender = MALE
+	desc = "Халат, защищающий от небольших пролитий химикатов. Этот — оранжевый."
 	icon_state = "orange_labcoat"
 	item_state = "orange_labcoat"
 
 /obj/item/clothing/suit/storage/labcoat/green
 	name = "green labcoat"
-	desc = "A suit that protects against minor chemical spills. This one is green."
+	cases = list("зелёный лабораторный халат", "зелёного лабораторного халата", "зелёному лабораторному халату", "зелёный лабораторный халат", "зелёным лабораторным халатом", "зелёном лабораторном халате")
+	gender = MALE
+	desc = "Халат, защищающий от небольших пролитий химикатов. Этот — зелёный."
 	icon_state = "green_labcoat"
 	item_state = "green_labcoat"
 
 /obj/item/clothing/suit/storage/labcoat/cmo
 	name = "chief medical officer's labcoat"
-	desc = "Bluer than the standard model."
+	cases = list("халат главного врача", "халата главного врача", "халату главного врача", "халат главного врача", "халатом главного врача", "халате главного врача")
+	gender = MALE
+	desc = "Более синий, чем стандартная модель."
 	icon_state = "labcoat_cmo"
 	item_state = "labcoat_cmo"
 	armor = list(melee = 0, bullet = 0, laser = 0,energy = 0, bomb = 0, bio = 70, rad = 10)
 
 /obj/item/clothing/suit/storage/labcoat/mad
 	name = "The Mad's labcoat"
-	desc = "It makes you look capable of konking someone on the noggin and shooting them into space."
+	cases = list("халат безумного учёного", "халата безумного учёного", "халату безумного учёного", "халат безумного учёного", "халатом безумного учёного", "халате безумного учёного")
+	gender = MALE
+	desc = "В нём вы выглядите способным оглушить кого-нибудь по макушке и запустить в космос."
 	icon_state = "labgreen"
 	item_state = "labgreen"
 
 /obj/item/clothing/suit/storage/labcoat/genetics
 	name = "geneticist labcoat"
-	desc = "A suit that protects against minor chemical spills. Has a blue stripe on the shoulder."
+	cases = list("лабораторный халат генетика", "лабораторного халата генетика", "лабораторному халату генетика", "лабораторный халат генетика", "лабораторным халатом генетика", "лабораторном халате генетика")
+	gender = MALE
+	desc = "Халат, защищающий от небольших пролитий химикатов. С синей полосой на плече."
 	icon_state = "labcoat_gen"
 
 /obj/item/clothing/suit/storage/labcoat/chemist
 	name = "chemist labcoat"
-	desc = "A suit that protects against minor chemical spills. Has an orange stripe on the shoulder."
+	cases = list("лабораторный халат химика", "лабораторного халата химика", "лабораторному халату химика", "лабораторный халат химика", "лабораторным халатом химика", "лабораторном халате химика")
+	gender = MALE
+	desc = "Халат, защищающий от небольших пролитий химикатов. С оранжевой полосой на плече."
 	icon_state = "labcoat_chem"
 
 /obj/item/clothing/suit/storage/labcoat/virologist
 	name = "virologist labcoat"
-	desc = "A suit that protects against minor chemical spills. Offers slightly more protection against biohazards than the standard model. Has a green stripe on the shoulder."
+	cases = list("лабораторный халат вирусолога", "лабораторного халата вирусолога", "лабораторному халату вирусолога", "лабораторный халат вирусолога", "лабораторным халатом вирусолога", "лабораторном халате вирусолога")
+	gender = MALE
+	desc = "Халат, защищающий от небольших пролитий химикатов. Чуть лучше защищает от биоугроз, чем стандартная модель. С зелёной полосой на плече."
 	icon_state = "labcoat_vir"
 	armor = list(melee = 0, bullet = 0, laser = 0,energy = 0, bomb = 0, bio = 60, rad = 0)
 
 /obj/item/clothing/suit/storage/labcoat/science
 	name = "scientist labcoat"
-	desc = "A suit that protects against minor chemical spills. Has a purple stripe on the shoulder."
+	cases = list("лабораторный халат учёного", "лабораторного халата учёного", "лабораторному халату учёного", "лабораторный халат учёного", "лабораторным халатом учёного", "лабораторном халате учёного")
+	gender = MALE
+	desc = "Халат, защищающий от небольших пролитий химикатов. С фиолетовой полосой на плече."
 	icon_state = "labcoat_tox"
 
 /obj/item/clothing/suit/storage/labcoat/rd
 	name = "research director's labcoat"
-	desc = "It smells like weird science."
+	cases = list("халат научного руководителя", "халата научного руководителя", "халату научного руководителя", "халат научного руководителя", "халатом научного руководителя", "халате научного руководителя")
+	gender = MALE
+	desc = "Пахнет странной наукой."
 	icon_state = "labcoat_rd"
 	armor = list(melee = 0, bullet = 0, laser = 0,energy = 0, bomb = 20, bio = 50, rad = 50)

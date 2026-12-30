@@ -5,7 +5,9 @@
 //Botonist
 /obj/item/clothing/suit/apron
 	name = "apron"
-	desc = "A basic blue apron."
+	cases = list("фартук", "фартука", "фартуку", "фартук", "фартуком", "фартуке")
+	gender = MALE
+	desc = "Простой синий фартук."
 	icon_state = "apron"
 	item_state = "overalls"
 	blood_overlay_type = "armor"
@@ -15,7 +17,9 @@
 //Captain
 /obj/item/clothing/suit/captunic
 	name = "captain's parade tunic"
-	desc = "Worn by a Captain to show their class. Also has some space for armor plate."
+	cases = list("парадный китель капитана", "парадного кителя капитана", "парадному кителю капитана", "парадный китель капитана", "парадным кителем капитана", "парадном кителе капитана")
+	gender = MALE
+	desc = "Парадный китель капитана, подчёркивающий его статус. Также имеет крепление для бронепластины."
 	icon_state = "captunic"
 	item_state = "bio_suit"
 	valid_accessory_slots = list("armband", "decor", "armor")
@@ -25,20 +29,26 @@
 
 /obj/item/clothing/suit/captunic/capjacket
 	name = "captain's uniform jacket"
-	desc = "A less formal jacket for everyday captain use. Also has some space for armor plate."
+	cases = list("повседневный китель капитана", "повседневного кителя капитана", "повседневному кителю капитана", "повседневный китель капитана", "повседневным кителем капитана", "повседневном кителе капитана")
+	gender = MALE
+	desc = "Менее официальный китель для повседневного ношения капитаном. Также имеет крепление для бронепластины."
 	icon_state = "capjacket"
 
 //Chaplain
 /obj/item/clothing/suit/chaplain_hoodie
 	name = "chaplain hoodie"
-	desc = "This suit says to you 'hush'!"
+	cases = list("ряса священника", "рясы священника", "рясе священника", "рясу священника", "рясой священника", "рясе священника")
+	gender = FEMALE
+	desc = "Эта ряса всем своим видом велит вам «молчать»!"
 	icon_state = "chaplain_hoodie"
 	item_state = "chaplain_hoodie"
 	body_parts_covered = UPPER_TORSO|ARMS
 
 /obj/item/clothing/suit/hooded/skhima
 	name = "Skhima Suit"
-	desc = "That's an ancient religion robe Skhima, decorated with white runes and symbols. Commonly weared by monks."
+	cases = list("схима", "схимы", "схиме", "схиму", "схимой", "схиме")
+	gender = FEMALE
+	desc = "Древнее монашеское облачение — схима, украшенная белыми рунами и символами. Обычно её носят монахи."
 	icon_state = "skhima"
 	item_state = "skhima"
 	icon_suit_up = "skhima_up"
@@ -55,7 +65,9 @@
 
 /obj/item/clothing/suit/hooded/nun
 	name = "nun robe"
-	desc = "A religion female suit commonly weared by monastery sisters."
+	cases = list("ряса монахини", "рясы монахини", "рясе монахини", "рясу монахини", "рясой монахини", "рясе монахини")
+	gender = FEMALE
+	desc = "Традиционное женское религиозное облачение, которое носят сёстры монастыря."
 	icon_state = "nun"
 	item_state = "nun"
 	var/sleeves = TRUE
@@ -91,7 +103,9 @@
 //Chef
 /obj/item/clothing/suit/chef
 	name = "chef's apron"
-	desc = "An apron used by a high class chef."
+	cases = list("китель шеф-повара", "кителя шеф-повара", "кителю шеф-повара", "китель шеф-повара", "кителем шеф-повара", "кителе шеф-повара")
+	gender = MALE
+	desc = "Китель высококлассного шеф-повара."
 	icon_state = "chef"
 	item_state = "chef"
 	gas_transfer_coefficient = 0.90
@@ -122,7 +136,9 @@
 //Chef
 /obj/item/clothing/suit/chef_classic
 	name = "A classic chef's apron"
-	desc = "A basic, dull, white chef's apron."
+	cases = list("классический фартук повара", "классического фартука повара", "классическому фартуку повара", "классический фартук повара", "классическим фартуком повара", "классическом фартуке повара")
+	gender = MALE
+	desc = "Простой, скучный белый поварской фартук."
 	icon_state = "apronchef"
 	item_state = "apronchef"
 	blood_overlay_type = "armor"
@@ -134,7 +150,9 @@
 //Detective
 /obj/item/clothing/suit/storage/det_suit
 	name = "detective's brown trenchcoat"
-	desc = "An 18th-century multi-purpose trenchcoat. Someone who wears this means serious business."
+	cases = list("коричневый плащ детектива", "коричневого плаща детектива", "коричневому плащу детектива", "коричневый плащ детектива", "коричневым плащом детектива", "коричневом плаще детектива")
+	gender = MALE
+	desc = "Многофункциональный плащ XVIII века. Тот, кто его носит, явно настроен серьёзно."
 	icon_state = "detective_trenchcoat_brown"
 	item_state = "detective_trenchcoat_brown"
 	blood_overlay_type = "coat"
@@ -163,13 +181,17 @@
 
 /obj/item/clothing/suit/storage/det_suit/gray
 	name = "detective's gray trenchcoat"
+	cases = list("серый плащ детектива", "серого плаща детектива", "серому плащу детектива", "серый плащ детектива", "серым плащом детектива", "сером плаще детектива")
+	gender = MALE
 	icon_state = "detective_trenchcoat_gray"
 	item_state = "detective_trenchcoat_gray"
 
 //Forensics
 /obj/item/clothing/suit/storage/forensics
 	name = "jacket"
-	desc = "A forensics technician jacket."
+	cases = list("пиджак", "пиджака", "пиджаку", "пиджак", "пиджаком", "пиджаке")
+	gender = MALE
+	desc = "Пиджак криминалиста."
 	item_state = "det_suit"
 	allowed = list(/obj/item/weapon/tank/emergency_oxygen, /obj/item/device/flashlight,/obj/item/weapon/gun/energy,/obj/item/weapon/gun/projectile,/obj/item/ammo_box/magazine,/obj/item/ammo_casing,/obj/item/weapon/melee/baton,/obj/item/weapon/handcuffs,/obj/item/device/detective_scanner,/obj/item/device/taperecorder,/obj/item/weapon/swab,/obj/item/weapon/forensic_sample_kit,/obj/item/weapon/forensic_sample)
 	body_parts_covered = UPPER_TORSO|ARMS
@@ -177,20 +199,26 @@
 
 /obj/item/clothing/suit/storage/forensics/red
 	name = "red jacket"
-	desc = "A red forensics technician jacket."
+	cases = list("красный пиджак", "красного пиджака", "красному пиджаку", "красный пиджак", "красным пиджаком", "красном пиджаке")
+	gender = MALE
+	desc = "Красный пиджак криминалиста."
 	icon_state = "forensicsredsuit"
 	item_state = "forensicsredsuit"
 
 /obj/item/clothing/suit/storage/forensics/blue
 	name = "blue jacket"
-	desc = "A blue forensics technician jacket."
+	cases = list("синий пиджак", "синего пиджака", "синему пиджаку", "синий пиджак", "синим пиджаком", "синем пиджаке")
+	gender = MALE
+	desc = "Синий пиджак криминалиста."
 	icon_state = "forensicsblusuit"
 	item_state = "forensicsblusuit"
 
 //Engineering
 /obj/item/clothing/suit/storage/hazardvest
 	name = "hazard vest"
-	desc = "A high-visibility vest used in work zones."
+	cases = list("сигнальный жилет", "сигнального жилета", "сигнальному жилету", "сигнальный жилет", "сигнальным жилетом", "сигнальном жилете")
+	gender = MALE
+	desc = "Сигнальный жилет, используемый в рабочих зонах."
 	icon_state = "hazard_orange"
 	item_state = "hazard_orange"
 	blood_overlay_type = "armor"
@@ -204,12 +232,15 @@
 	var/vest_color = pick("orange", "black")
 	icon_state = "hazard_[vest_color]"
 	item_state = icon_state
-	desc = "A high-visibility [vest_color] vest used in work zones."
+	var/ru_color = vest_color == "orange" ? "оранжевый" : "чёрный"
+	desc = "Сигнальный [ru_color] жилет, используемый в рабочих зонах."
 
 //Lawyer
 /obj/item/clothing/suit/storage/lawyer/bluejacket
 	name = "blue suit jacket"
-	desc = "A snappy dress jacket."
+	cases = list("синий пиджак", "синего пиджака", "синему пиджаку", "синий пиджак", "синим пиджаком", "синем пиджаке")
+	gender = MALE
+	desc = "Элегантный деловой пиджак."
 	icon_state = "suitjacket_blue_open"
 	item_state = "suitjacket_blue_open"
 	blood_overlay_type = "coat"
@@ -217,7 +248,9 @@
 
 /obj/item/clothing/suit/storage/lawyer/purpjacket
 	name = "purple suit jacket"
-	desc = "A snappy dress jacket."
+	cases = list("фиолетовый пиджак", "фиолетового пиджака", "фиолетовому пиджаку", "фиолетовый пиджак", "фиолетовым пиджаком", "фиолетовом пиджаке")
+	gender = MALE
+	desc = "Элегантный деловой пиджак."
 	icon_state = "suitjacket_purp"
 	item_state = "suitjacket_purp"
 	blood_overlay_type = "coat"
@@ -226,7 +259,9 @@
 //Internal Affairs
 /obj/item/clothing/suit/storage/internalaffairs
 	name = "internal affairs jacket"
-	desc = "A smooth black jacket."
+	cases = list("пиджак агента внутренних дел", "пиджака агента внутренних дел", "пиджаку агента внутренних дел", "пиджак агента внутренних дел", "пиджаком агента внутренних дел", "пиджаке агента внутренних дел")
+	gender = MALE
+	desc = "Строгий чёрный пиджак."
 	icon_state = "ia_jacket_open"
 	item_state = "ia_jacket"
 	blood_overlay_type = "coat"
@@ -255,7 +290,9 @@
 //Medical
 /obj/item/clothing/suit/storage/fr_jacket
 	name = "first responder jacket"
-	desc = "A high-visibility jacket worn by medical first responders."
+	cases = list("куртка парамедика", "куртки парамедика", "куртке парамедика", "куртку парамедика", "курткой парамедика", "куртке парамедика")
+	gender = FEMALE
+	desc = "Сигнальная куртка, которую носят парамедики."
 	icon_state = "fr_jacket_open"
 	item_state = "fr_jacket"
 	blood_overlay_type = "armor"
@@ -283,7 +320,9 @@
 //Mime
 /obj/item/clothing/suit/suspenders
 	name = "suspenders"
-	desc = "They suspend the illusion of the mime's play."
+	cases = list("подтяжки", "подтяжек", "подтяжкам", "подтяжки", "подтяжками", "подтяжках")
+	gender = PLURAL
+	desc = "Поддерживают иллюзию игры мима."
 	icon = 'icons/obj/clothing/belts.dmi'
 	icon_state = "suspenders"
 	blood_overlay_type = "armor" //it's the less thing that I can put here
@@ -291,7 +330,9 @@
 
 /obj/item/clothing/suit/surgicalapron
 	name = "surgical apron"
-	desc = "A sterile blue apron for performing surgery."
+	cases = list("хирургический фартук", "хирургического фартука", "хирургическому фартуку", "хирургический фартук", "хирургическим фартуком", "хирургическом фартуке")
+	gender = MALE
+	desc = "Стерильный синий фартук для проведения операций."
 	icon_state = "surgical"
 	item_state = "surgical"
 	blood_overlay_type = "armor"

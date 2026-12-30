@@ -11,7 +11,9 @@
 
 /obj/item/clothing/suit/fire
 	name = "firesuit"
-	desc = "A suit that protects against fire and heat."
+	cases = list("пожарный костюм", "пожарного костюма", "пожарному костюму", "пожарный костюм", "пожарным костюмом", "пожарном костюме")
+	gender = MALE
+	desc = "Костюм, защищающий от огня и жара."
 	icon_state = "fire"
 	item_state = "fire_suit"
 	w_class = SIZE_NORMAL//bulky item
@@ -35,7 +37,9 @@
 
 /obj/item/clothing/suit/fire/heavy
 	name = "firesuit"
-	desc = "A suit that protects against extreme fire and heat."
+	cases = list("тяжёлый пожарный костюм", "тяжёлого пожарного костюма", "тяжёлому пожарному костюму", "тяжёлый пожарный костюм", "тяжёлым пожарным костюмом", "тяжёлом пожарном костюме")
+	gender = MALE
+	desc = "Костюм, защищающий от экстремального огня и жара."
 	//icon_state = "thermal"
 	item_state = "ro_suit"
 	w_class = SIZE_NORMAL//bulky item
@@ -46,7 +50,9 @@
  */
 /obj/item/clothing/head/bomb_hood
 	name = "bomb hood"
-	desc = "Use in case of bomb."
+	cases = list("сапёрный шлем", "сапёрного шлема", "сапёрному шлему", "сапёрный шлем", "сапёрным шлемом", "сапёрном шлеме")
+	gender = MALE
+	desc = "Используйте в случае угрозы взрыва."
 	icon_state = "bombsuit"
 	flags = HEADCOVERSEYES|HEADCOVERSMOUTH
 	render_flags = parent_type::render_flags | HIDE_ALL_HAIR
@@ -59,7 +65,9 @@
 
 /obj/item/clothing/suit/bomb_suit
 	name = "bomb suit"
-	desc = "A suit designed for safety when handling explosives."
+	cases = list("сапёрный костюм", "сапёрного костюма", "сапёрному костюму", "сапёрный костюм", "сапёрным костюмом", "сапёрном костюме")
+	gender = MALE
+	desc = "Костюм, предназначенный для безопасной работы со взрывчаткой."
 	icon_state = "bombsuit"
 	item_state = "bombsuit"
 	w_class = SIZE_NORMAL//bulky item
@@ -91,9 +99,11 @@
  */
 /obj/item/clothing/head/radiation
 	name = "radiation hood"
+	cases = list("противорадиационный капюшон", "противорадиационного капюшона", "противорадиационному капюшону", "противорадиационный капюшон", "противорадиационным капюшоном", "противорадиационном капюшоне")
+	gender = MALE
 	icon_state = "rad"
 	item_state_world = "rad_w"
-	desc = "A hood with radiation protective properties. Label: Made with lead, do not eat insulation."
+	desc = "Капюшон с защитой от радиации. На бирке: «Сделано со свинцом, не есть утеплитель»."
 	flags = HEADCOVERSEYES|HEADCOVERSMOUTH
 	render_flags = parent_type::render_flags | HIDE_ALL_HAIR
 	body_parts_covered = HEAD|FACE|EYES
@@ -102,7 +112,9 @@
 
 /obj/item/clothing/suit/radiation
 	name = "radiation suit"
-	desc = "A suit that protects against radiation. Label: Made with lead, do not eat insulation."
+	cases = list("противорадиационный костюм", "противорадиационного костюма", "противорадиационному костюму", "противорадиационный костюм", "противорадиационным костюмом", "противорадиационном костюме")
+	gender = MALE
+	desc = "Костюм, защищающий от радиации. На бирке: «Сделано со свинцом, не есть утеплитель»."
 	icon_state = "rad"
 	item_state = "rad_suit"
 	item_state_world = "rad_w"
