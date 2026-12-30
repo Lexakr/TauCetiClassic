@@ -436,7 +436,7 @@ SUBSYSTEM_DEF(job)
 						if(G.slot == SLOT_WEAR_MASK || G.slot == SLOT_WEAR_SUIT || G.slot == SLOT_HEAD || G.slot == SLOT_W_UNIFORM)
 							custom_equip_leftovers += thing
 						else if(H.equip_to_slot_or_del(G.spawn_item(H, metadata), G.slot))
-							to_chat(H, "<span class='notice'>Equipping you with \the [thing]!</span>")
+							to_chat(H, "<span class='notice'>Выдаём вам снаряжение: [thing]!</span>")
 							custom_equip_slots.Add(G.slot)
 						else
 							custom_equip_leftovers.Add(thing)
@@ -460,7 +460,7 @@ SUBSYSTEM_DEF(job)
 			else
 				metadata = H.client.prefs.gear[G.display_name]
 				if(H.equip_to_slot_or_del(G.spawn_item(H, metadata), G.slot))
-					to_chat(H, "<span class='notice'>Equipping you with \the [thing]!</span>")
+					to_chat(H, "<span class='notice'>Выдаём вам снаряжение: [thing]!</span>")
 					custom_equip_slots.Add(G.slot)
 				else
 					spawn_in_storage += thing
@@ -503,7 +503,7 @@ SUBSYSTEM_DEF(job)
 		if(D.station_account)
 			SSeconomy.add_account_knowledge(H, D.title)
 
-	to_chat(H, "<span class='notice'><b>Your account number is: [M.account_number], your account pin is: [M.remote_access_pin]</b></span>")
+	to_chat(H, "<span class='notice'><b>Номер вашего счёта: [M.account_number], ПИН-код счёта: [M.remote_access_pin].</b></span>")
 
 	var/alt_title = null
 	if(H.mind)
@@ -541,21 +541,22 @@ SUBSYSTEM_DEF(job)
 
 		var/atom/placed_in = H.equip_or_collect(item)
 		if(placed_in)
-			to_chat(H, "<span class='notice'>Placing \the [item] in your [placed_in.name]!</span>")
+			to_chat(H, "<span class='notice'>Помещаем [CASE(item, ACCUSATIVE_CASE)] в [CASE(placed_in, ACCUSATIVE_CASE)]!</span>")
 			continue
 		if(H.equip_to_appropriate_slot(item))
-			to_chat(H, "<span class='notice'>Placing \the [item] in your inventory!</span>")
+			to_chat(H, "<span class='notice'>Помещаем [CASE(item, ACCUSATIVE_CASE)] в ваш инвентарь!</span>")
 			continue
 		if(H.put_in_hands(item))
-			to_chat(H, "<span class='notice'>Placing \the [item] in your hands!</span>")
+			to_chat(H, "<span class='notice'>Помещаем [CASE(item, ACCUSATIVE_CASE)] вам в руки!</span>")
 			continue
-		to_chat(H, "<span class='danger'>Failed to locate a storage object on your mob, either you spawned with no arms and no backpack or this is a bug.</span>")
+		to_chat(H, "<span class='danger'>Не удалось найти место для хранения на вашем персонаже — либо вы появились без рук и рюкзака, либо это ошибка.</span>")
 		qdel(item)
 
-	to_chat(H, "<B>You are the [alt_title ? alt_title : rank].</B>")
-	to_chat(H, "<b>As the [alt_title ? alt_title : rank] you answer directly to [job.supervisors]. Special circumstances may change this.</b>")
+	var/display_role = alt_title ? alt_title : rank
+	to_chat(H, "<b>Вы — [job_case(display_role, NOMINATIVE_CASE)].</b>")
+	to_chat(H, "<b>В качестве [job_case(display_role, GENITIVE_CASE)] вы напрямую подчиняетесь [job.supervisors]. Особые обстоятельства могут изменить это.</b>")
 	if(job.req_admin_notify)
-		to_chat(H, "<b>You are playing a job that is important for Game Progression. If you have to disconnect, please notify the admins via adminhelp.</b>")
+		to_chat(H, "<b>Вы играете на должности, важной для хода раунда. Если вам необходимо отключиться, пожалуйста, сообщите об этом администраторам через adminhelp.</b>")
 
 	if(SSround_aspects.aspect_name && SSround_aspects.aspect.afterspawn_IC_announcement)
 		to_chat(H, SSround_aspects.aspect.afterspawn_IC_announcement)

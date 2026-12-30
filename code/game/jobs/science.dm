@@ -1,16 +1,20 @@
 /datum/department/science
 	title = DEP_SCIENCE
+	ru_title = "Научный отдел"
+	cases = list("научный отдел", "научного отдела", "научному отделу", "научный отдел", "научным отделом", "научном отделе")
 	head = JOB_RD
 	order = 6
 	color = "#e6b3e6"
 
 /datum/job/rd
 	title = JOB_RD
+	ru_title = "Научный руководитель"
+	cases = list("научный руководитель", "научного руководителя", "научному руководителю", "научного руководителя", "научным руководителем", "научном руководителе")
 	departments = list(DEP_SCIENCE, DEP_COMMAND)
 	order = CREW_INTEND_HEADS(5)
 	total_positions = 1
 	spawn_positions = 1
-	supervisors = "the captain"
+	supervisors = "Капитану"
 	selection_color = "#ffddff"
 	idtype = /obj/item/weapon/card/id/sciGold
 	req_admin_notify = 1
@@ -36,11 +40,13 @@
 
 /datum/job/scientist
 	title = JOB_SCIENTIST
+	ru_title = "Учёный"
+	cases = list("учёный", "учёного", "учёному", "учёного", "учёным", "учёном")
 	departments = list(DEP_SCIENCE)
 	order = CREW_INTEND_EMPLOYEE(1)
 	total_positions = 3
 	spawn_positions = 3
-	supervisors = "the research director"
+	supervisors = "Научному руководителю"
 	selection_color = "#ffeeff"
 	idtype = /obj/item/weapon/card/id/sci
 	access = list(access_tox, access_tox_storage, access_research, access_xenoarch)
@@ -55,11 +61,13 @@
 
 /datum/job/xenoarchaeologist
 	title = JOB_XENOARCHAEOLOGIST
+	ru_title = "Ксеноархеолог"
+	cases = list("ксеноархеолог", "ксеноархеолога", "ксеноархеологу", "ксеноархеолога", "ксеноархеологом", "ксеноархеологе")
 	departments = list(DEP_SCIENCE)
 	order = CREW_INTEND_EMPLOYEE(2)
 	total_positions = 3
 	spawn_positions = 3
-	supervisors = "the research director"
+	supervisors = "Научному руководителю"
 	selection_color = "#ffeeff"
 	idtype = /obj/item/weapon/card/id/sci
 	access = list(access_research, access_xenoarch)
@@ -76,11 +84,13 @@
 
 /datum/job/xenobiologist
 	title = JOB_XENOBIOLOGIST
+	ru_title = "Ксенобиолог"
+	cases = list("ксенобиолог", "ксенобиолога", "ксенобиологу", "ксенобиолога", "ксенобиологом", "ксенобиологе")
 	departments = list(DEP_SCIENCE)
 	order = CREW_INTEND_EMPLOYEE(3)
 	total_positions = 2
 	spawn_positions = 2
-	supervisors = "the research director"
+	supervisors = "Научному руководителю"
 	selection_color = "#ffeeff"
 	idtype = /obj/item/weapon/card/id/sci
 	access = list(access_research, access_xenobiology)
@@ -91,11 +101,13 @@
 
 /datum/job/roboticist
 	title = JOB_ROBOTICIST
+	ru_title = "Робототехник"
+	cases = list("робототехник", "робототехника", "робототехнику", "робототехника", "робототехником", "робототехнике")
 	departments = list(DEP_SCIENCE)
 	order = CREW_INTEND_EMPLOYEE(4)
 	total_positions = 2
 	spawn_positions = 2
-	supervisors = "research director"
+	supervisors = "Научному руководителю"
 	selection_color = "#ffeeff"
 	idtype = /obj/item/weapon/card/id/sci
 	access = list(access_robotics, access_morgue, access_research) //As a job that handles so many corpses, it makes sense for them to have morgue access.
@@ -111,11 +123,13 @@
 
 /datum/job/research_assistant
 	title = JOB_RESEARCH_ASSISTANT
+	ru_title = "Научный ассистент"
+	cases = list("научный ассистент", "научного ассистента", "научному ассистенту", "научного ассистента", "научным ассистентом", "научном ассистенте")
 	departments = list(DEP_SCIENCE)
 	order = CREW_INTEND_ASSIST(1)
 	total_positions = 3
 	spawn_positions = 3
-	supervisors = "research director"
+	supervisors = "Научному руководителю"
 	selection_color = "#ffeeff"
 	idtype = /obj/item/weapon/card/id/sci
 	access = list(access_research)

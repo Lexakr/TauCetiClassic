@@ -59,7 +59,7 @@
 				. += "[display_rank]"
 
 			if(job.alt_titles)
-				. += " (<a href=\"byond://?src=\ref[user];preference=job;task=alt_title;job=\ref[job]\">[GetPlayerAltTitle(job)]</a>)"
+				. += " (<a href=\"byond://?src=\ref[user];preference=job;task=alt_title;job=\ref[job]\">[job_ru_title(GetPlayerAltTitle(job))]</a>)"
 
 			. += "<a class='white' style='display: inline-block; float: right;' href='byond://?_src_=prefs;preference=job;task=setJobLevel;dir=higher;text=[rank]' oncontextmenu='window.location.href=\"byond://?_src_=prefs;preference=job;task=setJobLevel;text=[rank]\";return false;'>"
 
@@ -104,10 +104,13 @@
 			if ("alt_title")
 				var/datum/job/job = locate(href_list["job"])
 				if (job)
-					var/choices = list(job.title) + job.alt_titles
-					var/choice = input("Выберите должность для «[job_ru_title(job.title)]».", "Создание персонажа", GetPlayerAltTitle(job)) as anything in choices | null
+					var/list/choices = list()
+					choices[job_ru_title(job.title)] = job.title
+					for(var/alt in job.alt_titles)
+						choices[job_ru_title(alt)] = alt
+					var/choice = input("Выберите должность для «[job_ru_title(job.title)]».", "Создание персонажа", job_ru_title(GetPlayerAltTitle(job))) as anything in choices | null
 					if(choice)
-						SetPlayerAltTitle(job, choice)
+						SetPlayerAltTitle(job, choices[choice])
 			if("setJobLevel")
 				UpdateJobPreference(user, href_list["text"], href_list["dir"])
 

@@ -1,6 +1,8 @@
 /obj/machinery/computer/skills_console
 	name = "CMF Modifier Access Console"
-	desc = "Used for scanning and modyfing cognitive and motor functions of connected patient."
+	cases = list("консоль модификации CMF", "консоли модификации CMF", "консоли модификации CMF", "консоль модификации CMF", "консолью модификации CMF", "консоли модификации CMF")
+	gender = FEMALE
+	desc = "Используется для сканирования и модификации когнитивных и моторных функций подключённого пациента."
 	icon = 'icons/obj/skills/skills_machinery.dmi'
 	icon_state = "laptop_skills"
 	state_broken_preset = "laptopb"
@@ -36,7 +38,7 @@
 			scanner = M.buffer
 			scanner.console = src
 			M.buffer = null
-			to_chat(user, "<span class='notice'>You upload the data from the [I.name]'s buffer.</span>")
+			to_chat(user, "<span class='notice'>Вы загружаете данные из буфера [CASE(I, GENITIVE_CASE)].</span>")
 			tgui_interact(user)
 		return FALSE
 	return ..()
@@ -48,7 +50,7 @@
 /obj/machinery/computer/skills_console/tgui_interact(mob/user, datum/tgui/ui)
 	ui = SStgui.try_update_ui(user, src, ui)
 	if(!ui)
-		ui = new(user, src, "SkillsConsole", name)
+		ui = new(user, src, "SkillsConsole", C_CASE(src, NOMINATIVE_CASE))
 		ui.open()
 
 /obj/machinery/computer/skills_console/tgui_data(mob/user)

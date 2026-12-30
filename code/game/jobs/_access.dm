@@ -240,191 +240,191 @@
 /proc/get_region_accesses_name(code)
 	switch(code)
 		if(0)
-			return "All"
+			return "Все"
 		if(1) //security
-			return "Security"
+			return "Служба безопасности"
 		if(2) //medbay
-			return "Medbay"
+			return "Медотсек"
 		if(3) //research
-			return "Research"
+			return "Наука"
 		if(4) //engineering and maintenance
-			return "Engineering"
+			return "Инженерия"
 		if(5) //command
-			return "Command"
+			return "Командование"
 		if(6) //station general
-			return "Station General"
+			return "Гражданские"
 		if(7) //supply
-			return "Supply"
+			return "Снабжение"
 
 
 /proc/get_access_desc(A)
 	switch(A)
 		if(access_cargo)
-			return "Cargo Bay"
+			return "Грузовой отсек"
 		if(access_recycler)
-			return "Recycler"
+			return "Утилизация"
 		if(access_detective)
-			return "Detective"
+			return "Детектив"
 		if(access_cargoshop)
-			return "Cargo Delivery/Supply Console"
+			return "Доставка / Консоль снабжения"
 		if(access_security)
-			return "Security"
+			return "Служба безопасности"
 		if(access_blueshield)
-			return "Blueshield Office"
+			return "Офис Blueshield"
 		if(access_brig)
-			return "Holding Cells"
+			return "Камеры содержания"
 		if(access_forensics_lockers)
-			return "Forensics"
+			return "Криминалистика"
 		if(access_medical)
-			return "Medical"
+			return "Медотсек"
 		if(access_genetics)
-			return "Genetics Lab"
+			return "Генетика"
 		if(access_morgue)
-			return "Morgue"
+			return "Морг"
 		if(access_tox)
-			return "R&D Lab"
+			return "Лаборатория ОИР"
 		if(access_tox_storage)
-			return "Toxins Lab"
+			return "Лаборатория токсинов"
 		if(access_chemistry)
-			return "Chemistry Lab"
+			return "Химическая лаборатория"
 		if(access_rd)
-			return "Research Director"
+			return "Научный руководитель"
 		if(access_bar)
-			return "Bar"
+			return "Бар"
 		if(access_janitor)
-			return "Custodial Closet"
+			return "Подсобка уборщика"
 		if(access_engine)
-			return "Engineering"
+			return "Инженерный отсек"
 		if(access_engine_equip)
-			return "Power Equipment"
+			return "Силовое оборудование"
 		if(access_maint_tunnels)
-			return "Maintenance"
+			return "Техтоннели"
 		if(access_external_airlocks)
-			return "External Airlocks"
+			return "Внешние шлюзы"
 		if(access_emergency_storage)
-			return "Emergency Storage"
+			return "Экстренное хранилище"
 		if(access_change_ids)
-			return "ID Computer"
+			return "Консоль ID-карт"
 		if(access_ai_upload)
-			return "AI Chambers"
+			return "Помещения ИИ"
 		if(access_teleporter)
-			return "Teleporter"
+			return "Телепорт"
 		if(access_eva)
-			return "EVA"
+			return "ВКД"
 		if(access_heads)
-			return "Bridge"
+			return "Мостик"
 		if(access_captain)
-			return "Captain"
+			return "Капитан"
 		if(access_all_personal_lockers)
-			return "Personal Lockers"
+			return "Личные шкафчики"
 		if(access_chapel_office)
-			return "Chapel Office"
+			return "Офис священника"
 		if(access_tech_storage)
-			return "Technical Storage"
+			return "Техническое хранилище"
 		if(access_atmospherics)
-			return "Atmospherics"
+			return "Атмосферика"
 		if(access_crematorium)
-			return "Crematorium"
+			return "Крематорий"
 		if(access_armory)
-			return "Armory"
+			return "Оружейная"
 		if(access_construction)
-			return "Construction Areas"
+			return "Строительные зоны"
 		if(access_kitchen)
-			return "Kitchen"
+			return "Кухня"
 		if(access_hydroponics)
-			return "Hydroponics"
+			return "Гидропоника"
 		if(access_library)
-			return "Library"
+			return "Библиотека"
 		if(access_lawyer)
-			return "IAA Office"
+			return "Кабинет АВД"
 		if(access_robotics)
-			return "Robotics"
+			return "Робототехника"
 		if(access_virology)
-			return "Virology"
+			return "Вирусология"
 		if(access_psychiatrist)
-			return "Psychiatrist's Office"
+			return "Кабинет психиатра"
 		if(access_cmo)
-			return "Chief Medical Officer"
+			return "Главный врач"
 		if(access_qm)
-			return "Quartermaster"
+			return "Квартирмейстер"
 /*		if(access_clown)
 			return "HONK! Access"
 		if(access_mime)
 			return "Silent Access"*/
 		if(access_surgery)
-			return "Surgery"
+			return "Хирургия"
 		if(access_theatre)
-			return "Theatre"
+			return "Театр"
 		if(access_manufacturing)
-			return "Manufacturing"
+			return "Производство"
 		if(access_research)
-			return "Science"
+			return "Научный отдел"
 		if(access_mining)
-			return "Mining"
+			return "Шахтёрский отдел"
 		if(access_mining_office)
-			return "Mining Office"
+			return "Офис шахтёров"
 		if(access_mailsorting)
-			return "Cargo Office"
+			return "Офис снабжения"
 		if(access_mint)
-			return "Mint"
+			return "Монетный двор"
 		if(access_mint_vault)
-			return "Mint Vault"
+			return "Хранилище монетного двора"
 		if(access_heads_vault)
-			return "Main Vault"
+			return "Главное хранилище"
 		if(access_mining_station)
-			return "Mining EVA"
+			return "Шахтёрская ВКД"
 		if(access_xenobiology)
-			return "Xenobiology Lab"
+			return "Ксенобиология"
 		if(access_xenoarch)
-			return "Xenoarchaeology"
+			return "Ксеноархеология"
 		if(access_hop)
-			return "Head of Personnel"
+			return "Глава Персонала"
 		if(access_hos)
-			return "Head of Security"
+			return "Глава Службы Безопасности"
 		if(access_ce)
-			return "Chief Engineer"
+			return "Главный инженер"
 		if(access_RC_announce)
-			return "RC Announcements"
+			return "Объявления консолей запросов"
 		if(access_keycard_auth)
-			return "Keycode Auth. Device"
+			return "Авторизация ключ-картой"
 		if(access_tcomsat)
-			return "Telecommunications"
+			return "Телекоммуникации"
 		if(access_gateway)
-			return "Gateway"
+			return "Врата"
 		if(access_sec_doors)
-			return "Brig"
+			return "Бриг"
 		if(access_minisat)
-			return "AI Satellite"
+			return "Спутник ИИ"
 		if(access_barber)
-			return "Barber"
+			return "Парикмахерская"
 		if(access_paramedic)
-			return "Paramedic"
+			return "Парамедик"
 		if(access_engineering_lobby)
-			return "Engineering Department"
+			return "Инженерный отдел"
 		if(access_medbay_storage)
-			return "Medbay Storage"
+			return "Склад медотсека"
 
 
 /proc/get_centcom_access_desc(A)
 	switch(A)
 		if(access_cent_general)
-			return "Code Grey"
+			return "Код Серый"
 		if(access_cent_thunder)
-			return "Code Yellow"
+			return "Код Жёлтый"
 		if(access_cent_storage)
-			return "Code Orange"
+			return "Код Оранжевый"
 		if(access_cent_living)
-			return "Code Green"
+			return "Код Зелёный"
 		if(access_cent_medical)
-			return "Code White"
+			return "Код Белый"
 		if(access_cent_teleporter)
-			return "Code Blue"
+			return "Код Синий"
 		if(access_cent_specops)
-			return "Code Black"
+			return "Код Чёрный"
 		if(access_cent_creed)
-			return "Code Silver"
+			return "Код Серебряный"
 		if(access_cent_captain)
-			return "Code Gold"
+			return "Код Золотой"
 
 /proc/get_accesslist_static_data(num_min_region = REGION_GENERAL, num_max_region = REGION_COMMAND)
 	var/list/retval

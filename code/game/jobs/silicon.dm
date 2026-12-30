@@ -1,5 +1,7 @@
 /datum/department/silicon
 	title = DEP_SILICON
+	ru_title = "Синтетики"
+	cases = list("синтетики", "синтетиков", "синтетикам", "синтетиков", "синтетиками", "синтетиках")
 	head = JOB_AI
 	order = 15
 	station_account = FALSE
@@ -7,12 +9,14 @@
 
 /datum/job/ai
 	title = JOB_AI
+	ru_title = "ИИ"
+	cases = list("ИИ", "ИИ", "ИИ", "ИИ", "ИИ", "ИИ")
 	departments = list(DEP_SILICON)
 	order = CREW_INTEND_EMPLOYEE(1)
 	total_positions = 0
 	spawn_positions = 1
 	selection_color = "#ccffcc"
-	supervisors = "your laws"
+	supervisors = "своим законам"
 	req_admin_notify = 1
 	minimal_player_age = 7
 	minimal_player_ingame_minutes = 2400
@@ -31,11 +35,13 @@
 
 /datum/job/cyborg
 	title = JOB_CYBORG
+	ru_title = "Киборг"
+	cases = list("киборг", "киборга", "киборгу", "киборга", "киборгом", "киборге")
 	departments = list(DEP_SILICON)
 	order = CREW_INTEND_EMPLOYEE(2)
 	total_positions = 0 // Not used for AI, see is_position_available below and modules/mob/living/silicon/ai/latejoin.dm
 	spawn_positions = 2
-	supervisors = "your laws and the AI"	//Nodrak
+	supervisors = "своим законам и ИИ"	//Nodrak
 	selection_color = "#ddffdd"
 	minimal_player_age = 1
 	alt_titles = list("Android", "Robot")

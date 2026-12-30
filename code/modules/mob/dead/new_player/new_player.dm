@@ -319,28 +319,21 @@
 	var/mills = world.time // 1/10 of a second, not real milliseconds but whatever
 	var/mins = round((mills % 36000) / 600)
 	var/hours = round(mills / 36000)
-	var/which_time_is_it = ""
-	if(mins == 1)
-		which_time_is_it = "<b>[mins]</b> minute."
-	else
-		which_time_is_it = "<b>[mins]</b> minutes."
+	var/which_time_is_it = "<b>[mins]</b> [PLUR_MINUTES_LEFT(mins)]."
 	if(hours)
-		if(hours == 1)
-			which_time_is_it = "<b>[hours]</b> hour and [which_time_is_it]"
-		else
-			which_time_is_it = "<b>[hours]</b> hours and [which_time_is_it]"
+		which_time_is_it = "<b>[hours]</b> [pluralize_russian(hours, "час", "часа", "часов")] и [which_time_is_it]"
 
-	var/dat = "<div class='notice'>Round Duration: [which_time_is_it]</div>"
+	var/dat = "<div class='notice'>Длительность раунда: [which_time_is_it]</div>"
 
 	if(SSshuttle) // In case Nanotrasen decides reposess CentComm's shuttles.
 		switch(SSshuttle.direction)
 			if(2) // Shuttle is going to centcomm, not recalled
-				dat += "<div class='notice red'>The station has been evacuated.</div><br>"
+				dat += "<div class='notice red'>Станция была эвакуирована.</div><br>"
 			if(1)
 				if(SSshuttle.timeleft() < 300 && SSshuttle.alert == 0) // Emergency shuttle is past the point of no recall
-					dat += "<div class='notice red'>The station is currently undergoing evacuation procedures.</div><br>"
+					dat += "<div class='notice red'>На станции проходит эвакуация.</div><br>"
 				else if(SSshuttle.alert == 1) // Crew transfer initiated
-					dat += "<div class='notice red'>The station is currently undergoing crew transfer procedures.</div><br>"
+					dat += "<div class='notice red'>На станции проходит трансфер экипажа.</div><br>"
 
 	var/job_data = ""
 	for(var/department_tag in SSjob.departments_occupations)
@@ -361,24 +354,24 @@
 			if(J.title in SSjob.heads_positions)
 				head_class = "jobPosition--command"
 
-			department_data += "<a class='jobPosition [quota_class] [head_class]' href='byond://?src=\ref[src];SelectedJob=[J.title]'>[J.title]"
+			department_data += "<a class='jobPosition [quota_class] [head_class]' href='byond://?src=\ref[src];SelectedJob=[J.title]'>[job_ru_title(J.title)]"
 			if(J.current_positions)
 				department_data += " ([J.current_positions])"
 				var/active = SSjob.GetActiveCount(J.title)
 				if(active < J.current_positions)
-					department_data += "<br><i>(Active: [active])</i>"
+					department_data += "<br><i>(Активных: [active])</i>"
 			department_data += "</a>"
 		if(length(department_data))
 			var/datum/department/D = SSjob.name_departments[department_tag]
-			job_data += "<fieldset class='jobsColumn' style='border: 2px solid [D.color];'><legend align='center' style='color: [D.color]'>[D.title]</legend>[department_data]</fieldset>"
+			job_data += "<fieldset class='jobsColumn' style='border: 2px solid [D.color];'><legend align='center' style='color: [D.color]'>[department_ru_title(D.title)]</legend>[department_data]</fieldset>"
 
 	if(length(job_data))
-		dat += "<div class='clearBoth'>Choose from the following open positions:</div>"
+		dat += "<div class='clearBoth'>Выберите одну из открытых должностей:</div>"
 		dat += "<div class='jobsTable'>[job_data]</div>"
 	else
-		dat += "<div class='notice red'>There are currently no open positions!</div>"
+		dat += "<div class='notice red'>В данный момент свободных должностей нет!</div>"
 
-	var/datum/browser/popup = new(src, "latechoices", "Choose Profession", 680, 700)
+	var/datum/browser/popup = new(src, "latechoices", "Выбор профессии", 680, 700)
 	popup.add_stylesheet("playeroptions", 'html/browser/playeroptions.css')
 	popup.set_content(dat)
 	popup.open()

@@ -1,4 +1,4 @@
-import { useBackend, useLocalState } from '../backend';
+import { useBackend } from '../backend';
 import {
   Button,
   LabeledList,
@@ -10,6 +10,42 @@ import {
   Flex,
 } from '../components';
 import { Window } from '../layouts';
+
+const SKILL_LABELS = {
+  'Civilian exosuits': 'Гражданские экзокостюмы',
+  'Combat exosuits': 'Боевые экзокостюмы',
+  Police: 'Полицейская подготовка',
+  Firearms: 'Огнестрельное оружие',
+  'Melee weapons': 'Ближний бой',
+  Engineering: 'Инженерия',
+  Atmospherics: 'Атмосферика',
+  Construction: 'Строительство',
+  Chemistry: 'Химия',
+  Research: 'Наука',
+  Medical: 'Медицина',
+  Surgery: 'Хирургия',
+  Command: 'Командование',
+};
+
+const SPECIES_LABELS = {
+  Human: 'Человек',
+  Tajaran: 'Таяран',
+  Unathi: 'Унатх',
+  Skrell: 'Скрелл',
+  Diona: 'Диона',
+  Machine: 'КПБ',
+  Vox: 'Вокс',
+  Pluvian: 'Плувианец',
+};
+
+const CARTRIDGE_LABELS = {
+  'USP cartridge': 'Картридж USP',
+  'USP-5 cartridge': 'Картридж USP-5',
+  'USP-7 cartridge': 'Картридж USP-7',
+  'USP-10 cartridge': 'Картридж USP-10',
+  'USP-15 cartridge': 'Картридж USP-15',
+  'CSP-15 cartridge': 'Картридж CSP-15',
+};
 
 export const SkillsConsole = (props, context) => {
   const { act, data } = useBackend(context);
@@ -38,24 +74,26 @@ export const SkillsConsole = (props, context) => {
       <Window.Content scrollable>
         <Stack vertical>
           <Stack.Item>
-            <Section title="Power info">
+            <Section title="Питание">
               <LabeledList>
-                <LabeledList.Item label="Active power usage">
-                  {power_usage / 1000} kW
+                <LabeledList.Item label="Активное потребление">
+                  {power_usage / 1000} кВт
                 </LabeledList.Item>
-                <LabeledList.Item label="Available power in area">
-                  <ProgressBar
-                    ranges={{
-                      good: [0.5, Infinity],
-                      average: [0.25, 0.5],
-                      bad: [-Infinity, 0.25],
-                    }}
-                    value={
-                      power_max !== 'No data'
-                        ? power_current / power_max
-                        : 'No data'
-                    }
-                  />
+                <LabeledList.Item label="Доступная энергия в отсеке">
+                  {power_max !== 'No data' ? (
+                    <ProgressBar
+                      ranges={{
+                        good: [0.5, Infinity],
+                        average: [0.25, 0.5],
+                        bad: [-Infinity, 0.25],
+                      }}
+                      value={power_current / power_max}
+                    />
+                  ) : (
+                    <ProgressBar value={0} color="default">
+                      Нет данных
+                    </ProgressBar>
+                  )}
                 </LabeledList.Item>
               </LabeledList>
             </Section>
@@ -63,12 +101,12 @@ export const SkillsConsole = (props, context) => {
           <Stack.Item>
             <Stack>
               <Stack.Item width="40%" mr={1}>
-                <Section title="Patient status">
+                <Section title="Состояние пациента">
                   <LabeledList>
                     {!connected_table && (
-                      <Box>CMF manipulion table is not connected</Box>
+                      <Box>Манипуляционный стол CMF не подключён</Box>
                     )}
-                    {!connected_patient && <Box>No patient detected</Box>}
+                    {!connected_patient && <Box>Пациент не обнаружен</Box>}
                     {connected_table && connected_patient && (
                       <>
                         <LabeledList.Item label="IQ">{IQ}</LabeledList.Item>
@@ -79,17 +117,17 @@ export const SkillsConsole = (props, context) => {
                 </Section>
               </Stack.Item>
               <Stack.Item width="60%">
-                <Section title="Cartridge information">
-                  {!inserted_cartridge && <Box>No cartridge inserted</Box>}
+                <Section title="Информация о картридже">
+                  {!inserted_cartridge && <Box>Картридж не вставлен</Box>}
                   {inserted_cartridge === 1 && (
                     <LabeledList>
-                      <LabeledList.Item label="Installed cartridge">
-                        {cartridge_name}
+                      <LabeledList.Item label="Установленный картридж">
+                        {CARTRIDGE_LABELS[cartridge_name] || cartridge_name}
                         {!cartridge_unpacked && (
                           <Box as="span" m={5}>
                             <Button
                               icon="eject"
-                              content="Eject cartridge"
+                              content="Извлечь картридж"
                               onClick={() => {
                                 act('eject');
                               }}
@@ -98,10 +136,12 @@ export const SkillsConsole = (props, context) => {
                           </Box>
                         )}
                       </LabeledList.Item>
-                      <LabeledList.Item label="Compatible species">
-                        {compatible_species.join(', ')}
+                      <LabeledList.Item label="Совместимые расы">
+                        {compatible_species
+                          .map((s) => SPECIES_LABELS[s] || s)
+                          .join(', ')}
                       </LabeledList.Item>
-                      <LabeledList.Item label="Available USP">
+                      <LabeledList.Item label="Доступно очков USP">
                         {cartridge_unpacked === 0 && cartridge_points}
                         {cartridge_unpacked === 1 && free_points}
                       </LabeledList.Item>
@@ -120,17 +160,19 @@ export const SkillsConsole = (props, context) => {
                 }}
                 fluid
                 color="danger"
-                tooltip="This action will destroy the cartridge and begin the CMF manipulation procedure.">
-                Unpack cartridge
+                tooltip="Это действие уничтожит картридж и начнёт процедуру модификации CMF.">
+                Распаковать картридж
               </Button>
             </Box>
           )}
           {cartridge_unpacked === 1 && inserted_cartridge === 1 && (
             <Stack.Item>
-              <Section title="CMF manipulation">
+              <Section title="Модификация CMF">
                 {Object.keys(skill_list).map((skill) => {
                   return (
-                    <LabeledList.Item label={skill} key={skill}>
+                    <LabeledList.Item
+                      label={SKILL_LABELS[skill] || skill}
+                      key={skill}>
                       <Flex inline width="100%">
                         <Flex.Item grow={1} mx={1}>
                           <Slider
@@ -158,7 +200,7 @@ export const SkillsConsole = (props, context) => {
                     fluid
                     disabled={can_inject === 0}
                     color="green">
-                    Inject implant
+                    Ввести имплант
                   </Button>
                   <Button.Confirm
                     onClick={() => {
@@ -166,8 +208,8 @@ export const SkillsConsole = (props, context) => {
                     }}
                     fluid
                     color="danger"
-                    confirmContent="Confirm ">
-                    Abort
+                    confirmContent="Подтвердить">
+                    Отменить
                   </Button.Confirm>
                 </Box>
               </Section>

@@ -1,15 +1,19 @@
 /datum/department/special
 	title = DEP_SPECIAL
+	ru_title = "Специальный отдел"
+	cases = list("специальный отдел", "специального отдела", "специальному отделу", "специальный отдел", "специальным отделом", "специальном отделе")
 	order = 2
 	color = "#6c7391"
 
 /datum/job/blueshield
 	title = JOB_BLUESHIELD
+	ru_title = "Офицер Blueshield"
+	cases = list("офицер Blueshield", "офицера Blueshield", "офицеру Blueshield", "офицера Blueshield", "офицером Blueshield", "офицере Blueshield")
 	departments = list(DEP_SPECIAL)
 	order = CREW_INTEND_EMPLOYEE(1)
 	total_positions = 1
 	spawn_positions = 1
-	supervisors = "The Central Command"
+	supervisors = "Центральному Командованию"
 	selection_color = "#6c7391"
 	idtype = /obj/item/weapon/card/id/blueshield
 	access = list(access_blueshield, access_heads, access_maint_tunnels,
@@ -30,12 +34,14 @@
 
 /datum/job/lawyer
 	title = JOB_LAWYER
+	ru_title = "Агент внутренних дел"
+	cases = list("агент внутренних дел", "агента внутренних дел", "агенту внутренних дел", "агента внутренних дел", "агентом внутренних дел", "агенте внутренних дел")
 	departments = list(DEP_SPECIAL)
 	order = CREW_INTEND_EMPLOYEE(2)
 	title = "Internal Affairs Agent"
 	total_positions = 2
 	spawn_positions = 2
-	supervisors = "The Central Command"
+	supervisors = "Центральному Командованию"
 	selection_color = "#6c7391"
 	idtype = /obj/item/weapon/card/id/int
 	access = list(access_lawyer, access_sec_doors, access_medical, access_research, access_mailsorting, access_engineering_lobby, access_heads)

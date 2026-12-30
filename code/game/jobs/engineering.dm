@@ -1,16 +1,20 @@
 /datum/department/engineering
 	title = DEP_ENGINEERING
+	ru_title = "Инженерный отдел"
+	cases = list("инженерный отдел", "инженерного отдела", "инженерному отделу", "инженерный отдел", "инженерным отделом", "инженерном отделе")
 	head = JOB_CHIEF_ENGINEER
 	order = 4
 	color = "#ffd699"
 
 /datum/job/chief_engineer
 	title = JOB_CHIEF_ENGINEER
+	ru_title = "Главный инженер"
+	cases = list("главный инженер", "главного инженера", "главному инженеру", "главного инженера", "главным инженером", "главном инженере")
 	departments = list(DEP_ENGINEERING, DEP_COMMAND)
 	order = CREW_INTEND_HEADS(4)
 	total_positions = 1
 	spawn_positions = 1
-	supervisors = "the captain"
+	supervisors = "Капитану"
 	selection_color = "#ffeeaa"
 	idtype = /obj/item/weapon/card/id/engGold
 	req_admin_notify = 1
@@ -35,11 +39,13 @@
 
 /datum/job/engineer
 	title = JOB_ENGINEER
+	ru_title = "Станционный инженер"
+	cases = list("станционный инженер", "станционного инженера", "станционному инженеру", "станционного инженера", "станционным инженером", "станционном инженере")
 	departments = list(DEP_ENGINEERING)
 	order = CREW_INTEND_EMPLOYEE(1)
 	total_positions = 5
 	spawn_positions = 5
-	supervisors = "the chief engineer"
+	supervisors = "Главному инженеру"
 	selection_color = "#fff5cc"
 	idtype = /obj/item/weapon/card/id/eng
 	access = list(access_engine, access_engine_equip, access_tech_storage, access_maint_tunnels, access_external_airlocks, access_construction, access_engineering_lobby)
@@ -52,11 +58,13 @@
 
 /datum/job/atmos
 	title = JOB_ATMOS
+	ru_title = "Атмосферный техник"
+	cases = list("атмосферный техник", "атмосферного техника", "атмосферному технику", "атмосферного техника", "атмосферным техником", "атмосферном технике")
 	departments = list(DEP_ENGINEERING)
 	order = CREW_INTEND_EMPLOYEE(2)
 	total_positions = 3
 	spawn_positions = 2
-	supervisors = "the chief engineer"
+	supervisors = "Главному инженеру"
 	selection_color = "#fff5cc"
 	idtype = /obj/item/weapon/card/id/eng
 	access = list(access_atmospherics, access_maint_tunnels, access_emergency_storage, access_construction, access_external_airlocks, access_engineering_lobby)
@@ -68,11 +76,13 @@
 
 /datum/job/technical_assistant
 	title = JOB_TECHNICAL_ASSISTANT
+	ru_title = "Технический ассистент"
+	cases = list("технический ассистент", "технического ассистента", "техническому ассистенту", "технического ассистента", "техническим ассистентом", "техническом ассистенте")
 	departments = list(DEP_ENGINEERING)
 	order = CREW_INTEND_ASSIST(1)
 	total_positions = 3
 	spawn_positions = 3
-	supervisors = "the chief engineer"
+	supervisors = "Главному инженеру"
 	selection_color = "#fff5cc"
 	idtype = /obj/item/weapon/card/id/eng
 	access = list(access_engineering_lobby, access_construction, access_maint_tunnels)
@@ -82,18 +92,37 @@
 
 /proc/get_airlock_wires_identification()
 	var/list/wire_list = same_wires[/obj/machinery/door/airlock]
+	var/static/list/wire_color_names = list(
+		"red" = "Красный",
+		"blue" = "Синий",
+		"green" = "Зелёный",
+		"white" = "Белый",
+		"orange" = "Оранжевый",
+		"brown" = "Коричневый",
+		"gold" = "Золотой",
+		"grey" = "Серый",
+		"cyan" = "Голубой",
+		"lime" = "Лаймовый",
+		"purple" = "Фиолетовый",
+		"pink" = "Розовый",
+		"crimson" = "Малиновый",
+		"magenta" = "Пурпурный",
+		"silver" = "Серебристый",
+		"violet" = "Сиреневый",
+		"yellow" = "Жёлтый",
+	)
 	var/list/wire_functions_list = list(
-		"[AIRLOCK_WIRE_IDSCAN]"      = "ID scan",
-		"[AIRLOCK_WIRE_MAIN_POWER1]" = "main power",
-		"[AIRLOCK_WIRE_MAIN_POWER2]" = "backup power",
-		"[AIRLOCK_WIRE_DOOR_BOLTS]"  = "door Bolts",
-		"[AIRLOCK_WIRE_OPEN_DOOR]"   = "open door",
-		"[AIRLOCK_WIRE_AI_CONTROL]"  = "ai control",
-		"[AIRLOCK_WIRE_ELECTRIFY]"   = "electrify",
-		"[AIRLOCK_WIRE_SAFETY]"      = "door safety",
-		"[AIRLOCK_WIRE_SPEED]"       = "timing mechanism",
-		"[AIRLOCK_WIRE_LIGHT]"       = "bolt light",
-		"[AIRLOCK_WIRE_UNRES_SIDE]"  = "unrestricted sides"
+		"[AIRLOCK_WIRE_IDSCAN]"      = "сканирование ID-карт",
+		"[AIRLOCK_WIRE_MAIN_POWER1]" = "основное питание",
+		"[AIRLOCK_WIRE_MAIN_POWER2]" = "резервное питание",
+		"[AIRLOCK_WIRE_DOOR_BOLTS]"  = "болты шлюза",
+		"[AIRLOCK_WIRE_OPEN_DOOR]"   = "открытие шлюза",
+		"[AIRLOCK_WIRE_AI_CONTROL]"  = "управление ИИ",
+		"[AIRLOCK_WIRE_ELECTRIFY]"   = "электризация",
+		"[AIRLOCK_WIRE_SAFETY]"      = "защита шлюза",
+		"[AIRLOCK_WIRE_SPEED]"       = "механизм скорости",
+		"[AIRLOCK_WIRE_LIGHT]"       = "подсветка болтов",
+		"[AIRLOCK_WIRE_UNRES_SIDE]"  = "стороны свободного доступа"
 	)
 
 	var/info = ""
@@ -103,6 +132,7 @@
 		var/current_wire_function = wire_functions_list["[current_wire_index]"]
 
 		if(current_wire_function)
-			info += "[capitalize(wire)] wire is [current_wire_function].<br>"
+			var/wire_name = wire_color_names[wire] || capitalize(wire)
+			info += "[wire_name] провод — [current_wire_function].<br>"
 
 	return info

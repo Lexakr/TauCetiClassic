@@ -1,16 +1,20 @@
 /datum/department/security
 	title = DEP_SECURITY
+	ru_title = "Служба безопасности"
+	cases = list("служба безопасности", "службы безопасности", "службе безопасности", "службу безопасности", "службой безопасности", "службе безопасности")
 	head = JOB_HOS
 	order = 3
 	color = "#ff9999"
 
 /datum/job/hos
 	title = JOB_HOS
+	ru_title = "Глава Службы Безопасности"
+	cases = list("глава службы безопасности", "главы службы безопасности", "главе службы безопасности", "главу службы безопасности", "главой службы безопасности", "главе службы безопасности")
 	departments = list(DEP_SECURITY, DEP_COMMAND)
 	order = CREW_INTEND_HEADS(3)
 	total_positions = 1
 	spawn_positions = 1
-	supervisors = "the captain"
+	supervisors = "Капитану"
 	selection_color = "#ffdddd"
 	idtype = /obj/item/weapon/card/id/secGold
 	req_admin_notify = 1
@@ -35,11 +39,13 @@
 
 /datum/job/warden
 	title = JOB_WARDEN
+	ru_title = "Смотритель"
+	cases = list("смотритель", "смотрителя", "смотрителю", "смотрителя", "смотрителем", "смотрителе")
 	departments = list(DEP_SECURITY)
 	order = CREW_INTEND_EMPLOYEE(1)
 	total_positions = 1
 	spawn_positions = 1
-	supervisors = "the head of security"
+	supervisors = "Главе Службы Безопасности"
 	selection_color = "#ffeeee"
 	idtype = /obj/item/weapon/card/id/sec
 	access = list(access_security, access_sec_doors, access_brig, access_armory, access_maint_tunnels)
@@ -62,11 +68,13 @@
 
 /datum/job/detective
 	title = JOB_DETECTIVE
+	ru_title = "Детектив"
+	cases = list("детектив", "детектива", "детективу", "детектива", "детективом", "детективе")
 	departments = list(DEP_SECURITY)
 	order = CREW_INTEND_EMPLOYEE(2)
 	total_positions = 1
 	spawn_positions = 1
-	supervisors = "the head of security"
+	supervisors = "Главе Службы Безопасности"
 	selection_color = "#ffeeee"
 	idtype = /obj/item/weapon/card/id/sec
 	access = list(access_security, access_sec_doors, access_detective, access_maint_tunnels)
@@ -85,11 +93,13 @@
 
 /datum/job/forensic
 	title = JOB_FORENSIC
+	ru_title = "Криминалист"
+	cases = list("криминалист", "криминалиста", "криминалисту", "криминалиста", "криминалистом", "криминалисте")
 	departments = list(DEP_SECURITY)
 	order = CREW_INTEND_EMPLOYEE(3)
 	total_positions = 1
 	spawn_positions = 1
-	supervisors = "the head of security"
+	supervisors = "Главе Службы Безопасности"
 	selection_color = "#ffeeee"
 	idtype = /obj/item/weapon/card/id/sec
 	access = list(access_sec_doors, access_forensics_lockers, access_morgue, access_maint_tunnels)
@@ -108,11 +118,13 @@
 
 /datum/job/officer
 	title = JOB_OFFICER
+	ru_title = "Офицер службы безопасности"
+	cases = list("офицер службы безопасности", "офицера службы безопасности", "офицеру службы безопасности", "офицера службы безопасности", "офицером службы безопасности", "офицере службы безопасности")
 	departments = list(DEP_SECURITY)
 	order = CREW_INTEND_EMPLOYEE(4)
 	total_positions = 5
 	spawn_positions = 5
-	supervisors = "the head of security and warden"
+	supervisors = "Главе Службы Безопасности и смотрителю"
 	selection_color = "#ffeeee"
 	idtype = /obj/item/weapon/card/id/sec
 	access = list(access_security, access_sec_doors, access_brig, access_maint_tunnels)
@@ -136,11 +148,13 @@
 
 /datum/job/cadet
 	title = JOB_CADET
+	ru_title = "Кадет службы безопасности"
+	cases = list("кадет службы безопасности", "кадета службы безопасности", "кадету службы безопасности", "кадета службы безопасности", "кадетом службы безопасности", "кадете службы безопасности")
 	departments = list(DEP_SECURITY)
 	order = CREW_INTEND_ASSIST(1)
 	total_positions = 3
 	spawn_positions = 3
-	supervisors = "the head of security"
+	supervisors = "Главе Службы Безопасности"
 	selection_color = "#ffeeee"
 	idtype = /obj/item/weapon/card/id/sec
 	access = list(access_sec_doors, access_maint_tunnels)

@@ -1,16 +1,20 @@
 /datum/department/medical
 	title = DEP_MEDICAL
+	ru_title = "Медицинский отдел"
+	cases = list("медицинский отдел", "медицинского отдела", "медицинскому отделу", "медицинский отдел", "медицинским отделом", "медицинском отделе")
 	head = JOB_CMO
 	order = 5
 	color = "#99ffe6"
 
 /datum/job/cmo
 	title = JOB_CMO
+	ru_title = "Главный врач"
+	cases = list("главный врач", "главного врача", "главному врачу", "главного врача", "главным врачом", "главном враче")
 	departments = list(DEP_MEDICAL, DEP_COMMAND)
 	order = CREW_INTEND_HEADS(6)
 	total_positions = 1
 	spawn_positions = 1
-	supervisors = "the captain"
+	supervisors = "Капитану"
 	selection_color = "#ffddf0"
 	idtype = /obj/item/weapon/card/id/medGold
 	req_admin_notify = 1
@@ -37,12 +41,14 @@
 
 /datum/job/doctor
 	title = JOB_DOCTOR
+	ru_title = "Врач"
+	cases = list("врач", "врача", "врачу", "врача", "врачом", "враче")
 	departments = list(DEP_MEDICAL)
 	order = CREW_INTEND_EMPLOYEE(1)
 	title = "Medical Doctor"
 	total_positions = 4
 	spawn_positions = 3
-	supervisors = "the chief medical officer"
+	supervisors = "Главному врачу"
 	selection_color = "#ffeef0"
 	idtype = /obj/item/weapon/card/id/med
 	access = list(access_medical, access_morgue, access_surgery, access_maint_tunnels, access_medbay_storage)
@@ -70,11 +76,13 @@
 
 /datum/job/paramedic
 	title = JOB_PARAMEDIC
+	ru_title = "Парамедик"
+	cases = list("парамедик", "парамедика", "парамедику", "парамедика", "парамедиком", "парамедике")
 	departments = list(DEP_MEDICAL)
 	order = CREW_INTEND_EMPLOYEE(2)
 	total_positions = 2
 	spawn_positions = 2
-	supervisors = "the chief medical officer"
+	supervisors = "Главному врачу"
 	selection_color = "#ffeef0"
 	idtype = /obj/item/weapon/card/id/med
 	access = list(access_medical, access_morgue, access_paramedic, access_maint_tunnels, access_external_airlocks, access_sec_doors, access_research, access_medbay_storage, access_engineering_lobby)
@@ -95,11 +103,13 @@
 
 /datum/job/chemist
 	title = JOB_CHEMIST
+	ru_title = "Химик"
+	cases = list("химик", "химика", "химику", "химика", "химиком", "химике")
 	departments = list(DEP_MEDICAL)
 	order = CREW_INTEND_EMPLOYEE(3)
 	total_positions = 2
 	spawn_positions = 2
-	supervisors = "the chief medical officer"
+	supervisors = "Главному врачу"
 	selection_color = "#ffeef0"
 	idtype = /obj/item/weapon/card/id/med
 	access = list(access_medical, access_chemistry, access_medbay_storage)
@@ -113,11 +123,13 @@
 
 /datum/job/geneticist
 	title = JOB_GENETICIST
+	ru_title = "Генетик"
+	cases = list("генетик", "генетика", "генетику", "генетика", "генетиком", "генетике")
 	departments = list(DEP_MEDICAL, DEP_SCIENCE)
 	order = CREW_INTEND_EMPLOYEE(4)
 	total_positions = 2
 	spawn_positions = 2
-	supervisors = "the chief medical officer and research director"
+	supervisors = "Главному врачу и Научному руководителю"
 	selection_color = "#ffeef0"
 	idtype = /obj/item/weapon/card/id/med
 	access = list(access_medical, access_morgue, access_genetics, access_research, access_medbay_storage)
@@ -130,11 +142,13 @@
 
 /datum/job/virologist
 	title = JOB_VIROLOGIST
+	ru_title = "Вирусолог"
+	cases = list("вирусолог", "вирусолога", "вирусологу", "вирусолога", "вирусологом", "вирусологе")
 	departments = list(DEP_MEDICAL)
 	order = CREW_INTEND_EMPLOYEE(5)
 	total_positions = 1
 	spawn_positions = 1
-	supervisors = "the chief medical officer"
+	supervisors = "Главному врачу"
 	selection_color = "#ffeef0"
 	idtype = /obj/item/weapon/card/id/med
 	access = list(access_medical, access_virology, access_medbay_storage)
@@ -155,11 +169,13 @@
 
 /datum/job/psychiatrist
 	title = JOB_PSYCHIATRIST
+	ru_title = "Психиатр"
+	cases = list("психиатр", "психиатра", "психиатру", "психиатра", "психиатром", "психиатре")
 	departments = list(DEP_MEDICAL)
 	order = CREW_INTEND_EMPLOYEE(6)
 	total_positions = 1
 	spawn_positions = 1
-	supervisors = "the chief medical officer"
+	supervisors = "Главному врачу"
 	selection_color = "#ffeef0"
 	idtype = /obj/item/weapon/card/id/med
 	access = list(access_medical, access_psychiatrist, access_medbay_storage)
@@ -175,11 +191,13 @@
 
 /datum/job/intern
 	title = JOB_INTERN
+	ru_title = "Интерн"
+	cases = list("интерн", "интерна", "интерну", "интерна", "интерном", "интерне")
 	departments = list(DEP_MEDICAL)
 	order = CREW_INTEND_ASSIST(1)
 	total_positions = 3
 	spawn_positions = 3
-	supervisors = "the chief medical officer"
+	supervisors = "Главному врачу"
 	selection_color = "#ffeef0"
 	idtype = /obj/item/weapon/card/id/med
 	access = list(access_medical)

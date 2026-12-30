@@ -1,16 +1,20 @@
 /datum/department/command
 	title = DEP_COMMAND
+	ru_title = "Командование"
+	cases = list("командование", "командования", "командованию", "командование", "командованием", "командовании")
 	head = JOB_CAPTAIN
 	order = 1
 	color = "#aac1ee"
 
 /datum/job/captain
 	title = JOB_CAPTAIN
+	ru_title = "Капитан"
+	cases = list("капитан", "капитана", "капитану", "капитана", "капитаном", "капитане")
 	departments = list(DEP_COMMAND)
 	order = CREW_INTEND_HEADS(1)
 	total_positions = 1
 	spawn_positions = 1
-	supervisors = "Nanotrasen officials and Space law"
+	supervisors = "представителям НаноТрейзен и Космическому закону"
 	selection_color = "#ccccff"
 	idtype = /obj/item/weapon/card/id/gold
 	req_admin_notify = 1

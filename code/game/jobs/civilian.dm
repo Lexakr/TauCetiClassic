@@ -1,16 +1,20 @@
 /datum/department/civilian
 	title = DEP_CIVILIAN
+	ru_title = "Гражданский отдел"
+	cases = list("гражданский отдел", "гражданского отдела", "гражданскому отделу", "гражданский отдел", "гражданским отделом", "гражданском отделе")
 	head = JOB_HOP
 	order = 10
 	color = "#cccccc"
 
 /datum/job/hop
 	title = JOB_HOP
+	ru_title = "Глава Персонала"
+	cases = list("глава персонала", "главы персонала", "главе персонала", "главу персонала", "главой персонала", "главе персонала")
 	departments = list(DEP_CIVILIAN, DEP_COMMAND)
 	order = CREW_INTEND_HEADS(2)
 	total_positions = 1
 	spawn_positions = 1
-	supervisors = "the captain"
+	supervisors = "Капитану"
 	selection_color = "#ddddff"
 	idtype = /obj/item/weapon/card/id/silver
 	req_admin_notify = 1
@@ -38,11 +42,13 @@
 //Cargo
 /datum/job/qm
 	title = JOB_QM
+	ru_title = "Квартирмейстер"
+	cases = list("квартирмейстер", "квартирмейстера", "квартирмейстеру", "квартирмейстера", "квартирмейстером", "квартирмейстере")
 	departments = list(DEP_CIVILIAN)
 	order = CREW_INTEND_EMPLOYEE(1)
 	total_positions = 1
 	spawn_positions = 1
-	supervisors = "the head of personnel"
+	supervisors = "Главе Персонала"
 	selection_color = "#d7b088"
 	idtype = /obj/item/weapon/card/id/cargoGold
 	access = list(access_maint_tunnels, access_mailsorting, access_cargo, access_cargoshop, access_qm, access_mint, access_mining, access_mining_station, access_recycler)
@@ -67,11 +73,13 @@
 
 /datum/job/cargo_tech
 	title = JOB_CARGO_TECH
+	ru_title = "Грузчик"
+	cases = list("грузчик", "грузчика", "грузчику", "грузчика", "грузчиком", "грузчике")
 	departments = list(DEP_CIVILIAN)
 	order = CREW_INTEND_EMPLOYEE(2)
 	total_positions = 2
 	spawn_positions = 2
-	supervisors = "the quartermaster and the head of personnel"
+	supervisors = "квартирмейстеру и Главе Персонала"
 	selection_color = "#d7b088"
 	idtype = /obj/item/weapon/card/id/cargo
 	access = list(access_maint_tunnels, access_cargo, access_cargoshop, access_mailsorting)
@@ -85,11 +93,13 @@
 
 /datum/job/mining
 	title = JOB_MINER
+	ru_title = "Шахтёр"
+	cases = list("шахтёр", "шахтёра", "шахтёру", "шахтёра", "шахтёром", "шахтёре")
 	departments = list(DEP_CIVILIAN)
 	order = CREW_INTEND_EMPLOYEE(3)
 	total_positions = 3
 	spawn_positions = 3
-	supervisors = "the quartermaster and the head of personnel"
+	supervisors = "квартирмейстеру и Главе Персонала"
 	selection_color = "#d7b088"
 	idtype = /obj/item/weapon/card/id/cargo
 	access = list(access_mining, access_mint, access_mining_station, access_mailsorting)
@@ -103,11 +113,13 @@
 
 /datum/job/recycler
 	title = JOB_RECYCLER
+	ru_title = "Утилизатор"
+	cases = list("утилизатор", "утилизатора", "утилизатору", "утилизатора", "утилизатором", "утилизаторе")
 	departments = list(DEP_CIVILIAN)
 	order = CREW_INTEND_EMPLOYEE(4)
 	total_positions = 2
 	spawn_positions = 2
-	supervisors = "the quartermaster and the head of personnel"
+	supervisors = "квартирмейстеру и Главе Персонала"
 	selection_color = "#d7b088"
 	idtype = /obj/item/weapon/card/id/cargo
 	access = list(access_mailsorting, access_recycler)
@@ -128,11 +140,13 @@
 //Food
 /datum/job/bartender
 	title = JOB_BARTENDER
+	ru_title = "Бармен"
+	cases = list("бармен", "бармена", "бармену", "бармена", "барменом", "бармене")
 	departments = list(DEP_CIVILIAN)
 	order = CREW_INTEND_EMPLOYEE(5)
 	total_positions = 1
 	spawn_positions = 1
-	supervisors = "the head of personnel"
+	supervisors = "Главе Персонала"
 	selection_color = "#bbe291"
 	idtype = /obj/item/weapon/card/id/civ
 	access = list(access_bar)
@@ -149,11 +163,13 @@
 
 /datum/job/chef
 	title = JOB_CHEF
+	ru_title = "Шеф-повар"
+	cases = list("шеф-повар", "шеф-повара", "шеф-повару", "шеф-повара", "шеф-поваром", "шеф-поваре")
 	departments = list(DEP_CIVILIAN)
 	order = CREW_INTEND_EMPLOYEE(6)
 	total_positions = 2
 	spawn_positions = 2
-	supervisors = "the head of personnel"
+	supervisors = "Главе Персонала"
 	selection_color = "#bbe291"
 	idtype = /obj/item/weapon/card/id/civ
 	access = list(access_kitchen)
@@ -176,11 +192,13 @@
 
 /datum/job/hydro
 	title = JOB_HYDRO
+	ru_title = "Ботаник"
+	cases = list("ботаник", "ботаника", "ботанику", "ботаника", "ботаником", "ботанике")
 	departments = list(DEP_CIVILIAN)
 	order = CREW_INTEND_EMPLOYEE(7)
 	total_positions = 3
 	spawn_positions = 2
-	supervisors = "the head of personnel"
+	supervisors = "Главе Персонала"
 	selection_color = "#bbe291"
 	idtype = /obj/item/weapon/card/id/civ
 	access = list(access_hydroponics) // Removed tox and chem access because STOP PISSING OFF THE CHEMIST GUYS // //Removed medical access because WHAT THE FUCK YOU AREN'T A DOCTOR YOU GROW WHEAT //Given Morgue access because they have a viable means of cloning.
@@ -192,11 +210,13 @@
 
 /datum/job/janitor
 	title = JOB_JANITOR
+	ru_title = "Уборщик"
+	cases = list("уборщик", "уборщика", "уборщику", "уборщика", "уборщиком", "уборщике")
 	departments = list(DEP_CIVILIAN)
 	order = CREW_INTEND_EMPLOYEE(8)
 	total_positions = 1
 	spawn_positions = 1
-	supervisors = "the head of personnel"
+	supervisors = "Главе Персонала"
 	selection_color = "#bbe291"
 	idtype = /obj/item/weapon/card/id/civ
 	access = list(access_janitor, access_maint_tunnels, access_sec_doors, access_research, access_mailsorting, access_medical, access_engineering_lobby)
@@ -208,11 +228,13 @@
 //More or less assistants
 /datum/job/barber
 	title = JOB_BARBER
+	ru_title = "Парикмахер"
+	cases = list("парикмахер", "парикмахера", "парикмахеру", "парикмахера", "парикмахером", "парикмахере")
 	departments = list(DEP_CIVILIAN)
 	order = CREW_INTEND_EMPLOYEE(9)
 	total_positions = 1
 	spawn_positions = 1
-	supervisors = "the head of personnel"
+	supervisors = "Главе Персонала"
 	selection_color = "#bbe291"
 	idtype = /obj/item/weapon/card/id/civ
 	access = list(access_barber)
@@ -224,11 +246,13 @@
 
 /datum/job/librarian
 	title = JOB_LIBRARIAN
+	ru_title = "Библиотекарь"
+	cases = list("библиотекарь", "библиотекаря", "библиотекарю", "библиотекаря", "библиотекарем", "библиотекаре")
 	departments = list(DEP_CIVILIAN)
 	order = CREW_INTEND_EMPLOYEE(10)
 	total_positions = 1
 	spawn_positions = 1
-	supervisors = "the head of personnel"
+	supervisors = "Главе Персонала"
 	selection_color = "#dddddd"
 	idtype = /obj/item/weapon/card/id/civ
 	access = list(access_library)
@@ -239,12 +263,14 @@
 
 /datum/job/clown
 	title = JOB_CLOWN
+	ru_title = "Клоун"
+	cases = list("клоун", "клоуна", "клоуну", "клоуна", "клоуном", "клоуне")
 	departments = list(DEP_CIVILIAN)
 	order = CREW_INTEND_EMPLOYEE(11)
 	title = "Clown"
 	total_positions = 1
 	spawn_positions = 1
-	supervisors = "the head of personnel"
+	supervisors = "Главе Персонала"
 	selection_color = "#dddddd"
 	idtype = /obj/item/weapon/card/id/clown
 	access = list(access_clown, access_theatre)
@@ -262,11 +288,13 @@
 
 /datum/job/mime
 	title = JOB_MIME
+	ru_title = "Мим"
+	cases = list("мим", "мима", "миму", "мима", "мимом", "миме")
 	departments = list(DEP_CIVILIAN)
 	order = CREW_INTEND_EMPLOYEE(12)
 	total_positions = 1
 	spawn_positions = 1
-	supervisors = "the head of personnel"
+	supervisors = "Главе Персонала"
 	selection_color = "#dddddd"
 	idtype = /obj/item/weapon/card/id/mime
 	access = list(access_mime, access_theatre)
@@ -285,11 +313,13 @@
 //Due to how large this one is it gets its own file
 /datum/job/chaplain
 	title = JOB_CHAPLAIN
+	ru_title = "Священник"
+	cases = list("священник", "священника", "священнику", "священника", "священником", "священнике")
 	departments = list(DEP_CIVILIAN)
 	order = CREW_INTEND_EMPLOYEE(13)
 	total_positions = 1
 	spawn_positions = 1
-	supervisors = "the head of personnel"
+	supervisors = "Главе Персонала"
 	selection_color = "#dddddd"
 	idtype = /obj/item/weapon/card/id/civ
 	access = list(access_morgue, access_chapel_office, access_crematorium)
@@ -306,11 +336,13 @@
 
 /datum/job/assistant
 	title = JOB_ASSISTANT
+	ru_title = "Ассистент"
+	cases = list("ассистент", "ассистента", "ассистенту", "ассистента", "ассистентом", "ассистенте")
 	departments = list(DEP_CIVILIAN)
 	order = CREW_INTEND_ASSIST(1)
 	total_positions = -1
 	spawn_positions = -1
-	supervisors = "absolutely everyone"
+	supervisors = "абсолютно всем"
 	selection_color = "#dddddd"
 	access = list()			//See /datum/job/assistant/get_access()
 	salary = 0
