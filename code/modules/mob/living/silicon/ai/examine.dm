@@ -1,22 +1,22 @@
 /mob/living/silicon/ai/examine(mob/user)
-	var/msg = "<span class='info'>*---------*\nThis is [bicon(src)] <EM>[src]</EM>!\n"
-	if (src.stat == DEAD)
-		msg += "<span class='deadsay'>It appears to be powered-down.</span>\n"
+	var/msg = "<span class='info'>*---------*<br>Это [bicon(src)] <EM>[src]</EM>!<br>"
+	if(stat == DEAD)
+		msg += "<span class='deadsay'>Кажется, он отключён.</span><br>"
 	else
 		msg += "<span class='warning'>"
-		if (getBruteLoss())
-			if (getBruteLoss() < 30)
-				msg += "It looks slightly dented.\n"
+		if(getBruteLoss())
+			if(getBruteLoss() < 30)
+				msg += "Он выглядит слегка помятым.<br>"
 			else
-				msg += "<B>It looks severely dented!</B>\n"
-		if (getFireLoss())
-			if (getFireLoss() < 30)
-				msg += "It looks slightly charred.\n"
+				msg += "<B>Он выглядит сильно помятым!</B><br>"
+		if(getFireLoss())
+			if(getFireLoss() < 30)
+				msg += "Он выглядит слегка обугленным.<br>"
 			else
-				msg += "<B>Its casing is melted and heat-warped!</B>\n"
+				msg += "<B>Его корпус расплавлен и деформирован от жара!</B><br>"
 
-		if (src.stat == UNCONSCIOUS)
-			msg += "It is non-responsive and displaying the text: \"RUNTIME: Sensory Overload, stack 26/3\".\n"
+		if(stat == UNCONSCIOUS)
+			msg += "Он не отвечает и выводит текст: \"RUNTIME: Sensory Overload, stack 26/3\".<br>"
 		msg += "</span>"
 	msg += "*---------*</span>"
 

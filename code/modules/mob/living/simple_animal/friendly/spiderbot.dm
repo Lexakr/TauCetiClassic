@@ -288,5 +288,5 @@
 
 /mob/living/simple_animal/spiderbot/examine(mob/user)
 	..()
-	if(src.held_item)
-		to_chat(user, "It is carrying \a [src.held_item] [bicon(src.held_item)].")
+	if(held_item)
+		to_chat(user, "Он несёт [bicon(held_item)] [CASE(held_item, ACCUSATIVE_CASE)].")

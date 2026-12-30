@@ -297,19 +297,20 @@
   */
 /atom/proc/get_examine_name(mob/user, atom/alt_obj)
 	var/list/override
+	var/atom/target = alt_obj ? alt_obj : src
 	if(!dirt_overlay)
-		. = "\a [alt_obj ? alt_obj.name : src]."
-		override = list("", gender == PLURAL ? "some" : "a", " ", "[alt_obj ? alt_obj.name : name]", ".")
+		. = "[CASE(target, NOMINATIVE_CASE)]."
+		override = list("", "", "", "[CASE(target, NOMINATIVE_CASE)]", ".")
 	else
-		. = "<span class='danger'> \a [dirt_description()]!</span>"
-		override = list("<span class='danger'>", gender == PLURAL ? "some" : "a", " ", "[dirt_description(alt_obj)]", "!</span>")
+		. = "<span class='danger'>[dirt_description(alt_obj)]!</span>"
+		override = list("<span class='danger'>", "", "", "[dirt_description(alt_obj)]", "!</span>")
 
 	if(SEND_SIGNAL(src, COMSIG_ATOM_GET_EXAMINE_NAME, user, override) & COMPONENT_EXNAME_CHANGED)
 		. = override.Join("")
 
 ///Generate the full examine string of this atom (including icon for goonchat)
 /atom/proc/get_examine_string(mob/user, thats = FALSE, atom/alt_obj)
-	return "[bicon(alt_obj ? alt_obj : src)] [thats ? "That's ": ""][get_examine_name(user, alt_obj)]"
+	return "[bicon(alt_obj ? alt_obj : src)] [thats ? "Это " : ""][get_examine_name(user, alt_obj)]"
 
 /atom/proc/examine(mob/user, distance = -1)
 	var/atom/alt_obj
@@ -330,32 +331,35 @@
 
 	// *****RM
 	if(reagents && is_open_container()) //is_open_container() isn't really the right proc for this, but w/e
-		msg += "<br>It contains:"
+		msg += "<br>Внутри:"
 		if(reagents.reagent_list.len)
 			if(istype(src, /obj/structure/reagent_dispensers)) //watertanks, fueltanks
 				for(var/datum/reagent/R in reagents.reagent_list)
-					msg += "<br><span class='info'>[R.volume] units of [R.name]</span>"
-			else if (is_skill_competent(user, list(/datum/skill/chemistry = SKILL_LEVEL_MASTER)))
+					msg += "<br><span class='info'>[R.volume] [PLUR_UNITS(R.volume)] [R.get_ru_name(GENITIVE_CASE)]</span>"
+			else if(is_skill_competent(user, list(/datum/skill/chemistry = SKILL_LEVEL_MASTER)))
 				if(length(reagents.reagent_list) == 1)
-					msg += "<br><span class='info'>[reagents.reagent_list[1].volume] units of [reagents.reagent_list[1].name]</span>"
+					var/datum/reagent/R = reagents.reagent_list[1]
+					msg += "<br><span class='info'>[R.volume] [PLUR_UNITS(R.volume)] [R.get_ru_name(GENITIVE_CASE)]</span>"
 				else
 					for(var/datum/reagent/R in reagents.reagent_list)
-						msg += "<br><span class='info'>[R.volume + R.volume * rand(-25,25) / 100] units of [R.name]</span>"
+						var/approx_vol = R.volume + R.volume * rand(-25, 25) / 100
+						msg += "<br><span class='info'>[approx_vol] [PLUR_UNITS(approx_vol)] [R.get_ru_name(GENITIVE_CASE)]</span>"
 			else
-				msg += "<br><span class='info'>[reagents.total_volume] units of liquid.</span>"
+				msg += "<br><span class='info'>[reagents.total_volume] [PLUR_UNITS(reagents.total_volume)] жидкости.</span>"
 		else
-			msg += "<br>Nothing."
+			msg += "<br>Пусто."
 
 	to_chat(user, msg)
 
 	SEND_SIGNAL(src, COMSIG_PARENT_EXAMINE, user)
 	return distance == -1 || isobserver(user) || (get_dist(src, user) <= distance)
 
-/atom/proc/dirt_description(atom/alt_obj)
+/atom/proc/dirt_description(atom/alt_obj, case_id = NOMINATIVE_CASE)
+	var/atom/target = alt_obj ? alt_obj : src
 	if(dirt_overlay)
-		return "[dirt_overlay.name]-covered [alt_obj ? alt_obj.name : name]"
+		return "[CASE(target, case_id)] в [dirt_overlay.get_ru_name(PREPOSITIONAL_CASE)]"
 	else
-		return "[alt_obj ? alt_obj.name : name]"
+		return "[CASE(target, case_id)]"
 
 //called to set the atom's dir and used to add behaviour to dir-changes
 /atom/proc/set_dir(new_dir)

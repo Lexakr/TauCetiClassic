@@ -98,7 +98,7 @@
 		var/datum/quirk/T = V
 		dat += T.name
 	if(!dat.len)
-		return "None"
+		return "Нет"
 	return dat.Join(", ")
 
 /mob/living/proc/cleanse_trait_datums() //removes all quirk datums

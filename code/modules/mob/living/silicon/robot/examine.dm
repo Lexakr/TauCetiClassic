@@ -1,48 +1,53 @@
 /mob/living/silicon/robot/examine(mob/user)
-	var/msg = "<span class='info'>*---------*\nThis is [bicon(src)] \a <EM>[src]</EM>[custom_name ? ", [modtype] [braintype]" : ""]!\n"
+	var/msg = "<span class='info'>*---------*<br>Это [bicon(src)] <EM>[src]</EM>[custom_name ? ", [modtype] [braintype]" : ""]!<br>"
 	msg += "<span class='warning'>"
-	if (getBruteLoss())
-		if (getBruteLoss() < maxHealth * 0.375)
-			msg += "It looks slightly dented.\n"
+	if(getBruteLoss())
+		if(getBruteLoss() < maxHealth * 0.375)
+			msg += "Он выглядит слегка помятым.<br>"
 		else
-			msg += "<B>It looks severely dented!</B>\n"
-	if (getFireLoss())
-		if (getFireLoss() < maxHealth * 0.375)
-			msg += "It looks slightly charred.\n"
+			msg += "<B>Он выглядит сильно помятым!</B><br>"
+	if(getFireLoss())
+		if(getFireLoss() < maxHealth * 0.375)
+			msg += "Он выглядит слегка обугленным.<br>"
 		else
-			msg += "<B>It looks severely burnt and heat-warped!</B>\n"
+			msg += "<B>Он сильно обгорел и деформирован от жара!</B><br>"
 	msg += "</span>"
 
 	if(opened)
-		msg += "<span class='warning'>Its cover is open and the power cell is [cell ? "installed" : "missing"].</span>\n"
+		msg += "<span class='warning'>Его панель открыта, и батарея [cell ? "установлена" : "отсутствует"].</span><br>"
 	else
-		msg += "Its cover is closed.\n"
+		msg += "Его панель закрыта.<br>"
 
 	if(!has_power)
-		msg += "<span class='warning'>It appears to be running on backup power.</span>\n"
+		msg += "<span class='warning'>Похоже, он работает от резервного питания.</span><br>"
 
 	if(fire_stacks > 0)
-		msg += "It is covered in something flammable.\n"
+		msg += "Он покрыт чем-то горючим.<br>"
 	if(fire_stacks < 0)
-		msg += "It is looks a little soaked.\n"
+		msg += "Он выглядит слегка промокшим.<br>"
 
-	switch(src.stat)
+	switch(stat)
 		if(CONSCIOUS)
-			if(!src.client)	msg += "It appears to be in stand-by mode.\n" //afk
-		if(UNCONSCIOUS)		msg += "<span class='warning'>It doesn't seem to be responding.</span>\n"
-		if(DEAD)			msg += "<span class='deadsay'>It looks completely unsalvageable.</span>\n"
+			if(!client)
+				msg += "Похоже, он находится в режиме ожидания.<br>" //afk
+		if(UNCONSCIOUS)
+			msg += "<span class='warning'>Похоже, он не отвечает.</span><br>"
+		if(DEAD)
+			msg += "<span class='deadsay'>Он выглядит полностью не подлежащим восстановлению.</span><br>"
 
 	if(w_class)
-		msg += "It is a [get_size_flavor()] sized creature.\n"
+		msg += "Это существо [get_size_flavor()] размера.<br>"
 
 	msg += "*---------*</span>"
 
-	if(print_flavor_text()) msg += "\n[print_flavor_text()]\n"
+	var/flavor = print_flavor_text()
+	if(flavor)
+		msg += "<br>[flavor]<br>"
 
-	if (pose)
-		if( findtext(pose,".",-1) == 0 && findtext(pose,"!",-1) == 0 && findtext(pose,"?",-1) == 0 )
-			pose = addtext(pose,".") //Makes sure all emotes end with a period.
-		msg += "\nIt is [pose]"
+	if(pose)
+		if(findtext(pose, ".", -1) == 0 && findtext(pose, "!", -1) == 0 && findtext(pose, "?", -1) == 0)
+			pose = addtext(pose, ".") //Makes sure all emotes end with a period.
+		msg += "<br>Он [pose]"
 
 	to_chat(user, msg)
 

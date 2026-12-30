@@ -39,7 +39,7 @@
 /mob/living/simple_animal/hostile/examine(mob/user)
 	..()
 	if(stat == DEAD)
-		to_chat(user, "<span class='danger'>Кажется, мертв.</span>")
+		to_chat(user, "<span class='danger'>Кажется, мёртв.</span>")
 	else if(health <= maxHealth * 0.2)
 		to_chat(user, "<span class='danger'>Кажется, он сильно ранен.</span>")
 	else if(health <= maxHealth * 0.6)

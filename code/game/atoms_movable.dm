@@ -442,23 +442,23 @@
 /atom/movable/proc/get_size_flavor()
 	switch(w_class)
 		if(SIZE_MIDGET)
-			. = "midget"
+			. = "крошечного"
 		if(SIZE_MINUSCULE)
-			. = "minuscule"
+			. = "миниатюрного"
 		if(SIZE_TINY)
-			. = "tiny"
+			. = "очень маленького"
 		if(SIZE_SMALL)
-			. = "small"
+			. = "маленького"
 		if(SIZE_NORMAL to SIZE_LARGE)
-			. = "medium"
+			. = "среднего"
 		if(SIZE_HUMAN)
-			. = "human"
+			. = "человеческого"
 		if(SIZE_BIG_HUMAN to SIZE_MASSIVE)
-			. = "huge"
+			. = "огромного"
 		if(SIZE_GYGANT to SIZE_GARGANTUAN)
-			. = "gygant"
+			. = "гигантского"
 		else
-			. = "unknown"
+			. = "неизвестного"
 
 	. = EMBED_TIP_MINI(., repeat_string_times("*", w_class))
 

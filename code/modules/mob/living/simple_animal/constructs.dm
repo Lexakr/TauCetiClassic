@@ -61,17 +61,17 @@
 	. = ..()
 
 /mob/living/simple_animal/construct/examine(mob/user)
-	var/msg = "<span cass='info'>*---------*\nThis is [bicon(src)] \a <EM>[src]</EM>!\n"
-	if (src.health < src.maxHealth)
+	var/msg = "<span class='info'>*---------*<br>Это [bicon(src)] <EM>[CASE(src, NOMINATIVE_CASE)]</EM>!<br>"
+	if(health < maxHealth)
 		msg += "<span class='warning'>"
-		if (src.health >= src.maxHealth/2)
-			msg += "It looks slightly dented.\n"
+		if(health >= maxHealth / 2)
+			msg += "Он выглядит слегка повреждённым.<br>"
 		else
-			msg += "<B>It looks severely dented!</B>\n"
+			msg += "<B>Он выглядит сильно повреждённым!</B><br>"
 		msg += "</span>"
 
 	if(w_class)
-		msg += "It is a [get_size_flavor()] sized creature.\n"
+		msg += "Это существо [get_size_flavor()] размера.<br>"
 
 	msg += "*---------*</span>"
 	to_chat(user, msg)

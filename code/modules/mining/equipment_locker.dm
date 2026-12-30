@@ -850,15 +850,15 @@
 /mob/living/simple_animal/hostile/mining_drone/examine(mob/user)
 	..()
 	var/msg = null
-	if (src.health < src.maxHealth)
-		if (src.health >= src.maxHealth * 0.7)
-			msg += "<span class='warning'>It looks slightly dented.</span>\n"
-		else if (src.health <= src.maxHealth * 0.3)
-			msg += "<span class='warning'><B>IT IS FALLING APART!</B></span>\n"
+	if(health < maxHealth)
+		if(health >= maxHealth * 0.7)
+			msg += "<span class='warning'>На корпусе видны небольшие вмятины.</span><br>"
+		else if(health <= maxHealth * 0.3)
+			msg += "<span class='warning'><B>ОН БУКВАЛЬНО РАЗВАЛИВАЕТСЯ НА ЧАСТИ!</B></span><br>"
 		else
-			msg += "<span class='warning'><B>It looks severely dented!</B></span>\n"
+			msg += "<span class='warning'><B>Корпус сильно помятый!</B></span><br>"
 	else
-		msg += "<span class='notice'>It looks undamaged.</span>\n"
+		msg += "<span class='notice'>Он выглядит неповреждённым.</span><br>"
 	to_chat(user, msg)
 
 /mob/living/simple_animal/hostile/mining_drone/emag_act(mob/user)

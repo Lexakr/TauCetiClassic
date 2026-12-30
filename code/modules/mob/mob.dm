@@ -44,7 +44,7 @@
 /mob/examine(mob/user)
 	. = ..()
 	if(w_class)
-		to_chat(user, "It is a [get_size_flavor()] sized creature.")
+		to_chat(user, "Это существо [get_size_flavor()] размера.")
 
 /mob/atom_init()
 	spawn()
@@ -339,7 +339,7 @@
 		if(length_char(msg) <= 40)
 			return "<span class='notice'>[msg]</span>"
 		else
-			return "<span class='notice'>[copytext_char(msg, 1, 37)]... <a href='byond://?src=\ref[src];flavor_more=1'>More...</a></span>"
+			return "<span class='notice'>[copytext_char(msg, 1, 37)]... <a href='byond://?src=\ref[src];flavor_more=1'>Подробнее...</a></span>"
 
 //mob verbs are faster than object verbs. See http://www.byond.com/forum/?post=1326139&page=2#comment8198716 for why this isn't atom/verb/examine()
 /mob/verb/examinate(atom/A as mob|obj|turf in view())
@@ -347,7 +347,7 @@
 	set category = "IC"
 
 	if((sdisabilities & BLIND || blinded) && !in_range(A, usr) || stat == UNCONSCIOUS)
-		to_chat(usr, "<span class='notice'>Something is there but you can't see it.</span>")
+		to_chat(usr, "<span class='notice'>Там что-то есть, но вы не можете это разглядеть.</span>")
 		return
 
 	face_atom(A)
@@ -372,7 +372,7 @@
 	if(!A.name)
 		return
 
-	visible_message("<span class='small'><b>[src]</b> looks at <b>[A]</b>.</span>")
+	visible_message("<span class='small'><b>[src]</b> смотрит на <b>[CASE(A, ACCUSATIVE_CASE)]</b>.</span>")
 
 /mob/verb/pointed(atom/A as mob|obj|turf in view())
 	set name = "Point To"
@@ -486,7 +486,7 @@
 			show_inv(machine)
 
 	if(href_list["flavor_more"])
-		var/datum/browser/popup = new(usr, "window=flavor [name]", "Flavor [name]", 500, 200, ntheme = CSS_THEME_LIGHT)
+		var/datum/browser/popup = new(usr, "window=flavor [name]", "Описание внешности: [name]", 500, 200, ntheme = CSS_THEME_LIGHT)
 		popup.set_content(flavor_text)
 		popup.open()
 	return

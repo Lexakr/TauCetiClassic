@@ -41,7 +41,7 @@
 
 /datum/element/digitalcamo/proc/on_examine(datum/source, mob/M)
 	SIGNAL_HANDLER
-	to_chat(M, "<span class='warning'>[source] skin seems to be shifting like something is moving below it.</span>")
+	to_chat(M, "<span class='warning'>Кожа [CASE(source, GENITIVE_CASE)], кажется, переливается, словно под ней что-то шевелится.</span>")
 
 /datum/element/digitalcamo/proc/can_track(datum/source)
 	SIGNAL_HANDLER

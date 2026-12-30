@@ -27,14 +27,14 @@ var/global/list/spented_examined_objects = list()
 	return points_value
 
 /datum/component/examine_research/proc/begin_scan(mob/user)
-	to_chat(user, "<span class='notice'>You concentrate on scanning [parent].</span>")
+	to_chat(user, "<span class='notice'>Вы сосредотачиваетесь на сканировании [CASE(parent, GENITIVE_CASE)].</span>")
 	if(!do_after(user, 50, FALSE, parent))
-		to_chat(user, "<span class='warning'>You stop scanning [parent].</span>")
+		to_chat(user, "<span class='warning'>Вы прекращаете сканирование [CASE(parent, GENITIVE_CASE)].</span>")
 		return
 	if(calculate_research_value() <= 0)
-		to_chat(user, "<span class='warning'>[parent] have no research value.</span>")
+		to_chat(user, "<span class='warning'>У [CASE(parent, GENITIVE_CASE)] нет исследовательской ценности.</span>")
 		return
-	to_chat(user, "<span class='notice'>[parent] scan earned you [points_value] research points.</span>")
+	to_chat(user, "<span class='notice'>Сканирование [CASE(parent, GENITIVE_CASE)] приносит вам [points_value] [PLURALIZE_RUSSIAN_POINTS(points_value)] исследований.</span>")
 	linked_techweb.research_points += points_value
 	global.spented_examined_objects += parent.type
 

@@ -184,7 +184,7 @@
 
 /obj/item/weapon/card/id/proc/GetDisabilities()
 	if(disabilities.len)
-		var/msg = "Has disability indicators on the card: <span class='warning bold'><B>"
+		var/msg = "На карте указаны особенности здоровья: <span class='warning bold'><B>"
 		for(var/I in 1 to disabilities.len - 1)
 			msg += "[disabilities[I]], "
 		msg += "[disabilities[disabilities.len]].</B></span>"

@@ -263,10 +263,10 @@
 /obj/item/clothing/display_accessories()
 	var/list/displayed_accessories = list()
 	for(var/accessory in accessories)
-		displayed_accessories += "[bicon(accessory)] \a [accessory]"
+		displayed_accessories += "[bicon(accessory)] [CASE(accessory, NOMINATIVE_CASE)]"
 
 	if(displayed_accessories.len)
-		. += " with [get_english_list(displayed_accessories)] attached"
+		. += " (прикреплено: [get_russian_list(displayed_accessories)])"
 
 /obj/item/clothing/proc/_spawn_shreds()
 	set waitfor = FALSE

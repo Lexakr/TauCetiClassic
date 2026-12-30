@@ -4,107 +4,117 @@
 	if(head)
 		skipface = head.flags_inv & HIDEFACE
 
-	var/t_He = "It"
-	var/t_his = "its"
-	var/t_him = "it"
-	var/t_has = "has"
-	var/t_is = "is"
+	var/t_He = "Он"
+	var/t_he = "он"
+	var/t_his = "его"
+	var/t_u_nego = "У него"
+	var/t_wear = "носит"
+	var/t_hold = "держит"
+	var/t_look = "выглядит"
+	var/t_react = "реагирует"
+	var/t_sleep = "спит"
+	var/t_breathe = "дышит"
+	var/t_short = ""
+	var/t_soaked = "промокшим"
 
-	var/msg = "<span class='info'>*---------*\nThis is "
+	var/msg = "<span class='info'>*---------*<br>Это "
 
 	if(skipface)
-		t_He = "They"
-		t_his = "their"
-		t_him = "them"
-		t_has = "have"
-		t_is = "are"
-	else
-		t_He = "He"
-		t_his = "his"
-		t_him = "him"
+		t_He = "Они"
+		t_he = "они"
+		t_his = "их"
+		t_u_nego = "У них"
+		t_wear = "носят"
+		t_hold = "держат"
+		t_look = "выглядят"
+		t_react = "реагируют"
+		t_sleep = "спят"
+		t_breathe = "дышат"
+		t_short = "ы"
+		t_soaked = "промокшими"
 
-	msg += "<EM>[src.name]</EM>!\n"
+	msg += "<EM>[name]</EM>!<br>"
 
 	//head
 	if(head)
 		if(head.blood_DNA)
-			msg += "<span class='warning'>[t_He] [t_is] wearing [bicon(head)] [head.gender==PLURAL?"some":"a"] [head.dirt_description()] on [t_his] head!</span>\n"
+			msg += "<span class='warning'>[t_He] [t_wear] на голове [bicon(head)] [head.dirt_description(null, ACCUSATIVE_CASE)]!</span><br>"
 		else if(head.wet)
-			msg += "<span class='wet'>[t_He] [t_is] wearing [bicon(head)] [head.gender==PLURAL?"some":"a"] wet [head.name] on [t_his] head!</span>\n"
+			msg += "<span class='wet'>[t_He] [t_wear] на голове [bicon(head)] [ANYMORPH(head, "мокрый", "мокрую", "мокрое", "мокрые")] [CASE(head, ACCUSATIVE_CASE)]!</span><br>"
 		else
-			msg += "[t_He] [t_is] wearing [bicon(head)] \a [head] on [t_his] head.\n"
+			msg += "[t_He] [t_wear] на голове [bicon(head)] [CASE(head, ACCUSATIVE_CASE)].<br>"
 
 	//back
 	if(back)
 		if(back.blood_DNA)
-			msg += "<span class='warning'>[t_He] [t_has] [bicon(back)] [back.gender==PLURAL?"some":"a"] [back.dirt_description()] on [t_his] back.</span>\n"
+			msg += "<span class='warning'>[t_He] [t_wear] на спине [bicon(back)] [back.dirt_description(null, ACCUSATIVE_CASE)].</span><br>"
 		else if(back.wet)
-			msg += "<span class='wet'>[t_He] [t_has] [bicon(back)] [back.gender==PLURAL?"some":"a"] wet [back] on [t_his] back.</span>\n"
+			msg += "<span class='wet'>[t_He] [t_wear] на спине [bicon(back)] [ANYMORPH(back, "мокрый", "мокрую", "мокрое", "мокрые")] [CASE(back, ACCUSATIVE_CASE)].</span><br>"
 		else
-			msg += "[t_He] [t_has] [bicon(back)] \a [back] on [t_his] back.\n"
+			msg += "[t_He] [t_wear] на спине [bicon(back)] [CASE(back, ACCUSATIVE_CASE)].<br>"
 
 	//hand (err.. mouth!)
 	if(!skipface && mouth && !(mouth.flags&ABSTRACT)) // Yesh, hide hand if face is obscured. Err, i mean mouth!
 		if(mouth.blood_DNA)
-			msg += "<span class='warning'>[t_He] [t_is] holding [bicon(mouth)] [mouth.gender==PLURAL?"some":"a"] [mouth.dirt_description()] in [t_his] mouth!</span>\n"
+			msg += "<span class='warning'>[t_He] [t_hold] в пасти [bicon(mouth)] [mouth.dirt_description(null, ACCUSATIVE_CASE)]!</span><br>"
 		else if(mouth.wet)
-			msg += "<span class='wet'>[t_He] [t_is] holding [bicon(mouth)] [mouth.gender==PLURAL?"some":"a"] wet [mouth.name] in [t_his] mouth!</span>\n"
+			msg += "<span class='wet'>[t_He] [t_hold] в пасти [bicon(mouth)] [ANYMORPH(mouth, "мокрый", "мокрую", "мокрое", "мокрые")] [CASE(mouth, ACCUSATIVE_CASE)]!</span><br>"
 		else
-			msg += "[t_He] [t_is] holding [bicon(mouth)] \a [mouth] in [t_his] mouth.\n"
+			msg += "[t_He] [t_hold] в пасти [bicon(mouth)] [CASE(mouth, ACCUSATIVE_CASE)].<br>"
 
 	//handcuffed?
 	if(handcuffed)
 		if(istype(handcuffed, /obj/item/weapon/handcuffs/cable))
-			msg += "<span class='warning'>[t_He] [t_is] [bicon(handcuffed)] restrained with cable!</span>\n"
+			msg += "<span class='warning'>[t_He] [bicon(handcuffed)] связан[t_short] кабельной стяжкой!</span><br>"
 		else
-			msg += "<span class='warning'>[t_He] [t_is] [bicon(handcuffed)] handcuffed!</span>\n"
+			msg += "<span class='warning'>[t_He] [bicon(handcuffed)] в наручниках!</span><br>"
 
 	//buckled
 	if(buckled)
-		msg += "<span class='warning'>[t_He] [t_is] [bicon(buckled)] buckled to [buckled]!</span>\n"
+		msg += "<span class='warning'>[t_He] [bicon(buckled)] пристёгнут[t_short] к [CASE(buckled, DATIVE_CASE)]!</span><br>"
 
 	//ID
 	if(neck)
-		msg += "[t_He] [t_is] wearing [bicon(neck)] \a [neck] on [t_his] neck.\n"
+		msg += "[t_He] [t_wear] на шее [bicon(neck)] [CASE(neck, ACCUSATIVE_CASE)].<br>"
 
-	var/distance = get_dist(user,src)
+	var/distance = get_dist(user, src)
 	if(isobserver(user) || user.stat == DEAD) // ghosts can see anything
 		distance = 1
 
 	if(stat == DEAD)
 		if(distance <= 3)
-			msg += "<span class='warning'>[t_He] does not appear to be breathing.</span>\n"
+			msg += "<span class='warning'>Похоже, [t_he] не [t_breathe].</span><br>"
 	else
 		msg += "<span class='warning'>"
-		if (getBruteLoss())
-			if (getBruteLoss() < 30)
-				msg += "It has minor bruising.\n"
+		if(getBruteLoss())
+			if(getBruteLoss() < 30)
+				msg += "[t_u_nego] лёгкие ушибы.<br>"
 			else
-				msg += "<B>It has severe bruising!</B>\n"
-		if (getFireLoss())
-			if (getFireLoss() < 30)
-				msg += "It has minor burns.\n"
+				msg += "<B>[t_u_nego] серьёзные ушибы!</B><br>"
+		if(getFireLoss())
+			if(getFireLoss() < 30)
+				msg += "[t_u_nego] лёгкие ожоги.<br>"
 			else
-				msg += "<B>It has severe burns!</B>\n"
+				msg += "<B>[t_u_nego] серьёзные ожоги!</B><br>"
 		if(fire_stacks > 0)
-			msg += "[t_He] [t_is] covered in something flammable.\n"
+			msg += "[t_He] покрыт[t_short] чем-то горючим.<br>"
 		if(fire_stacks < 0)
-			msg += "[t_He] look[t_is] a little soaked.\n"
-		if (stat == UNCONSCIOUS)
-			msg += "[t_He] [t_is]n't responding to anything around [t_him] and seems to be asleep.\n"
+			msg += "[t_He] [t_look] слегка [t_soaked].<br>"
+		if(stat == UNCONSCIOUS)
+			msg += "[t_He] не [t_react] на происходящее вокруг и, похоже, [t_sleep].<br>"
 		msg += "</span>"
 
 	if(ishuman(user) && user.stat == CONSCIOUS && distance <= 1)
-		visible_message("[user] checks [src]'s pulse.")
+		visible_message("[user] проверяет пульс у [src].")
 		spawn(15)
 			if(distance <= 1 && user && user.stat != UNCONSCIOUS)
 				if(stat == DEAD)
-					to_chat(user, "<span class='deadsay'>[t_He] has no pulse[src.client ? "" : " and [t_his] soul has departed"]...</span>")
+					to_chat(user, "<span class='deadsay'>[t_u_nego] нет пульса[client ? "" : ", и [t_his] душа покинула тело"]...</span>")
 				else
-					to_chat(user, "<span class='deadsay'>[t_He] has a pulse!</span>")
+					to_chat(user, "<span class='deadsay'>[t_u_nego] есть пульс!</span>")
 
 	if(w_class)
-		msg += "[t_He] [t_is] a [get_size_flavor()] sized creature.\n"
+		msg += "Это существо [get_size_flavor()] размера.<br>"
 
 	msg += "*---------*</span>"
 

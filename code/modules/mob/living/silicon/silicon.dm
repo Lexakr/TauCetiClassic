@@ -194,7 +194,7 @@
 
 /mob/living/silicon/examine(mob/user) //Displays a silicon's laws to ghosts
 	if(laws && isobserver(user))
-		to_chat(user, "<b>[src] has the following laws:</b><br>[write_laws()]")
+		to_chat(user, "<b>У [src] действуют следующие законы:</b><br>[write_laws()]")
 
 /mob/living/silicon/update_canmove(no_transform)
 	return

@@ -88,7 +88,7 @@
 - **Ловушки:** Не трогать `command=`/`id=` в `skin.dmf` и ключи Redux/localStorage в `tgui-panel`.
 - **DoD:** `NODE_VERSION=20 bash scripts/build_tgui.sh` зелёный; клиентские кнопки, вкладки и настройки чата на русском.
 
-### `[~]` `WP-1.2` — Базовый осмотр (`examine()`)
+### `[x]` `WP-1.2` — Базовый осмотр (`examine()`)
 - **Объём:** [atoms.dm](../../code/game/atoms.dm#L298-L355) (`get_examine_name`, `get_examine_string`, `examine`, `dirt_description`), [examine.dm](../../code/modules/mob/living/carbon/human/examine.dm) (`619` строк), осмотр других мобов (силиконы, животные, ксеносы).
 - **Зависимости:** `WP-0.2`, `WP-0.6` (для реагентов в ёмкостях при осмотре).
 - **Ловушки:** Избегать конструкций типа «Это a wrench.» — убирать английские артикли `\a`/`a`/`some`, аккуратно использовать `CASE()`.

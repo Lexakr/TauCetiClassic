@@ -180,7 +180,7 @@
 	if(isliving(user))
 		var/mob/living/L = user
 		if(light_amount <= 3)
-			var/msg = "<span cass='info'>Здесь слишком темно...</span>"
+			var/msg = "<span class='info'>Здесь слишком темно...</span>"
 			to_chat(L, msg)
 			return
 		else

@@ -641,26 +641,26 @@ ADD_TO_GLOBAL_LIST(/mob/living/simple_animal/hostile/replicator, alive_replicato
 	if(!RAI)
 		return
 
-	to_chat(user, "<span class='notice'>[ckey ? "Is currently" : "Was lastly"] under the influence of [RAI.presence_name].</span>")
+	to_chat(user, "<span class='notice'>[ckey ? "В данный момент находится" : "В последний раз находился"] под управлением [RAI.presence_name].</span>")
 	if(length(RAI.acquired_upgrades) > 0)
-		to_chat(user, "<span class='notice'>They have the following upgrades:\n[RAI.get_upgrades_string()]</span>")
+		to_chat(user, "<span class='notice'>Установлены следующие улучшения:<br>[RAI.get_upgrades_string()]</span>")
 
 	if(is_controlled())
 		if(user == src && FR.upgrades_amount > length(RAI.acquired_upgrades))
-			to_chat(user, "<span class='bold notice'><a href='byond://?src=\ref[src];replicator_upgrade=1'>Upgrade Prospectives Analyzed. Click here to upgrade.</a></span>")
+			to_chat(user, "<span class='bold notice'><a href='byond://?src=\ref[src];replicator_upgrade=1'>Перспективы улучшения проанализированы. Нажмите здесь, чтобы улучшиться.</a></span>")
 		return
 
 	switch(state)
 		if(REPLICATOR_STATE_HARVESTING)
-			to_chat(user, "<span class='notice'>They are currently harvesting.</span>")
+			to_chat(user, "<span class='notice'>В данный момент собирает ресурсы.</span>")
 		if(REPLICATOR_STATE_HELPING)
-			to_chat(user, "<span class='notice'>They are currently assisting another unit.</span>")
+			to_chat(user, "<span class='notice'>В данный момент помогает другому модулю.</span>")
 		if(REPLICATOR_STATE_WANDERING)
-			to_chat(user, "<span class='notice'>They are currently wandering, idly.</span>")
+			to_chat(user, "<span class='notice'>В данный момент бесцельно бродит.</span>")
 		if(REPLICATOR_STATE_GOING_TO_HELP)
-			to_chat(user, "<span class='notice'>They are currently moving in to assist another unit.</span>")
+			to_chat(user, "<span class='notice'>В данный момент направляется на помощь другому модулю.</span>")
 		if(REPLICATOR_STATE_COMBAT, REPLICATOR_STATE_AI_COMBAT)
-			to_chat(user, "<span class='warning'>BATTLESTATIONS! FULL COMBAT MODE ENGAGED! RED ALERT!</span>")
+			to_chat(user, "<span class='warning'>БОЕВАЯ ТРЕВОГА! АКТИВИРОВАН ПОЛНЫЙ БОЕВОЙ РЕЖИМ! КРАСНЫЙ КОД!</span>")
 
 /mob/living/simple_animal/hostile/replicator/proc/on_clientmob_move(datum/source, atom/NewLoc, movedir)
 	SIGNAL_HANDLER

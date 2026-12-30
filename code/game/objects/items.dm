@@ -214,8 +214,13 @@
 	. = ..()
 
 	if(w_class || wet)
-
-		var/stat_flavor = "It is a[wet ? " wet" : ""] [w_class ? "[get_size_flavor()] sized" : ""] item."
+		var/stat_flavor
+		if(wet && w_class)
+			stat_flavor = "Этот предмет мокрый и [get_size_flavor()] размера."
+		else if(wet)
+			stat_flavor = "Этот предмет мокрый."
+		else
+			stat_flavor = "Этот предмет [get_size_flavor()] размера."
 
 		if(wet)
 			stat_flavor = "<span class='wet'>[stat_flavor]</span>"
