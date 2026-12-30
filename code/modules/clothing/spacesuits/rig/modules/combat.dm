@@ -1,6 +1,8 @@
 /obj/item/rig_module/device/flash
 	name = "hardsuit mounted flash"
-	desc = "You are the law."
+	cases = list("встроенная вспышка скафандра", "встроенной вспышки скафандра", "встроенной вспышке скафандра", "встроенную вспышку скафандра", "встроенной вспышкой скафандра", "встроенной вспышке скафандра")
+	gender = FEMALE
+	desc = "Вы — закон."
 	icon_state = "flash"
 	interface_name = "mounted flash"
 	interface_desc = "Disorientates your target by blinding them with a bright light."
@@ -9,7 +11,9 @@
 
 /obj/item/rig_module/grenade_launcher
 	name = "hardsuit mounted grenade launcher"
-	desc = "A shoulder-mounted micro-explosive dispenser."
+	cases = list("подствольный гранатомёт скафандра", "подствольного гранатомёта скафандра", "подствольному гранатомёту скафандра", "подствольный гранатомёт скафандра", "подствольным гранатомётом скафандра", "подствольном гранатомёте скафандра")
+	gender = MALE
+	desc = "Наплечная установка для запуска микрогранат."
 	selectable = TRUE
 	icon_state = "grenadelauncher"
 	suit_overlay = "grenade"
@@ -91,8 +95,10 @@
 
 /obj/item/rig_module/grenade_launcher/cleaner
 	name = "hardsuit mounted cleaning grenade launcher"
+	cases = list("гранатомёт чистящих гранат скафандра", "гранатомёта чистящих гранат скафандра", "гранатомёту чистящих гранат скафандра", "гранатомёт чистящих гранат скафандра", "гранатомётом чистящих гранат скафандра", "гранатомёте чистящих гранат скафандра")
+	gender = MALE
 	interface_name = "cleaning grenade launcher"
-	desc = "A shoulder-mounted micro-explosive dispenser designed only to accept standard cleaning foam grenades."
+	desc = "Наплечная пусковая установка, рассчитанная только на стандартные гранаты с чистящей пеной."
 
 /obj/item/rig_module/grenade_launcher/cleaner/init_charges()
 	charges = list()
@@ -100,8 +106,10 @@
 
 /obj/item/rig_module/grenade_launcher/smoke
 	name = "hardsuit mounted smoke grenade launcher"
+	cases = list("гранатомёт дымовых гранат скафандра", "гранатомёта дымовых гранат скафандра", "гранатомёту дымовых гранат скафандра", "гранатомёт дымовых гранат скафандра", "гранатомётом дымовых гранат скафандра", "гранатомёте дымовых гранат скафандра")
+	gender = MALE
 	interface_name = "smoke grenade launcher"
-	desc = "A shoulder-mounted micro-explosive dispenser designed only to accept standard smoke grenades."
+	desc = "Наплечная пусковая установка, рассчитанная только на стандартные дымовые гранаты."
 
 /obj/item/rig_module/grenade_launcher/smoke/init_charges()
 	charges = list()
@@ -109,8 +117,10 @@
 
 /obj/item/rig_module/grenade_launcher/mfoam
 	name = "hardsuit mounted foam grenade launcher"
+	cases = list("гранатомёт металл-пенных гранат скафандра", "гранатомёта металл-пенных гранат скафандра", "гранатомёту металл-пенных гранат скафандра", "гранатомёт металл-пенных гранат скафандра", "гранатомётом металл-пенных гранат скафандра", "гранатомёте металл-пенных гранат скафандра")
+	gender = MALE
 	interface_name = "foam grenade launcher"
-	desc = "A shoulder-mounted micro-explosive dispenser designed only to accept standard metal foam grenades."
+	desc = "Наплечная пусковая установка, рассчитанная только на стандартные гранаты с металлической пеной."
 
 /obj/item/rig_module/grenade_launcher/mfoam/init_charges()
 	charges = list()
@@ -118,8 +128,10 @@
 
 /obj/item/rig_module/grenade_launcher/flashbang
 	name = "hardsuit mounted flashbang grenade launcher"
+	cases = list("гранатомёт светошумовых гранат скафандра", "гранатомёта светошумовых гранат скафандра", "гранатомёту светошумовых гранат скафандра", "гранатомёт светошумовых гранат скафандра", "гранатомётом светошумовых гранат скафандра", "гранатомёте светошумовых гранат скафандра")
+	gender = MALE
 	interface_name = "flashbang grenade launcher"
-	desc = "A shoulder-mounted micro-explosive dispenser designed only to accept standard flashbang grenades."
+	desc = "Наплечная пусковая установка, рассчитанная только на стандартные светошумовые гранаты."
 
 /obj/item/rig_module/grenade_launcher/flashbang/init_charges()
 	charges = list()
@@ -127,7 +139,9 @@
 
 /obj/item/rig_module/mounted
 	name = "hardsuit mounted laser rifle"
-	desc = "A shoulder-mounted battery-powered laser rifle mount."
+	cases = list("встроенная лазерная винтовка скафандра", "встроенной лазерной винтовки скафандра", "встроенной лазерной винтовке скафандра", "встроенную лазерную винтовку скафандра", "встроенной лазерной винтовкой скафандра", "встроенной лазерной винтовке скафандра")
+	gender = FEMALE
+	desc = "Наплечное крепление для аккумуляторной лазерной винтовки."
 	selectable = TRUE
 	usable = FALSE
 	module_cooldown = 0
@@ -181,7 +195,9 @@
 
 /obj/item/rig_module/mounted/taser
 	name = "hardsuit mounted taser"
-	desc = "A palm-mounted nonlethal energy projector."
+	cases = list("встроенный тазер скафандра", "встроенного тазера скафандра", "встроенному тазеру скафандра", "встроенный тазер скафандра", "встроенным тазером скафандра", "встроенном тазере скафандра")
+	gender = MALE
+	desc = "Нелетальный энергетический излучатель, крепящийся на ладонь."
 	icon_state = "taser"
 	suit_overlay = "mounted-taser"
 	use_power_cost = 0

@@ -3,6 +3,8 @@
 // common setup
 /obj/item/clothing/head/helmet/space/rig/forts
 	name = "forts team helmet"
+	cases = list("шлем команды «Форты»", "шлема команды «Форты»", "шлему команды «Форты»", "шлем команды «Форты»", "шлемом команды «Форты»", "шлеме команды «Форты»")
+	gender = MALE
 	armor = list(melee = 50, bullet = 35, laser = 30,energy = 15, bomb = 30, bio = 100, rad = 60)
 	max_heat_protection_temperature = FIRE_HELMET_MAX_HEAT_PROTECTION_TEMPERATURE
 	can_be_modded = FALSE
@@ -11,6 +13,8 @@
 
 /obj/item/clothing/suit/space/rig/forts
 	name = "forts team suit"
+	cases = list("скафандр команды «Форты»", "скафандра команды «Форты»", "скафандру команды «Форты»", "скафандр команды «Форты»", "скафандром команды «Форты»", "скафандре команды «Форты»")
+	gender = MALE
 	w_class = SIZE_SMALL
 	can_be_modded = FALSE
 	allowed = list(/obj/item/weapon/gun,/obj/item/ammo_box/magazine,/obj/item/ammo_casing,

@@ -1,6 +1,8 @@
 /obj/item/rig_module/device
 	name = "mounted device"
-	desc = "Some kind of hardsuit mount."
+	cases = list("встроенное устройство", "встроенного устройства", "встроенному устройству", "встроенное устройство", "встроенным устройством", "встроенном устройстве")
+	gender = NEUTER
+	desc = "Какой-то модуль для крепления на скафандр."
 	usable = FALSE
 	selectable = TRUE
 	toggleable = FALSE
@@ -11,7 +13,9 @@
 
 /obj/item/rig_module/device/healthscanner
 	name = "hardsuit health scanner module"
-	desc = "A hardsuit-mounted health scanner."
+	cases = list("модуль сканера здоровья скафандра", "модуля сканера здоровья скафандра", "модулю сканера здоровья скафандра", "модуль сканера здоровья скафандра", "модулем сканера здоровья скафандра", "модуле сканера здоровья скафандра")
+	gender = MALE
+	desc = "Встроенный в скафандр сканер здоровья."
 	icon_state = "scanner"
 	interface_name = "health scanner"
 	interface_desc = "Shows an informative health readout when used on a subject."
@@ -21,7 +25,9 @@
 
 /obj/item/rig_module/device/analyzer
 	name = "hardsuit analyzer module"
-	desc = "A hardsuit-mounted atmospherics and anomalies scanner."
+	cases = list("модуль анализатора скафандра", "модуля анализатора скафандра", "модулю анализатора скафандра", "модуль анализатора скафандра", "модулем анализатора скафандра", "модуле анализатора скафандра")
+	gender = MALE
+	desc = "Встроенный в скафандр анализатор атмосферы и аномалий."
 	icon_state = "analyzer"
 	interface_name = "Analyzer"
 	interface_desc = "Shows anomalies frequencies and reports current gas levels when used."
@@ -36,7 +42,9 @@
 
 /obj/item/rig_module/device/science_tool
 	name = "hardsuit science tool module"
-	desc = "A hardsuit-mounted tool for gathering research points."
+	cases = list("модуль научного прибора скафандра", "модуля научного прибора скафандра", "модулю научного прибора скафандра", "модуль научного прибора скафандра", "модулем научного прибора скафандра", "модуле научного прибора скафандра")
+	gender = MALE
+	desc = "Встроенный в скафандр прибор для сбора исследовательских данных."
 	icon_state = "scitool"
 	interface_name = "Science tool"
 	interface_desc = "Used to collect research data from different sources."
@@ -47,7 +55,9 @@
 
 /obj/item/rig_module/device/drill
 	name = "hardsuit drill mount"
-	desc = "A very heavy diamond-tipped drill."
+	cases = list("встроенный бур скафандра", "встроенного бура скафандра", "встроенному буру скафандра", "встроенный бур скафандра", "встроенным буром скафандра", "встроенном буре скафандра")
+	gender = MALE
+	desc = "Очень тяжёлый бур с алмазным наконечником."
 	icon_state = "drill"
 	suit_overlay = "mounted-drill"
 	interface_name = "mounted drill"
@@ -59,7 +69,9 @@
 
 /obj/item/rig_module/device/anomaly_scanner
 	name = "hardsuit anomaly scanner module"
-	desc = "You think it's called an Elder Sarsparilla or something."
+	cases = list("модуль сканера аномалий скафандра", "модуля сканера аномалий скафандра", "модулю сканера аномалий скафандра", "модуль сканера аномалий скафандра", "модулем сканера аномалий скафандра", "модуле сканера аномалий скафандра")
+	gender = MALE
+	desc = "Кажется, он называется «Старейшина Сарсапарилла» или как-то так."
 	icon_state = "eldersasparilla"
 	interface_name = "Alden-Saraspova counter"
 	interface_desc = "An exotic particle detector commonly used by xenoarchaeologists."
@@ -72,7 +84,9 @@
 
 /obj/item/rig_module/device/orescanner
 	name = "hardsuit ore scanner module"
-	desc = "A clunky old ore scanner."
+	cases = list("модуль сканера руды скафандра", "модуля сканера руды скафандра", "модулю сканера руды скафандра", "модуль сканера руды скафандра", "модулем сканера руды скафандра", "модуле сканера руды скафандра")
+	gender = MALE
+	desc = "Громоздкий старый сканер руды."
 	icon_state = "scanner"
 	interface_name = "ore detector"
 	interface_desc = "A sonar system for detecting large masses of ore."
@@ -107,7 +121,9 @@
 
 /obj/item/rig_module/device/rcd
 	name = "hardsuit RCD mount"
-	desc = "A cell-powered rapid construction device for a hardsuit."
+	cases = list("встроенный RCD скафандра", "встроенного RCD скафандра", "встроенному RCD скафандру", "встроенный RCD скафандра", "встроенным RCD скафандра", "встроенном RCD скафандра")
+	gender = MALE
+	desc = "Работающий от батареи модуль быстрого строительства для скафандра."
 	icon_state = "rcd"
 	interface_name = "mounted RCD"
 	interface_desc = "A device for building or removing walls. Cell-powered."
@@ -153,7 +169,9 @@
 
 /obj/item/rig_module/chem_dispenser
 	name = "hardsuit mounted chemical dispenser"
-	desc = "A complex web of tubing and needles suitable for hardsuit use."
+	cases = list("встроенный хим-дозатор скафандра", "встроенного хим-дозатора скафандра", "встроенному хим-дозатору скафандра", "встроенный хим-дозатор скафандра", "встроенным хим-дозатором скафандра", "встроенном хим-дозаторе скафандра")
+	gender = MALE
+	desc = "Сложное сплетение трубок и игл, приспособленное для установки в скафандр."
 	icon_state = "injector"
 	suit_overlay = "mounted-injector"
 	usable = TRUE
@@ -281,7 +299,9 @@
 
 /obj/item/rig_module/chem_dispenser/combat
 	name = "hardsuit combat chemical injector"
-	desc = "A complex web of tubing and needles suitable for hardsuit use."
+	cases = list("боевой хим-инжектор скафандра", "боевого хим-инжектора скафандра", "боевому хим-инжектору скафандра", "боевой хим-инжектор скафандра", "боевым хим-инжектором скафандра", "боевом хим-инжекторе скафандра")
+	gender = MALE
+	desc = "Сложное сплетение трубок и игл, приспособленное для установки в скафандр."
 	suit_overlay = null // hidden
 
 	interface_name = "combat chem dispenser"
@@ -296,7 +316,9 @@
 
 /obj/item/rig_module/chem_dispenser/medical
 	name = "hardsuit mounted chemical injector"
-	desc = "A complex web of tubing and needles suitable for hardsuit use."
+	cases = list("встроенный хим-инжектор скафандра", "встроенного хим-инжектора скафандра", "встроенному хим-инжектору скафандра", "встроенный хим-инжектор скафандра", "встроенным хим-инжектором скафандра", "встроенном хим-инжекторе скафандра")
+	gender = MALE
+	desc = "Сложное сплетение трубок и игл, приспособленное для установки в скафандр."
 	selectable = TRUE // Also can inject others
 
 	interface_name = "medical chem dispenser"
@@ -318,6 +340,8 @@
 
 /obj/item/rig_module/chem_dispenser/medical/ert // variant for the medical ert rigs
 	name = "hardsuit mounted chemical injector"
+	cases = list("встроенный хим-инжектор скафандра", "встроенного хим-инжектора скафандра", "встроенному хим-инжектору скафандра", "встроенный хим-инжектор скафандра", "встроенным хим-инжектором скафандра", "встроенном хим-инжекторе скафандра")
+	gender = MALE
 
 /obj/item/rig_module/chem_dispenser/medical/ert/init_charges()
 	charges = list()
@@ -331,6 +355,8 @@
 
 /obj/item/rig_module/cooling_unit
 	name = "hardsuit mounted cooling unit"
+	cases = list("модуль охлаждения скафандра", "модуля охлаждения скафандра", "модулю охлаждения скафандра", "модуль охлаждения скафандра", "модулем охлаждения скафандра", "модуле охлаждения скафандра")
+	gender = MALE
 	icon_state = "cloak"
 	toggleable = TRUE
 	origin_tech = "engineering=3;programming=3"
@@ -361,11 +387,15 @@
 
 /obj/item/rig_module/cooling_unit/advanced
 	name = "advanced hardsuit mounted cooling unit"
+	cases = list("улучшенный модуль охлаждения скафандра", "улучшенного модуля охлаждения скафандра", "улучшенному модулю охлаждения скафандра", "улучшенный модуль охлаждения скафандра", "улучшенным модулем охлаждения скафандра", "улучшенном модуле охлаждения скафандра")
+	gender = MALE
 	charge_consumption = 20
 	interface_name = "advanced mounted cooling unit"
 
 /obj/item/rig_module/emp_shield
 	name = "hardsuit EMP shield"
+	cases = list("ЭМИ-щит скафандра", "ЭМИ-щита скафандра", "ЭМИ-щиту скафандра", "ЭМИ-щит скафандра", "ЭМИ-щитом скафандра", "ЭМИ-щите скафандра")
+	gender = MALE
 	icon_state = "powersink"
 	interface_desc = "Device for protecting the hardsuit from EMP. Can withstand 5 EMPs."
 	origin_tech = "engineering=2;magnets=2"
@@ -374,12 +404,16 @@
 
 /obj/item/rig_module/emp_shield/adv
 	name = "hardsuit advanced EMP shield"
+	cases = list("улучшенный ЭМИ-щит скафандра", "улучшенного ЭМИ-щита скафандра", "улучшенному ЭМИ-щиту скафандра", "улучшенный ЭМИ-щит скафандра", "улучшенным ЭМИ-щитом скафандра", "улучшенном ЭМИ-щите скафандра")
+	gender = MALE
 	interface_desc = "Device for protecting the hardsuit from EMP. Can withstand 20 EMPs."
 	origin_tech = "engineering=2;magnets=2;bluespace=3;"
 	uses = 20
 
 /obj/item/rig_module/teleporter_stabilizer
 	name = "hardsuit teleporter stabilizer"
+	cases = list("стабилизатор телепортации скафандра", "стабилизатора телепортации скафандра", "стабилизатору телепортации скафандра", "стабилизатор телепортации скафандра", "стабилизатором телепортации скафандра", "стабилизаторе телепортации скафандра")
+	gender = MALE
 	icon_state = "scanner"
 	origin_tech = "engineering=3;programming=3;bluespace=2;"
 	interface_name = "mounted wormhole stabilizer"
@@ -410,7 +444,9 @@
 
 /obj/item/rig_module/selfrepair
 	name = "hardsuit self-repair module"
-	desc = "A somewhat complicated looking complex full of tools."
+	cases = list("модуль саморемонта скафандра", "модуля саморемонта скафандра", "модулю саморемонта скафандра", "модуль саморемонта скафандра", "модулем саморемонта скафандра", "модуле саморемонта скафандра")
+	gender = MALE
+	desc = "Довольно сложный с виду механизм, набитый инструментами."
 	icon_state = "selfrepair"
 	interface_name = "self-repair module"
 	interface_desc = "A module capable of repairing stuctural rig damage on the spot."
@@ -497,6 +533,8 @@
 
 /obj/item/rig_module/selfrepair/adv
 	name = "hardsuit advanced self-repair module"
+	cases = list("улучшенный модуль саморемонта скафандра", "улучшенного модуля саморемонта скафандра", "улучшенному модулю саморемонта скафандра", "улучшенный модуль саморемонта скафандра", "улучшенным модулем саморемонта скафандра", "улучшенном модуле саморемонта скафандра")
+	gender = MALE
 
 /obj/item/rig_module/selfrepair/adv/process_module()
 	if(!active)
@@ -558,6 +596,8 @@
 
 /obj/item/rig_module/med_teleport
 	name = "hardsuit medical teleport system"
+	cases = list("система медицинской телепортации скафандра", "системы медицинской телепортации скафандра", "системе медицинской телепортации скафандра", "систему медицинской телепортации скафандра", "системой медицинской телепортации скафандра", "системе медицинской телепортации скафандра")
+	gender = FEMALE
 	origin_tech = "programming=2;materials=2;bluespace=1"
 	interface_name = "automated medical teleport system"
 	interface_desc = "System capable of saving the suit owner. But only once"
@@ -616,7 +656,9 @@
 
 /obj/item/rig_module/nuclear_generator
 	name = "hardsuit nuclear reactor module"
-	desc = "Looks like a small machine of doom"
+	cases = list("ядерный реактор скафандра", "ядерного реактора скафандра", "ядерному реактору скафандра", "ядерный реактор скафандра", "ядерным реактором скафандра", "ядерном реакторе скафандра")
+	gender = MALE
+	desc = "Выглядит как крошечная машина судного дня."
 	origin_tech = "programming=4;engineering=4;bluespace=4;powerstorage=4"
 	interface_name = "compact nuclear reactor"
 	interface_desc = "Passively generates energy. Becomes very unstable if damaged"
@@ -659,7 +701,9 @@
 
 /obj/item/rig_module/mounted_relay
 	name = "hardsuit mounted relay module"
-	desc = "Can relay radio signals from other sectors"
+	cases = list("встроенный ретранслятор скафандра", "встроенного ретранслятора скафандра", "встроенному ретранслятору скафандра", "встроенный ретранслятор скафандра", "встроенным ретранслятором скафандра", "встроенном ретрансляторе скафандра")
+	gender = MALE
+	desc = "Способен ретранслировать радиосигналы из других секторов."
 	origin_tech = "programming=6;engineering=6;bluespace=6"
 	interface_name = "portable radio relay"
 	interface_desc = "Can transmit messages to other  sectors as well as receive. Consumes a lot of energy when active."
@@ -706,7 +750,9 @@
 
 /obj/item/rig_module/device/extinguisher
 	name = "hardsuit fire extinguisher"
-	desc = "Hardsuit mounted fire extinguisher designed to work in hazardous environments."
+	cases = list("огнетушитель скафандра", "огнетушителя скафандра", "огнетушителю скафандра", "огнетушитель скафандра", "огнетушителем скафандра", "огнетушителе скафандра")
+	gender = MALE
+	desc = "Встроенный в скафандр огнетушитель, рассчитанный на работу в опасных условиях."
 	icon_state = "extinguisher"
 	interface_name = "fire extinguisher"
 	interface_desc = "Hardsuit mounted fire extinguisher."
@@ -739,7 +785,9 @@
 
 /obj/item/rig_module/metalfoam_spray
 	name = "hardsuit metal foam spray"
-	desc = "Hardsuit mounted metal foam spray designed to quickly patch holes."
+	cases = list("распылитель металлической пены скафандра", "распылителя металлической пены скафандра", "распылителю металлической пены скафандра", "распылитель металлической пены скафандра", "распылителем металлической пены скафандра", "распылителе металлической пены скафандра")
+	gender = MALE
+	desc = "Встроенный в скафандр распылитель металлической пены для быстрого латания пробоин."
 	icon_state = "metalfoam_spray"
 	interface_name = "metal foam spray"
 	interface_desc = "Hardsuit mounted metal foam spray designed to quickly patch holes."
@@ -818,7 +866,9 @@
 
 /obj/item/rig_module/stealth
 	name = "hardsuit stealth system"
-	desc = "System that makes hardsuit invisible."
+	cases = list("система маскировки скафандра", "системы маскировки скафандра", "системе маскировки скафандра", "систему маскировки скафандра", "системой маскировки скафандра", "системе маскировки скафандра")
+	gender = FEMALE
+	desc = "Система, делающая скафандр невидимым."
 	interface_name = "Turn invisibility"
 	interface_desc = "System that makes hardsuit invisible."
 	origin_tech = "engineering=6;programming=6;bluespace=6;combat=6;phorontech=6"
@@ -859,7 +909,9 @@
 
 /obj/item/rig_module/syndiemmessage
 	name = "Syndicate emergency message"
-	desc = "Special syndicate system emergency message."
+	cases = list("модуль экстренного сообщения Синдиката", "модуля экстренного сообщения Синдиката", "модулю экстренного сообщения Синдиката", "модуль экстренного сообщения Синдиката", "модулем экстренного сообщения Синдиката", "модуле экстренного сообщения Синдиката")
+	gender = MALE
+	desc = "Специальная система экстренной связи Синдиката."
 	icon = 'icons/obj/radio.dmi'
 	icon_state = "syndie_headset"
 	activate_string = "Send syndicate emergency message"

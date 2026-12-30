@@ -141,7 +141,7 @@
 | `WP-2.3` | `[x]` | `code/modules/reagents/reagent_containers/` (`23` файла) | Разбить на 2 PR: (a) ёмкости/шприцы/таблетки/спреи, (b) еда/напитки/снеки/мясо |
 | `WP-2.4` | `[x]` | `code/modules/surgery/organs/` (`19` файлов) | Сверить с `BodyScanner.js` |
 | `WP-2.5a` | `[x]` | `code/modules/clothing/under/` (`15` файлов: ~`302` `name` / `265` `desc`) | Разбить на 2–3 PR по подфайлам |
-| `WP-2.5b` | `[~]` | `code/modules/clothing/suits/` + `spacesuits/` | Проверить `armor.dm` — часть уже переведена |
+| `WP-2.5b` | `[x]` | `code/modules/clothing/suits/` + `spacesuits/` | Проверить `armor.dm` — часть уже переведена |
 | `WP-2.5c` | `[ ]` | `code/modules/clothing/head/`, `masks/`, `glasses/` | Учитывать `PLURAL` для очков (`очки`) |
 | `WP-2.5d` | `[ ]` | `code/modules/clothing/gloves/`, `shoes/`, `neck/`, `clothing.dm` | `PLURAL` для перчаток и обуви |
 | `WP-2.6a` | `[~]` | `code/game/objects/items/`: `stacks/`, корневые файлы, `robot/` | Инструменты, материалы, стаки |

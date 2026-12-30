@@ -20,7 +20,9 @@
 
 /obj/item/rig_module/simple_ai
 	name = "hardsuit automated diagnostic system"
-	desc = "A system designed to help hardsuit users."
+	cases = list("система автоматической диагностики скафандра", "системы автоматической диагностики скафандра", "системе автоматической диагностики скафандра", "систему автоматической диагностики скафандра", "системой автоматической диагностики скафандра", "системе автоматической диагностики скафандра")
+	gender = FEMALE
+	desc = "Система, предназначенная для помощи пользователю скафандра."
 	origin_tech = "programming=2"
 	interface_name = "automated diagnostic system"
 	interface_desc = "System that will tell you exactly how you gonna die."
@@ -300,6 +302,8 @@
 
 /obj/item/rig_module/simple_ai/advanced
 	name = "hardsuit advanced diagnostic system"
+	cases = list("улучшенная система диагностики скафандра", "улучшенной системы диагностики скафандра", "улучшенной системе диагностики скафандра", "улучшенную систему диагностики скафандра", "улучшенной системой диагностики скафандра", "улучшенной системе диагностики скафандра")
+	gender = FEMALE
 	origin_tech = "programming=4"
 	interface_name = "advanced diagnostic system"
 	interface_desc = "System that might actually save you, wow."

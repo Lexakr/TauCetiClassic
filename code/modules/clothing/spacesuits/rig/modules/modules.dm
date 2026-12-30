@@ -10,7 +10,9 @@
 
 /obj/item/rig_module
 	name = "hardsuit upgrade"
-	desc = "It looks pretty sciency."
+	cases = list("модуль скафандра", "модуля скафандра", "модулю скафандра", "модуль скафандра", "модулем скафандра", "модуле скафандра")
+	gender = MALE
+	desc = "Выглядит весьма научно."
 	icon = 'icons/obj/rig_modules.dmi'
 	icon_state = "generic"
 

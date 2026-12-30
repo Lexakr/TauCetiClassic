@@ -1,7 +1,9 @@
 //Regular rig suits
 /obj/item/clothing/head/helmet/space/rig
 	name = "hardsuit helmet"
-	desc = "A special helmet designed for work in a hazardous, low-pressure environment."
+	cases = list("шлем скафандра", "шлема скафандра", "шлему скафандра", "шлем скафандра", "шлемом скафандра", "шлеме скафандра")
+	gender = MALE
+	desc = "Специальный шлем для работы в опасных условиях низкого давления."
 	icon_state = "rig0-engineering"
 	item_state = "eng_helm"
 	armor = list(melee = 40, bullet = 5, laser = 10,energy = 5, bomb = 35, bio = 100, rad = 20)
@@ -88,7 +90,9 @@
 
 /obj/item/clothing/suit/space/rig
 	name = "hardsuit"
-	desc = "A special space suit for environments that might pose hazards beyond just the vacuum of space. Provides more protection than a standard space suit."
+	cases = list("скафандр", "скафандра", "скафандру", "скафандр", "скафандром", "скафандре")
+	gender = MALE
+	desc = "Специальный скафандр для работы в среде, опасности которой выходят за пределы космического вакуума. Защищает лучше обычного скафандра."
 	icon_state = "rig-engineering"
 	item_state = "eng_hardsuit"
 	slowdown = 0.5
@@ -691,7 +695,9 @@
 //Engineering rig
 /obj/item/clothing/head/helmet/space/rig/engineering
 	name = "engineering hardsuit helmet"
-	desc = "A special helmet designed for work in a hazardous, low-pressure environment. Has radiation shielding."
+	cases = list("инженерный шлем скафандра", "инженерного шлема скафандра", "инженерному шлему скафандра", "инженерный шлем скафандра", "инженерным шлемом скафандра", "инженерном шлеме скафандра")
+	gender = MALE
+	desc = "Специальный шлем для работы в опасных условиях низкого давления. Оснащён защитой от радиации."
 	icon_state = "rig0-engineering"
 	item_state = "eng_helm"
 	armor = list(melee = 50, bullet = 5, laser = 10,energy = 5, bomb = 65, bio = 100, rad = 80)
@@ -699,7 +705,9 @@
 
 /obj/item/clothing/suit/space/rig/engineering
 	name = "engineering hardsuit"
-	desc = "A special suit that protects against hazardous, low pressure environments. Has radiation shielding. Heavy insulation layer adds additional weight"
+	cases = list("инженерный скафандр", "инженерного скафандра", "инженерному скафандру", "инженерный скафандр", "инженерным скафандром", "инженерном скафандре")
+	gender = MALE
+	desc = "Специальный скафандр для работы в опасных условиях низкого давления. Оснащён защитой от радиации. Толстый слой изоляции добавляет вес."
 	icon_state = "rig-engineering"
 	item_state = "eng_hardsuit"
 	slowdown = 1.5
@@ -713,7 +721,9 @@
 //Chief Engineer's rig
 /obj/item/clothing/head/helmet/space/rig/engineering/chief
 	name = "advanced hardsuit helmet"
-	desc = "An advanced helmet designed for work in a hazardous, low pressure environment. Shines with a high polish."
+	cases = list("улучшенный шлем скафандра", "улучшенного шлема скафандра", "улучшенному шлему скафандра", "улучшенный шлем скафандра", "улучшенным шлемом скафандра", "улучшенном шлеме скафандра")
+	gender = MALE
+	desc = "Продвинутый шлем для работы в опасных условиях низкого давления. Начищен до блеска."
 	icon_state = "rig0-chief"
 	item_state = "ce_helm"
 	rig_variant = "chief"
@@ -723,7 +733,9 @@
 /obj/item/clothing/suit/space/rig/engineering/chief
 	icon_state = "rig-chief"
 	name = "advanced hardsuit"
-	desc = "An advanced suit that protects against hazardous, low pressure environments. Shines with a high polish."
+	cases = list("улучшенный скафандр", "улучшенного скафандра", "улучшенному скафандру", "улучшенный скафандр", "улучшенным скафандром", "улучшенном скафандре")
+	gender = MALE
+	desc = "Продвинутый скафандр для работы в опасных условиях низкого давления. Начищен до блеска."
 	item_state = "ce_hardsuit"
 	slowdown = 0.5
 	armor = list(melee = 55, bullet = 5, laser = 15,energy = 10, bomb = 65, bio = 100, rad = 90)
@@ -735,7 +747,9 @@
 //Mining rig
 /obj/item/clothing/head/helmet/space/rig/mining
 	name = "mining hardsuit helmet"
-	desc = "A special helmet designed for work in a hazardous, low pressure environment. Has reinforced plating."
+	cases = list("шахтёрский шлем скафандра", "шахтёрского шлема скафандра", "шахтёрскому шлему скафандра", "шахтёрский шлем скафандра", "шахтёрским шлемом скафандра", "шахтёрском шлеме скафандра")
+	gender = MALE
+	desc = "Специальный шлем для работы в опасных условиях низкого давления. Усилен бронепластинами."
 	icon_state = "rig0-mining"
 	item_state = "mining_helm"
 	slowdown = 0.6
@@ -745,7 +759,9 @@
 /obj/item/clothing/suit/space/rig/mining
 	icon_state = "rig-mining"
 	name = "mining hardsuit"
-	desc = "A special suit that protects against hazardous, low pressure environments. Has reinforced plating."
+	cases = list("шахтёрский скафандр", "шахтёрского скафандра", "шахтёрскому скафандру", "шахтёрский скафандр", "шахтёрским скафандром", "шахтёрском скафандре")
+	gender = MALE
+	desc = "Специальный скафандр для работы в опасных условиях низкого давления. Усилен бронепластинами."
 	item_state = "mining_hardsuit"
 	armor = list(melee = 90, bullet = 5, laser = 10,energy = 5, bomb = 55, bio = 100, rad = 20)
 	breach_threshold = 26
@@ -756,7 +772,9 @@
 //Red Faction mining rig
 /obj/item/clothing/head/helmet/space/rig/RF_mining
 	name = "Red mining helmet"
-	desc = "A special mining helmet designed for work in a hazardous, low pressure environment."
+	cases = list("красный шахтёрский шлем", "красного шахтёрского шлема", "красному шахтёрскому шлему", "красный шахтёрский шлем", "красным шахтёрским шлемом", "красном шахтёрском шлеме")
+	gender = MALE
+	desc = "Специальный шахтёрский шлем для работы в опасных условиях низкого давления."
 	icon_state = "rig0-RedMiner"
 	item_state = "RedMiner_helm"
 	rig_variant = "RedMiner"
@@ -764,7 +782,9 @@
 
 /obj/item/clothing/suit/space/rig/RF_mining
 	name = "Red mining hardsuit"
-	desc = "A special suit that protects against hazardous, has reinforced plating."
+	cases = list("красный шахтёрский скафандр", "красного шахтёрского скафандра", "красному шахтёрскому скафандру", "красный шахтёрский скафандр", "красным шахтёрским скафандром", "красном шахтёрском скафандре")
+	gender = MALE
+	desc = "Специальный скафандр для опасных условий, усиленный бронепластинами."
 	icon_state = "RedMiner"
 	item_state = "RedMiner"
 	rig_variant = "RedMiner"
@@ -775,7 +795,9 @@
 //Syndicate rig
 /obj/item/clothing/head/helmet/space/rig/syndi
 	name = "blood-red hybrid helmet"
-	desc = "An advanced helmet designed for work in special operations. Property of Gorlex Marauders."
+	cases = list("кроваво-красный гибридный шлем", "кроваво-красного гибридного шлема", "кроваво-красному гибридному шлему", "кроваво-красный гибридный шлем", "кроваво-красным гибридным шлемом", "кроваво-красном гибридном шлеме")
+	gender = MALE
+	desc = "Продвинутый шлем для специальных операций. Собственность Мародёров Горлекса."
 	icon_state = "rig0-syndie"
 	item_state = "syndie_helm"
 	var/space_armor = list(melee = 60, bullet = 55, laser = 30,energy = 30, bomb = 50, bio = 100, rad = 60)
@@ -891,7 +913,9 @@
 
 /obj/item/clothing/suit/space/rig/syndi
 	name = "blood-red hybrid suit"
-	desc = "An advanced suit that protects against injuries during special operations. Property of Gorlex Marauders."
+	cases = list("кроваво-красный гибридный скафандр", "кроваво-красного гибридного скафандра", "кроваво-красному гибридному скафандру", "кроваво-красный гибридный скафандр", "кроваво-красным гибридным скафандром", "кроваво-красном гибридном скафандре")
+	gender = MALE
+	desc = "Продвинутый скафандр, защищающий от травм во время специальных операций. Собственность Мародёров Горлекса."
 	icon_state = "rig-syndie-space"
 	item_state = "syndie_hardsuit"
 	rig_variant = "rig-syndie"
@@ -986,7 +1010,9 @@
 
 /obj/item/clothing/head/helmet/space/rig/syndi/heavy
 	name = "heavy hybrid helmet"
-	desc = "An advanced helmet designed for work in special operations. Created using older design of armored hardsuits."
+	cases = list("тяжёлый гибридный шлем", "тяжёлого гибридного шлема", "тяжёлому гибридному шлему", "тяжёлый гибридный шлем", "тяжёлым гибридным шлемом", "тяжёлом гибридном шлеме")
+	gender = MALE
+	desc = "Продвинутый шлем для специальных операций. Создан на основе старой конструкции бронированных скафандров."
 	icon_state = "rig0-heavy"
 	item_state = "syndie_helm"
 	combat_armor = list(melee = 75, bullet = 80, laser = 70,energy = 55, bomb = 50, bio = 100, rad = 30)
@@ -995,7 +1021,9 @@
 
 /obj/item/clothing/suit/space/rig/syndi/heavy
 	name = "heavy hybrid suit"
-	desc = "An advanced suit that protects against injuries during special operations. Heavily armored and rarely used aside from open combat conflicts."
+	cases = list("тяжёлый гибридный скафандр", "тяжёлого гибридного скафандра", "тяжёлому гибридному скафандру", "тяжёлый гибридный скафандр", "тяжёлым гибридным скафандром", "тяжёлом гибридном скафандре")
+	gender = MALE
+	desc = "Продвинутый скафандр для специальных операций. Тяжело бронирован и редко используется вне открытых боевых столкновений."
 	icon_state = "rig-heavy-space"
 	item_state = "syndie_hardsuit"
 	rig_variant = "rig-heavy"
@@ -1008,7 +1036,9 @@
 
 /obj/item/clothing/head/helmet/space/rig/syndi/elite
 	name = "Syndicate elite hybrid helmet"
-	desc = "A hybrid helmet made by the best engineers and designers on special order for elite syndicate operatives"
+	cases = list("элитный гибридный шлем Синдиката", "элитного гибридного шлема Синдиката", "элитному гибридному шлему Синдиката", "элитный гибридный шлем Синдиката", "элитным гибридным шлемом Синдиката", "элитном гибридном шлеме Синдиката")
+	gender = MALE
+	desc = "Гибридный шлем, созданный лучшими инженерами и дизайнерами по спецзаказу для элитных оперативников Синдиката."
 	icon_state = "rig0-syndie_elit"
 	rig_type = "syndie_elit"
 	item_state = "syndicate-helm-elite"
@@ -1020,14 +1050,18 @@
 
 /obj/item/clothing/head/helmet/space/rig/syndi/elite/comander
 	name = "Syndicate elite hybrid helmet"
-	desc = "A hybrid helmet made by the best engineers and designers on special order for elite syndicate operatives"
+	cases = list("элитный гибридный шлем командира Синдиката", "элитного гибридного шлема командира Синдиката", "элитному гибридному шлему командира Синдиката", "элитный гибридный шлем командира Синдиката", "элитным гибридным шлемом командира Синдиката", "элитном гибридном шлеме командира Синдиката")
+	gender = MALE
+	desc = "Гибридный шлем, созданный лучшими инженерами и дизайнерами по спецзаказу для элитных оперативников Синдиката."
 	icon_state = "rig0-syndie_elitcom"
 	item_state = "syndicate-helm-commander"
 	rig_type = "syndie_elitcom"
 
 /obj/item/clothing/suit/space/rig/syndi/elite
 	name = "Syndicate elite hybrid suit"
-	desc = "A hybrid suit made by the best engineers and designers on special order for elite syndicate operatives"
+	cases = list("элитный гибридный скафандр Синдиката", "элитного гибридного скафандра Синдиката", "элитному гибридному скафандру Синдиката", "элитный гибридный скафандр Синдиката", "элитным гибридным скафандром Синдиката", "элитном гибридном скафандре Синдиката")
+	gender = MALE
+	desc = "Гибридный скафандр, созданный лучшими инженерами и дизайнерами по спецзаказу для элитных оперативников Синдиката."
 	icon_state = "rig-syndie_elit-space"
 	item_state = "syndicate-elite"
 	rig_variant = "rig-syndie_elit"
@@ -1041,7 +1075,9 @@
 
 /obj/item/clothing/suit/space/rig/syndi/elite/comander
 	name = "Syndicate elite hybrid suit"
-	desc = "A hybrid suit made by the best engineers and designers on special order for elite syndicate operatives"
+	cases = list("элитный гибридный скафандр командира Синдиката", "элитного гибридного скафандра командира Синдиката", "элитному гибридному скафандру командира Синдиката", "элитный гибридный скафандр командира Синдиката", "элитным гибридным скафандром командира Синдиката", "элитном гибридном скафандре командира Синдиката")
+	gender = MALE
+	desc = "Гибридный скафандр, созданный лучшими инженерами и дизайнерами по спецзаказу для элитных оперативников Синдиката."
 	icon_state = "rig-syndie_elitcom-space"
 	item_state = "syndicate-commander"
 	rig_variant = "rig-syndie_elitcom"
@@ -1049,7 +1085,9 @@
 
 /obj/item/clothing/head/helmet/space/rig/syndi/hazmat
 	name = "hazmat hybrid helmet"
-	desc = "Anyone wearing this should not be considered human."
+	cases = list("гибридный шлем химзащиты", "гибридного шлема химзащиты", "гибридному шлему химзащиты", "гибридный шлем химзащиты", "гибридным шлемом химзащиты", "гибридном шлеме химзащиты")
+	gender = MALE
+	desc = "Любого, кто носит это, не стоит считать человеком."
 	icon_state = "rig0-hazmat"
 	max_heat_protection_temperature = FIRE_HELMET_MAX_HEAT_PROTECTION_TEMPERATURE
 	combat_armor = list(melee = 55, bullet = 60, laser = 50, energy = 55, bomb = 100, bio = 100, rad = 100)
@@ -1059,7 +1097,9 @@
 
 /obj/item/clothing/suit/space/rig/syndi/hazmat
 	name = "hazmat hybrid suit"
-	desc = "Menacing space suit painted in blood-red colors resembling an outdated hazmat suit. Designed for chemical and psychological warfare."
+	cases = list("гибридный скафандр химзащиты", "гибридного скафандра химзащиты", "гибридному скафандру химзащиты", "гибридный скафандр химзащиты", "гибридным скафандром химзащиты", "гибридном скафандре химзащиты")
+	gender = MALE
+	desc = "Зловещий скафандр кроваво-красного цвета, напоминающий устаревший костюм химзащиты. Создан для химической и психологической войны."
 	icon_state = "rig-hazmat-space"
 	item_state = "syndie_hazmat"
 	rig_variant = "rig-hazmat"
@@ -1083,7 +1123,9 @@
 //Wizard Rig
 /obj/item/clothing/head/helmet/space/rig/wizard
 	name = "gem-encrusted hardsuit helmet"
-	desc = "A bizarre gem-encrusted helmet that radiates magical energies."
+	cases = list("инкрустированный самоцветами шлем скафандра", "инкрустированного самоцветами шлема скафандра", "инкрустированному самоцветами шлему скафандра", "инкрустированный самоцветами шлем скафандра", "инкрустированным самоцветами шлемом скафандра", "инкрустированном самоцветами шлеме скафандра")
+	gender = MALE
+	desc = "Причудливый шлем, инкрустированный самоцветами и излучающий магическую энергию."
 	icon_state = "rig0-wiz"
 	item_state = "wiz_helm"
 	rig_variant = "wiz"
@@ -1097,7 +1139,9 @@
 /obj/item/clothing/suit/space/rig/wizard
 	icon_state = "rig-wiz"
 	name = "gem-encrusted hardsuit"
-	desc = "A bizarre gem-encrusted suit that radiates magical energies."
+	cases = list("инкрустированный самоцветами скафандр", "инкрустированного самоцветами скафандра", "инкрустированному самоцветами скафандру", "инкрустированный самоцветами скафандр", "инкрустированным самоцветами скафандром", "инкрустированном самоцветами скафандре")
+	gender = MALE
+	desc = "Причудливый скафандр, инкрустированный самоцветами и излучающий магическую энергию."
 	item_state = "wiz_hardsuit"
 	slowdown = 0.5
 	unacidable = 1
@@ -1113,7 +1157,9 @@
 //Medical Rig
 /obj/item/clothing/head/helmet/space/rig/medical
 	name = "medical hardsuit helmet"
-	desc = "A special helmet designed for work in a hazardous, low pressure environment. Has minor radiation shielding."
+	cases = list("медицинский шлем скафандра", "медицинского шлема скафандра", "медицинскому шлему скафандра", "медицинский шлем скафандра", "медицинским шлемом скафандра", "медицинском шлеме скафандра")
+	gender = MALE
+	desc = "Специальный шлем для работы в опасных условиях низкого давления. Обеспечивает слабую защиту от радиации."
 	icon_state = "rig0-medical"
 	item_state = "medical_helm"
 	rig_variant = "medical"
@@ -1122,7 +1168,9 @@
 /obj/item/clothing/suit/space/rig/medical
 	icon_state = "rig-medical"
 	name = "medical hardsuit"
-	desc = "A special suit that protects against hazardous, low pressure environments. Has minor radiation shielding."
+	cases = list("медицинский скафандр", "медицинского скафандра", "медицинскому скафандру", "медицинский скафандр", "медицинским скафандром", "медицинском скафандре")
+	gender = MALE
+	desc = "Специальный скафандр для работы в опасных условиях низкого давления. Обеспечивает слабую защиту от радиации."
 	item_state = "medical_hardsuit"
 	allowed = list(/obj/item/device/flashlight,/obj/item/weapon/tank,/obj/item/device/suit_cooling_unit,/obj/item/weapon/storage/firstaid,/obj/item/device/healthanalyzer,/obj/item/stack/medical)
 	armor = list(melee = 30, bullet = 5, laser = 10,energy = 5, bomb = 25, bio = 100, rad = 50)
@@ -1133,7 +1181,9 @@
 //CMO Rig
 /obj/item/clothing/head/helmet/space/rig/medical/cmo
 	name = "advanced medical hardsuit helmet"
-	desc = "A special helmet designed for work in a hazardous, low pressure environment. Has minor radiation shielding."
+	cases = list("улучшенный медицинский шлем скафандра", "улучшенного медицинского шлема скафандра", "улучшенному медицинскому шлему скафандра", "улучшенный медицинский шлем скафандра", "улучшенным медицинским шлемом скафандра", "улучшенном медицинском шлеме скафандра")
+	gender = MALE
+	desc = "Специальный шлем для работы в опасных условиях низкого давления. Обеспечивает слабую защиту от радиации."
 	icon_state = "rig0-cmo"
 	item_state = "cmo_helm"
 	rig_variant = "cmo"
@@ -1141,7 +1191,9 @@
 /obj/item/clothing/suit/space/rig/medical/cmo
 	icon_state = "rig-cmo"
 	name = "advanced medical hardsuit"
-	desc = "A special suit that protects against hazardous, low pressure environments. Has minor radiation shielding."
+	cases = list("улучшенный медицинский скафандр", "улучшенного медицинского скафандра", "улучшенному медицинскому скафандру", "улучшенный медицинский скафандр", "улучшенным медицинским скафандром", "улучшенном медицинском скафандре")
+	gender = MALE
+	desc = "Специальный скафандр для работы в опасных условиях низкого давления. Обеспечивает слабую защиту от радиации."
 	item_state = "cmo_hardsuit"
 	slowdown = 0.2
 	max_mounted_devices = 6
@@ -1151,7 +1203,9 @@
 //Security
 /obj/item/clothing/head/helmet/space/rig/security
 	name = "security hardsuit helmet"
-	desc = "A special helmet designed for work in a hazardous, low pressure environment. Has an additional layer of armor."
+	cases = list("охранный шлем скафандра", "охранного шлема скафандра", "охранному шлему скафандра", "охранный шлем скафандра", "охранным шлемом скафандра", "охранном шлеме скафандра")
+	gender = MALE
+	desc = "Специальный шлем для работы в опасных условиях низкого давления. Усилен дополнительным слоем брони."
 	icon_state = "rig0-sec"
 	item_state = "sec_helm"
 	rig_variant = "sec"
@@ -1160,7 +1214,9 @@
 /obj/item/clothing/suit/space/rig/security
 	icon_state = "rig-sec"
 	name = "security hardsuit"
-	desc = "A special suit that protects against hazardous, low pressure environments. Has an additional layer of armor."
+	cases = list("охранный скафандр", "охранного скафандра", "охранному скафандру", "охранный скафандр", "охранным скафандром", "охранном скафандре")
+	gender = MALE
+	desc = "Специальный скафандр для работы в опасных условиях низкого давления. Усилен дополнительным слоем брони."
 	item_state = "sec_hardsuit"
 	armor = list(melee = 45, bullet = 30, laser = 30, energy = 30, bomb = 65, bio = 100, rad = 10)
 	allowed = list(/obj/item/weapon/gun,/obj/item/device/flashlight,/obj/item/weapon/tank,/obj/item/device/suit_cooling_unit,/obj/item/weapon/melee/baton)
@@ -1195,7 +1251,9 @@
 //HoS Rig
 /obj/item/clothing/head/helmet/space/rig/security/hos
 	name = "advanced security hardsuit helmet"
-	desc = "A special helmet designed for work in a hazardous, low pressure environment. Has an additional layer of armor."
+	cases = list("улучшенный охранный шлем скафандра", "улучшенного охранного шлема скафандра", "улучшенному охранному шлему скафандра", "улучшенный охранный шлем скафандра", "улучшенным охранным шлемом скафандра", "улучшенном охранном шлеме скафандра")
+	gender = MALE
+	desc = "Специальный шлем для работы в опасных условиях низкого давления. Усилен дополнительным слоем брони."
 	icon_state = "rig0-hos"
 	item_state = "hos_helm"
 	rig_variant = "hos"
@@ -1203,7 +1261,9 @@
 /obj/item/clothing/suit/space/rig/security/hos
 	icon_state = "rig-hos"
 	name = "advanced security hardsuit"
-	desc = "A special suit that protects against hazardous, low pressure environments. Has an additional layer of armor."
+	cases = list("улучшенный охранный скафандр", "улучшенного охранного скафандра", "улучшенному охранному скафандру", "улучшенный охранный скафандр", "улучшенным охранным скафандром", "улучшенном охранном скафандре")
+	gender = MALE
+	desc = "Специальный скафандр для работы в опасных условиях низкого давления. Усилен дополнительным слоем брони."
 	item_state = "hos_hardsuit"
 	slowdown = 0.3
 	max_mounted_devices = 6
@@ -1213,8 +1273,10 @@
 
 //Atmospherics Rig (BS12)
 /obj/item/clothing/head/helmet/space/rig/atmos
-	desc = "A special helmet designed for work in a hazardous, low pressure environments. Has improved thermal protection and minor radiation shielding."
+	desc = "Специальный шлем для работы в опасных условиях низкого давления. Обладает улучшенной термозащитой и слабой защитой от радиации."
 	name = "atmospherics hardsuit helmet"
+	cases = list("атмосферный шлем скафандра", "атмосферного шлема скафандра", "атмосферному шлему скафандра", "атмосферный шлем скафандра", "атмосферным шлемом скафандра", "атмосферном шлеме скафандра")
+	gender = MALE
 	icon_state = "rig0-atmos"
 	item_state = "atmos_helm"
 	rig_variant = "atmos"
@@ -1222,9 +1284,11 @@
 	max_heat_protection_temperature = FIRE_HELMET_MAX_HEAT_PROTECTION_TEMPERATURE
 
 /obj/item/clothing/suit/space/rig/atmos
-	desc = "A special suit that protects against hazardous, low pressure environments. Has improved thermal protection and minor radiation shielding."
+	desc = "Специальный скафандр для работы в опасных условиях низкого давления. Обладает улучшенной термозащитой и слабой защитой от радиации."
 	icon_state = "rig-atmos"
 	name = "atmos hardsuit"
+	cases = list("атмосферный скафандр", "атмосферного скафандра", "атмосферному скафандру", "атмосферный скафандр", "атмосферным скафандром", "атмосферном скафандре")
+	gender = MALE
 	item_state = "atmos_hardsuit"
 	armor = list(melee = 40, bullet = 5, laser = 10,energy = 5, bomb = 65, bio = 100, rad = 50)
 	max_heat_protection_temperature = FIRESUIT_MAX_HEAT_PROTECTION_TEMPERATURE
@@ -1234,8 +1298,10 @@
 
 //Science rig
 /obj/item/clothing/head/helmet/space/rig/science
-	desc = "A special helmet designed for work in a hazardous, low pressure environments. Has low weight and improved module management system."
+	desc = "Специальный шлем для работы в опасных условиях низкого давления. Лёгкий, с улучшенной системой управления модулями."
 	name = "science hardsuit helmet"
+	cases = list("научный шлем скафандра", "научного шлема скафандра", "научному шлему скафандра", "научный шлем скафандра", "научным шлемом скафандра", "научном шлеме скафандра")
+	gender = MALE
 	icon_state = "rig0-science"
 	item_state = "sceince_helm"
 	rig_variant = "science"
@@ -1243,9 +1309,11 @@
 	armor = list(melee = 5, bullet = 5, laser = 10, energy = 5, bomb = 50, bio = 100, rad = 60)
 
 /obj/item/clothing/suit/space/rig/science
-	desc = "A special suit that protects against hazardous, low pressure environments. Has low weight and improved module management system."
+	desc = "Специальный скафандр для работы в опасных условиях низкого давления. Лёгкий, с улучшенной системой управления модулями."
 	icon_state = "rig-science"
 	name = "science hardsuit"
+	cases = list("научный скафандр", "научного скафандра", "научному скафандру", "научный скафандр", "научным скафандром", "научном скафандре")
+	gender = MALE
 	item_state = "science_hardsuit"
 	armor = list(melee = 5, bullet = 5, laser = 10, energy = 5, bomb = 50, bio = 100, rad = 60)
 	unacidable = TRUE
@@ -1256,8 +1324,10 @@
 	helmet_type = /obj/item/clothing/head/helmet/space/rig/science
 
 /obj/item/clothing/head/helmet/space/rig/science/rd
-	desc = "A special helmet designed for work in a hazardous, low pressure environments. Has low weight and integrated HUD."
+	desc = "Специальный шлем для работы в опасных условиях низкого давления. Лёгкий, со встроенным диагностическим интерфейсом."
 	name = "advanced science hardsuit helmet"
+	cases = list("улучшенный научный шлем скафандра", "улучшенного научного шлема скафандра", "улучшенному научному шлему скафандра", "улучшенный научный шлем скафандра", "улучшенным научным шлемом скафандра", "улучшенном научном шлеме скафандра")
+	gender = MALE
 	icon_state = "rig0-rd"
 	item_state = "rd_helm"
 	rig_variant = "rd"
@@ -1278,9 +1348,11 @@
 	diag_hud.remove_hud_from(user)
 
 /obj/item/clothing/suit/space/rig/science/rd
-	desc = "A special suit that protects against hazardous, low pressure environments. Has low weight and improved module management system."
+	desc = "Специальный скафандр для работы в опасных условиях низкого давления. Лёгкий, с улучшенной системой управления модулями."
 	icon_state = "rig-rd"
 	name = "advanced science hardsuit"
+	cases = list("улучшенный научный скафандр", "улучшенного научного скафандра", "улучшенному научному скафандру", "улучшенный научный скафандр", "улучшенным научным скафандром", "улучшенном научном скафандре")
+	gender = MALE
 	item_state = "rd_hardsuit"
 	armor = list(melee = 10, bullet = 10, laser = 15, energy = 10, bomb = 55, bio = 100, rad = 70)
 	max_mounted_devices = 8
