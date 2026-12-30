@@ -1,5 +1,7 @@
 /obj/item/weapon/reagent_containers/food/drinks/cans
 	name = "soda can"
+	cases = list("банка газировки", "банки газировки", "банке газировки", "банку газировки", "банкой газировки", "банке газировки")
+	gender = FEMALE
 	var/canopened = FALSE
 
 /obj/item/weapon/reagent_containers/food/drinks/cans/atom_init()
@@ -145,7 +147,9 @@
 
 /obj/item/weapon/reagent_containers/food/drinks/cans/cola
 	name = "Space Cola"
-	desc = "Cola. in space."
+	cases = list("космическая кола", "космической колы", "космической коле", "космическую колу", "космической колой", "космической коле")
+	gender = FEMALE
+	desc = "Кола. В космосе."
 	icon_state = "cola"
 	item_state_inventory = "cola"
 	item_state_world = "cola_w"
@@ -153,7 +157,9 @@
 
 /obj/item/weapon/reagent_containers/food/drinks/cans/brepsi
 	name = "Brepsi"
-	desc = "Three or four sips of an absolutely refreshing drink."
+	cases = list("брепси", "брепси", "брепси", "брепси", "брепси", "брепси")
+	gender = FEMALE
+	desc = "Три или четыре глотка абсолютно освежающего напитка."
 	icon_state = "brepsi"
 	item_state_inventory = "brepsi"
 	item_state_world = "brepsi_w"
@@ -161,7 +167,9 @@
 
 /obj/item/weapon/reagent_containers/food/drinks/cans/space_mountain_wind
 	name = "Space Mountain Wind"
-	desc = "Blows right through you like a space wind."
+	cases = list("космический горный ветер", "космического горного ветра", "космическому горному ветру", "космический горный ветер", "космическим горным ветром", "космическом горном ветре")
+	gender = MALE
+	desc = "Продувает вас насквозь, словно космический ветер."
 	icon_state = "space_mountain_wind"
 	item_state_inventory = "space_mountain_wind"
 	item_state_world = "space_mountain_wind_w"
@@ -169,7 +177,9 @@
 
 /obj/item/weapon/reagent_containers/food/drinks/cans/thirteenloko
 	name = "Thirteen Loko"
-	desc = "The CMO has advised crew members that consumption of Thirteen Loko may result in seizures, blindness, drunkeness, or even death. Please Drink Responsibly."
+	cases = list("тринадцать локо", "тринадцать локо", "тринадцать локо", "тринадцать локо", "тринадцать локо", "тринадцать локо")
+	gender = MALE
+	desc = "Главный врач предупреждает экипаж, что употребление «Тринадцать локо» может привести к судорогам, слепоте, опьянению или даже смерти. Пожалуйста, пейте ответственно."
 	icon_state = "thirteen_loko"
 	item_state_inventory = "thirteen_loko"
 	item_state_world = "thirteen_loko_w"
@@ -177,7 +187,9 @@
 
 /obj/item/weapon/reagent_containers/food/drinks/cans/dr_gibb
 	name = "Dr. Gibb"
-	desc = "A delicious mixture of 42 different flavors."
+	cases = list("доктор Гибб", "доктора Гибба", "доктору Гиббу", "доктора Гибба", "доктором Гиббом", "докторе Гиббе")
+	gender = MALE
+	desc = "Восхитительное сочетание 42 различных вкусов."
 	icon_state = "dr_gibb"
 	item_state_inventory = "dr_gibb"
 	item_state_world = "dr_gibb_w"
@@ -185,7 +197,9 @@
 
 /obj/item/weapon/reagent_containers/food/drinks/cans/starkist
 	name = "Star-kist"
-	desc = "The taste of a star in liquid form. And, a bit of tuna...?"
+	cases = list("стар-кист", "стар-киста", "стар-кисту", "стар-кист", "стар-кистом", "стар-кисте")
+	gender = MALE
+	desc = "Вкус звезды в жидкой форме. И, кажется, немного тунца..?"
 	icon_state = "starkist"
 	item_state_inventory = "starkist"
 	item_state_world = "starkist_w"
@@ -193,7 +207,9 @@
 
 /obj/item/weapon/reagent_containers/food/drinks/cans/space_up
 	name  = "Space-Up"
-	desc  = "Tastes like a hull breach in your mouth."
+	cases = list("спейс-ап", "спейс-апа", "спейс-апу", "спейс-ап", "спейс-апом", "спейс-апе")
+	gender = MALE
+	desc  = "На вкус как разгерметизация прямо во рту."
 	icon_state = "space-up"
 	item_state_inventory = "space-up"
 	item_state_world = "space-up_w"
@@ -201,7 +217,9 @@
 
 /obj/item/weapon/reagent_containers/food/drinks/cans/lemon_lime
 	name = "Lemon-Lime"
-	desc = "You wanted ORANGE. It gave you Lemon Lime."
+	cases = list("лимон-лайм", "лимон-лайма", "лимон-лайму", "лимон-лайм", "лимон-лаймом", "лимон-лайме")
+	gender = MALE
+	desc = "Вы хотели АПЕЛЬСИН. Он выдал вам лимон-лайм."
 	icon_state = "lemon-lime"
 	item_state_inventory = "lemon-lime"
 	item_state_world = "lemon-lime_w"
@@ -209,7 +227,9 @@
 
 /obj/item/weapon/reagent_containers/food/drinks/cans/iced_tea
 	name = "Vrisk Serket Iced Tea"
-	desc = "That sweet, refreshing southern earthy flavor. That's where it's from, right? South Earth?"
+	cases = list("холодный чай «Вриск Серкет»", "холодного чая «Вриск Серкет»", "холодному чаю «Вриск Серкет»", "холодный чай «Вриск Серкет»", "холодным чаем «Вриск Серкет»", "холодном чае «Вриск Серкет»")
+	gender = MALE
+	desc = "Этот сладкий, освежающий вкус юга Земли. Он ведь оттуда, правда? С юга Земли?"
 	icon_state = "ice_tea_can"
 	item_state_inventory = "ice_tea_can"
 	item_state_world = "ice_tea_can_w"
@@ -217,7 +237,9 @@
 
 /obj/item/weapon/reagent_containers/food/drinks/cans/grape_juice
 	name = "Grapel Juice"
-	desc = "500 pages of rules of how to appropriately enter into a combat with this juice!"
+	cases = list("виноградный сок «Grapel»", "виноградного сока «Grapel»", "виноградному соку «Grapel»", "виноградный сок «Grapel»", "виноградным соком «Grapel»", "виноградном соке «Grapel»")
+	gender = MALE
+	desc = "500 страниц правил о том, как правильно вступать в бой с этим соком!"
 	icon_state = "purple_can"
 	item_state_inventory = "purple_can"
 	item_state_world = "purple_can_w"
@@ -225,7 +247,9 @@
 
 /obj/item/weapon/reagent_containers/food/drinks/cans/tonic
 	name = "T-Borg's Tonic Water"
-	desc = "Quinine tastes funny, but at least it'll keep that Space Malaria away."
+	cases = list("тоник «Т-Борг»", "тоника «Т-Борг»", "тонику «Т-Борг»", "тоник «Т-Борг»", "тоником «Т-Борг»", "тонике «Т-Борг»")
+	gender = MALE
+	desc = "У хинина странный вкус, но по крайней мере он спасёт от космической малярии."
 	icon_state = "tonic"
 	item_state_inventory = "tonic"
 	item_state_world = "tonic_w"
@@ -233,7 +257,9 @@
 
 /obj/item/weapon/reagent_containers/food/drinks/cans/sodawater
 	name = "Soda Water"
-	desc = "A can of soda water. Still water's more refreshing cousin."
+	cases = list("содовая", "содовой", "содовой", "содовую", "содовой", "содовой")
+	gender = FEMALE
+	desc = "Банка содовой. Более освежающая двоюродная сестра обычной воды."
 	icon_state = "sodawater"
 	item_state_inventory = "sodawater"
 	item_state_world = "sodawater_w"
@@ -241,7 +267,9 @@
 
 /obj/item/weapon/reagent_containers/food/drinks/cans/waterbottle
 	name = "Bottled Water"
-	desc = "Introduced to the vending machines by Skrellian request, this water comes straight from the Martian poles."
+	cases = list("бутылка воды", "бутылки воды", "бутылке воды", "бутылку воды", "бутылкой воды", "бутылке воды")
+	gender = FEMALE
+	desc = "Завезена в торговые автоматы по просьбе скреллов. Эта вода добыта прямо с полюсов Марса."
 	icon_state  = "waterbottle"
 	list_reagents = list("water" = 30)
 
@@ -261,7 +289,7 @@
 	"ammonia", "glue", "diethylamine", "luminophore", "nanites2", "nanobots", "mednanobots", "ectoplasm")
 
 /obj/item/weapon/reagent_containers/food/drinks/cans/waterbottle/relic
-	desc = "A bottle of water filled with unknown liquids. It seems to be radiating some kind of energy."
+	desc = "Бутылка воды, наполненная неизвестными жидкостями. Кажется, она излучает какую-то энергию."
 	list_reagents = list()
 
 /obj/item/weapon/reagent_containers/food/drinks/cans/waterbottle/relic/atom_init()

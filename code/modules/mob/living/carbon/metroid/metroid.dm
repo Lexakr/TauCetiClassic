@@ -828,7 +828,9 @@
 
 /obj/item/weapon/reagent_containers/food/snacks/egg/slime
 	name = "slime egg"
-	desc = "A small, gelatinous egg."
+	cases = list("яйцо слайма", "яйца слайма", "яйцу слайма", "яйцо слайма", "яйцом слайма", "яйце слайма")
+	gender = NEUTER
+	desc = "Маленькое студенистое яйцо."
 	icon = 'icons/mob/mob.dmi'
 	icon_state = "slime egg-growing"
 	bitesize = 12

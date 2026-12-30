@@ -268,7 +268,9 @@
 
 /obj/item/weapon/reagent_containers/food/snacks/aesirsalad
 	name = "Aesir salad"
-	desc = "Probably too incredible for mortal men to fully enjoy."
+	cases = list("салат асов", "салата асов", "салату асов", "салат асов", "салатом асов", "салате асов")
+	gender = MALE
+	desc = "Вероятно, слишком невероятен, чтобы смертные могли насладиться им в полной мере."
 	icon_state = "aesirsalad"
 	trash = /obj/item/trash/snack_bowl
 	filling_color = "#468c00"
@@ -279,6 +281,8 @@
 
 /obj/item/weapon/reagent_containers/food/snacks/khel_tiraza
 	name = "Khel`Tiraza"
+	cases = list("Кхел'Тираза", "Кхел'Тиразы", "Кхел'Тиразе", "Кхел'Тиразу", "Кхел'Тиразой", "Кхел'Тиразе")
+	gender = FEMALE
 	desc = "Не знаю, съедобно ли это, но выглядит дорого."
 	icon_state = "khel-tiraza"
 	item_state_world = "khel-tiraza_world"
@@ -289,7 +293,9 @@
 
 /obj/item/weapon/reagent_containers/food/snacks/candy
 	name = "candy"
-	desc = "Nougat, love it or hate it."
+	cases = list("конфета", "конфеты", "конфете", "конфету", "конфетой", "конфете")
+	gender = FEMALE
+	desc = "Нуга — любите вы её или ненавидите."
 	filling_color = "#7d5f46"
 	bitesize = 2
 	list_reagents = list("nutriment" = 1, "sugar" = 3)
@@ -298,7 +304,9 @@
 
 /obj/item/weapon/reagent_containers/food/snacks/candy/donor
 	name = "Donor Candy"
-	desc = "A little treat for blood donors."
+	cases = list("конфета донора", "конфеты донора", "конфете донора", "конфету донора", "конфетой донора", "конфете донора")
+	gender = FEMALE
+	desc = "Небольшое угощение для доноров крови."
 	trash = /obj/item/trash/candy
 	bitesize = 5
 	list_reagents = list("nutriment" = 10, "sugar" = 3)
@@ -307,7 +315,9 @@
 
 /obj/item/weapon/reagent_containers/food/snacks/candy_corn
 	name = "candy corn"
-	desc = "It's a handful of candy corn. Cannot be stored in a detective's hat, alas."
+	cases = list("конфетная кукуруза", "конфетной кукурузы", "конфетной кукурузе", "конфетную кукурузу", "конфетной кукурузой", "конфетной кукурузе")
+	gender = FEMALE
+	desc = "Горсть конфетной кукурузы. Увы, в шляпу детектива не помещается."
 	icon_state = "candy_corn"
 	filling_color = "#fffcb0"
 	bitesize = 2
@@ -315,7 +325,9 @@
 
 /obj/item/weapon/reagent_containers/food/snacks/chips
 	name = "chips"
-	desc = "Commander Riker's What-The-Crisps"
+	cases = list("чипсы", "чипсов", "чипсам", "чипсы", "чипсами", "чипсах")
+	gender = PLURAL
+	desc = "Хрустяшки «Что-За-Чипсы» от коммандера Райкера."
 	eat_sound = 'sound/items/chips_bite.ogg'
 	w_class = SIZE_MIDGET
 	icon_state = "chips-1"
@@ -331,7 +343,9 @@
 
 /obj/item/weapon/reagent_containers/food/snacks/cookie
 	name = "cookie"
-	desc = "COOKIE!!!"
+	cases = list("печенье", "печенья", "печенью", "печенье", "печеньем", "печенье")
+	gender = NEUTER
+	desc = "ПЕЧЕНЬКА!!!"
 	icon_state = "COOKIE!!!"
 	filling_color = "#dbc94f"
 	bitesize = 1
@@ -342,7 +356,9 @@
 
 /obj/item/weapon/reagent_containers/food/snacks/chocolatebar
 	name = "Chocolate Bar"
-	desc = "Such sweet, fattening food."
+	cases = list("плитка шоколада", "плитки шоколада", "плитке шоколада", "плитку шоколада", "плиткой шоколада", "плитке шоколада")
+	gender = FEMALE
+	desc = "Такая сладкая и калорийная еда."
 	icon_state = "chocolatebar"
 	filling_color = "#7d5f46"
 	bitesize = 2
@@ -350,7 +366,9 @@
 
 /obj/item/weapon/reagent_containers/food/snacks/chocolateegg
 	name = "Chocolate Egg"
-	desc = "Such sweet, fattening food."
+	cases = list("шоколадное яйцо", "шоколадного яйца", "шоколадному яйцу", "шоколадное яйцо", "шоколадным яйцом", "шоколадном яйце")
+	gender = NEUTER
+	desc = "Такая сладкая и калорийная еда."
 	icon_state = "chocolateegg"
 	filling_color = "#7d5f46"
 	bitesize = 2
@@ -358,7 +376,9 @@
 
 /obj/item/weapon/reagent_containers/food/snacks/donut
 	name = "donut"
-	desc = "Goes great with Robust Coffee."
+	cases = list("пончик", "пончика", "пончику", "пончик", "пончиком", "пончике")
+	gender = MALE
+	desc = "Отлично сочетается с крепким кофе."
 	icon_state = "donut"
 	filling_color = "#d9c386"
 	var/donut_sprite_type = "plain"
@@ -382,41 +402,41 @@
 	list_reagents = list("nutriment" = 3, "syndicream" = 3)
 
 /obj/item/weapon/reagent_containers/food/snacks/donut/choco
-	desc = "With tasty chocolate icing."
+	desc = "С вкусной шоколадной глазурью."
 	donut_sprite_type = "choco"
 	list_reagents = list("nutriment" = 2, "coco" = 2, "sprinkles" = 2)
 
 /obj/item/weapon/reagent_containers/food/snacks/donut/banana
-	desc = "Clown will love this. HONK!"
+	desc = "Клоуну это понравится. ХОНК!"
 	donut_sprite_type = "banana"
 	list_reagents = list("nutriment" = 2, "banana" = 2, "kelotane" = 2)
 
 /obj/item/weapon/reagent_containers/food/snacks/donut/berry
-	desc = "I love it berry much!"
+	desc = "Ягоды? Обожаю!"
 	donut_sprite_type = "berries"
 	filling_color = "#ed1169"
 	list_reagents = list("nutriment" = 2, "berryjuice" = 2, "bicaridine" = 2)
 
 /obj/item/weapon/reagent_containers/food/snacks/donut/cherryjelly
-	desc = "You jelly?"
+	desc = "Завидуешь?"
 	donut_sprite_type = "jelly"
 	filling_color = "#ed1169"
 	list_reagents = list("nutriment" = 2, "sprinkles" = 2, "cherryjelly" = 2)
 
 /obj/item/weapon/reagent_containers/food/snacks/donut/slimejelly
-	desc = "You jelly?"
+	desc = "Завидуешь?"
 	donut_sprite_type = "jelly"
 	filling_color = "#ed1169"
 	list_reagents = list("nutriment" = 2, "sprinkles" = 2, "slimejelly" = 2)
 
 /obj/item/weapon/reagent_containers/food/snacks/donut/ambrosia
-	desc = "Smells like grass..."
+	desc = "Пахнет травой..."
 	donut_sprite_type = "ambrosia"
 	filling_color = "#ed1169"
 	list_reagents = list("nutriment" = 1, "anti_toxin" = 3, "plantmatter" = 2)
 
 /obj/item/weapon/reagent_containers/food/snacks/donut/chaos
-	desc = "Chaos undivided - in this very donut!"
+	desc = "Хаос Неделимый — в этом самом пончике!"
 	donut_sprite_type = "chaos"
 	filling_color = "#ed1169"
 
@@ -426,7 +446,9 @@
 
 /obj/item/weapon/reagent_containers/food/snacks/egg
 	name = "egg"
-	desc = "An egg!"
+	cases = list("яйцо", "яйца", "яйцу", "яйцо", "яйцом", "яйце")
+	gender = NEUTER
+	desc = "Яйцо!"
 	icon_state = "egg"
 	item_state_world = "egg_world"
 	w_class = SIZE_MINUSCULE
@@ -512,7 +534,9 @@
 
 /obj/item/weapon/reagent_containers/food/snacks/friedegg
 	name = "Fried egg"
-	desc = "A fried egg, with a touch of salt and pepper."
+	cases = list("яичница", "яичницы", "яичнице", "яичницу", "яичницей", "яичнице")
+	gender = FEMALE
+	desc = "Жареное яйцо с щепоткой соли и перца."
 	icon_state = "friedegg"
 	filling_color = "#ffdf78"
 	bitesize = 4
@@ -520,7 +544,9 @@
 
 /obj/item/weapon/reagent_containers/food/snacks/boiledegg
 	name = "Boiled egg"
-	desc = "A hard boiled egg."
+	cases = list("варёное яйцо", "варёного яйца", "варёному яйцу", "варёное яйцо", "варёным яйцом", "варёном яйце")
+	gender = NEUTER
+	desc = "Яйцо, сваренное вкрутую."
 	icon_state = "egg"
 	item_state_world = "egg_world"
 	filling_color = "#ffffff"
@@ -596,7 +622,9 @@
 /obj/item/weapon/reagent_containers/food/snacks/appendix
 //yes, this is the same as meat. I might do something different in future
 	name = "appendix"
-	desc = "An appendix which looks perfectly healthy."
+	cases = list("аппендикс", "аппендикса", "аппендиксу", "аппендикс", "аппендиксом", "аппендиксе")
+	gender = MALE
+	desc = "Аппендикс, выглядящий совершенно здоровым."
 	icon = 'icons/obj/surgery.dmi'
 	icon_state = "appendix"
 	filling_color = "#e00d34"
@@ -607,7 +635,9 @@
 
 /obj/item/weapon/reagent_containers/food/snacks/appendix/inflamed
 	name = "inflamed appendix"
-	desc = "An appendix which appears to be inflamed."
+	cases = list("воспалённый аппендикс", "воспалённого аппендикса", "воспалённому аппендиксу", "воспалённый аппендикс", "воспалённым аппендиксом", "воспалённом аппендиксе")
+	gender = MALE
+	desc = "Аппендикс, который выглядит воспалённым."
 	icon_state = "appendixinflamed"
 	filling_color = "#e00d7a"
 	food_type = JUNK_FOOD
@@ -615,8 +645,10 @@
 
 /obj/item/weapon/reagent_containers/food/snacks/tofu
 	name = "Tofu"
+	cases = list("тофу", "тофу", "тофу", "тофу", "тофу", "тофу")
+	gender = NEUTER
 	icon_state = "tofu"
-	desc = "We all love tofu."
+	desc = "Мы все любим тофу."
 	filling_color = "#fffee0"
 	bitesize = 3
 	list_reagents = list("plantmatter" = 3)
@@ -624,7 +656,9 @@
 
 /obj/item/weapon/reagent_containers/food/snacks/tofurkey
 	name = "Tofurkey"
-	desc = "A fake turkey made from tofu."
+	cases = list("индейка из тофу", "индейки из тофу", "индейке из тофу", "индейку из тофу", "индейкой из тофу", "индейке из тофу")
+	gender = FEMALE
+	desc = "Фальшивая индейка, сделанная из тофу."
 	icon_state = "tofurkey"
 	filling_color = "#fffee0"
 	bitesize = 3
@@ -633,7 +667,9 @@
 
 /obj/item/weapon/reagent_containers/food/snacks/stuffing
 	name = "Stuffing"
-	desc = "Moist, peppery breadcrumbs for filling the body cavities of dead birds. Dig in!"
+	cases = list("начинка", "начинки", "начинке", "начинку", "начинкой", "начинке")
+	gender = FEMALE
+	desc = "Влажные перчёные сухарики для фарширования мёртвых птиц. Налетайте!"
 	icon_state = "stuffing"
 	filling_color = "#c9ac83"
 	bitesize = 1
@@ -641,7 +677,9 @@
 
 /obj/item/weapon/reagent_containers/food/snacks/carpmeat
 	name = "carp fillet"
-	desc = "A fillet of spess carp meat"
+	cases = list("филе карпа", "филе карпа", "филе карпа", "филе карпа", "филе карпа", "филе карпа")
+	gender = NEUTER
+	desc = "Филе мяса космического карпа."
 	icon_state = "fishfillet"
 	filling_color = "#ffdefe"
 	bitesize = 6
@@ -653,7 +691,9 @@
 
 /obj/item/weapon/reagent_containers/food/snacks/fishfingers
 	name = "Fish Fingers"
-	desc = "A finger of fish."
+	cases = list("рыбные палочки", "рыбных палочек", "рыбным палочкам", "рыбные палочки", "рыбными палочками", "рыбных палочках")
+	gender = PLURAL
+	desc = "Палочки из рыбы."
 	icon_state = "fishfingers"
 	filling_color = "#ffdefe"
 	bitesize = 3
@@ -663,7 +703,9 @@
 
 /obj/item/weapon/reagent_containers/food/snacks/hugemushroomslice
 	name = "huge mushroom slice"
-	desc = "A slice from a huge mushroom."
+	cases = list("большой ломтик гриба", "большого ломтика гриба", "большому ломтику гриба", "большой ломтик гриба", "большим ломтиком гриба", "большом ломтике гриба")
+	gender = MALE
+	desc = "Ломтик огромного гриба."
 	icon_state = "hugemushroomslice"
 	filling_color = "#e0d7c5"
 	bitesize = 6
@@ -673,7 +715,9 @@
 
 /obj/item/weapon/reagent_containers/food/snacks/tomatomeat
 	name = "tomato slice"
-	desc = "A slice from a huge tomato"
+	cases = list("ломтик помидора", "ломтика помидора", "ломтику помидора", "ломтик помидора", "ломтиком помидора", "ломтике помидора")
+	gender = MALE
+	desc = "Ломтик огромного помидора."
 	icon_state = "tomatomeat"
 	filling_color = "#db0000"
 	bitesize = 6
@@ -683,7 +727,9 @@
 
 /obj/item/weapon/reagent_containers/food/snacks/bearmeat
 	name = "bear meat"
-	desc = "A very manly slab of meat."
+	cases = list("медвежатина", "медвежатины", "медвежатине", "медвежатину", "медвежатиной", "медвежатине")
+	gender = FEMALE
+	desc = "Очень мужественный кусок мяса."
 	icon_state = "bearmeat"
 	filling_color = "#db0000"
 	bitesize = 3
@@ -693,7 +739,9 @@
 
 /obj/item/weapon/reagent_containers/food/snacks/xenomeat
 	name = "meat"
-	desc = "A slab of meat."
+	cases = list("мясо", "мяса", "мясу", "мясо", "мясом", "мясе")
+	gender = NEUTER
+	desc = "Ломоть мяса."
 	icon_state = "xenomeat"
 	filling_color = "#43de18"
 	bitesize = 6
@@ -703,7 +751,9 @@
 
 /obj/item/weapon/reagent_containers/food/snacks/spidermeat
 	name = "spider meat"
-	desc = "A slab of spider meat."
+	cases = list("паучье мясо", "паучьего мяса", "паучьему мясу", "паучье мясо", "паучьим мясом", "паучьем мясе")
+	gender = NEUTER
+	desc = "Кусок паучьего мяса."
 	icon_state = "spidermeat"
 	bitesize = 3
 	list_reagents = list("protein" = 3, "toxin" = 2, "vitamin" = 1)
@@ -712,7 +762,9 @@
 
 /obj/item/weapon/reagent_containers/food/snacks/spiderleg
 	name = "spider leg"
-	desc = "A still twitching leg of a giant spider... you don't really want to eat this, do you?"
+	cases = list("лапа паука", "лапы паука", "лапе паука", "лапу паука", "лапой паука", "лапе паука")
+	gender = FEMALE
+	desc = "Всё ещё подёргивающаяся лапа гигантского паука... вы же правда не хотите это есть?"
 	icon_state = "spiderleg"
 	list_reagents = list("protein" = 2, "toxin" = 2)
 	food_type = JUNK_FOOD
@@ -720,7 +772,9 @@
 
 /obj/item/weapon/reagent_containers/food/snacks/meatball
 	name = "meatball"
-	desc = "A great meal all round."
+	cases = list("фрикаделька", "фрикадельки", "фрикадельке", "фрикадельку", "фрикаделькой", "фрикадельке")
+	gender = FEMALE
+	desc = "Отличное блюдо во всех отношениях."
 	icon_state = "meatball"
 	filling_color = "#db0000"
 	bitesize = 2
@@ -730,7 +784,9 @@
 
 /obj/item/weapon/reagent_containers/food/snacks/sausage
 	name = "Sausage"
-	desc = "A piece of mixed, long meat."
+	cases = list("сосиска", "сосиски", "сосиске", "сосиску", "сосиской", "сосиске")
+	gender = FEMALE
+	desc = "Длинный кусок перемолотого мяса."
 	icon_state = "sausage"
 	filling_color = "#db0000"
 	bitesize = 2
@@ -738,7 +794,9 @@
 
 /obj/item/weapon/reagent_containers/food/snacks/donkpocket
 	name = "Donk-pocket"
-	desc = "The food of choice for the seasoned traitor."
+	cases = list("Донк-покет", "Донк-покета", "Донк-покету", "Донк-покет", "Донк-покетом", "Донк-покете")
+	gender = MALE
+	desc = "Любимая еда бывалого предателя."
 	icon_state = "donkpocket"
 	filling_color = "#dedeab"
 	var/warm = FALSE
@@ -747,7 +805,9 @@
 
 /obj/item/weapon/reagent_containers/food/snacks/brainburger
 	name = "brainburger"
-	desc = "A strange looking burger. It looks almost sentient."
+	cases = list("мозгобургер", "мозгобургера", "мозгобургеру", "мозгобургер", "мозгобургером", "мозгобургере")
+	gender = MALE
+	desc = "Странноватый на вид бургер. Кажется, он почти разумен."
 	icon_state = "brainburger"
 	item_state = "brainburger"
 	item_state_world = "brainburger_world"
@@ -759,7 +819,9 @@
 
 /obj/item/weapon/reagent_containers/food/snacks/ghostburger
 	name = "Ghost Burger"
-	desc = "Spooky! It doesn't look very filling."
+	cases = list("призрачный бургер", "призрачного бургера", "призрачному бургеру", "призрачный бургер", "призрачным бургером", "призрачном бургере")
+	gender = MALE
+	desc = "Жуть! Выглядит не слишком сытно."
 	icon_state = "ghostburger"
 	item_state = "ghostburger"
 	item_state_world = "ghostburger_world"
@@ -776,7 +838,9 @@
 
 /obj/item/weapon/reagent_containers/food/snacks/human/burger
 	name = "-burger"
-	desc = "A bloody burger."
+	cases = list("-бургер", "-бургера", "-бургеру", "-бургер", "-бургером", "-бургере")
+	gender = MALE
+	desc = "Кровавый бургер."
 	icon_state = "hburger"
 	item_state = "hburger"
 	item_state_world = "hburger_world"
@@ -785,7 +849,9 @@
 
 /obj/item/weapon/reagent_containers/food/snacks/cheeseburger
 	name = "cheeseburger"
-	desc = "The cheese adds a good flavor."
+	cases = list("чизбургер", "чизбургера", "чизбургеру", "чизбургер", "чизбургером", "чизбургере")
+	gender = MALE
+	desc = "Сыр придаёт отличный вкус."
 	icon_state = "cheeseburger"
 	item_state = "cheeseburger"
 	item_state_world = "cheeseburger_world"
@@ -793,7 +859,9 @@
 
 /obj/item/weapon/reagent_containers/food/snacks/monkeyburger
 	name = "burger"
-	desc = "The cornerstone of every nutritious breakfast."
+	cases = list("бургер", "бургера", "бургеру", "бургер", "бургером", "бургере")
+	gender = MALE
+	desc = "Основа любого питательного завтрака."
 	icon_state = "hburger"
 	item_state_world = "hburger_world"
 	item_state = "hburger"
@@ -803,7 +871,9 @@
 
 /obj/item/weapon/reagent_containers/food/snacks/fishburger
 	name = "Fillet -o- Carp Sandwich"
-	desc = "Almost like a carp is yelling somewhere... Give me back that fillet -o- carp, give me that carp."
+	cases = list("сэндвич филе-о-карп", "сэндвича филе-о-карп", "сэндвичу филе-о-карп", "сэндвич филе-о-карп", "сэндвичем филе-о-карп", "сэндвиче филе-о-карп")
+	gender = MALE
+	desc = "Словно где-то кричит карп... Верните мне моё филе-о-карп, верните мне этого карпа!"
 	icon_state = "fishburger"
 	item_state_world = "fishburger_world"
 	item_state = "fishburger"
@@ -813,7 +883,9 @@
 
 /obj/item/weapon/reagent_containers/food/snacks/tofuburger
 	name = "Tofu Burger"
-	desc = "What.. is that meat?"
+	cases = list("тофу-бургер", "тофу-бургера", "тофу-бургеру", "тофу-бургер", "тофу-бургером", "тофу-бургере")
+	gender = MALE
+	desc = "Это что... мясо?"
 	icon_state = "tofuburger"
 	item_state = "tofuburger"
 	item_state_world = "tofuburger_world"
@@ -823,7 +895,9 @@
 
 /obj/item/weapon/reagent_containers/food/snacks/roburger
 	name = "roburger"
-	desc = "The lettuce is the only organic component. Beep."
+	cases = list("робургер", "робургера", "робургеру", "робургер", "робургером", "робургере")
+	gender = MALE
+	desc = "Лист салата — единственный органический компонент. Бип."
 	icon_state = "roburger"
 	item_state = "roburger"
 	item_state_world = "roburger_world"
@@ -833,7 +907,9 @@
 
 /obj/item/weapon/reagent_containers/food/snacks/xenoburger
 	name = "xenoburger"
-	desc = "Smells caustic. Tastes like heresy."
+	cases = list("ксенобургер", "ксенобургера", "ксенобургеру", "ксенобургер", "ксенобургером", "ксенобургере")
+	gender = MALE
+	desc = "Пахнет едко. На вкус как ересь."
 	icon_state = "xburger"
 	item_state = "xburger"
 	item_state_world = "xburger_world"
@@ -845,7 +921,9 @@
 
 /obj/item/weapon/reagent_containers/food/snacks/clownburger
 	name = "Clown Burger"
-	desc = "This tastes funny... And HONKS!"
+	cases = list("клоунский бургер", "клоунского бургера", "клоунскому бургеру", "клоунский бургер", "клоунским бургером", "клоунском бургере")
+	gender = MALE
+	desc = "Забавный вкус... и ХОНКАЕТ!"
 	icon_state = "clownburger"
 	item_state = "clownburger"
 	item_state_world = "clownburger_world"
@@ -865,7 +943,9 @@
 
 /obj/item/weapon/reagent_containers/food/snacks/mimeburger
 	name = "Mime Burger"
-	desc = "Its taste defies language."
+	cases = list("бургер мима", "бургера мима", "бургеру мима", "бургер мима", "бургером мима", "бургере мима")
+	gender = MALE
+	desc = "Его вкус не поддаётся описанию."
 	icon_state = "mimeburger"
 	item_state = "mimeburger"
 	item_state_world = "mimeburger_world"
@@ -877,7 +957,9 @@
 
 /obj/item/weapon/reagent_containers/food/snacks/omelette
 	name = "Omelette Du Fromage"
-	desc = "That's all you can say!"
+	cases = list("сырный омлет", "сырного омлета", "сырному омлету", "сырный омлет", "сырным омлетом", "сырном омлете")
+	gender = MALE
+	desc = "Это всё, что вы можете сказать!"
 	icon_state = "omelette"
 	trash = /obj/item/trash/plate
 	filling_color = "#fff9a8"
@@ -886,7 +968,9 @@
 
 /obj/item/weapon/reagent_containers/food/snacks/muffin
 	name = "Muffin"
-	desc = "A delicious and spongy little cake"
+	cases = list("маффин", "маффина", "маффину", "маффин", "маффином", "маффине")
+	gender = MALE
+	desc = "Вкусный и воздушный маленький кексик."
 	icon_state = "muffin"
 	filling_color = "#e0cf9b"
 	bitesize = 2
@@ -894,7 +978,9 @@
 
 /obj/item/weapon/reagent_containers/food/snacks/pie
 	name = "Banana Cream Pie"
-	desc = "Just like back home, on clown planet! HONK!"
+	cases = list("банановый кремовый пирог", "бананового кремового пирога", "банановому кремовому пирогу", "банановый кремовый пирог", "банановым кремовым пирогом", "банановом кремовом пироге")
+	gender = MALE
+	desc = "Прямо как дома, на планете клоунов! ХОНК!"
 	icon_state = "pie"
 	trash = /obj/item/trash/plate
 	filling_color = "#fbffb8"
@@ -910,7 +996,9 @@
 
 /obj/item/weapon/reagent_containers/food/snacks/berryclafoutis
 	name = "Berry Clafoutis"
-	desc = "No black birds, this is a good sign."
+	cases = list("ягодный клафути", "ягодного клафути", "ягодному клафути", "ягодный клафути", "ягодным клафути", "ягодном клафути")
+	gender = MALE
+	desc = "Никаких чёрных дроздов — это хороший знак."
 	icon_state = "berryclafoutis"
 	trash = /obj/item/trash/plate
 	bitesize = 3
@@ -918,7 +1006,9 @@
 
 /obj/item/weapon/reagent_containers/food/snacks/waffles
 	name = "waffles"
-	desc = "Mmm, waffles."
+	cases = list("вафли", "вафель", "вафлям", "вафли", "вафлями", "вафлях")
+	gender = PLURAL
+	desc = "М-м-м, вафли."
 	icon_state = "waffles"
 	trash = /obj/item/trash/waffles
 	filling_color = "#e6deb5"
@@ -927,7 +1017,9 @@
 
 /obj/item/weapon/reagent_containers/food/snacks/eggplantparm
 	name = "Eggplant Parmigiana"
-	desc = "The only good recipe for eggplant."
+	cases = list("баклажаны пармиджана", "баклажанов пармиджана", "баклажанам пармиджана", "баклажаны пармиджана", "баклажанами пармиджана", "баклажанах пармиджана")
+	gender = PLURAL
+	desc = "Единственный удачный рецепт из баклажанов."
 	icon_state = "eggplantparm"
 	trash = /obj/item/trash/plate
 	filling_color = "#4d2f5e"
@@ -936,7 +1028,9 @@
 
 /obj/item/weapon/reagent_containers/food/snacks/soylentgreen
 	name = "Soylent Green"
-	desc = "Not made of people. Honest." //Totally people.
+	cases = list("сойлент грин", "сойлент грина", "сойлент грину", "сойлент грин", "сойлент грином", "сойлент грине")
+	gender = MALE
+	desc = "Не из людей. Честно." //Totally people.
 	icon_state = "soylent_green"
 	trash = /obj/item/trash/waffles
 	filling_color = "#b8e6b5"
@@ -945,7 +1039,9 @@
 
 /obj/item/weapon/reagent_containers/food/snacks/soylenviridians
 	name = "Soylen Virdians"
-	desc = "Not made of people. Honest." //Actually honest for once.
+	cases = list("сойлен виридианс", "сойлен виридианс", "сойлен виридианс", "сойлен виридианс", "сойлен виридианс", "сойлен виридианс")
+	gender = MALE
+	desc = "Не из людей. Честно." //Actually honest for once.
 	icon_state = "soylent_yellow"
 	trash = /obj/item/trash/waffles
 	filling_color = "#e6fa61"
@@ -954,8 +1050,10 @@
 
 /obj/item/weapon/reagent_containers/food/snacks/meatpie
 	name = "Meat-pie"
+	cases = list("мясной пирог", "мясного пирога", "мясному пирогу", "мясной пирог", "мясным пирогом", "мясном пироге")
+	gender = MALE
 	icon_state = "meatpie"
-	desc = "An old barber recipe, very delicious!"
+	desc = "Старый рецепт брадобрея, очень вкусный!"
 	trash = /obj/item/trash/plate
 	filling_color = "#948051"
 	bitesize = 2
@@ -963,8 +1061,10 @@
 
 /obj/item/weapon/reagent_containers/food/snacks/tofupie
 	name = "Tofu-pie"
+	cases = list("пирог с тофу", "пирога с тофу", "пирогу с тофу", "пирог с тофу", "пирогом с тофу", "пироге с тофу")
+	gender = MALE
 	icon_state = "meatpie"
-	desc = "A delicious tofu pie."
+	desc = "Вкусный пирог с тофу."
 	trash = /obj/item/trash/plate
 	filling_color = "#fffee0"
 	bitesize = 2
@@ -972,7 +1072,9 @@
 
 /obj/item/weapon/reagent_containers/food/snacks/amanita_pie
 	name = "amanita pie"
-	desc = "Sweet and tasty poison pie."
+	cases = list("пирог из мухоморов", "пирога из мухоморов", "пирогу из мухоморов", "пирог из мухоморов", "пирогом из мухоморов", "пироге из мухоморов")
+	gender = MALE
+	desc = "Сладкий и вкусный ядовитый пирог."
 	icon_state = "amanita_pie"
 	filling_color = "#ffcccc"
 	bitesize = 3
@@ -980,7 +1082,9 @@
 
 /obj/item/weapon/reagent_containers/food/snacks/plump_pie
 	name = "plump pie"
-	desc = "I bet you love stuff made out of plump helmets!"
+	cases = list("пирог из толстошлемника", "пирога из толстошлемника", "пирогу из толстошлемника", "пирог из толстошлемника", "пирогом из толстошлемника", "пироге из толстошлемника")
+	gender = MALE
+	desc = "Спорим, вы обожаете всё, что сделано из толстошлемников!"
 	icon_state = "plump_pie"
 	filling_color = "#b8279b"
 	bitesize = 2
@@ -988,8 +1092,10 @@
 
 /obj/item/weapon/reagent_containers/food/snacks/xemeatpie
 	name = "Xeno-pie"
+	cases = list("ксенопирог", "ксенопирога", "ксенопирогу", "ксенопирог", "ксенопирогом", "ксенопироге")
+	gender = MALE
 	icon_state = "xenomeatpie"
-	desc = "A delicious meatpie. Probably heretical."
+	desc = "Вкусный мясной пирог. Возможно, еретический."
 	trash = /obj/item/trash/plate
 	filling_color = "#43de18"
 	bitesize = 2
@@ -999,7 +1105,9 @@
 
 /obj/item/weapon/reagent_containers/food/snacks/wingfangchu
 	name = "Wing Fang Chu"
-	desc = "A savory dish of alien wing wang in soy."
+	cases = list("Винг Фанг Чу", "Винг Фанг Чу", "Винг Фанг Чу", "Винг Фанг Чу", "Винг Фанг Чу", "Винг Фанг Чу")
+	gender = NEUTER
+	desc = "Пикантное блюдо из инопланетных крылышек в соевом соусе."
 	icon_state = "wingfangchu"
 	trash = /obj/item/trash/snack_bowl
 	filling_color = "#43de18"
@@ -1010,8 +1118,10 @@
 
 /obj/item/weapon/reagent_containers/food/snacks/human/kabob
 	name = "-kabob"
+	cases = list("-кебаб", "-кебаба", "-кебабу", "-кебаб", "-кебабом", "-кебабе")
+	gender = MALE
 	icon_state = "kabob"
-	desc = "A human meat, on a stick."
+	desc = "Человеческое мясо на палочке."
 	trash = /obj/item/stack/rods
 	filling_color = "#a85340"
 	bitesize = 2
@@ -1019,8 +1129,10 @@
 
 /obj/item/weapon/reagent_containers/food/snacks/kabob
 	name = "Meat-kabob"
+	cases = list("мясной кебаб", "мясного кебаба", "мясному кебабу", "мясной кебаб", "мясным кебабом", "мясном кебабе")
+	gender = MALE
 	icon_state = "kabob"
-	desc = "Delicious meat, on a stick."
+	desc = "Вкусное мясо на палочке."
 	trash = /obj/item/stack/rods
 	filling_color = "#a85340"
 	bitesize = 2
@@ -1028,8 +1140,10 @@
 
 /obj/item/weapon/reagent_containers/food/snacks/tofukabob
 	name = "Tofu-kabob"
+	cases = list("тофу-кебаб", "тофу-кебаба", "тофу-кебабу", "тофу-кебаб", "тофу-кебабом", "тофу-кебабе")
+	gender = MALE
 	icon_state = "kabob"
-	desc = "Vegan meat, on a stick."
+	desc = "Веганское мясо на палочке."
 	trash = /obj/item/stack/rods
 	filling_color = "#fffee0"
 	bitesize = 2
@@ -1037,7 +1151,9 @@
 
 /obj/item/weapon/reagent_containers/food/snacks/cubancarp
 	name = "Cuban Carp"
-	desc = "A grifftastic sandwich that burns your tongue and then leaves it numb!"
+	cases = list("кубинский карп", "кубинского карпа", "кубинскому карпу", "кубинского карпа", "кубинским карпом", "кубинском карпе")
+	gender = MALE
+	desc = "Грифастический сэндвич, который обжигает язык, а потом оставляет его онемевшим!"
 	icon_state = "cubancarp"
 	trash = /obj/item/trash/plate
 	filling_color = "#e9adff"
@@ -1048,7 +1164,9 @@
 
 /obj/item/weapon/reagent_containers/food/snacks/popcorn
 	name = "Popcorn"
-	desc = "Now let's find some cinema."
+	cases = list("попкорн", "попкорна", "попкорну", "попкорн", "попкорном", "попкорне")
+	gender = MALE
+	desc = "Теперь бы найти кинотеатр."
 	icon_state = "popcorn"
 	trash = /obj/item/trash/popcorn
 	var/unpopped = 0
@@ -1058,7 +1176,9 @@
 
 /obj/item/weapon/reagent_containers/food/snacks/cornflakesbox
 	name = "cornflakes box"
-	desc = "Хрустящие кукурузные хлопья"
+	cases = list("коробка кукурузных хлопьев", "коробки кукурузных хлопьев", "коробке кукурузных хлопьев", "коробку кукурузных хлопьев", "коробкой кукурузных хлопьев", "коробке кукурузных хлопьев")
+	gender = FEMALE
+	desc = "Хрустящие кукурузные хлопья."
 	icon_state = "cereal_box"
 	filling_color = "#fcb954"
 	bitesize = 2
@@ -1078,8 +1198,10 @@
 
 /obj/item/weapon/reagent_containers/food/snacks/sosjerky
 	name = "Scaredy's Private Reserve Beef Jerky"
+	cases = list("вяленая говядина «Особый резерв»", "вяленой говядины «Особый резерв»", "вяленой говядине «Особый резерв»", "вяленую говядину «Особый резерв»", "вяленой говядиной «Особый резерв»", "вяленой говядине «Особый резерв»")
+	gender = FEMALE
 	icon_state = "sosjerky"
-	desc = "Beef jerky made from the finest space cows."
+	desc = "Вяленая говядина из лучших космических коров."
 	filling_color = "#631212"
 	w_class = SIZE_MIDGET
 	bitesize = 2
@@ -1094,8 +1216,10 @@
 
 /obj/item/weapon/reagent_containers/food/snacks/no_raisin
 	name = "4no Raisins"
+	cases = list("изюм «4no»", "изюма «4no»", "изюму «4no»", "изюм «4no»", "изюмом «4no»", "изюме «4no»")
+	gender = MALE
 	icon_state = "4no_raisins"
-	desc = "Most nutritious raisins in the universe. Not sure why."
+	desc = "Самый питательный изюм во вселенной. Неизвестно почему."
 	filling_color = "#343834"
 	w_class = SIZE_MIDGET
 	bitesize = 6
@@ -1110,8 +1234,10 @@
 
 /obj/item/weapon/reagent_containers/food/snacks/spacetwinkie
 	name = "Space Twinkie"
+	cases = list("космический твинки", "космического твинки", "космическому твинки", "космический твинки", "космическим твинки", "космическом твинки")
+	gender = MALE
 	icon_state = "space_twinkie"
-	desc = "Guaranteed to survive longer then you will."
+	desc = "Гарантированно переживёт вас."
 	filling_color = "#ffe591"
 	bitesize = 2
 	list_reagents = list("sugar" = 4)
@@ -1121,8 +1247,10 @@
 
 /obj/item/weapon/reagent_containers/food/snacks/cheesiehonkers
 	name = "Cheesie Honkers"
+	cases = list("сырные хонкеры", "сырных хонкеров", "сырным хонкерам", "сырные хонкеры", "сырными хонкерами", "сырных хонкерах")
+	gender = PLURAL
 	icon_state = "cheesie_honkers-1"
-	desc = "Bite sized cheesie snacks that will honk all over your mouth."
+	desc = "Сырные снеки на один укус, которые так и хонкают во рту."
 	eat_sound = 'sound/items/chips_bite.ogg'
 	w_class = SIZE_MIDGET
 	filling_color = "#ffa305"
@@ -1137,35 +1265,45 @@
 
 /obj/item/weapon/reagent_containers/food/snacks/chinese/chowmein
 	name = "chow mein"
-	desc = "What is in this anyways?"
+	cases = list("чоу-мейн", "чоу-мейна", "чоу-мейну", "чоу-мейн", "чоу-мейном", "чоу-мейне")
+	gender = MALE
+	desc = "Да и вообще, что в ней внутри?"
 	icon_state = "chinese1"
 	trash = /obj/item/trash/chinese1
 	list_reagents = list("nutriment" = 3, "sugar" = 2)
 
 /obj/item/weapon/reagent_containers/food/snacks/chinese/sweetsourchickenball
 	name = "Sweet & Sour Chicken Balls"
-	desc = "Is this chicken cooked? The odds are better than wok paper scissors."
+	cases = list("куриные шарики в кисло-сладком соусе", "куриных шариков в кисло-сладком соусе", "куриным шарикам в кисло-сладком соусе", "куриные шарики в кисло-сладком соусе", "куриными шариками в кисло-сладком соусе", "куриных шариках в кисло-сладком соусе")
+	gender = PLURAL
+	desc = "Эта курица вообще готова? Шансы повыше, чем в «вок, ножницы, бумага»."
 	icon_state = "chickenball"
 	trash = /obj/item/trash/snack_bowl
 	list_reagents = list("nutriment" = 2, "sugar" = 2)
 
 /obj/item/weapon/reagent_containers/food/snacks/chinese/tao
 	name = "Admiral Yamamoto carp"
-	desc = "Tastes like chicken."
+	cases = list("карп адмирала Ямамото", "карпа адмирала Ямамото", "карпу адмирала Ямамото", "карпа адмирала Ямамото", "карпом адмирала Ямамото", "карпе адмирала Ямамото")
+	gender = MALE
+	desc = "На вкус как курица."
 	icon_state = "chinese2"
 	trash = /obj/item/trash/chinese2
 	list_reagents = list("nutriment" = 1, "protein" = 1, "sugar" = 4)
 
 /obj/item/weapon/reagent_containers/food/snacks/chinese/newdles
 	name = "chinese newdles"
-	desc = "Made fresh, weekly!"
+	cases = list("китайская лапша", "китайской лапши", "китайской лапше", "китайскую лапшу", "китайской лапшой", "китайской лапше")
+	gender = FEMALE
+	desc = "Свежего приготовления, каждую неделю!"
 	icon_state = "chinese3"
 	trash = /obj/item/trash/chinese3
 	list_reagents = list("nutriment" = 1, "sugar" = 3)
 
 /obj/item/weapon/reagent_containers/food/snacks/chinese/rice
 	name = "fried rice"
-	desc = "A timeless classic."
+	cases = list("жареный рис", "жареного риса", "жареному рису", "жареный рис", "жареным рисом", "жареном рисе")
+	gender = MALE
+	desc = "Бессмертная классика."
 	icon_state = "chinese4"
 	trash = /obj/item/trash/chinese4
 	list_reagents = list("nutriment" = 1, "sugar" = 2, "rice" = 3)
@@ -1183,8 +1321,10 @@
 
 /obj/item/weapon/reagent_containers/food/snacks/syndicake
 	name = "Syndi-Cake"
+	cases = list("синди-кекс", "синди-кекса", "синди-кексу", "синди-кекс", "синди-кексом", "синди-кексе")
+	gender = MALE
 	icon_state = "syndi_cakes"
-	desc = "An extremely moist snack cake that tastes just as good after being nuked."
+	desc = "Чрезвычайно влажный кекс, который одинаково вкусен даже после ядерного взрыва."
 	filling_color = "#ff5d05"
 	bitesize = 3
 	list_reagents = list("nutriment" = 4, "syndicream" = 5)
@@ -1195,16 +1335,20 @@
 
 /obj/item/weapon/reagent_containers/food/snacks/simplewaffle
 	name = "Simple Waffle"
+	cases = list("простая вафля", "простой вафли", "простой вафле", "простую вафлю", "простой вафлей", "простой вафле")
+	gender = FEMALE
 	icon_state = "simplewaffle"
 	item_state_world = "simplewaffle_world"
-	desc = "A single waffle. Smells like childhood!"
+	desc = "Одна вафелька. Пахнет детством!"
 	filling_color = "#9c5e25"
 	bitesize = 2
 	list_reagents = list("nutriment" = 4, "strangejam" = 5)
 
 /obj/item/weapon/reagent_containers/food/snacks/loadedbakedpotato
 	name = "Loaded Baked Potato"
-	desc = "Totally baked."
+	cases = list("печёный картофель с начинкой", "печёного картофеля с начинкой", "печёному картофелю с начинкой", "печёный картофель с начинкой", "печёным картофелем с начинкой", "печёном картофеле с начинкой")
+	gender = MALE
+	desc = "Полностью запечённый."
 	icon_state = "loadedbakedpotato"
 	filling_color = "#9c7a68"
 	bitesize = 2
@@ -1212,7 +1356,9 @@
 
 /obj/item/weapon/reagent_containers/food/snacks/fries
 	name = "Space Fries"
-	desc = "AKA: French Fries, Freedom Fries, etc."
+	cases = list("космический картофель фри", "космического картофеля фри", "космическому картофелю фри", "космический картофель фри", "космическим картофелем фри", "космическом картофеле фри")
+	gender = MALE
+	desc = "Также известен как картофель фри, картофель свободы и т. д."
 	icon_state = "fries"
 	trash = /obj/item/trash/plate
 	filling_color = "#eddd00"
@@ -1221,7 +1367,9 @@
 
 /obj/item/weapon/reagent_containers/food/snacks/soydope
 	name = "Soy Dope"
-	desc = "Dope from a soy."
+	cases = list("соевая дурь", "соевой дури", "соевой дури", "соевую дурь", "соевой дурью", "соевой дури")
+	gender = FEMALE
+	desc = "Дурь из сои."
 	icon_state = "soydope"
 	trash = /obj/item/trash/plate
 	filling_color = "#c4bf76"
@@ -1230,7 +1378,9 @@
 
 /obj/item/weapon/reagent_containers/food/snacks/spagetti
 	name = "Spaghetti"
-	desc = "A bundle of raw spaghetti."
+	cases = list("спагетти", "спагетти", "спагетти", "спагетти", "спагетти", "спагетти")
+	gender = PLURAL
+	desc = "Пучок сырых спагетти."
 	icon_state = "spagetti"
 	filling_color = "#eddd00"
 	bitesize = 1
@@ -1238,7 +1388,9 @@
 
 /obj/item/weapon/reagent_containers/food/snacks/cheesyfries
 	name = "Cheesy Fries"
-	desc = "Fries. Covered in cheese. Duh."
+	cases = list("сырный картофель фри", "сырного картофеля фри", "сырному картофелю фри", "сырный картофель фри", "сырным картофелем фри", "сырном картофеле фри")
+	gender = MALE
+	desc = "Картофель фри. Политый сыром. Очевидно же."
 	icon_state = "cheesyfries"
 	trash = /obj/item/trash/plate
 	filling_color = "#eddd00"
@@ -1247,7 +1399,9 @@
 
 /obj/item/weapon/reagent_containers/food/snacks/fortunecookie
 	name = "Fortune cookie"
-	desc = "A true prophecy in each cookie!"
+	cases = list("печенье с предсказанием", "печенья с предсказанием", "печенью с предсказанием", "печенье с предсказанием", "печеньем с предсказанием", "печенье с предсказанием")
+	gender = NEUTER
+	desc = "Истинное пророчество в каждой печеньке!"
 	icon_state = "fortune_cookie"
 	filling_color = "#e8e79e"
 	bitesize = 2
@@ -1255,7 +1409,9 @@
 
 /obj/item/weapon/reagent_containers/food/snacks/badrecipe
 	name = "Burned mess"
-	desc = "Someone should be demoted from chef for this."
+	cases = list("горелое месиво", "горелого месива", "горелому месиву", "горелое месиво", "горелым месивом", "горелом месиве")
+	gender = NEUTER
+	desc = "Кого-то стоило бы разжаловать из поваров за такое."
 	icon_state = "badrecipe"
 	filling_color = "#211f02"
 	bitesize = 2
@@ -1265,7 +1421,9 @@
 
 /obj/item/weapon/reagent_containers/food/snacks/meatsteak
 	name = "Meat steak"
-	desc = "A piece of hot spicy meat."
+	cases = list("мясной стейк", "мясного стейка", "мясному стейку", "мясной стейк", "мясным стейком", "мясном стейке")
+	gender = MALE
+	desc = "Кусок горячего пряного мяса."
 	icon_state = "meatstake"
 	trash = /obj/item/trash/plate
 	filling_color = "#7a3d11"
@@ -1274,7 +1432,9 @@
 
 /obj/item/weapon/reagent_containers/food/snacks/spacylibertyduff
 	name = "Spacy Liberty Duff"
-	desc = "Jello gelatin, from Alfred Hubbard's cookbook."
+	cases = list("пудинг из псилоцибе", "пудинга из псилоцибе", "пудингу из псилоцибе", "пудинг из псилоцибе", "пудингом из псилоцибе", "пудинге из псилоцибе")
+	gender = MALE
+	desc = "Желатиновый пудинг из кулинарной книги Альфреда Хаббарда."
 	icon_state = "spacylibertyduff"
 	trash = /obj/item/trash/snack_bowl
 	filling_color = "#42b873"
@@ -1283,7 +1443,9 @@
 
 /obj/item/weapon/reagent_containers/food/snacks/amanitajelly
 	name = "Amanita Jelly"
-	desc = "Looks curiously toxic."
+	cases = list("желе из мухомора", "желе из мухомора", "желе из мухомора", "желе из мухомора", "желе из мухомора", "желе из мухомора")
+	gender = NEUTER
+	desc = "Выглядит подозрительно ядовито."
 	icon_state = "amanitajelly"
 	trash = /obj/item/trash/snack_bowl
 	filling_color = "#ed0758"
@@ -1292,7 +1454,9 @@
 
 /obj/item/weapon/reagent_containers/food/snacks/poppypretzel
 	name = "Poppy pretzel"
-	desc = "It's all twisted up!"
+	cases = list("крендель с маком", "кренделя с маком", "кренделю с маком", "крендель с маком", "кренделем с маком", "кренделе с маком")
+	gender = MALE
+	desc = "Весь перекрученный!"
 	icon_state = "poppypretzel"
 	bitesize = 2
 	filling_color = "#916e36"
@@ -1306,7 +1470,9 @@
 
 /obj/item/weapon/reagent_containers/food/snacks/soup/beetsoup
 	name = "beet soup"
-	desc = "Wait, how do you spell it again..?"
+	cases = list("свекольный суп", "свекольного супа", "свекольному супу", "свекольный суп", "свекольным супом", "свекольном супе")
+	gender = MALE
+	desc = "Постойте, как это вообще пишется..?"
 	icon_state = "beetsoup"
 	trash = /obj/item/trash/snack_bowl
 	filling_color = "#fac9ff"
@@ -1315,23 +1481,32 @@
 
 /obj/item/weapon/reagent_containers/food/snacks/soup/beetsoup/atom_init()
 	. = ..()
+	gender = MALE
 	switch(rand(1,6))
 		if(1)
 			name = "borsch"
+			set_ru_cases(list("борщ", "борща", "борщу", "борщ", "борщом", "борще"))
 		if(2)
 			name = "bortsch"
+			set_ru_cases(list("борщь", "борщя", "борщю", "борщь", "борщём", "борще"))
 		if(3)
 			name = "borstch"
+			set_ru_cases(list("боршч", "боршча", "боршчу", "боршч", "боршчом", "боршче"))
 		if(4)
 			name = "borsh"
+			set_ru_cases(list("борш", "борша", "боршу", "борш", "боршом", "борше"))
 		if(5)
 			name = "borshch"
+			set_ru_cases(list("борсч", "борсча", "борсчу", "борсч", "борсчом", "борсче"))
 		if(6)
 			name = "borscht"
+			set_ru_cases(list("борщт", "борщта", "борщту", "борщт", "борщтом", "борщте"))
 
 /obj/item/weapon/reagent_containers/food/snacks/soup/stew
 	name = "Stew"
-	desc = "A nice and warm stew. Healthy and strong."
+	cases = list("рагу", "рагу", "рагу", "рагу", "рагу", "рагу")
+	gender = NEUTER
+	desc = "Приятное и тёплое рагу. Полезное и наваристое."
 	icon_state = "stew"
 	filling_color = "#9e673a"
 	bitesize = 10
@@ -1339,7 +1514,9 @@
 
 /obj/item/weapon/reagent_containers/food/snacks/soup/mushroomsoup
 	name = "chantrelle soup"
-	desc = "A delicious and hearty mushroom soup."
+	cases = list("суп из лисичек", "супа из лисичек", "супу из лисичек", "суп из лисичек", "супом из лисичек", "супе из лисичек")
+	gender = MALE
+	desc = "Вкусный и сытный грибной суп."
 	icon_state = "mushroomsoup"
 	trash = /obj/item/trash/snack_bowl
 	filling_color = "#e386bf"
@@ -1348,7 +1525,9 @@
 
 /obj/item/weapon/reagent_containers/food/snacks/soup/milosoup
 	name = "Milosoup"
-	desc = "The universes best soup! Yum!!!"
+	cases = list("милосуп", "милосупа", "милосупу", "милосуп", "милосупом", "милосупе")
+	gender = MALE
+	desc = "Лучший суп во вселенной! Ням!!!"
 	icon_state = "milosoup"
 	trash = /obj/item/trash/snack_bowl
 	bitesize = 4
@@ -1356,7 +1535,9 @@
 
 /obj/item/weapon/reagent_containers/food/snacks/soup/meatballsoup
 	name = "Meatball soup"
-	desc = "You've got balls kid, BALLS!"
+	cases = list("суп с фрикадельками", "супа с фрикадельками", "супу с фрикадельками", "суп с фрикадельками", "супом с фрикадельками", "супе с фрикадельками")
+	gender = MALE
+	desc = "У тебя есть яйца, парень, ЯЙЦА!"
 	icon_state = "meatballsoup"
 	trash = /obj/item/trash/snack_bowl
 	filling_color = "#785210"
@@ -1365,7 +1546,9 @@
 
 /obj/item/weapon/reagent_containers/food/snacks/soup/slimesoup
 	name = "slime soup"
-	desc = "If no water is available, you may substitute tears."
+	cases = list("суп из слайма", "супа из слайма", "супу из слайма", "суп из слайма", "супом из слайма", "супе из слайма")
+	gender = MALE
+	desc = "Если воды нет под рукой, можно заменить её слезами."
 	icon_state = "slimesoup"
 	filling_color = "#c4dba0"
 	bitesize = 5
@@ -1375,7 +1558,9 @@
 
 /obj/item/weapon/reagent_containers/food/snacks/soup/bloodsoup
 	name = "Tomato soup"
-	desc = "Smells like copper."
+	cases = list("томатный суп", "томатного супа", "томатному супу", "томатный суп", "томатным супом", "томатном супе")
+	gender = MALE
+	desc = "Пахнет медью."
 	icon_state = "tomatosoup"
 	filling_color = "#ff0000"
 	bitesize = 5
@@ -1383,7 +1568,9 @@
 
 /obj/item/weapon/reagent_containers/food/snacks/soup/tomatosoup
 	name = "Tomato Soup"
-	desc = "Drinking this feels like being a vampire! A tomato vampire..."
+	cases = list("томатный суп", "томатного супа", "томатному супу", "томатный суп", "томатным супом", "томатном супе")
+	gender = MALE
+	desc = "Пьёшь его и чувствуешь себя вампиром! Помидорным вампиром..."
 	icon_state = "tomatosoup"
 	trash = /obj/item/trash/snack_bowl
 	filling_color = "#d92929"
@@ -1392,7 +1579,9 @@
 
 /obj/item/weapon/reagent_containers/food/snacks/soup/clownstears
 	name = "Clown's Tears"
-	desc = "Not very funny."
+	cases = list("слёзы клоуна", "слёз клоуна", "слезам клоуна", "слёзы клоуна", "слезами клоуна", "слезах клоуна")
+	gender = PLURAL
+	desc = "Не слишком-то смешно."
 	icon_state = "clownstears"
 	filling_color = "#c4fbff"
 	bitesize = 5
@@ -1402,7 +1591,9 @@
 
 /obj/item/weapon/reagent_containers/food/snacks/soup/vegetablesoup
 	name = "Vegetable soup"
-	desc = "A true vegan meal." //TODO
+	cases = list("овощной суп", "овощного супа", "овощному супу", "овощной суп", "овощным супом", "овощном супе")
+	gender = MALE
+	desc = "Настоящее веганское блюдо." //TODO
 	icon_state = "vegetablesoup"
 	trash = /obj/item/trash/snack_bowl
 	filling_color = "#afc4b5"
@@ -1411,7 +1602,9 @@
 
 /obj/item/weapon/reagent_containers/food/snacks/soup/nettlesoup
 	name = "Nettle soup"
-	desc = "To think, the botanist would've beat you to death with one of these."
+	cases = list("крапивный суп", "крапивного супа", "крапивному супу", "крапивный суп", "крапивным супом", "крапивном супе")
+	gender = MALE
+	desc = "Подумать только, ботаник мог бы забить вас до смерти одной из таких."
 	icon_state = "nettlesoup"
 	trash = /obj/item/trash/snack_bowl
 	filling_color = "#afc4b5"
@@ -1420,7 +1613,9 @@
 
 /obj/item/weapon/reagent_containers/food/snacks/soup/mysterysoup
 	name = "Mystery soup"
-	desc = "The mystery is, why aren't you eating it?"
+	cases = list("таинственный суп", "таинственного супа", "таинственному супу", "таинственный суп", "таинственным супом", "таинственном супе")
+	gender = MALE
+	desc = "Главная тайна — почему вы до сих пор его не едите?"
 	icon_state = "mysterysoup"
 	trash = /obj/item/trash/snack_bowl
 	filling_color = "#f082ff"
@@ -1467,7 +1662,9 @@
 
 /obj/item/weapon/reagent_containers/food/snacks/soup/wishsoup
 	name = "Wish Soup"
-	desc = "I wish this was soup."
+	cases = list("суп желаний", "супа желаний", "супу желаний", "суп желаний", "супом желаний", "супе желаний")
+	gender = MALE
+	desc = "Хочу, чтобы это был суп."
 	icon_state = "wishsoup"
 	trash = /obj/item/trash/snack_bowl
 	filling_color = "#d1f4ff"
@@ -1479,7 +1676,7 @@
 /obj/item/weapon/reagent_containers/food/snacks/soup/wishsoup/atom_init()
 	. = ..()
 	if(prob(25))
-		src.desc = "A wish come true!"
+		src.desc = "Мечта сбылась!"
 		reagents.add_reagent("nutriment", 8)
 		reagents.add_reagent("vitamin", 1)
 
@@ -1487,7 +1684,9 @@
 
 /obj/item/weapon/reagent_containers/food/snacks/hotchili
 	name = "Hot Chili"
-	desc = "A five alarm Texan Chili!"
+	cases = list("острое чили", "острого чили", "острому чили", "острое чили", "острым чили", "остром чили")
+	gender = NEUTER
+	desc = "Огненный техасский чили высшей категории!"
 	icon_state = "hotchili"
 	trash = /obj/item/trash/snack_bowl
 	filling_color = "#ff3c00"
@@ -1496,7 +1695,9 @@
 
 /obj/item/weapon/reagent_containers/food/snacks/coldchili
 	name = "Cold Chili"
-	desc = "This slush is barely a liquid!"
+	cases = list("холодное чили", "холодного чили", "холодному чили", "холодное чили", "холодным чили", "холодном чили")
+	gender = NEUTER
+	desc = "Эта ледяная каша едва ли может считаться жидкостью!"
 	icon_state = "coldchili"
 	filling_color = "#2b00ff"
 	bitesize = 5
@@ -1526,7 +1727,9 @@
 
 /obj/item/weapon/reagent_containers/food/snacks/monkeycube
 	name = "monkey cube"
-	desc = "Just add water!"
+	cases = list("кубик обезьяны", "кубика обезьяны", "кубику обезьяны", "кубик обезьяны", "кубиком обезьяны", "кубике обезьяны")
+	gender = MALE
+	desc = "Просто добавьте воды!"
 	icon_state = "monkeycube"
 	bitesize = 12
 	filling_color = "#adac7f"
@@ -1560,7 +1763,8 @@
 		surprise.icon = ook.icon
 		surprise.icon_state = ook.icon_state
 		surprise.name = "malformed [ook.name]"
-		surprise.desc = "Looks like \a very deformed [ook.name], a little small for its kind. It shows no signs of life."
+		var/ook_name = CASE(ook, NOMINATIVE_CASE)
+		surprise.desc = "Выглядит как сильно деформированный [ook_name], маловатый для своего вида. Признаков жизни не подаёт."
 		qdel(ook)	//rip nullspace monkey
 		surprise.transform *= 0.6
 		surprise.add_blood(M)
@@ -1593,47 +1797,61 @@
 
 /obj/item/weapon/reagent_containers/food/snacks/monkeycube/proc/Unwrap(mob/user)
 	icon_state = "monkeycube"
-	desc = "Just add water!"
+	desc = "Просто добавьте воды!"
 	to_chat(user, "You unwrap the cube.")
 	wrapped = 0
 	return
 
 /obj/item/weapon/reagent_containers/food/snacks/monkeycube/wrapped
-	desc = "Still wrapped in some paper."
+	desc = "Всё ещё завёрнут в какую-то бумагу."
 	icon_state = "monkeycubewrap"
 	wrapped = 1
 
 
 /obj/item/weapon/reagent_containers/food/snacks/monkeycube/farwacube
 	name = "farwa cube"
+	cases = list("кубик фарвы", "кубика фарвы", "кубику фарвы", "кубик фарвы", "кубиком фарвы", "кубике фарвы")
+	gender = MALE
 	monkey_type = /mob/living/carbon/monkey/tajara
 
 /obj/item/weapon/reagent_containers/food/snacks/monkeycube/wrapped/farwacube
 	name = "farwa cube"
+	cases = list("кубик фарвы", "кубика фарвы", "кубику фарвы", "кубик фарвы", "кубиком фарвы", "кубике фарвы")
+	gender = MALE
 	monkey_type = /mob/living/carbon/monkey/tajara
 
 
 /obj/item/weapon/reagent_containers/food/snacks/monkeycube/stokcube
 	name = "stok cube"
+	cases = list("кубик стока", "кубика стока", "кубику стока", "кубик стока", "кубиком стока", "кубике стока")
+	gender = MALE
 	monkey_type = /mob/living/carbon/monkey/unathi
 
 /obj/item/weapon/reagent_containers/food/snacks/monkeycube/wrapped/stokcube
 	name = "stok cube"
+	cases = list("кубик стока", "кубика стока", "кубику стока", "кубик стока", "кубиком стока", "кубике стока")
+	gender = MALE
 	monkey_type = /mob/living/carbon/monkey/unathi
 
 
 /obj/item/weapon/reagent_containers/food/snacks/monkeycube/neaeracube
 	name = "neaera cube"
+	cases = list("кубик неэры", "кубика неэры", "кубику неэры", "кубик неэры", "кубиком неэры", "кубике неэры")
+	gender = MALE
 	monkey_type = /mob/living/carbon/monkey/skrell
 
 /obj/item/weapon/reagent_containers/food/snacks/monkeycube/wrapped/neaeracube
 	name = "neaera cube"
+	cases = list("кубик неэры", "кубика неэры", "кубику неэры", "кубик неэры", "кубиком неэры", "кубике неэры")
+	gender = MALE
 	monkey_type = /mob/living/carbon/monkey/skrell
 
 
 /obj/item/weapon/reagent_containers/food/snacks/spellburger
 	name = "Spell Burger"
-	desc = "This is absolutely Ei Nath."
+	cases = list("чаробургер", "чаробургера", "чаробургеру", "чаробургер", "чаробургером", "чаробургере")
+	gender = MALE
+	desc = "Это абсолютно точно Эй Нат!"
 	icon_state = "spellburger"
 	item_state = "spellburger"
 	item_state_world = "spellburger_world"
@@ -1645,7 +1863,9 @@
 
 /obj/item/weapon/reagent_containers/food/snacks/bigbiteburger
 	name = "Big Bite Burger"
-	desc = "Forget the Big Mac. THIS is the future!"
+	cases = list("биг-байт бургер", "биг-байт бургера", "биг-байт бургеру", "биг-байт бургер", "биг-байт бургером", "биг-байт бургере")
+	gender = MALE
+	desc = "Забудьте про Биг Мак. ВОТ оно — будущее!"
 	icon_state = "bigbiteburger"
 	item_state = "bigbiteburger"
 	item_state_world = "bigbiteburger_world"
@@ -1655,7 +1875,9 @@
 
 /obj/item/weapon/reagent_containers/food/snacks/enchiladas
 	name = "Enchiladas"
-	desc = "Viva La Mexico!"
+	cases = list("энчилада", "энчилады", "энчиладе", "энчиладу", "энчиладой", "энчиладе")
+	gender = FEMALE
+	desc = "Вива ла Мексика!"
 	icon_state = "enchiladas"
 	trash = /obj/item/trash/tray
 	filling_color = "#a36a1f"
@@ -1664,7 +1886,9 @@
 
 /obj/item/weapon/reagent_containers/food/snacks/monkeysdelight
 	name = "monkey's Delight"
-	desc = "Eeee Eee!"
+	cases = list("восторг обезьяны", "восторга обезьяны", "восторгу обезьяны", "восторг обезьяны", "восторгом обезьяны", "восторге обезьяны")
+	gender = MALE
+	desc = "У-у-у и-и-и!"
 	icon_state = "monkeysdelight"
 	trash = /obj/item/trash/tray
 	filling_color = "#5c3c11"
@@ -1674,7 +1898,9 @@
 
 /obj/item/weapon/reagent_containers/food/snacks/baguette
 	name = "Baguette"
-	desc = "Bon appetit!"
+	cases = list("багет", "багета", "багету", "багет", "багетом", "багете")
+	gender = MALE
+	desc = "Приятного аппетита!"
 	icon_state = "baguette"
 	filling_color = "#e3d796"
 	bitesize = 3
@@ -1682,7 +1908,9 @@
 
 /obj/item/weapon/reagent_containers/food/snacks/fishandchips
 	name = "Fish and Chips"
-	desc = "I do say so myself chap."
+	cases = list("рыба с картофелем фри", "рыбы с картофелем фри", "рыбе с картофелем фри", "рыбу с картофелем фри", "рыбой с картофелем фри", "рыбе с картофелем фри")
+	gender = FEMALE
+	desc = "Недурно, надо признать, дружище."
 	icon_state = "fishandchips"
 	filling_color = "#e3d796"
 	bitesize = 3
@@ -1692,7 +1920,9 @@
 
 /obj/item/weapon/reagent_containers/food/snacks/sashimi
 	name = "Carp sashimi"
-	desc = "Celebrate surviving attack from hostile alien lifeforms by hospitalising yourself."
+	cases = list("сашими из карпа", "сашими из карпа", "сашими из карпа", "сашими из карпа", "сашими из карпа", "сашими из карпа")
+	gender = NEUTER
+	desc = "Отпразднуйте выживание после нападения враждебной инопланетной фауны, уложив себя в лазарет."
 	icon_state = "sashimi"
 	bitesize = 3
 	list_reagents = list("protein" = 6, "capsaicin" = 3, "vitamin" = 2)
@@ -1701,7 +1931,9 @@
 
 /obj/item/weapon/reagent_containers/food/snacks/sandwich
 	name = "Sandwich"
-	desc = "A grand creation of meat, cheese, bread, and several leaves of lettuce! Arthur Dent would be proud."
+	cases = list("сэндвич", "сэндвича", "сэндвичу", "сэндвич", "сэндвичем", "сэндвиче")
+	gender = MALE
+	desc = "Великое творение из мяса, сыра, хлеба и пары листьев салата! Артур Дент гордился бы."
 	icon_state = "sandwich"
 	filling_color = "#d9be29"
 	bitesize = 2
@@ -1709,7 +1941,9 @@
 
 /obj/item/weapon/reagent_containers/food/snacks/toastedsandwich
 	name = "Toasted Sandwich"
-	desc = "Now if you only had a pepper bar."
+	cases = list("поджаренный сэндвич", "поджаренного сэндвича", "поджаренному сэндвичу", "поджаренный сэндвич", "поджаренным сэндвичем", "поджаренном сэндвиче")
+	gender = MALE
+	desc = "Вот бы сейчас ещё и перечницу."
 	icon_state = "toastedsandwich"
 	filling_color = "#d9be29"
 	bitesize = 2
@@ -1717,7 +1951,9 @@
 
 /obj/item/weapon/reagent_containers/food/snacks/grilledcheese
 	name = "Grilled Cheese Sandwich"
-	desc = "Goes great with Tomato soup!"
+	cases = list("горячий сэндвич с сыром", "горячего сэндвича с сыром", "горячему сэндвичу с сыром", "горячий сэндвич с сыром", "горячим сэндвичем с сыром", "горячем сэндвиче с сыром")
+	gender = MALE
+	desc = "Отлично сочетается с томатным супом!"
 	icon_state = "toastedsandwich"
 	filling_color = "#d9be29"
 	bitesize = 2
@@ -1725,7 +1961,9 @@
 
 /obj/item/weapon/reagent_containers/food/snacks/rofflewaffles
 	name = "Roffle Waffles"
-	desc = "Waffles from Roffle. Co."
+	cases = list("роффл-вафли", "роффл-вафель", "роффл-вафлям", "роффл-вафли", "роффл-вафлями", "роффл-вафлях")
+	gender = PLURAL
+	desc = "Вафли от компании Roffle Co."
 	icon_state = "rofflewaffles"
 	trash = /obj/item/trash/waffles
 	filling_color = "#ff00f7"
@@ -1734,7 +1972,9 @@
 
 /obj/item/weapon/reagent_containers/food/snacks/jelliedtoast
 	name = "Jellied Toast"
-	desc = "A slice of bread covered with delicious jam."
+	cases = list("тост с джемом", "тоста с джемом", "тосту с джемом", "тост с джемом", "тостом с джемом", "тосте с джемом")
+	gender = MALE
+	desc = "Ломтик хлеба, намазанный вкусным джемом."
 	icon_state = "jellytoast"
 	trash = /obj/item/trash/plate
 	filling_color = "#b572ab"
@@ -1749,7 +1989,9 @@
 
 /obj/item/weapon/reagent_containers/food/snacks/jellyburger
 	name = "Jelly Burger"
-	desc = "Culinary delight..?"
+	cases = list("бургер с желе", "бургера с желе", "бургеру с желе", "бургер с желе", "бургером с желе", "бургере с желе")
+	gender = MALE
+	desc = "Кулинарный восторг..?"
 	icon_state = "jellyburger"
 	item_state = "jellyburger"
 	item_state_world = "jellyburger_world"
@@ -1767,7 +2009,9 @@
 
 /obj/item/weapon/reagent_containers/food/snacks/stewedsoymeat
 	name = "Stewed Soy Meat"
-	desc = "Even non-vegetarians will LOVE this!"
+	cases = list("тушёное соевое мясо", "тушёного соевого мяса", "тушёному соевому мясу", "тушёное соевое мясо", "тушёным соевым мясом", "тушёном соевом мясе")
+	gender = NEUTER
+	desc = "Даже невегетарианцам это ПОНРАВИТСЯ!"
 	icon_state = "stewedsoymeat"
 	trash = /obj/item/trash/plate
 	bitesize = 2
@@ -1775,7 +2019,9 @@
 
 /obj/item/weapon/reagent_containers/food/snacks/boiledspagetti
 	name = "Boiled Spaghetti"
-	desc = "A plain dish of noodles, this sucks."
+	cases = list("варёные спагетти", "варёных спагетти", "варёным спагетти", "варёные спагетти", "варёными спагетти", "варёных спагетти")
+	gender = PLURAL
+	desc = "Простая тарелка макарон — тоска зелёная."
 	icon_state = "spagettiboiled"
 	trash = /obj/item/trash/plate
 	filling_color = "#fcee81"
@@ -1784,7 +2030,9 @@
 
 /obj/item/weapon/reagent_containers/food/snacks/boiledrice
 	name = "Boiled Rice"
-	desc = "A boring dish of boring rice."
+	cases = list("варёный рис", "варёного риса", "варёному рису", "варёный рис", "варёным рисом", "варёном рисе")
+	gender = MALE
+	desc = "Скучное блюдо из скучного риса."
 	icon_state = "boiledrice"
 	trash = /obj/item/trash/snack_bowl
 	filling_color = "#fffbdb"
@@ -1793,7 +2041,9 @@
 
 /obj/item/weapon/reagent_containers/food/snacks/sushi
 	name = "Sushi"
-	desc = "This is the Japanese preparation and serving of specially prepared vinegared rice combined with varied ingredients such as chiefly seafood"
+	cases = list("суши", "суши", "суши", "суши", "суши", "суши")
+	gender = PLURAL
+	desc = "Традиционное японское блюдо из приправленного уксусом риса с различными ингредиентами, в основном морепродуктами."
 	icon_state = "sushi"
 	filling_color = "#fffbdb"
 	bitesize = 2
@@ -1801,7 +2051,9 @@
 
 /obj/item/weapon/reagent_containers/food/snacks/ricepudding
 	name = "Rice Pudding"
-	desc = "Where's the Jam!"
+	cases = list("рисовый пудинг", "рисового пудинга", "рисовому пудингу", "рисовый пудинг", "рисовым пудингом", "рисовом пудинге")
+	gender = MALE
+	desc = "Где джем?!"
 	icon_state = "rpudding"
 	trash = /obj/item/trash/snack_bowl
 	filling_color = "#fffbdb"
@@ -1810,7 +2062,9 @@
 
 /obj/item/weapon/reagent_containers/food/snacks/pastatomato
 	name = "Spaghetti"
-	desc = "Spaghetti and crushed tomatoes. Just like your abusive father used to make!"
+	cases = list("спагетти с томатами", "спагетти с томатами", "спагетти с томатами", "спагетти с томатами", "спагетти с томатами", "спагетти с томатами")
+	gender = PLURAL
+	desc = "Спагетти с толчёными помидорами. Прямо как готовил ваш отец-тиран!"
 	icon_state = "pastatomato"
 	trash = /obj/item/trash/plate
 	filling_color = "#de4545"
@@ -1819,7 +2073,9 @@
 
 /obj/item/weapon/reagent_containers/food/snacks/meatballspagetti
 	name = "Spaghetti & Meatballs"
-	desc = "Now thats a nic'e meatball!"
+	cases = list("спагетти с фрикадельками", "спагетти с фрикадельками", "спагетти с фрикадельками", "спагетти с фрикадельками", "спагетти с фрикадельками", "спагетти с фрикадельками")
+	gender = PLURAL
+	desc = "Вот это я понимаю — отличная фрикаделька!"
 	icon_state = "meatballspagetti"
 	trash = /obj/item/trash/plate
 	filling_color = "#de4545"
@@ -1828,7 +2084,9 @@
 
 /obj/item/weapon/reagent_containers/food/snacks/spesslaw
 	name = "Spesslaw"
-	desc = "A lawyers favourite"
+	cases = list("космический закон", "космического закона", "космическому закону", "космический закон", "космическим законом", "космическом законе")
+	gender = MALE
+	desc = "Любимое блюдо юриста."
 	icon_state = "spesslaw"
 	filling_color = "#de4545"
 	bitesize = 2
@@ -1836,7 +2094,9 @@
 
 /obj/item/weapon/reagent_containers/food/snacks/poppypretzel
 	name = "Poppy Pretzel"
-	desc = "A large soft pretzel full of POP!"
+	cases = list("крендель с маком", "кренделя с маком", "кренделю с маком", "крендель с маком", "кренделем с маком", "кренделе с маком")
+	gender = MALE
+	desc = "Большой мягкий крендель, усыпанный МАКОМ!"
 	icon_state = "poppypretzel"
 	filling_color = "#ab7d2e"
 	bitesize = 2
@@ -1844,7 +2104,9 @@
 
 /obj/item/weapon/reagent_containers/food/snacks/carrotfries
 	name = "Carrot Fries"
-	desc = "Tasty fries from fresh Carrots."
+	cases = list("морковь фри", "моркови фри", "моркови фри", "морковь фри", "морковью фри", "моркови фри")
+	gender = FEMALE
+	desc = "Вкусная соломка фри из свежей моркови."
 	icon_state = "carrotfries"
 	trash = /obj/item/trash/plate
 	filling_color = "#faa005"
@@ -1853,7 +2115,9 @@
 
 /obj/item/weapon/reagent_containers/food/snacks/superbiteburger
 	name = "Super Bite Burger"
-	desc = "This is a mountain of a burger. FOOD!"
+	cases = list("супер-байт бургер", "супер-байт бургера", "супер-байт бургеру", "супер-байт бургер", "супер-байт бургером", "супер-байт бургере")
+	gender = MALE
+	desc = "Целая гора бургера. ЕДА!"
 	icon_state = "superbiteburger"
 	item_state = "superbiteburger"
 	item_state_world = "superbiteburger_world"
@@ -1865,7 +2129,9 @@
 
 /obj/item/weapon/reagent_containers/food/snacks/candiedapple
 	name = "Candied Apple"
-	desc = "An apple coated in sugary sweetness."
+	cases = list("яблоко в карамели", "яблока в карамели", "яблоку в карамели", "яблоко в карамели", "яблоком в карамели", "яблоке в карамели")
+	gender = NEUTER
+	desc = "Яблоко, покрытое сладкой сахарной глазурью."
 	icon_state = "candiedapple"
 	filling_color = "#f21873"
 	bitesize = 3
@@ -1873,7 +2139,9 @@
 
 /obj/item/weapon/reagent_containers/food/snacks/applepie
 	name = "Apple Pie"
-	desc = "A pie containing sweet sweet love... or apple."
+	cases = list("яблочный пирог", "яблочного пирога", "яблочному пирогу", "яблочный пирог", "яблочным пирогом", "яблочном пироге")
+	gender = MALE
+	desc = "Пирог со сладкой-сладкой любовью... или яблоками."
 	icon_state = "applepie"
 	filling_color = "#e0edc5"
 	bitesize = 3
@@ -1881,7 +2149,9 @@
 
 /obj/item/weapon/reagent_containers/food/snacks/cherrypie
 	name = "Cherry Pie"
-	desc = "Taste so good, make a grown man cry."
+	cases = list("вишнёвый пирог", "вишнёвого пирога", "вишнёвому пирогу", "вишнёвый пирог", "вишнёвым пирогом", "вишнёвом пироге")
+	gender = MALE
+	desc = "Настолько вкусный, что доводит взрослых мужчин до слёз."
 	icon_state = "cherrypie"
 	filling_color = "#ff525a"
 	bitesize = 3
@@ -1889,7 +2159,9 @@
 
 /obj/item/weapon/reagent_containers/food/snacks/twobread
 	name = "Two Bread"
-	desc = "It is very bitter and winy."
+	cases = list("двойной хлеб", "двойного хлеба", "двойному хлебу", "двойной хлеб", "двойным хлебом", "двойном хлебе")
+	gender = MALE
+	desc = "Очень горький и винный."
 	icon_state = "twobread"
 	filling_color = "#dbcc9a"
 	bitesize = 3
@@ -1897,7 +2169,9 @@
 
 /obj/item/weapon/reagent_containers/food/snacks/jellysandwich
 	name = "Jelly Sandwich"
-	desc = "You wish you had some peanut butter to go with this..."
+	cases = list("сэндвич с желе", "сэндвича с желе", "сэндвичу с желе", "сэндвич с желе", "сэндвичем с желе", "сэндвиче с желе")
+	gender = MALE
+	desc = "Жаль, что к нему нет арахисовой пасты..."
 	icon_state = "jellysandwich"
 	trash = /obj/item/trash/plate
 	filling_color = "#9e3a78"
@@ -1914,7 +2188,9 @@
 
 /obj/item/weapon/reagent_containers/food/snacks/boiledslimecore
 	name = "Boiled slime Core"
-	desc = "A boiled red thing."
+	cases = list("варёное ядро слайма", "варёного ядра слайма", "варёному ядру слайма", "варёное ядро слайма", "варёным ядром слайма", "варёном ядре слайма")
+	gender = NEUTER
+	desc = "Варёная красная штука."
 	icon_state = "boiledslimecore"
 	bitesize = 3
 	list_reagents = list("slimejelly" = 5)
@@ -1923,7 +2199,9 @@
 
 /obj/item/weapon/reagent_containers/food/snacks/mint
 	name = "mint"
-	desc = "it is only wafer thin."
+	cases = list("мятная конфета", "мятной конфеты", "мятной конфете", "мятную конфету", "мятной конфетой", "мятной конфете")
+	gender = FEMALE
+	desc = "Тончайшая, словно вафля."
 	icon_state = "mint"
 	filling_color = "#f2f2f2"
 	bitesize = 1
@@ -1932,7 +2210,9 @@
 
 /obj/item/weapon/reagent_containers/food/snacks/plumphelmetbiscuit
 	name = "plump helmet biscuit"
-	desc = "This is a finely-prepared plump helmet biscuit. The ingredients are exceptionally minced plump helmet, and well-minced dwarven wheat flour."
+	cases = list("печенье из толстошлемника", "печенья из толстошлемника", "печенью из толстошлемника", "печенье из толстошлемника", "печеньем из толстошлемника", "печенье из толстошлемника")
+	gender = NEUTER
+	desc = "Превосходно приготовленное печенье из толстошлемника. Ингредиенты — исключительно мелко нарезанный толстошлемник и отборная мука из дворфийской пшеницы."
 	icon_state = "phelmbiscuit"
 	filling_color = "#cfb4c4"
 	bitesize = 2
@@ -1944,7 +2224,8 @@
 	. = ..()
 	if(prob(10))
 		name = "exceptional plump helmet biscuit"
-		desc = "Microwave is taken by a fey mood! It has cooked an exceptional plump helmet biscuit!"
+		set_ru_cases(list("исключительное печенье из толстошлемника", "исключительного печенья из толстошлемника", "исключительному печенью из толстошлемника", "исключительное печенье из толстошлемника", "исключительным печеньем из толстошлемника", "исключительном печенье из толстошлемника"))
+		desc = "Микроволновку охватило странное настроение! Она испекла исключительное печенье из толстошлемника!"
 		reagents.add_reagent("nutriment", 8)
 		reagents.add_reagent("tricordrazine", 5)
 	else
@@ -1952,7 +2233,9 @@
 
 /obj/item/weapon/reagent_containers/food/snacks/chawanmushi
 	name = "chawanmushi"
-	desc = "A legendary egg custard that makes friends out of enemies. Probably too hot for a cat to eat."
+	cases = list("тяванмуси", "тяванмуси", "тяванмуси", "тяванмуси", "тяванмуси", "тяванмуси")
+	gender = NEUTER
+	desc = "Легендарный яичный заварной крем, превращающий врагов в друзей. Пожалуй, слишком горячий для кошки."
 	icon_state = "chawanmushi"
 	trash = /obj/item/trash/snack_bowl
 	filling_color = "#f0f2e4"
@@ -1962,7 +2245,9 @@
 
 /obj/item/weapon/reagent_containers/food/snacks/tossedsalad
 	name = "tossed salad"
-	desc = "A proper salad, basic and simple, with little bits of carrot, tomato and apple intermingled. Vegan!"
+	cases = list("лёгкий салат", "лёгкого салата", "лёгкому салату", "лёгкий салат", "лёгким салатом", "лёгком салате")
+	gender = MALE
+	desc = "Простой и правильный салат с кусочками моркови, помидора и яблока. Веганский!"
 	icon_state = "herbsalad"
 	trash = /obj/item/trash/snack_bowl
 	filling_color = "#76b87f"
@@ -1971,7 +2256,9 @@
 
 /obj/item/weapon/reagent_containers/food/snacks/validsalad
 	name = "valid salad"
-	desc = "It's just a salad of questionable 'herbs' with meatballs and fried potato slices. Nothing suspicious about it."
+	cases = list("валидный салат", "валидного салата", "валидному салату", "валидный салат", "валидным салатом", "валидном салате")
+	gender = MALE
+	desc = "Всего лишь салат из сомнительных «травок» с фрикадельками и жареной картошкой. Ничего подозрительного."
 	icon_state = "validsalad"
 	trash = /obj/item/trash/snack_bowl
 	filling_color = "#76b87f"
@@ -1980,7 +2267,9 @@
 
 /obj/item/weapon/reagent_containers/food/snacks/olivyesalad
 	name = "Olivye salad"
-	desc = "It's a traditional salad dish in Russian cuisine."
+	cases = list("салат оливье", "салата оливье", "салату оливье", "салат оливье", "салатом оливье", "салате оливье")
+	gender = MALE
+	desc = "Традиционный салат русской кухни."
 	icon_state = "olivyesalad"
 	trash = /obj/item/trash/snack_bowl
 	filling_color = "#76b87f"
@@ -1989,7 +2278,9 @@
 
 /obj/item/weapon/reagent_containers/food/snacks/appletart
 	name = "golden apple streusel tart"
-	desc = "A tasty dessert that won't make it through a metal detector."
+	cases = list("тарт с золотым яблоком и штрейзелем", "тарта с золотым яблоком и штрейзелем", "тарту с золотым яблоком и штрейзелем", "тарт с золотым яблоком и штрейзелем", "тартом с золотым яблоком и штрейзелем", "тарте с золотым яблоком и штрейзелем")
+	gender = MALE
+	desc = "Вкусный десерт, который не пройдёт через металлодетектор."
 	icon_state = "gappletart"
 	trash = /obj/item/trash/plate
 	filling_color = "#ffff00"
@@ -2075,6 +2366,9 @@
 
 /obj/item/weapon/reagent_containers/food/snacks/sliceable/bread
 	name = "Bread"
+	cases = list("хлеб", "хлеба", "хлебу", "хлеб", "хлебом", "хлебе")
+	gender = MALE
+	desc = "Обычный старый добрый земной хлеб."
 	icon_state = "Some plain old Earthen bread."
 	icon_state = "bread"
 	slice_path = /obj/item/weapon/reagent_containers/food/snacks/breadslice
@@ -2086,7 +2380,9 @@
 
 /obj/item/weapon/reagent_containers/food/snacks/breadslice
 	name = "Bread slice"
-	desc = "A slice of home."
+	cases = list("ломтик хлеба", "ломтика хлеба", "ломтику хлеба", "ломтик хлеба", "ломтиком хлеба", "ломтике хлеба")
+	gender = MALE
+	desc = "Кусочек дома."
 	icon_state = "breadslice"
 	trash = /obj/item/trash/plate
 	filling_color = "#d27332"
@@ -2094,7 +2390,9 @@
 
 /obj/item/weapon/reagent_containers/food/snacks/sliceable/bread/cheese
 	name = "Cream Cheese Bread"
-	desc = "Yum yum yum!"
+	cases = list("хлеб со сливочным сыром", "хлеба со сливочным сыром", "хлебу со сливочным сыром", "хлеб со сливочным сыром", "хлебом со сливочным сыром", "хлебе со сливочным сыром")
+	gender = MALE
+	desc = "Ням-ням-ням!"
 	icon_state = "creamcheesebread"
 	slice_path = /obj/item/weapon/reagent_containers/food/snacks/breadslice/cheese
 	filling_color = "#fff896"
@@ -2102,13 +2400,17 @@
 
 /obj/item/weapon/reagent_containers/food/snacks/breadslice/cheese
 	name = "Cream Cheese Bread slice"
-	desc = "A slice of yum!"
+	cases = list("ломтик хлеба со сливочным сыром", "ломтика хлеба со сливочным сыром", "ломтику хлеба со сливочным сыром", "ломтик хлеба со сливочным сыром", "ломтиком хлеба со сливочным сыром", "ломтике хлеба со сливочным сыром")
+	gender = MALE
+	desc = "Кусочек вкуснятины!"
 	icon_state = "creamcheesebreadslice"
 	filling_color = "#fff896"
 
 /obj/item/weapon/reagent_containers/food/snacks/sliceable/bread/meat
 	name = "meatbread loaf"
-	desc = "The culinary base of every self-respecting eloquen/tg/entleman."
+	cases = list("буханка мясного хлеба", "буханки мясного хлеба", "буханке мясного хлеба", "буханку мясного хлеба", "буханкой мясного хлеба", "буханке мясного хлеба")
+	gender = FEMALE
+	desc = "Кулинарная основа каждого уважающего себя красноречивого джентльмена."
 	icon_state = "meatbread"
 	slice_path = /obj/item/weapon/reagent_containers/food/snacks/breadslice/meat
 	filling_color = "#ff7575"
@@ -2116,13 +2418,17 @@
 
 /obj/item/weapon/reagent_containers/food/snacks/breadslice/meat
 	name = "meatbread slice"
-	desc = "A slice of delicious meatbread."
+	cases = list("ломтик мясного хлеба", "ломтика мясного хлеба", "ломтику мясного хлеба", "ломтик мясного хлеба", "ломтиком мясного хлеба", "ломтике мясного хлеба")
+	gender = MALE
+	desc = "Ломтик вкусного мясного хлеба."
 	icon_state = "meatbreadslice"
 	filling_color = "#ff7575"
 
 /obj/item/weapon/reagent_containers/food/snacks/sliceable/bread/xeno
 	name = "xenomeatbread loaf"
-	desc = "The culinary base of every self-respecting eloquent gentleman. Extra Heretical."
+	cases = list("буханка ксеномясного хлеба", "буханки ксеномясного хлеба", "буханке ксеномясного хлеба", "буханку ксеномясного хлеба", "буханкой ксеномясного хлеба", "буханке ксеномясного хлеба")
+	gender = FEMALE
+	desc = "Кулинарная основа каждого уважающего себя красноречивого джентльмена. Особо еретическая."
 	icon_state = "xenomeatbread"
 	slice_path = /obj/item/weapon/reagent_containers/food/snacks/breadslice/xeno
 	filling_color = "#8aff75"
@@ -2132,7 +2438,9 @@
 
 /obj/item/weapon/reagent_containers/food/snacks/breadslice/xeno
 	name = "xenomeatbread slice"
-	desc = "A slice of delicious meatbread. Extra Heretical."
+	cases = list("ломтик ксеномясного хлеба", "ломтика ксеномясного хлеба", "ломтику ксеномясного хлеба", "ломтик ксеномясного хлеба", "ломтиком ксеномясного хлеба", "ломтике ксеномясного хлеба")
+	gender = MALE
+	desc = "Ломтик вкусного мясного хлеба. Особо еретический."
 	icon_state = "xenobreadslice"
 	filling_color = "#8aff75"
 	food_type = VERY_TASTY_FOOD
@@ -2140,7 +2448,9 @@
 
 /obj/item/weapon/reagent_containers/food/snacks/sliceable/bread/spider
 	name = "spider meat loaf"
-	desc = "Reassuringly green meatloaf made from spider meat."
+	cases = list("буханка хлеба из паучьего мяса", "буханки хлеба из паучьего мяса", "буханке хлеба из паучьего мяса", "буханку хлеба из паучьего мяса", "буханкой хлеба из паучьего мяса", "буханке хлеба из паучьего мяса")
+	gender = FEMALE
+	desc = "Успокаивающе зелёная буханка, сделанная из паучьего мяса."
 	icon_state = "spidermeatbread"
 	slice_path = /obj/item/weapon/reagent_containers/food/snacks/breadslice/spider
 	list_reagents = list("protein" = 20, "nutriment" = 10, "vitamin" = 5, "toxin" = 15)
@@ -2149,7 +2459,9 @@
 
 /obj/item/weapon/reagent_containers/food/snacks/breadslice/spider
 	name = "spider meat bread slice"
-	desc = "A slice of meatloaf made from an animal that most likely still wants you dead."
+	cases = list("ломтик хлеба из паучьего мяса", "ломтика хлеба из паучьего мяса", "ломтику хлеба из паучьего мяса", "ломтик хлеба из паучьего мяса", "ломтиком хлеба из паучьего мяса", "ломтике хлеба из паучьего мяса")
+	gender = MALE
+	desc = "Ломтик хлеба из существа, которое, скорее всего, до сих пор желает вам смерти."
 	icon_state = "xenobreadslice"
 	food_type = VERY_TASTY_FOOD
 	food_moodlet = /datum/mood_event/very_tasty_food
@@ -2157,7 +2469,9 @@
 
 /obj/item/weapon/reagent_containers/food/snacks/sliceable/bread/banana
 	name = "Banana-nut bread"
-	desc = "A heavenly and filling treat."
+	cases = list("бананово-ореховый хлеб", "бананово-орехового хлеба", "бананово-ореховому хлебу", "бананово-ореховый хлеб", "бананово-ореховым хлебом", "бананово-ореховом хлебе")
+	gender = MALE
+	desc = "Божественное и сытное угощение."
 	icon_state = "bananabread"
 	slice_path = /obj/item/weapon/reagent_containers/food/snacks/breadslice/banana
 	filling_color = "#ede5ad"
@@ -2165,12 +2479,17 @@
 
 /obj/item/weapon/reagent_containers/food/snacks/breadslice/banana
 	name = "Banana-nut bread slice"
-	desc = "A slice of delicious banana bread."
+	cases = list("ломтик бананово-орехового хлеба", "ломтика бананово-орехового хлеба", "ломтику бананово-орехового хлеба", "ломтик бананово-орехового хлеба", "ломтиком бананово-орехового хлеба", "ломтике бананово-орехового хлеба")
+	gender = MALE
+	desc = "Ломтик вкусного бананового хлеба."
 	icon_state = "bananabreadslice"
 	filling_color = "#ede5ad"
 
 /obj/item/weapon/reagent_containers/food/snacks/sliceable/bread/tofu
 	name = "Tofubread"
+	cases = list("тофу-хлеб", "тофу-хлеба", "тофу-хлебу", "тофу-хлеб", "тофу-хлебом", "тофу-хлебе")
+	gender = MALE
+	desc = "Как мясной хлеб, только для вегетарианцев. Суперспособности не гарантируются."
 	icon_state = "Like meatbread but for vegetarians. Not guaranteed to give superpowers."
 	icon_state = "tofubread"
 	slice_path = /obj/item/weapon/reagent_containers/food/snacks/breadslice/tofu
@@ -2179,13 +2498,17 @@
 
 /obj/item/weapon/reagent_containers/food/snacks/breadslice/tofu
 	name = "Tofubread slice"
-	desc = "A slice of delicious tofubread."
+	cases = list("ломтик тофу-хлеба", "ломтика тофу-хлеба", "ломтику тофу-хлеба", "ломтик тофу-хлеба", "ломтиком тофу-хлеба", "ломтике тофу-хлеба")
+	gender = MALE
+	desc = "Ломтик вкусного тофу-хлеба."
 	icon_state = "tofubreadslice"
 	filling_color = "#f7ffe0"
 
 /obj/item/weapon/reagent_containers/food/snacks/sliceable/bread/kulich
 	name = "Kulich"
-	desc = "A big cylinder-shaped festive cupcake."
+	cases = list("кулич", "кулича", "куличу", "кулич", "куличом", "куличе")
+	gender = MALE
+	desc = "Большой праздничный кекс цилиндрической формы."
 	icon_state = "kulich"
 	item_state_world = "kulich_world"
 	slice_path = /obj/item/weapon/reagent_containers/food/snacks/breadslice/kulich
@@ -2194,7 +2517,9 @@
 
 /obj/item/weapon/reagent_containers/food/snacks/breadslice/kulich
 	name = "Kulich slice"
-	desc = "A slice of delicious kulich."
+	cases = list("ломтик кулича", "ломтика кулича", "ломтику кулича", "ломтик кулича", "ломтиком кулича", "ломтике кулича")
+	gender = MALE
+	desc = "Ломтик вкусного кулича."
 	icon_state = "kulichslice"
 	item_state_world = "kulichslice_world"
 	item_state = "kulich"
@@ -2205,7 +2530,9 @@
 
 /obj/item/weapon/reagent_containers/food/snacks/sliceable/cake
 	name = "Vanilla Cake"
-	desc = "A plain cake, not a lie."
+	cases = list("ванильный торт", "ванильного торта", "ванильному торту", "ванильный торт", "ванильным тортом", "ванильном торте")
+	gender = MALE
+	desc = "Обычный торт — и это не ложь."
 	icon_state = "plaincake"
 	slice_path = /obj/item/weapon/reagent_containers/food/snacks/cakeslice
 	slices_num = 5
@@ -2217,7 +2544,9 @@
 
 /obj/item/weapon/reagent_containers/food/snacks/cakeslice
 	name = "Vanilla Cake slice"
-	desc = "Just a slice of cake, it is enough for everyone."
+	cases = list("кусочек ванильного торта", "кусочка ванильного торта", "кусочку ванильного торта", "кусочек ванильного торта", "кусочком ванильного торта", "кусочке ванильного торта")
+	gender = MALE
+	desc = "Просто кусочек торта — хватит на всех."
 	icon_state = "plaincake_slice"
 	trash = /obj/item/trash/plate
 	filling_color = "#f7edd5"
@@ -2227,7 +2556,9 @@
 
 /obj/item/weapon/reagent_containers/food/snacks/sliceable/cake/birthday
 	name = "Birthday Cake"
-	desc = "Happy Birthday..."
+	cases = list("праздничный торт", "праздничного торта", "праздничному торту", "праздничный торт", "праздничным тортом", "праздничном торте")
+	gender = MALE
+	desc = "С днём рождения..."
 	icon_state = "birthdaycake"
 	slice_path = /obj/item/weapon/reagent_containers/food/snacks/cakeslice/birthday
 	filling_color = "#ffd6d6"
@@ -2237,7 +2568,9 @@
 
 /obj/item/weapon/reagent_containers/food/snacks/cakeslice/birthday
 	name = "Birthday Cake slice"
-	desc = "A slice of your birthday"
+	cases = list("кусочек праздничного торта", "кусочка праздничного торта", "кусочку праздничного торта", "кусочек праздничного торта", "кусочком праздничного торта", "кусочке праздничного торта")
+	gender = MALE
+	desc = "Кусочек вашего дня рождения."
 	icon_state = "birthdaycakeslice"
 	filling_color = "#ffd6d6"
 	food_type = VERY_TASTY_FOOD
@@ -2245,7 +2578,9 @@
 
 /obj/item/weapon/reagent_containers/food/snacks/sliceable/cake/apple
 	name = "Apple Cake"
-	desc = "A cake centred with Apple"
+	cases = list("яблочный торт", "яблочного торта", "яблочному торту", "яблочный торт", "яблочным тортом", "яблочном торте")
+	gender = MALE
+	desc = "Торт с яблоками."
 	icon_state = "applecake"
 	slice_path = /obj/item/weapon/reagent_containers/food/snacks/cakeslice/apple
 	filling_color = "#ebf5b8"
@@ -2253,13 +2588,17 @@
 
 /obj/item/weapon/reagent_containers/food/snacks/cakeslice/apple
 	name = "Apple Cake slice"
-	desc = "A slice of heavenly cake."
+	cases = list("кусочек яблочного торта", "кусочка яблочного торта", "кусочку яблочного торта", "кусочек яблочного торта", "кусочком яблочного торта", "кусочке яблочного торта")
+	gender = MALE
+	desc = "Кусочек божественного торта."
 	icon_state = "applecakeslice"
 	filling_color = "#ebf5b8"
 
 /obj/item/weapon/reagent_containers/food/snacks/sliceable/cake/pumpkin
 	name = "Pumpkin Pie"
-	desc = "A delicious treat for the autumn months."
+	cases = list("тыквенный пирог", "тыквенного пирога", "тыквенному пирогу", "тыквенный пирог", "тыквенным пирогом", "тыквенном пироге")
+	gender = MALE
+	desc = "Вкусное угощение для осенних месяцев."
 	icon_state = "pumpkinpie"
 	slice_path = /obj/item/weapon/reagent_containers/food/snacks/cakeslice/pumpkin
 	filling_color = "#f5b951"
@@ -2267,13 +2606,17 @@
 
 /obj/item/weapon/reagent_containers/food/snacks/cakeslice/pumpkin
 	name = "Pumpkin Pie slice"
-	desc = "A slice of pumpkin pie, with whipped cream on top. Perfection."
+	cases = list("кусочек тыквенного пирога", "кусочка тыквенного пирога", "кусочку тыквенного пирога", "кусочек тыквенного пирога", "кусочком тыквенного пирога", "кусочке тыквенного пирога")
+	gender = MALE
+	desc = "Кусочек тыквенного пирога со взбитыми сливками сверху. Совершенство."
 	icon_state = "pumpkinpieslice"
 	filling_color = "#f5b951"
 
 /obj/item/weapon/reagent_containers/food/snacks/sliceable/cake/carrot
 	name = "Carrot Cake"
-	desc = "A favorite desert of a certain wascally wabbit. Not a lie."
+	cases = list("морковный торт", "морковного торта", "морковному торту", "морковный торт", "морковным тортом", "морковном торте")
+	gender = MALE
+	desc = "Любимый десерт одного шустрого кролика. Не ложь."
 	icon_state = "carrotcake"
 	slice_path = /obj/item/weapon/reagent_containers/food/snacks/cakeslice/carrot
 	filling_color = "#ffd675"
@@ -2281,13 +2624,17 @@
 
 /obj/item/weapon/reagent_containers/food/snacks/cakeslice/carrot
 	name = "Carrot Cake slice"
-	desc = "Carrotty slice of Carrot Cake, carrots are good for your eyes! Also not a lie."
+	cases = list("кусочек морковного торта", "кусочка морковного торта", "кусочку морковного торта", "кусочек морковного торта", "кусочком морковного торта", "кусочке морковного торта")
+	gender = MALE
+	desc = "Морковный кусочек морковного торта — морковь полезна для глаз! И тоже не ложь."
 	icon_state = "carrotcake_slice"
 	filling_color = "#ffd675"
 
 /obj/item/weapon/reagent_containers/food/snacks/sliceable/cake/brain
 	name = "Brain Cake"
-	desc = "A squishy cake-thing."
+	cases = list("мозговой торт", "мозгового торта", "мозговому торту", "мозговой торт", "мозговым тортом", "мозговом торте")
+	gender = MALE
+	desc = "Мягкое тортоподобное нечто."
 	icon_state = "braincake"
 	slice_path = /obj/item/weapon/reagent_containers/food/snacks/cakeslice/brain
 	filling_color = "#e6aedb"
@@ -2296,14 +2643,18 @@
 
 /obj/item/weapon/reagent_containers/food/snacks/cakeslice/brain
 	name = "Brain Cake slice"
-	desc = "Lemme tell you something about prions. THEY'RE DELICIOUS."
+	cases = list("кусочек мозгового торта", "кусочка мозгового торта", "кусочку мозгового торта", "кусочек мозгового торта", "кусочком мозгового торта", "кусочке мозгового торта")
+	gender = MALE
+	desc = "Позвольте рассказать вам кое-что о прионах. ОНИ ВКУСНЫЕ."
 	icon_state = "braincakeslice"
 	filling_color = "#e6aedb"
 	food_type = VERY_TASTY_FOOD
 
 /obj/item/weapon/reagent_containers/food/snacks/sliceable/cake/cheese
 	name = "Cheese Cake"
-	desc = "DANGEROUSLY cheesy."
+	cases = list("чизкейк", "чизкейка", "чизкейку", "чизкейк", "чизкейком", "чизкейке")
+	gender = MALE
+	desc = "ОПАСНО сырный."
 	icon_state = "cheesecake"
 	slice_path = /obj/item/weapon/reagent_containers/food/snacks/cakeslice/cheese
 	filling_color = "#faf7af"
@@ -2311,13 +2662,17 @@
 
 /obj/item/weapon/reagent_containers/food/snacks/cakeslice/cheese
 	name = "Cheese Cake slice"
-	desc = "Slice of pure cheestisfaction"
+	cases = list("кусочек чизкейка", "кусочка чизкейка", "кусочку чизкейка", "кусочек чизкейка", "кусочком чизкейка", "кусочке чизкейка")
+	gender = MALE
+	desc = "Кусочек чистого сырного удовольствия."
 	icon_state = "cheesecake_slice"
 	filling_color = "#faf7af"
 
 /obj/item/weapon/reagent_containers/food/snacks/sliceable/cake/orange
 	name = "Orange Cake"
-	desc = "A cake with added orange."
+	cases = list("апельсиновый торт", "апельсинового торта", "апельсиновому торту", "апельсиновый торт", "апельсиновым тортом", "апельсиновом торте")
+	gender = MALE
+	desc = "Торт с добавлением апельсина."
 	icon_state = "orangecake"
 	slice_path = /obj/item/weapon/reagent_containers/food/snacks/cakeslice/orange
 	filling_color = "#fada8e"
@@ -2325,13 +2680,17 @@
 
 /obj/item/weapon/reagent_containers/food/snacks/cakeslice/orange
 	name = "Orange Cake slice"
-	desc = "Just a slice of cake, it is enough for everyone."
+	cases = list("кусочек апельсинового торта", "кусочка апельсинового торта", "кусочку апельсинового торта", "кусочек апельсинового торта", "кусочком апельсинового торта", "кусочке апельсинового торта")
+	gender = MALE
+	desc = "Просто кусочек торта — хватит на всех."
 	icon_state = "orangecake_slice"
 	filling_color = "#fada8e"
 
 /obj/item/weapon/reagent_containers/food/snacks/sliceable/cake/lime
 	name = "Lime Cake"
-	desc = "A cake with added lime."
+	cases = list("лаймовый торт", "лаймового торта", "лаймовому торту", "лаймовый торт", "лаймовым тортом", "лаймовом торте")
+	gender = MALE
+	desc = "Торт с добавлением лайма."
 	icon_state = "limecake"
 	slice_path = /obj/item/weapon/reagent_containers/food/snacks/cakeslice/lime
 	filling_color = "#cbfa8e"
@@ -2339,13 +2698,17 @@
 
 /obj/item/weapon/reagent_containers/food/snacks/cakeslice/lime
 	name = "Lime Cake slice"
-	desc = "Just a slice of cake, it is enough for everyone."
+	cases = list("кусочек лаймового торта", "кусочка лаймового торта", "кусочку лаймового торта", "кусочек лаймового торта", "кусочком лаймового торта", "кусочке лаймового торта")
+	gender = MALE
+	desc = "Просто кусочек торта — хватит на всех."
 	icon_state = "limecake_slice"
 	filling_color = "#cbfa8e"
 
 /obj/item/weapon/reagent_containers/food/snacks/sliceable/cake/lemon
 	name = "Lemon Cake"
-	desc = "A cake with added lemon."
+	cases = list("лимонный торт", "лимонного торта", "лимонному торту", "лимонный торт", "лимонным тортом", "лимонном торте")
+	gender = MALE
+	desc = "Торт с добавлением лимона."
 	icon_state = "lemoncake"
 	slice_path = /obj/item/weapon/reagent_containers/food/snacks/cakeslice/lemon
 	filling_color = "#fafa8e"
@@ -2353,13 +2716,17 @@
 
 /obj/item/weapon/reagent_containers/food/snacks/cakeslice/lemon
 	name = "Lemon Cake slice"
-	desc = "Just a slice of cake, it is enough for everyone."
+	cases = list("кусочек лимонного торта", "кусочка лимонного торта", "кусочку лимонного торта", "кусочек лимонного торта", "кусочком лимонного торта", "кусочке лимонного торта")
+	gender = MALE
+	desc = "Просто кусочек торта — хватит на всех."
 	icon_state = "lemoncake_slice"
 	filling_color = "#fafa8e"
 
 /obj/item/weapon/reagent_containers/food/snacks/sliceable/cake/chocolate
 	name = "Chocolate Cake"
-	desc = "A cake with added chocolate"
+	cases = list("шоколадный торт", "шоколадного торта", "шоколадному торту", "шоколадный торт", "шоколадным тортом", "шоколадном торте")
+	gender = MALE
+	desc = "Торт с добавлением шоколада."
 	icon_state = "chocolatecake"
 	slice_path = /obj/item/weapon/reagent_containers/food/snacks/cakeslice/chocolate
 	filling_color = "#805930"
@@ -2367,7 +2734,9 @@
 
 /obj/item/weapon/reagent_containers/food/snacks/cakeslice/chocolate
 	name = "Chocolate Cake slice"
-	desc = "Just a slice of cake, it is enough for everyone."
+	cases = list("кусочек шоколадного торта", "кусочка шоколадного торта", "кусочку шоколадного торта", "кусочек шоколадного торта", "кусочком шоколадного торта", "кусочке шоколадного торта")
+	gender = MALE
+	desc = "Просто кусочек торта — хватит на всех."
 	icon_state = "chocolatecake_slice"
 	filling_color = "#805930"
 
@@ -2387,57 +2756,75 @@
 
 /obj/item/weapon/reagent_containers/food/snacks/sliceable/pizza/margherita
 	name = "Margherita"
-	desc = "The golden standard of pizzas."
+	cases = list("пицца «Маргарита»", "пиццы «Маргарита»", "пицце «Маргарита»", "пиццу «Маргарита»", "пиццей «Маргарита»", "пицце «Маргарита»")
+	gender = FEMALE
+	desc = "Золотой стандарт пиццы."
 	icon_state = "pizzamargherita"
 	slice_path = /obj/item/weapon/reagent_containers/food/snacks/pizzaslice/margherita
 	list_reagents = list("plantmatter" = 30, "tomatojuice" = 6, "vitamin" = 5)
 
 /obj/item/weapon/reagent_containers/food/snacks/pizzaslice/margherita
 	name = "Margherita slice"
-	desc = "A slice of the classic pizza."
+	cases = list("кусочек пиццы «Маргарита»", "кусочка пиццы «Маргарита»", "кусочку пиццы «Маргарита»", "кусочек пиццы «Маргарита»", "кусочком пиццы «Маргарита»", "кусочке пиццы «Маргарита»")
+	gender = MALE
+	desc = "Кусочек классической пиццы."
 	icon_state = "pizzamargheritaslice"
 
 /obj/item/weapon/reagent_containers/food/snacks/sliceable/pizza/meat
 	name = "Meatpizza"
-	desc = "A pizza with meat topping."
+	cases = list("мясная пицца", "мясной пиццы", "мясной пицце", "мясную пиццу", "мясной пиццей", "мясной пицце")
+	gender = FEMALE
+	desc = "Пицца с мясной начинкой."
 	icon_state = "meatpizza"
 	slice_path = /obj/item/weapon/reagent_containers/food/snacks/pizzaslice/meat
 	list_reagents = list("protein" = 30, "tomatojuice" = 6, "vitamin" = 8)
 
 /obj/item/weapon/reagent_containers/food/snacks/pizzaslice/meat
 	name = "Meatpizza slice"
-	desc = "A slice of a meaty pizza."
+	cases = list("кусочек мясной пиццы", "кусочка мясной пиццы", "кусочку мясной пиццы", "кусочек мясной пиццы", "кусочком мясной пиццы", "кусочке мясной пиццы")
+	gender = MALE
+	desc = "Кусочек мясной пиццы."
 	icon_state = "meatpizzaslice"
 
 /obj/item/weapon/reagent_containers/food/snacks/sliceable/pizza/mushroom
 	name = "Mushroompizza"
-	desc = "Very special pizza"
+	cases = list("грибная пицца", "грибной пиццы", "грибной пицце", "грибную пиццу", "грибной пиццей", "грибной пицце")
+	gender = FEMALE
+	desc = "Очень особенная пицца."
 	icon_state = "mushroompizza"
 	slice_path = /obj/item/weapon/reagent_containers/food/snacks/pizzaslice/mushroom
 	list_reagents = list("plantmatter" = 30, "vitamin" = 5)
 
 /obj/item/weapon/reagent_containers/food/snacks/pizzaslice/mushroom
 	name = "Mushroompizza slice"
-	desc = "Maybe it is the last slice of pizza in your life."
+	cases = list("кусочек грибной пиццы", "кусочка грибной пиццы", "кусочку грибной пиццы", "кусочек грибной пиццы", "кусочком грибной пиццы", "кусочке грибной пиццы")
+	gender = MALE
+	desc = "Возможно, это последний кусочек пиццы в вашей жизни."
 	icon_state = "mushroompizzaslice"
 
 /obj/item/weapon/reagent_containers/food/snacks/sliceable/pizza/vegetable
 	name = "Vegetable pizza"
-	desc = "No one of Tomato Sapiens were harmed during making this pizza"
+	cases = list("овощная пицца", "овощной пиццы", "овощной пицце", "овощную пиццу", "овощной пиццей", "овощной пицце")
+	gender = FEMALE
+	desc = "Ни один томатосапиенс не пострадал при приготовлении этой пиццы."
 	icon_state = "vegetablepizza"
 	slice_path = /obj/item/weapon/reagent_containers/food/snacks/pizzaslice/vegetable
 	list_reagents = list("plantmatter" = 25, "tomatojuice" = 6, "imidazoline" = 12, "vitamin" = 5)
 
 /obj/item/weapon/reagent_containers/food/snacks/pizzaslice/vegetable
 	name = "Vegetable pizza slice"
-	desc = "A slice of the most green pizza of all pizzas not containing green ingredients "
+	cases = list("кусочек овощной пиццы", "кусочка овощной пиццы", "кусочку овощной пиццы", "кусочек овощной пиццы", "кусочком овощной пиццы", "кусочке овощной пиццы")
+	gender = MALE
+	desc = "Кусочек самой зелёной пиццы из всех пицц, не содержащих зелёных ингредиентов."
 	icon_state = "vegetablepizzaslice"
 
 // pizzabox code
 
 /obj/item/pizzabox
 	name = "pizza box"
-	desc = "A box suited for pizzas."
+	cases = list("коробка для пиццы", "коробки для пиццы", "коробке для пиццы", "коробку для пиццы", "коробкой для пиццы", "коробке для пиццы")
+	gender = FEMALE
+	desc = "Коробка для пиццы."
 	icon = 'icons/obj/food.dmi'
 	icon_state = "pizzabox1"
 	item_state = "pizzabox"
@@ -2453,19 +2840,21 @@
 
 	// Set appropriate description
 	if( open && pizza )
-		desc = "A box suited for pizzas. It appears to have a [pizza.name] inside."
+		var/pizza_name = CASE(pizza, NOMINATIVE_CASE)
+		desc = "Коробка для пиццы. Похоже, внутри [pizza_name]."
 	else if( boxes.len > 0 )
-		desc = "A pile of boxes suited for pizzas. There appears to be [boxes.len + 1] boxes in the pile."
+		var/total_boxes = boxes.len + 1
+		desc = "Стопка коробок для пиццы. Похоже, в ней [total_boxes] [pluralize_russian(total_boxes, "коробка", "коробки", "коробок")]."
 
 		var/obj/item/pizzabox/topbox = boxes[boxes.len]
 		var/toptag = topbox.boxtag
 		if( toptag != "" )
-			desc = "[desc] The box on top has a tag, it reads: '[toptag]'."
+			desc = "[desc] На верхней коробке есть надпись: «[toptag]»."
 	else
-		desc = "A box suited for pizzas."
+		desc = "Коробка для пиццы."
 
 		if( boxtag != "" )
-			desc = "[desc] The box has a tag, it reads: '[boxtag]'."
+			desc = "[desc] На коробке есть надпись: «[boxtag]»."
 
 	// Icon states and overlays
 	if( open )
@@ -2620,7 +3009,9 @@
 
 /obj/item/weapon/reagent_containers/food/snacks/sliceable/cheesewheel
 	name = "Cheese wheel"
-	desc = "A big wheel of delcious Cheddar."
+	cases = list("головка сыра", "головки сыра", "головке сыра", "головку сыра", "головкой сыра", "головке сыра")
+	gender = FEMALE
+	desc = "Большая головка вкусного чеддера."
 	icon_state = "cheesewheel"
 	slice_path = /obj/item/weapon/reagent_containers/food/snacks/cheesewedge
 	slices_num = 5
@@ -2631,7 +3022,9 @@
 
 /obj/item/weapon/reagent_containers/food/snacks/cheesewedge
 	name = "Cheese wedge"
-	desc = "A wedge of delicious Cheddar. The cheese wheel it was cut from can't have gone far."
+	cases = list("кусочек сыра", "кусочка сыра", "кусочку сыра", "кусочек сыра", "кусочком сыра", "кусочке сыра")
+	gender = MALE
+	desc = "Кусочек вкусного чеддера. Головка сыра, от которой его отрезали, вряд ли ушла далеко."
 	icon_state = "cheesewedge"
 	filling_color = "#fff700"
 	bitesize = 2
@@ -2641,7 +3034,9 @@
 
 /obj/item/weapon/reagent_containers/food/snacks/watermelonslice
 	name = "Watermelon Slice"
-	desc = "A slice of watery goodness."
+	cases = list("ломоть арбуза", "ломтя арбуза", "ломтю арбуза", "ломоть арбуза", "ломтем арбуза", "ломте арбуза")
+	gender = MALE
+	desc = "Ломоть сочной водянистой вкуснятины."
 	icon_state = "watermelonslice"
 	filling_color = "#ff3867"
 	bitesize = 2
@@ -2650,6 +3045,8 @@
 
 /obj/item/weapon/reagent_containers/food/snacks/mandarinslice
 	name = "Mandarin Slice"
+	cases = list("долька мандарина", "дольки мандарина", "дольке мандарина", "дольку мандарина", "долькой мандарина", "дольке мандарина")
+	gender = FEMALE
 	desc = "Кусочек нового года."
 	icon_state = "mandarinslice"
 	item_state_world = "mandarinslice_world"
@@ -2661,14 +3058,18 @@
 
 /obj/item/weapon/reagent_containers/food/snacks/cracker
 	name = "Cracker"
-	desc = "It's a salted cracker."
+	cases = list("крекер", "крекера", "крекеру", "крекер", "крекером", "крекере")
+	gender = MALE
+	desc = "Солёный крекер."
 	icon_state = "cracker"
 	filling_color = "#f5deb8"
 	list_reagents = list("nutriment" = 1)
 
 /obj/item/weapon/reagent_containers/food/snacks/dionaroast
 	name = "roast diona"
-	desc = "It's like an enormous, leathery carrot. With an eye."
+	cases = list("жареная диона", "жареной дионы", "жареной дионе", "жареную диону", "жареной дионой", "жареной дионе")
+	gender = FEMALE
+	desc = "Похожа на огромную кожистую морковку. С глазом."
 	icon_state = "dionaroast"
 	trash = /obj/item/trash/plate
 	filling_color = "#75754b"
@@ -2677,7 +3078,9 @@
 
 /obj/item/weapon/reagent_containers/food/snacks/boiledspiderleg
 	name = "boiled spider leg"
-	desc = "A giant spider's leg that's still twitching after being cooked. Gross!"
+	cases = list("варёная лапа паука", "варёной лапы паука", "варёной лапе паука", "варёную лапу паука", "варёной лапой паука", "варёной лапе паука")
+	gender = FEMALE
+	desc = "Лапа гигантского паука, которая всё ещё дёргается после варки. Фу!"
 	icon_state = "spiderlegcooked"
 	trash = /obj/item/trash/plate
 	bitesize = 3
@@ -2685,14 +3088,18 @@
 
 /obj/item/weapon/reagent_containers/food/snacks/spidereggs
 	name = "spider eggs"
-	desc = "A cluster of juicy spider eggs. A great side dish for when you care not for your health."
+	cases = list("паучьи яйца", "паучьих яиц", "паучьим яйцам", "паучьи яйца", "паучьими яйцами", "паучьих яйцах")
+	gender = PLURAL
+	desc = "Горстка сочных паучьих яиц. Отличный гарнир, если вам плевать на своё здоровье."
 	icon_state = "spidereggs"
 	food_type = VERY_TASTY_FOOD
 	list_reagents = list("protein" = 2, "toxin" = 2)
 
 /obj/item/weapon/reagent_containers/food/snacks/spidereggsham
 	name = "green eggs and ham"
-	desc = "Would you eat them on a train? Would you eat them on a plane? Would you eat them on a state of the art corporate deathtrap floating through space?"
+	cases = list("зелёная яичница с ветчиной", "зелёной яичницы с ветчиной", "зелёной яичнице с ветчиной", "зелёную яичницу с ветчиной", "зелёной яичницей с ветчиной", "зелёной яичнице с ветчиной")
+	gender = FEMALE
+	desc = "Съели бы вы их в поезде? Съели бы в самолёте? Съели бы в ультрасовременной корпоративной смертельной ловушке, дрейфующей в космосе?"
 	icon_state = "spidereggsham"
 	trash = /obj/item/trash/plate
 	bitesize = 4
@@ -2704,7 +3111,9 @@
 
 /obj/item/weapon/reagent_containers/food/snacks/dough
 	name = "dough"
-	desc = "A piece of dough."
+	cases = list("тесто", "теста", "тесту", "тесто", "тестом", "тесте")
+	gender = NEUTER
+	desc = "Кусок теста."
 	icon = 'icons/obj/food_ingredients.dmi'
 	icon_state = "dough"
 	bitesize = 2
@@ -2732,7 +3141,9 @@
 // slicable into 3xdoughslices
 /obj/item/weapon/reagent_containers/food/snacks/sliceable/flatdough
 	name = "flat dough"
-	desc = "A flattened dough."
+	cases = list("раскатанное тесто", "раскатанного теста", "раскатанному тесту", "раскатанное тесто", "раскатанным тестом", "раскатанном тесте")
+	gender = NEUTER
+	desc = "Пласт раскатанного теста."
 	icon = 'icons/obj/food_ingredients.dmi'
 	icon_state = "flat dough"
 	slice_path = /obj/item/weapon/reagent_containers/food/snacks/doughslice
@@ -2745,7 +3156,9 @@
 
 /obj/item/weapon/reagent_containers/food/snacks/doughslice
 	name = "dough slice"
-	desc = "A building block of an impressive dish."
+	cases = list("кусок теста", "куска теста", "куску теста", "кусок теста", "куском теста", "куске теста")
+	gender = MALE
+	desc = "Основа для впечатляющего блюда."
 	icon = 'icons/obj/food_ingredients.dmi'
 	icon_state = "doughslice"
 	bitesize = 2
@@ -2755,7 +3168,9 @@
 
 /obj/item/weapon/reagent_containers/food/snacks/blin
 	name = "blin"
-	desc = "Первый - комом!"
+	cases = list("блин", "блина", "блину", "блин", "блином", "блине")
+	gender = MALE
+	desc = "Первый — комом!"
 	icon = 'icons/obj/food.dmi'
 	icon_state = "blin"
 	item_state_world = "blin_world"
@@ -2765,7 +3180,9 @@
 
 /obj/item/weapon/reagent_containers/food/snacks/bun
 	name = "bun"
-	desc = "A base for any self-respecting burger."
+	cases = list("булочка", "булочки", "булочке", "булочку", "булочкой", "булочке")
+	gender = FEMALE
+	desc = "Основа любого уважающего себя бургера."
 	icon = 'icons/obj/food_ingredients.dmi'
 	icon_state = "bun"
 	bitesize = 2
@@ -2814,14 +3231,18 @@
 
 /obj/item/weapon/reagent_containers/food/snacks/taco
 	name = "taco"
-	desc = "Take a bite!"
+	cases = list("тако", "тако", "тако", "тако", "тако", "тако")
+	gender = NEUTER
+	desc = "Попробуйте кусочек!"
 	icon_state = "taco"
 	bitesize = 3
 	list_reagents = list("nutriment" = 7, "vitamin" = 1)
 
 /obj/item/weapon/reagent_containers/food/snacks/rawcutlet
 	name = "raw cutlet"
-	desc = "A thin piece of raw meat."
+	cases = list("сырая котлета", "сырой котлеты", "сырой котлете", "сырую котлету", "сырой котлетой", "сырой котлете")
+	gender = FEMALE
+	desc = "Тонкий кусочек сырого мяса."
 	icon = 'icons/obj/food_ingredients.dmi'
 	icon_state = "rawcutlet"
 	bitesize = 1
@@ -2833,7 +3254,9 @@
 
 /obj/item/weapon/reagent_containers/food/snacks/cutlet
 	name = "cutlet"
-	desc = "A tasty meat slice."
+	cases = list("котлета", "котлеты", "котлете", "котлету", "котлетой", "котлете")
+	gender = FEMALE
+	desc = "Вкусный ломтик мяса."
 	icon = 'icons/obj/food_ingredients.dmi'
 	icon_state = "cutlet"
 	bitesize = 2
@@ -2849,7 +3272,9 @@
 
 /obj/item/weapon/reagent_containers/food/snacks/deepfryholder
 	name = "Deep Fried Foods Holder Obj"
-	desc = "If you can see this description the code for the deep fryer fucked up."
+	cases = list("еда во фритюре", "еды во фритюре", "еде во фритюре", "еду во фритюре", "едой во фритюре", "еде во фритюре")
+	gender = FEMALE
+	desc = "Если вы видите это описание, значит код фритюрницы сломался к чертям."
 	icon_state = "deepfried_holder_icon"
 	filling_color = "#ffad33"
 	bitesize = 2
@@ -2857,7 +3282,9 @@
 
 /obj/item/weapon/reagent_containers/food/snacks/rawmeatball
 	name = "raw meatball"
-	desc = "A raw meatball."
+	cases = list("сырая фрикаделька", "сырой фрикадельки", "сырой фрикадельке", "сырую фрикадельку", "сырой фрикаделькой", "сырой фрикадельке")
+	gender = FEMALE
+	desc = "Сырая фрикаделька."
 	icon = 'icons/obj/food_ingredients.dmi'
 	icon_state = "rawmeatball"
 	bitesize = 2
@@ -2869,14 +3296,18 @@
 
 /obj/item/weapon/reagent_containers/food/snacks/hotdog
 	name = "hotdog"
-	desc = "Unrelated to dogs, maybe."
+	cases = list("хот-дог", "хот-дога", "хот-догу", "хот-дог", "хот-догом", "хот-доге")
+	gender = MALE
+	desc = "Не имеет отношения к собакам. Наверное."
 	icon_state = "hotdog"
 	bitesize = 2
 	list_reagents = list("protein" = 12)
 
 /obj/item/weapon/reagent_containers/food/snacks/flatbread
 	name = "flatbread"
-	desc = "Bland but filling."
+	cases = list("лепёшка", "лепёшки", "лепёшке", "лепёшку", "лепёшкой", "лепёшке")
+	gender = FEMALE
+	desc = "Пресноватая, но сытная."
 	icon = 'icons/obj/food_ingredients.dmi'
 	icon_state = "flatbread"
 	bitesize = 2
@@ -2893,7 +3324,9 @@
 
 /obj/item/weapon/reagent_containers/food/snacks/rawsticks
 	name = "raw potato sticks"
-	desc = "Raw fries, not very tasty."
+	cases = list("сырая картофельная соломка", "сырой картофельной соломки", "сырой картофельной соломке", "сырую картофельную соломку", "сырой картофельной соломкой", "сырой картофельной соломке")
+	gender = FEMALE
+	desc = "Сырая картошка фри — не слишком вкусно."
 	icon = 'icons/obj/food_ingredients.dmi'
 	icon_state = "rawsticks"
 	bitesize = 2
@@ -2903,63 +3336,81 @@
 
 /obj/item/weapon/reagent_containers/food/snacks/beans
 	name = "tin of beans"
-	desc = "Musical fruit in a slightly less musical container."
+	cases = list("банка фасоли", "банки фасоли", "банке фасоли", "банку фасоли", "банкой фасоли", "банке фасоли")
+	gender = FEMALE
+	desc = "Музыкальный продукт в чуть менее музыкальной банке."
 	icon_state = "beans"
 	bitesize = 2
 	list_reagents = list("nutriment" = 10, "vitamin" = 3)
 
 /obj/item/weapon/reagent_containers/food/snacks/wrap
 	name = "egg wrap"
-	desc = "The precursor to Pigs in a Blanket."
+	cases = list("яичный рулетик", "яичного рулетика", "яичному рулетику", "яичный рулетик", "яичным рулетиком", "яичном рулетике")
+	gender = MALE
+	desc = "Предшественник сосисок в тесте."
 	icon_state = "wrap"
 	bitesize = 2
 	list_reagents = list("nutriment" = 5)
 
 /obj/item/weapon/reagent_containers/food/snacks/benedict
 	name = "eggs benedict"
-	desc = "There is only one egg on this, how rude."
+	cases = list("яйца Бенедикт", "яиц Бенедикт", "яйцам Бенедикт", "яйца Бенедикт", "яйцами Бенедикт", "яйцах Бенедикт")
+	gender = PLURAL
+	desc = "Здесь всего одно яйцо — какая грубость."
 	icon_state = "benedict"
 	bitesize = 3
 	list_reagents = list("nutriment" = 6, "vitamin" = 4, "egg" = 3)
 
 /obj/item/weapon/reagent_containers/food/snacks/meatbun
 	name = "meat bun"
-	desc = "Has the potential to not be Dog."
+	cases = list("булочка с мясом", "булочки с мясом", "булочке с мясом", "булочку с мясом", "булочкой с мясом", "булочке с мясом")
+	gender = FEMALE
+	desc = "Есть шанс, что это не собака."
 	icon_state = "meatbun"
 	bitesize = 2
 	list_reagents = list("protein" = 6)
 
 /obj/item/weapon/reagent_containers/food/snacks/icecreamsandwich
 	name = "icecream sandwich"
-	desc = "Portable Ice-cream in it's own packaging."
+	cases = list("сэндвич с мороженым", "сэндвича с мороженым", "сэндвичу с мороженым", "сэндвич с мороженым", "сэндвичем с мороженым", "сэндвиче с мороженым")
+	gender = MALE
+	desc = "Портативное мороженое в собственной упаковке."
 	icon_state = "icecreamsanwich"
 	bitesize = 1
 	list_reagents = list("nutriment" = 2, "ice" = 2)
 
 /obj/item/weapon/reagent_containers/food/snacks/notasandwich
 	name = "not-a-sandwich"
-	desc = "Something seems to be wrong with this, you can't quite figure what. Maybe it's his moustache."
+	cases = list("не-сэндвич", "не-сэндвича", "не-сэндвичу", "не-сэндвич", "не-сэндвичем", "не-сэндвиче")
+	gender = MALE
+	desc = "Что-то с ним не так, но вы никак не поймёте что именно. Может, дело в усах."
 	icon_state = "notasandwich"
 	bitesize = 2
 	list_reagents = list("nutriment" = 6, "vitamin" = 6)
 
 /obj/item/weapon/reagent_containers/food/snacks/sugarcookie
 	name = "sugar cookie"
-	desc = "Just like your little sister used to make."
+	cases = list("сахарное печенье", "сахарного печенья", "сахарному печенью", "сахарное печенье", "сахарным печеньем", "сахарном печенье")
+	gender = NEUTER
+	desc = "Прямо как пекла ваша младшая сестра."
 	icon_state = "sugarcookie"
 	bitesize = 2
 	list_reagents = list("nutriment" = 3, "sugar" = 3)
 
 /obj/item/weapon/reagent_containers/food/snacks/friedbanana
 	name = "Fried Banana"
-	desc = "Goreng Pisang, also known as fried bananas."
+	cases = list("жареный банан", "жареного банана", "жареному банану", "жареный банан", "жареным бананом", "жареном банане")
+	gender = MALE
+	desc = "Горенг писанг, также известный как жареные бананы."
 	icon_state = "friedbanana"
 	bitesize = 4
 	list_reagents = list("sugar" = 5, "nutriment" = 8, "cornoil" = 4)
 
 /obj/item/weapon/reagent_containers/food/snacks/sliceable/turkey
 	name = "Turkey"
-	desc = "A traditional turkey served with stuffing."
+	cases = list("индейка", "индейки", "индейке", "индейку", "индейкой", "индейке")
+	gender = FEMALE
+	desc = "Традиционная индейка с начинкой."
 	icon_state = "turkey"
 	slice_path = /obj/item/weapon/reagent_containers/food/snacks/turkeyslice
 	slices_num = 6
@@ -2969,7 +3420,9 @@
 
 /obj/item/weapon/reagent_containers/food/snacks/turkeyslice
 	name = "turkey serving"
-	desc = "A serving of some tender and delicious turkey."
+	cases = list("порция индейки", "порции индейки", "порции индейки", "порцию индейки", "порцией индейки", "порции индейки")
+	gender = FEMALE
+	desc = "Порция нежной и вкусной индейки."
 	icon_state = "turkeyslice"
 	trash = /obj/item/trash/plate
 	filling_color = "#b97a57"
@@ -2977,7 +3430,9 @@
 
 /obj/item/weapon/reagent_containers/food/snacks/herbsalad
 	name = "herb salad"
-	desc = "A tasty salad with apples on top."
+	cases = list("салат из трав", "салата из трав", "салату из трав", "салат из трав", "салатом из трав", "салате из трав")
+	gender = MALE
+	desc = "Вкусный салат с яблоками сверху."
 	icon_state = "herbsalad"
 	trash = /obj/item/trash/snack_bowl
 	filling_color = "#76b87f"
@@ -2986,7 +3441,9 @@
 
 /obj/item/weapon/reagent_containers/food/snacks/burrito
 	name = "Burrito"
-	desc = "Meat, beans, cheese, and rice wrapped up as an easy-to-hold meal."
+	cases = list("буррито", "буррито", "буррито", "буррито", "буррито", "буррито")
+	gender = NEUTER
+	desc = "Мясо, фасоль, сыр и рис, завёрнутые так, чтобы удобно было держать в руке."
 	icon_state = "burrito"
 	trash = /obj/item/trash/plate
 	filling_color = "#a36a1f"
@@ -2995,7 +3452,9 @@
 
 /obj/item/weapon/reagent_containers/food/snacks/raw_bacon
 	name = "raw bacon"
-	desc = "It's fleshy and pink!"
+	cases = list("сырой бекон", "сырого бекона", "сырому бекону", "сырой бекон", "сырым беконом", "сыром беконе")
+	gender = MALE
+	desc = "Мясистый и розовый!"
 	icon_state = "raw_bacon"
 	bitesize = 3
 	list_reagents = list("protein" = 1)
@@ -3004,21 +3463,27 @@
 
 /obj/item/weapon/reagent_containers/food/snacks/bacon
 	name = "bacon"
-	desc = "It looks juicy and tastes amazing!"
+	cases = list("бекон", "бекона", "бекону", "бекон", "беконом", "беконе")
+	gender = MALE
+	desc = "Выглядит сочно и на вкус просто потрясающе!"
 	icon_state = "bacon"
 	bitesize = 3
 	list_reagents = list("protein" = 7)
 
 /obj/item/weapon/reagent_containers/food/snacks/telebacon
 	name = "Tele Bacon"
-	desc = "It tastes a little odd but it is still delicious."
+	cases = list("телебекон", "телебекона", "телебекону", "телебекон", "телебеконом", "телебеконе")
+	gender = MALE
+	desc = "На вкус немного странный, но всё равно очень вкусный."
 	icon_state = "bacon_tele"
 	bitesize = 1
 	list_reagents = list("protein" = 6)
 
 /obj/item/weapon/reagent_containers/food/snacks/salmonsteak
 	name = "Salmon steak"
-	desc = "A piece of freshly-grilled salmon meat."
+	cases = list("стейк из лосося", "стейка из лосося", "стейку из лосося", "стейк из лосося", "стейком из лосося", "стейке из лосося")
+	gender = MALE
+	desc = "Кусок свежеподжаренного лосося."
 	icon_state = "salmonsteak"
 	trash = /obj/item/trash/plate
 	filling_color = "#7a3d11"
@@ -3027,7 +3492,9 @@
 
 /obj/item/weapon/reagent_containers/food/snacks/candy/fudge
 	name = "Fudge"
-	desc = "Chocolate fudge, a timeless classic treat."
+	cases = list("помадка", "помадки", "помадке", "помадку", "помадкой", "помадке")
+	gender = FEMALE
+	desc = "Шоколадная помадка — бессмертное классическое лакомство."
 	icon_state = "fudge"
 	filling_color = "#7d5f46"
 	bitesize = 3
@@ -3035,7 +3502,9 @@
 
 /obj/item/weapon/reagent_containers/food/snacks/candy/fudge/cherry
 	name = "Chocolate Cherry Fudge"
-	desc = "Chocolate fudge surrounding sweet cherries. Good for tricking kids into eating some fruit."
+	cases = list("шоколадно-вишнёвая помадка", "шоколадно-вишнёвой помадки", "шоколадно-вишнёвой помадке", "шоколадно-вишнёвую помадку", "шоколадно-вишнёвой помадкой", "шоколадно-вишнёвой помадке")
+	gender = FEMALE
+	desc = "Шоколадная помадка со сладкой вишней внутри. Отличный способ заставить детей съесть хоть немного фруктов."
 	icon_state = "fudge_cherry"
 	filling_color = "#7d5f46"
 	bitesize = 3
@@ -3043,7 +3512,9 @@
 
 /obj/item/weapon/reagent_containers/food/snacks/candy/fudge/cookies_n_cream
 	name = "Cookies 'n' Cream Fudge"
-	desc = "An extra creamy fudge with bits of real chocolate cookie mixed in. Crunchy!"
+	cases = list("помадка с печеньем и кремом", "помадки с печеньем и кремом", "помадке с печеньем и кремом", "помадку с печеньем и кремом", "помадкой с печеньем и кремом", "помадке с печеньем и кремом")
+	gender = FEMALE
+	desc = "Особо нежная сливочная помадка с кусочками настоящего шоколадного печенья. Хрустящая!"
 	icon_state = "fudge_cookies_n_cream"
 	filling_color = "#7d5f46"
 	bitesize = 3
@@ -3051,7 +3522,9 @@
 
 /obj/item/weapon/reagent_containers/food/snacks/candy/fudge/turtle
 	name = "Turtle Fudge"
-	desc = "Chocolate fudge with caramel and nuts. It doesn't contain real turtles, thankfully."
+	cases = list("помадка «Черепашка»", "помадки «Черепашка»", "помадке «Черепашка»", "помадку «Черепашка»", "помадкой «Черепашка»", "помадке «Черепашка»")
+	gender = FEMALE
+	desc = "Шоколадная помадка с карамелью и орехами. К счастью, настоящих черепах не содержит."
 	icon_state = "fudge_turtle"
 	filling_color = "#7d5f46"
 	bitesize = 3
@@ -3059,7 +3532,9 @@
 
 /obj/item/weapon/reagent_containers/food/snacks/candy/toffee
 	name = "Toffee"
-	desc = "A hard, brittle candy with a distinctive taste."
+	cases = list("ириска", "ириски", "ириске", "ириску", "ириской", "ириске")
+	gender = FEMALE
+	desc = "Твёрдая хрупкая конфета с характерным вкусом."
 	icon_state = "toffee"
 	filling_color = "#7d5f46"
 	bitesize = 2
@@ -3067,7 +3542,9 @@
 
 /obj/item/weapon/reagent_containers/food/snacks/candy/caramel
 	name = "Caramel"
-	desc = "Chewy and dense, yet it practically melts in your mouth!"
+	cases = list("карамель", "карамели", "карамели", "карамель", "карамелью", "карамели")
+	gender = FEMALE
+	desc = "Плотная и тягучая, но буквально тает во рту!"
 	icon_state = "caramel"
 	filling_color = "#db944d"
 	bitesize = 2
@@ -3075,7 +3552,9 @@
 
 /obj/item/weapon/reagent_containers/food/snacks/candy/candycane
 	name = "candy cane"
-	desc = "A festive mint candy cane."
+	cases = list("леденцовая трость", "леденцовой трости", "леденцовой трости", "леденцовую трость", "леденцовой тростью", "леденцовой трости")
+	gender = FEMALE
+	desc = "Праздничная мятная леденцовая трость."
 	icon_state = "candycane"
 	item_state_world = "candycane_world"
 	filling_color = "#f2f2f2"
@@ -3084,7 +3563,9 @@
 
 /obj/item/weapon/reagent_containers/food/snacks/candy/taffy
 	name = "Saltwater Taffy"
-	desc = "Old fashioned saltwater taffy. Chewy!"
+	cases = list("морская ириска", "морской ириски", "морской ириске", "морскую ириску", "морской ириской", "морской ириске")
+	gender = FEMALE
+	desc = "Старомодная ириска на солёной воде. Тягучая!"
 	icon_state = "candy1"
 	filling_color = "#7d5f46"
 	bitesize = 4
@@ -3092,7 +3573,9 @@
 
 /obj/item/weapon/reagent_containers/food/snacks/candy/nougat
 	name = "Nougat"
-	desc = "A soft, chewy candy commonly found in candybars."
+	cases = list("нуга", "нуги", "нуге", "нугу", "нугой", "нуге")
+	gender = FEMALE
+	desc = "Мягкая тягучая сладость, часто встречающаяся в шоколадных батончиках."
 	icon_state = "nougat"
 	filling_color = "#7d5f46"
 	bitesize = 2
@@ -3104,7 +3587,9 @@
 
 /obj/item/weapon/reagent_containers/food/snacks/candy/cotton
 	name = "cotton candy"
-	desc = "Light and fluffy, it's like eating a cloud made from sugar!"
+	cases = list("сахарная вата", "сахарной ваты", "сахарной вате", "сахарную вату", "сахарной ватой", "сахарной вате")
+	gender = FEMALE
+	desc = "Лёгкая и воздушная, словно облачко из сахара!"
 	icon_state = "cottoncandy_plain"
 	filling_color = "#ffffff"
 	trash = /obj/item/weapon/c_tube
@@ -3113,7 +3598,7 @@
 
 /obj/item/weapon/reagent_containers/food/snacks/candy/cotton/red
 	name = "cotton candy"
-	desc = "Light and fluffy, it's like eating a cloud made from sugar!"
+	desc = "Лёгкая и воздушная, словно облачко из сахара!"
 	icon_state = "cottoncandy_red"
 	filling_color = "#801e28"
 	trash = /obj/item/weapon/c_tube
@@ -3122,7 +3607,7 @@
 
 /obj/item/weapon/reagent_containers/food/snacks/candy/cotton/blue
 	name = "cotton candy"
-	desc = "Light and fluffy, it's like eating a cloud made from sugar!"
+	desc = "Лёгкая и воздушная, словно облачко из сахара!"
 	icon_state = "cottoncandy_blue"
 	filling_color = "#863333"
 	trash = /obj/item/weapon/c_tube
@@ -3131,7 +3616,7 @@
 
 /obj/item/weapon/reagent_containers/food/snacks/candy/cotton/green
 	name = "cotton candy"
-	desc = "Light and fluffy, it's like eating a cloud made from sugar!"
+	desc = "Лёгкая и воздушная, словно облачко из сахара!"
 	icon_state = "cottoncandy_green"
 	filling_color = "#365e30"
 	trash = /obj/item/weapon/c_tube
@@ -3140,7 +3625,7 @@
 
 /obj/item/weapon/reagent_containers/food/snacks/candy/cotton/yellow
 	name = "cotton candy"
-	desc = "Light and fluffy, it's like eating a cloud made from sugar!"
+	desc = "Лёгкая и воздушная, словно облачко из сахара!"
 	icon_state = "cottoncandy_yellow"
 	filling_color = "#863333"
 	trash = /obj/item/weapon/c_tube
@@ -3149,7 +3634,7 @@
 
 /obj/item/weapon/reagent_containers/food/snacks/candy/cotton/orange
 	name = "cotton candy"
-	desc = "Light and fluffy, it's like eating a cloud made from sugar!"
+	desc = "Лёгкая и воздушная, словно облачко из сахара!"
 	icon_state = "cottoncandy_orange"
 	filling_color = "#e78108"
 	trash = /obj/item/weapon/c_tube
@@ -3158,7 +3643,7 @@
 
 /obj/item/weapon/reagent_containers/food/snacks/candy/cotton/purple
 	name = "cotton candy"
-	desc = "Light and fluffy, it's like eating a cloud made from sugar!"
+	desc = "Лёгкая и воздушная, словно облачко из сахара!"
 	icon_state = "cottoncandy_purple"
 	filling_color = "#993399"
 	trash = /obj/item/weapon/c_tube
@@ -3167,7 +3652,7 @@
 
 /obj/item/weapon/reagent_containers/food/snacks/candy/cotton/pink
 	name = "cotton candy"
-	desc = "Light and fluffy, it's like eating a cloud made from sugar!"
+	desc = "Лёгкая и воздушная, словно облачко из сахара!"
 	icon_state = "cottoncandy_pink"
 	filling_color = "#863333"
 	trash = /obj/item/weapon/c_tube
@@ -3176,7 +3661,7 @@
 
 /obj/item/weapon/reagent_containers/food/snacks/candy/cotton/rainbow
 	name = "cotton candy"
-	desc = "Light and fluffy, it's like eating a cloud made from sugar!"
+	desc = "Лёгкая и воздушная, словно облачко из сахара!"
 	icon_state = "cottoncandy_rainbow"
 	filling_color = "#c8a5dc"
 	trash = /obj/item/weapon/c_tube
@@ -3189,7 +3674,9 @@
 
 /obj/item/weapon/reagent_containers/food/snacks/candy/gummybear
 	name = "gummy bear"
-	desc = "A small edible bear. It's squishy and chewy!"
+	cases = list("мармеладный мишка", "мармеладного мишки", "мармеладному мишке", "мармеладного мишку", "мармеладным мишкой", "мармеладном мишке")
+	gender = MALE
+	desc = "Маленький съедобный мишка. Мягкий и жевательный!"
 	icon_state = "gbear"
 	filling_color = "#ffffff"
 	bitesize = 3
@@ -3197,7 +3684,9 @@
 
 /obj/item/weapon/reagent_containers/food/snacks/candy/gummyworm
 	name = "gummy worm"
-	desc = "An edible worm, made from gelatin."
+	cases = list("мармеладный червяк", "мармеладного червяка", "мармеладному червяку", "мармеладного червяка", "мармеладным червяком", "мармеладном червяке")
+	gender = MALE
+	desc = "Съедобный червяк из желатина."
 	icon_state = "gworm"
 	filling_color = "#ffffff"
 	bitesize = 3
@@ -3205,7 +3694,9 @@
 
 /obj/item/weapon/reagent_containers/food/snacks/candy/jellybean
 	name = "jelly bean"
-	desc = "A candy bean, guarenteed to not give you gas."
+	cases = list("желейный боб", "желейного боба", "желейному бобу", "желейный боб", "желейным бобом", "желейном бобе")
+	gender = MALE
+	desc = "Желейная конфетка. Гарантированно не вызывает газов."
 	icon_state = "jbean"
 	filling_color = "#ffffff"
 	bitesize = 3
@@ -3213,7 +3704,9 @@
 
 /obj/item/weapon/reagent_containers/food/snacks/candy/jawbreaker
 	name = "jawbreaker"
-	desc = "An unbelievably hard candy. The name is fitting."
+	cases = list("леденец-челюстелом", "леденца-челюстелома", "леденцу-челюстелому", "леденец-челюстелом", "леденцом-челюстеломом", "леденце-челюстеломе")
+	gender = MALE
+	desc = "Невероятно твёрдая конфета. Название полностью оправдано."
 	icon_state = "jawbreaker"
 	filling_color = "#ed0758"
 	bitesize = 0.1	//this is gonna take a while, you'll be working at this all shift.
@@ -3221,7 +3714,9 @@
 
 /obj/item/weapon/reagent_containers/food/snacks/candy/cash
 	name = "candy cash"
-	desc = "Not legal tender. Tasty though."
+	cases = list("шоколадная купюра", "шоколадной купюры", "шоколадной купюре", "шоколадную купюру", "шоколадной купюрой", "шоколадной купюре")
+	gender = FEMALE
+	desc = "Не является законным платёжным средством. Зато вкусная."
 	icon_state = "candy_cash"
 	filling_color = "#302000"
 	bitesize = 2
@@ -3229,7 +3724,9 @@
 
 /obj/item/weapon/reagent_containers/food/snacks/candy/coin
 	name = "chocolate coin"
-	desc = "Probably won't work in the vending machines."
+	cases = list("шоколадная монетка", "шоколадной монетки", "шоколадной монетке", "шоколадную монетку", "шоколадной монеткой", "шоколадной монетке")
+	gender = FEMALE
+	desc = "Торговые автоматы её вряд ли примут."
 	icon_state = "choc_coin"
 	filling_color = "#302000"
 	bitesize = 3
@@ -3238,7 +3735,9 @@
 
 /obj/item/weapon/reagent_containers/food/snacks/candy/gum
 	name = "bubblegum"
-	desc = "Chewy!"
+	cases = list("жвачка", "жвачки", "жвачке", "жвачку", "жвачкой", "жвачке")
+	gender = FEMALE
+	desc = "Жевательная!"
 	icon_state = "bubblegum"
 	filling_color = "#ff7495"
 	bitesize = 0.2
@@ -3246,7 +3745,9 @@
 
 /obj/item/weapon/reagent_containers/food/snacks/candy/sucker
 	name = "sucker"
-	desc = "For being such a good sport!"
+	cases = list("леденец", "леденца", "леденцу", "леденец", "леденцом", "леденце")
+	gender = MALE
+	desc = "Молодец, так держать!"
 	icon_state = "sucker"
 	filling_color = "#ffffff"
 	bitesize = 1
@@ -3258,7 +3759,7 @@
 
 /obj/item/weapon/reagent_containers/food/snacks/candy/gummybear/red
 	name = "gummy bear"
-	desc = "A small edible bear. It's red!"
+	desc = "Маленький съедобный мишка. Красный!"
 	icon_state = "gbear_red"
 	filling_color = "#801e28"
 	bitesize = 3
@@ -3266,7 +3767,7 @@
 
 /obj/item/weapon/reagent_containers/food/snacks/candy/gummybear/blue
 	name = "gummy bear"
-	desc = "A small edible bear. It's blue!"
+	desc = "Маленький съедобный мишка. Синий!"
 	icon_state = "gbear_blue"
 	filling_color = "#863333"
 	bitesize = 3
@@ -3274,7 +3775,7 @@
 
 /obj/item/weapon/reagent_containers/food/snacks/candy/gummybear/green
 	name = "gummy bear"
-	desc = "A small edible bear. It's green!"
+	desc = "Маленький съедобный мишка. Зелёный!"
 	icon_state = "gbear_green"
 	filling_color = "#365e30"
 	bitesize = 3
@@ -3282,7 +3783,7 @@
 
 /obj/item/weapon/reagent_containers/food/snacks/candy/gummybear/yellow
 	name = "gummy bear"
-	desc = "A small edible bear. It's yellow!"
+	desc = "Маленький съедобный мишка. Жёлтый!"
 	icon_state = "gbear_yellow"
 	filling_color = "#863333"
 	bitesize = 3
@@ -3290,7 +3791,7 @@
 
 /obj/item/weapon/reagent_containers/food/snacks/candy/gummybear/orange
 	name = "gummy bear"
-	desc = "A small edible bear. It's orange!"
+	desc = "Маленький съедобный мишка. Оранжевый!"
 	icon_state = "gbear_orange"
 	filling_color = "#e78108"
 	bitesize = 3
@@ -3298,7 +3799,7 @@
 
 /obj/item/weapon/reagent_containers/food/snacks/candy/gummybear/purple
 	name = "gummy bear"
-	desc = "A small edible bear. It's purple!"
+	desc = "Маленький съедобный мишка. Фиолетовый!"
 	icon_state = "gbear_purple"
 	filling_color = "#993399"
 	bitesize = 3
@@ -3306,7 +3807,7 @@
 
 /obj/item/weapon/reagent_containers/food/snacks/candy/gummybear/wtf
 	name = "gummy bear"
-	desc = "A small bear. Wait... what?"
+	desc = "Маленький мишка. Погодите... что?"
 	icon_state = "gbear_wtf"
 	filling_color = "#60a584"
 	bitesize = 3
@@ -3318,7 +3819,7 @@
 
 /obj/item/weapon/reagent_containers/food/snacks/candy/gummyworm/red
 	name = "gummy worm"
-	desc = "An edible worm, made from gelatin. It's red!"
+	desc = "Съедобный червяк из желатина. Красный!"
 	icon_state = "gworm_red"
 	filling_color = "#801e28"
 	bitesize = 3
@@ -3326,7 +3827,7 @@
 
 /obj/item/weapon/reagent_containers/food/snacks/candy/gummyworm/blue
 	name = "gummy worm"
-	desc = "An edible worm, made from gelatin. It's blue!"
+	desc = "Съедобный червяк из желатина. Синий!"
 	icon_state = "gworm_blue"
 	filling_color = "#863333"
 	bitesize = 3
@@ -3334,7 +3835,7 @@
 
 /obj/item/weapon/reagent_containers/food/snacks/candy/gummyworm/green
 	name = "gummy worm"
-	desc = "An edible worm, made from gelatin. It's green!"
+	desc = "Съедобный червяк из желатина. Зелёный!"
 	icon_state = "gworm_green"
 	filling_color = "#365e30"
 	bitesize = 3
@@ -3342,7 +3843,7 @@
 
 /obj/item/weapon/reagent_containers/food/snacks/candy/gummyworm/yellow
 	name = "gummy worm"
-	desc = "An edible worm, made from gelatin. It's yellow!"
+	desc = "Съедобный червяк из желатина. Жёлтый!"
 	icon_state = "gworm_yellow"
 	filling_color = "#863333"
 	bitesize = 3
@@ -3350,7 +3851,7 @@
 
 /obj/item/weapon/reagent_containers/food/snacks/candy/gummyworm/orange
 	name = "gummy worm"
-	desc = "An edible worm, made from gelatin. It's orange!"
+	desc = "Съедобный червяк из желатина. Оранжевый!"
 	icon_state = "gworm_orange"
 	filling_color = "#e78108"
 	bitesize = 3
@@ -3358,7 +3859,7 @@
 
 /obj/item/weapon/reagent_containers/food/snacks/candy/gummyworm/purple
 	name = "gummy worm"
-	desc = "An edible worm, made from gelatin. It's purple!"
+	desc = "Съедобный червяк из желатина. Фиолетовый!"
 	icon_state = "gworm_purple"
 	filling_color = "#993399"
 	bitesize = 3
@@ -3366,7 +3867,7 @@
 
 /obj/item/weapon/reagent_containers/food/snacks/candy/gummyworm/pink
 	name = "gummy worm"
-	desc = "An edible worm, made from gelatin. It's pink!"
+	desc = "Съедобный червяк из желатина. Розовый!"
 	icon_state = "gworm_pink"
 	filling_color = "#fc73a7"
 	bitesize = 3
@@ -3374,7 +3875,7 @@
 
 /obj/item/weapon/reagent_containers/food/snacks/candy/gummyworm/wtf
 	name = "gummy worm"
-	desc = "An edible worm. Did it just move?"
+	desc = "Съедобный червяк. Он только что пошевелился?"
 	icon_state = "gworm_wtf"
 	filling_color = "#60a584"
 	bitesize = 3
@@ -3382,7 +3883,7 @@
 
 /obj/item/weapon/reagent_containers/food/snacks/candy/gummyworm/rainbow
 	name = "gummy worm"
-	desc = "An edible worm, made from gelatin. It's rainbow!"
+	desc = "Съедобный червяк из желатина. Радужный!"
 	icon_state = "gworm_rainbow"
 	filling_color = "#c8a5dc"
 	bitesize = 4
@@ -3394,7 +3895,7 @@
 
 /obj/item/weapon/reagent_containers/food/snacks/candy/jellybean/red
 	name = "jelly bean"
-	desc = "A candy bean, guarenteed to not give you gas. It's red!"
+	desc = "Желейная конфетка. Гарантированно не вызывает газов. Красная!"
 	icon_state = "jbean_red"
 	filling_color = "#801e28"
 	bitesize = 3
@@ -3402,7 +3903,7 @@
 
 /obj/item/weapon/reagent_containers/food/snacks/candy/jellybean/blue
 	name = "jelly bean"
-	desc = "A candy bean, guarenteed to not give you gas. It's blue!"
+	desc = "Желейная конфетка. Гарантированно не вызывает газов. Синяя!"
 	icon_state = "jbean_blue"
 	filling_color = "#863333"
 	bitesize = 3
@@ -3410,7 +3911,7 @@
 
 /obj/item/weapon/reagent_containers/food/snacks/candy/jellybean/green
 	name = "jelly bean"
-	desc = "A candy bean, guarenteed to not give you gas. It's green!"
+	desc = "Желейная конфетка. Гарантированно не вызывает газов. Зелёная!"
 	icon_state = "jbean_green"
 	filling_color = "#365e30"
 	bitesize = 3
@@ -3418,7 +3919,7 @@
 
 /obj/item/weapon/reagent_containers/food/snacks/candy/jellybean/yellow
 	name = "jelly bean"
-	desc = "A candy bean, guarenteed to not give you gas. It's yellow!"
+	desc = "Желейная конфетка. Гарантированно не вызывает газов. Жёлтая!"
 	icon_state = "jbean_yellow"
 	filling_color = "#863333"
 	bitesize = 3
@@ -3426,7 +3927,7 @@
 
 /obj/item/weapon/reagent_containers/food/snacks/candy/jellybean/orange
 	name = "jelly bean"
-	desc = "A candy bean, guarenteed to not give you gas. It's orange!"
+	desc = "Желейная конфетка. Гарантированно не вызывает газов. Оранжевая!"
 	icon_state = "jbean_orange"
 	filling_color = "#e78108"
 	bitesize = 3
@@ -3434,7 +3935,7 @@
 
 /obj/item/weapon/reagent_containers/food/snacks/candy/jellybean/purple
 	name = "jelly bean"
-	desc = "A candy bean, guarenteed to not give you gas. It's purple!"
+	desc = "Желейная конфетка. Гарантированно не вызывает газов. Фиолетовая!"
 	icon_state = "jbean_purple"
 	filling_color = "#993399"
 	bitesize = 3
@@ -3442,7 +3943,7 @@
 
 /obj/item/weapon/reagent_containers/food/snacks/candy/jellybean/chocolate
 	name = "jelly bean"
-	desc = "A candy bean, guarenteed to not give you gas. It's chocolate!"
+	desc = "Желейная конфетка. Гарантированно не вызывает газов. Шоколадная!"
 	icon_state = "jbean_choc"
 	filling_color = "#302000"
 	bitesize = 3
@@ -3450,7 +3951,7 @@
 
 /obj/item/weapon/reagent_containers/food/snacks/candy/jellybean/popcorn
 	name = "jelly bean"
-	desc = "A candy bean, guarenteed to not give you gas. It's popcorn flavored!"
+	desc = "Желейная конфетка. Гарантированно не вызывает газов. Со вкусом попкорна!"
 	icon_state = "jbean_popcorn"
 	filling_color = "#664330"
 	bitesize = 3
@@ -3458,7 +3959,7 @@
 
 /obj/item/weapon/reagent_containers/food/snacks/candy/jellybean/cola
 	name = "jelly bean"
-	desc = "A candy bean, guarenteed to not give you gas. It's Cola flavored!"
+	desc = "Желейная конфетка. Гарантированно не вызывает газов. Со вкусом колы!"
 	icon_state = "jbean_cola"
 	filling_color = "#102000"
 	bitesize = 3
@@ -3466,7 +3967,7 @@
 
 /obj/item/weapon/reagent_containers/food/snacks/candy/jellybean/drgibb
 	name = "jelly bean"
-	desc = "A candy bean, guarenteed to not give you gas. It's Dr. Gibb flavored!"
+	desc = "Желейная конфетка. Гарантированно не вызывает газов. Со вкусом доктора Гибба!"
 	icon_state = "jbean_cola"
 	filling_color = "#102000"
 	bitesize = 3
@@ -3474,7 +3975,7 @@
 
 /obj/item/weapon/reagent_containers/food/snacks/candy/jellybean/coffee
 	name = "jelly bean"
-	desc = "A candy bean, guarenteed to not give you gas. It's Coffee flavored!"
+	desc = "Желейная конфетка. Гарантированно не вызывает газов. Со вкусом кофе!"
 	icon_state = "jbean_choc"
 	filling_color = "#482000"
 	bitesize = 3
@@ -3482,7 +3983,7 @@
 
 /obj/item/weapon/reagent_containers/food/snacks/candy/jellybean/wtf
 	name = "jelly bean"
-	desc = "A candy bean, guarenteed to not give you gas. You aren't sure what color it is."
+	desc = "Желейная конфетка. Гарантированно не вызывает газов. Вы не уверены, какого она цвета."
 	icon_state = "jbean_wtf"
 	filling_color = "#60a584"
 	bitesize = 3
@@ -3494,40 +3995,52 @@
 
 /obj/item/weapon/reagent_containers/food/snacks/candy/candybar
 	name = "candy bar"
-	desc = "Nougat, love it or hate it."
+	cases = list("шоколадный батончик", "шоколадного батончика", "шоколадному батончику", "шоколадный батончик", "шоколадным батончиком", "шоколадном батончике")
+	gender = MALE
+	desc = "Нуга — любите вы её или ненавидите."
 	icon_state = "candy"
 	trash = /obj/item/trash/candy
 	filling_color = "#7d5f46"
 
 /obj/item/weapon/reagent_containers/food/snacks/candy/rice
 	name = "Asteroid Crunch Bar"
-	desc = "Crunchy rice deposits in delicious chocolate! A favorite of miners galaxy-wide."
+	cases = list("батончик «Астероидный хруст»", "батончика «Астероидный хруст»", "батончику «Астероидный хруст»", "батончик «Астероидный хруст»", "батончиком «Астероидный хруст»", "батончике «Астероидный хруст»")
+	gender = MALE
+	desc = "Хрустящие рисовые вкрапления в восхитительном шоколаде! Любимец шахтёров по всей галактике."
 	icon_state = "asteroidcrunch"
 	trash = /obj/item/trash/candy
 	filling_color = "#7d5f46"
 
 /obj/item/weapon/reagent_containers/food/snacks/candy/yumbaton
 	name = "Yum-baton Bar"
-	desc = "Chocolate and toffee in the shape of a baton. Security sure knows how to pound these down!"
+	cases = list("батончик «Вкусная дубинка»", "батончика «Вкусная дубинка»", "батончику «Вкусная дубинка»", "батончик «Вкусная дубинка»", "батончиком «Вкусная дубинка»", "батончике «Вкусная дубинка»")
+	gender = MALE
+	desc = "Шоколад и ириска в форме дубинки. Охрана точно знает, как с такими расправляться!"
 	icon_state = "yumbaton"
 	item_state = "baton"
 	filling_color = "#7d5f46"
 
 /obj/item/weapon/reagent_containers/food/snacks/candy/malper
 	name = "Malper Bar"
-	desc = "A chocolate syringe filled with a caramel injection. Just what the doctor ordered!"
+	cases = list("батончик «Малпер»", "батончика «Малпер»", "батончику «Малпер»", "батончик «Малпер»", "батончиком «Малпер»", "батончике «Малпер»")
+	gender = MALE
+	desc = "Шоколадный шприц с карамельной начинкой. Именно то, что доктор прописал!"
 	icon_state = "malper"
 	filling_color = "#7d5f46"
 
 /obj/item/weapon/reagent_containers/food/snacks/candy/caramel_nougat
 	name = "Toxins Test Bar"
-	desc = "An explosive combination of chocolate, caramel, and nougat. Research has never been so tasty!"
+	cases = list("батончик «Испытание токсинов»", "батончика «Испытание токсинов»", "батончику «Испытание токсинов»", "батончик «Испытание токсинов»", "батончиком «Испытание токсинов»", "батончике «Испытание токсинов»")
+	gender = MALE
+	desc = "Взрывное сочетание шоколада, карамели и нуги. Наука ещё никогда не была такой вкусной!"
 	icon_state = "toxinstest"
 	filling_color = "#7d5f46"
 
 /obj/item/weapon/reagent_containers/food/snacks/candy/toolerone
 	name = "Tool-erone Bar"
-	desc = "Chocolate-covered nougat, shaped like a wrench. Great for an engineer on the go!"
+	cases = list("батончик «Тул-ерон»", "батончика «Тул-ерон»", "батончику «Тул-ерон»", "батончик «Тул-ерон»", "батончиком «Тул-ерон»", "батончике «Тул-ерон»")
+	gender = MALE
+	desc = "Нуга в шоколаде в форме гаечного ключа. Отлично подходит для инженера на бегу!"
 	icon_state = "toolerone"
 	filling_color = "#7d5f46"
 
@@ -3537,7 +4050,7 @@
 
 /obj/item/weapon/reagent_containers/food/snacks/candy/sucker/red
 	name = "sucker"
-	desc = "For being such a good sport! It's red!"
+	desc = "Молодец, так держать! Красный!"
 	icon_state = "sucker_red"
 	filling_color = "#801e28"
 	bitesize = 3
@@ -3545,7 +4058,7 @@
 
 /obj/item/weapon/reagent_containers/food/snacks/candy/sucker/blue
 	name = "sucker"
-	desc = "For being such a good sport! It's blue!"
+	desc = "Молодец, так держать! Синий!"
 	icon_state = "sucker_blue"
 	filling_color = "#863333"
 	bitesize = 3
@@ -3553,7 +4066,7 @@
 
 /obj/item/weapon/reagent_containers/food/snacks/candy/sucker/green
 	name = "sucker"
-	desc = "For being such a good sport! It's green!"
+	desc = "Молодец, так держать! Зелёный!"
 	icon_state = "sucker_green"
 	filling_color = "#365e30"
 	bitesize = 3
@@ -3561,7 +4074,7 @@
 
 /obj/item/weapon/reagent_containers/food/snacks/candy/sucker/yellow
 	name = "sucker"
-	desc = "For being such a good sport! It's yellow!"
+	desc = "Молодец, так держать! Жёлтый!"
 	icon_state = "sucker_yellow"
 	filling_color = "#863333"
 	bitesize = 3
@@ -3569,7 +4082,7 @@
 
 /obj/item/weapon/reagent_containers/food/snacks/candy/sucker/orange
 	name = "sucker"
-	desc = "For being such a good sport! It's orange!"
+	desc = "Молодец, так держать! Оранжевый!"
 	icon_state = "sucker_orange"
 	filling_color = "#e78108"
 	bitesize = 3
@@ -3577,7 +4090,7 @@
 
 /obj/item/weapon/reagent_containers/food/snacks/candy/sucker/purple
 	name = "sucker"
-	desc = "For being such a good sport! It's purple!"
+	desc = "Молодец, так держать! Фиолетовый!"
 	icon_state = "sucker_purple"
 	filling_color = "#993399"
 	bitesize = 3
@@ -3585,6 +4098,8 @@
 
 /obj/item/weapon/reagent_containers/food/snacks/candy/sucker/mystery
 	name = "sucker?"
+	cases = list("леденец?", "леденца?", "леденцу?", "леденец?", "леденцом?", "леденце?")
+	gender = MALE
 	desc = "???"
 	icon_state = "sucker_mystery"
 	filling_color = "#ffffff"
@@ -3600,7 +4115,7 @@
 
 /obj/item/weapon/reagent_containers/food/snacks/candy/gummyworm/red
 	name = "gummy worm"
-	desc = "An edible worm, made from gelatin. It's red!"
+	desc = "Съедобный червяк из желатина. Красный!"
 	icon_state = "gworm_red"
 	filling_color = "#801e28"
 	bitesize = 3
@@ -3608,7 +4123,7 @@
 
 /obj/item/weapon/reagent_containers/food/snacks/candy/gummyworm/blue
 	name = "gummy worm"
-	desc = "An edible worm, made from gelatin. It's blue!"
+	desc = "Съедобный червяк из желатина. Синий!"
 	icon_state = "gworm_blue"
 	filling_color = "#863333"
 	bitesize = 3
@@ -3616,7 +4131,7 @@
 
 /obj/item/weapon/reagent_containers/food/snacks/candy/gummyworm/green
 	name = "gummy worm"
-	desc = "An edible worm, made from gelatin. It's green!"
+	desc = "Съедобный червяк из желатина. Зелёный!"
 	icon_state = "gworm_green"
 	filling_color = "#365e30"
 	bitesize = 3
@@ -3624,7 +4139,7 @@
 
 /obj/item/weapon/reagent_containers/food/snacks/candy/gummyworm/yellow
 	name = "gummy worm"
-	desc = "An edible worm, made from gelatin. It's yellow!"
+	desc = "Съедобный червяк из желатина. Жёлтый!"
 	icon_state = "gworm_yellow"
 	filling_color = "#863333"
 	bitesize = 3
@@ -3632,7 +4147,7 @@
 
 /obj/item/weapon/reagent_containers/food/snacks/candy/gummyworm/orange
 	name = "gummy worm"
-	desc = "An edible worm, made from gelatin. It's orange!"
+	desc = "Съедобный червяк из желатина. Оранжевый!"
 	icon_state = "gworm_orange"
 	filling_color = "#e78108"
 	bitesize = 3
@@ -3640,7 +4155,7 @@
 
 /obj/item/weapon/reagent_containers/food/snacks/candy/gummyworm/purple
 	name = "gummy worm"
-	desc = "An edible worm, made from gelatin. It's purple!"
+	desc = "Съедобный червяк из желатина. Фиолетовый!"
 	icon_state = "gworm_purple"
 	filling_color = "#993399"
 	bitesize = 3
@@ -3648,7 +4163,7 @@
 
 /obj/item/weapon/reagent_containers/food/snacks/candy/gummyworm/wtf
 	name = "gummy worm"
-	desc = "An edible worm. Did it just move?"
+	desc = "Съедобный червяк. Он только что пошевелился?"
 	icon_state = "gworm_wtf"
 	filling_color = "#60a584"
 	bitesize = 3
@@ -3659,8 +4174,9 @@
 ///////////////////////////////////////////
 /obj/item/weapon/reagent_containers/food/snacks/ectoplasm
 	name = "ectoplasm"
-	desc = "Spooky! Do not consume under any circumstances."
-	gender = PLURAL
+	cases = list("эктоплазма", "эктоплазмы", "эктоплазме", "эктоплазму", "эктоплазмой", "эктоплазме")
+	desc = "Жуть! Ни при каких обстоятельствах не употреблять внутрь."
+	gender = FEMALE
 	icon = 'icons/obj/wizard.dmi'
 	icon_state = "ectoplasm"
 	list_reagents = list("ectoplasm" = 5)
@@ -3680,9 +4196,11 @@
 /// candy heart
 /obj/item/weapon/reagent_containers/food/snacks/candyheart
 	name = "candy heart"
+	cases = list("конфета-сердечко", "конфеты-сердечка", "конфете-сердечку", "конфету-сердечко", "конфетой-сердечком", "конфете-сердечке")
+	gender = FEMALE
 	icon = 'icons/obj/valentines.dmi'
 	icon_state = "candyheart"
-	desc = "A heart-shaped candy filled with love."
+	desc = "Конфета в форме сердца, наполненная любовью."
 	bitesize = 3
 	trash = /obj/item/weapon/paper/lovenote
 
@@ -3696,14 +4214,18 @@
 
 /obj/item/weapon/reagent_containers/food/snacks/el_ehum
 	name = "El E'hum"
-	desc = "A thin pieces of bark from the elyu'a ail tree, smoked with seynyu'dra leaves. The finished dish tastes like ham. This meat is usually eaten with a portion of seinyu'dra bark, which can be carried around, making it indispensable for the Tajaran's treks."
+	cases = list("Эль Э'хум", "Эль Э'хума", "Эль Э'хуму", "Эль Э'хум", "Эль Э'хумом", "Эль Э'хуме")
+	gender = MALE
+	desc = "Тонкие полоски коры дерева элью'а эйл, прокопчённые с листьями сэйню'дра. Готовое блюдо по вкусу напоминает ветчину. Обычно его едят вместе с кусочком коры сэйню'дра, которую удобно носить с собой, что делает его незаменимым в странствиях таджар."
 	icon_state = "el_ehum"
 	bitesize = 3
 	list_reagents = list("nutriment" = 3, "blackpepper" = 3, "bicaridine" = 3)
 
 /obj/item/weapon/reagent_containers/food/snacks/rraasi
 	name = "Rraasi"
-	desc = "A popular food is tajaran, named after the one-eyed fish used in cooking. Slightly spicy flavor with crushed sei'draa. The dish is served cold on a heated plate. Popularized by the Innad clan, this extraordinarily spicy dish has become a favorite of many tajarans around the world. Rraasi, as a rule, does not harm a person in acceptable norms, but with its sharp taste it can shock."
+	cases = list("ррааси", "ррааси", "ррааси", "ррааси", "ррааси", "ррааси")
+	gender = NEUTER
+	desc = "Популярное блюдо таджар, названное в честь одноглазой рыбы, используемой для его приготовления. Слегка пряный вкус с толчёным сэй'драа. Подаётся холодным на разогретой тарелке. Популяризованное кланом Иннад, это невероятно острое блюдо стало любимым для многих таджар по всему миру. Как правило, ррааси не вредит в разумных количествах, но может шокировать своей остротой."
 	icon_state = "rraasi"
 	bitesize = 3
 	trash = /obj/item/trash/plate
@@ -3711,7 +4233,9 @@
 
 /obj/item/weapon/reagent_containers/food/snacks/sliceable/kaholket_alkeha
 	name = "Kahol'Ket Al'Keha"
-	desc = "A simple pie made with Cha'ich nuts and berries and baked in Elyu'a Eil."
+	cases = list("Кахоль'Кет Аль'Кеха", "Кахоль'Кет Аль'Кеха", "Кахоль'Кет Аль'Кеха", "Кахоль'Кет Аль'Кеха", "Кахоль'Кет Аль'Кеха", "Кахоль'Кет Аль'Кеха")
+	gender = MALE
+	desc = "Простой пирог с орехами Чур'их и ягодами, запечённый в Элью'а Эйл."
 	icon_state = "kaholket_alkeha"
 	slice_path = /obj/item/weapon/reagent_containers/food/snacks/cakeslice/kaholket_alkeha
 	slices_num = 5
@@ -3720,12 +4244,16 @@
 
 /obj/item/weapon/reagent_containers/food/snacks/cakeslice/kaholket_alkeha
 	name = "Kahol'Ket Al'Keha"
-	desc = "A simple pie made with Cha'ich nuts and berries and baked in Elyu'a Eil."
+	cases = list("кусочек пирога Кахоль'Кет Аль'Кеха", "кусочка пирога Кахоль'Кет Аль'Кеха", "кусочку пирога Кахоль'Кет Аль'Кеха", "кусочек пирога Кахоль'Кет Аль'Кеха", "кусочком пирога Кахоль'Кет Аль'Кеха", "кусочке пирога Кахоль'Кет Аль'Кеха")
+	gender = MALE
+	desc = "Простой пирог с орехами Чур'их и ягодами, запечённый в Элью'а Эйл."
 	icon_state = "kaholket_alkeha_slice"
 
 /obj/item/weapon/reagent_containers/food/snacks/jundarek
 	name = "Jun'Darek"
-	desc = "A fish dipped in salted wine."
+	cases = list("Джун'Дарек", "Джун'Дарека", "Джун'Дареку", "Джун'Дарек", "Джун'Дареком", "Джун'Дареке")
+	gender = MALE
+	desc = "Рыба, вымоченная в солёном вине."
 	icon_state = "jundarek"
 	bitesize = 5
 	trash = /obj/item/trash/snack_bowl
@@ -3733,7 +4261,9 @@
 
 /obj/item/weapon/reagent_containers/food/snacks/soup/fushstvessina
 	name = "Fushst'vessina"
-	desc = "Cooked syrup, which is given a decorative shape and sprinkled with chaich nut flakes."
+	cases = list("Фушст'вессина", "Фушст'вессины", "Фушст'вессине", "Фушст'вессину", "Фушст'вессиной", "Фушст'вессине")
+	gender = FEMALE
+	desc = "Традиционное пряное блюдо ксеносов."
 	icon_state = "fushstvessina"
 	bitesize = 5
 	trash = /obj/item/trash/snack_bowl
@@ -3741,14 +4271,18 @@
 
 /obj/item/weapon/reagent_containers/food/snacks/adjurahma
 	name = "Adjurah'Ma"
-	desc = "Cooked syrup, which is given a decorative shape and sprinkled with chaich nut flakes."
+	cases = list("Аджура'Ма", "Аджура'Ма", "Аджура'Ма", "Аджура'Ма", "Аджура'Ма", "Аджура'Ма")
+	gender = FEMALE
+	desc = "Уваренный сироп, которому придают декоративную форму и посыпают хлопьями ореха Чур'их."
 	icon_state = "adjurahma"
 	bitesize = 3
 	list_reagents = list("nutriment" = 2, "water" = 7, "sugar" = 6)
 
 /obj/item/weapon/reagent_containers/food/snacks/julma_tulkrash
 	name = "Jul'Ma Tul'Krush"
-	desc = "A very sweet broth made from fresh fat, meat and Jul'Ma"
+	cases = list("Джуль'Ма Туль'Краш", "Джуль'Ма Туль'Краша", "Джуль'Ма Туль'Крашу", "Джуль'Ма Туль'Краш", "Джуль'Ма Туль'Крашем", "Джуль'Ма Туль'Краше")
+	gender = MALE
+	desc = "Очень сладкий бульон из свежего жира, мяса и Джуль'Ма."
 	icon_state = "julma_tulkrash"
 	bitesize = 5
 	trash = /obj/item/trash/snack_bowl
@@ -3756,7 +4290,9 @@
 
 /obj/item/weapon/reagent_containers/food/snacks/sliceable/fasqhtongue
 	name = "Fasqh'tongue"
-	desc = "A dried and cured sissalika tongue cured in vinegar. Usually seasoned with something spicy. It is usually served straight in its entirety, occupying a good half a meter on the table."
+	cases = list("язык фасха", "языка фасха", "языку фасха", "язык фасха", "языком фасха", "языке фасха")
+	gender = MALE
+	desc = "Сушёный и вяленый в уксусе язык сиссалики. Обычно приправляется чем-нибудь острым и подаётся целиком, занимая добрых полметра на столе."
 	icon_state = "fasqhtongue"
 	item_state = "fasqhtongue"
 	item_state_world = "fasqhtongue_world"
@@ -3768,7 +4304,9 @@
 
 /obj/item/weapon/reagent_containers/food/snacks/fasqhtongueslice
 	name = "Fasqh'tongue slice"
-	desc = "A slice of a spicy alien tongue. Smells like Moghes!"
+	cases = list("ломтик языка фасха", "ломтика языка фасха", "ломтику языка фасха", "ломтик языка фасха", "ломтиком языка фасха", "ломтике языка фасха")
+	gender = MALE
+	desc = "Ломтик острого инопланетного языка. Пахнет Могесом!"
 	icon_state = "fasqhtongueslice"
 	item_state = "fasqhtongueslice_world"
 	item_state_world = "fasqhtongueslice_world"
@@ -3778,7 +4316,9 @@
 
 /obj/item/weapon/reagent_containers/food/snacks/kefeogeo
 	name = "Kefeogeo"
-	desc = "A small meat tenderloins dried in the sun in hot spices. It turns out a kind of jerky chips, which are very fond of children as a treat. Traditionally served on a plate of edible fern leaf by one of the younger members of the family."
+	cases = list("Кефеогео", "Кефеогео", "Кефеогео", "Кефеогео", "Кефеогео", "Кефеогео")
+	gender = NEUTER
+	desc = "Небольшие ломтики мясной вырезки, высушенные на солнце в острых специях. Получается нечто вроде чипсов из вяленого мяса, которые очень любят дети. Традиционно подаётся на тарелке из съедобного листа папоротника одним из младших членов семьи."
 	icon_state = "kefeogeo"
 	bitesize = 4
 	food_type = NATURAL_FOOD

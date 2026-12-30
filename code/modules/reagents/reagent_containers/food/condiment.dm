@@ -33,7 +33,9 @@
 
 /obj/item/weapon/reagent_containers/food/condiment
 	name = "Condiment Container"
-	desc = "Just your average condiment container."
+	cases = list("ёмкость для приправ", "ёмкости для приправ", "ёмкости для приправ", "ёмкость для приправ", "ёмкостью для приправ", "ёмкости для приправ")
+	gender = FEMALE
+	desc = "Обычная ёмкость для приправ."
 	icon = 'icons/obj/condiments.dmi'
 	icon_state = "condiment"
 	item_state = "condiment"
@@ -122,9 +124,11 @@
 		update_inv_mob()
 
 	if(reagents.reagent_list.len == 1) // So here we change the desc if condiment contains multiple reagents
-		desc = "Looks like it is [reagents.get_master_reagent_name()], but you are not sure."
+		var/master_name = reagents.get_master_reagent_ru_name(NOMINATIVE_CASE)
+		desc = "Похоже, внутри [master_name], но вы не уверены."
 	else if(reagents.reagent_list.len > 0)
-		desc = "A mixture of various condiments. [reagents.get_master_reagent_name()] is one of them."
+		var/master_name = reagents.get_master_reagent_ru_name(NOMINATIVE_CASE)
+		desc = "Смесь различных приправ. Среди них есть [master_name]."
 
 ///////////////////
 //Condiment Shelf//
@@ -132,7 +136,9 @@
 // Placed in the kitchen
 /obj/item/weapon/condiment_shelf
 	name = "condiment shelf"
-	desc = "Its a small wooden shelf for spices and seasonings. All you need is to place it onto the wall. Buon appetito!"
+	cases = list("полка для приправ", "полки для приправ", "полке для приправ", "полку для приправ", "полкой для приправ", "полке для приправ")
+	gender = FEMALE
+	desc = "Небольшая деревянная полка для специй и приправ. Осталось только повесить её на стену. Приятного аппетита!"
 	icon = 'icons/obj/cond_shelf.dmi'
 	icon_state = "cond_shelf_item"
 	w_class = SIZE_SMALL
@@ -171,7 +177,9 @@
 
 /obj/structure/condiment_shelf
 	name = "condiment shelf"
-	desc = "Its a small wooden shelf for spices and seasonings. Buon appetito!"
+	cases = list("полка для приправ", "полки для приправ", "полке для приправ", "полку для приправ", "полкой для приправ", "полке для приправ")
+	gender = FEMALE
+	desc = "Небольшая деревянная полка для специй и приправ. Приятного аппетита!"
 	icon = 'icons/obj/cond_shelf.dmi'
 	icon_state = "cond_shelf"
 	anchored = TRUE
@@ -274,7 +282,9 @@
 
 /obj/item/weapon/reagent_containers/food/condiment/flour
 	name = "flour sack"
-	desc = "A small bag filled with some flour."
+	cases = list("мешок муки", "мешка муки", "мешку муки", "мешок муки", "мешком муки", "мешке муки")
+	gender = MALE
+	desc = "Небольшой мешок, наполненный мукой."
 	icon_state = "flour"
 	item_state = "flour"
 	emptystate = "flour"
@@ -282,7 +292,9 @@
 
 /obj/item/weapon/reagent_containers/food/condiment/sugar
 	name = "sugar sack"
-	desc = "Tastey space sugar!"
+	cases = list("мешок сахара", "мешка сахара", "мешку сахара", "мешок сахара", "мешком сахара", "мешке сахара")
+	gender = MALE
+	desc = "Вкусный космический сахар!"
 	icon_state = "sugar"
 	item_state = "sugar"
 	emptystate = "sugar"
@@ -290,7 +302,9 @@
 
 /obj/item/weapon/reagent_containers/food/condiment/rice
 	name = "rice sack"
-	desc = "Salt. From space oceans, presumably. Good for cooking!"
+	cases = list("мешок риса", "мешка риса", "мешку риса", "мешок риса", "мешком риса", "мешке риса")
+	gender = MALE
+	desc = "Мешок риса. Отлично подходит для готовки!"
 	icon_state = "rice"
 	item_state = "rice"
 	emptystate = "rice"
@@ -300,7 +314,9 @@
 
 /obj/item/weapon/reagent_containers/food/condiment/soysauce
 	name = "soy sauce"
-	desc = "A salty soy-based flavoring."
+	cases = list("соевый соус", "соевого соуса", "соевому соусу", "соевый соус", "соевым соусом", "соевом соусе")
+	gender = MALE
+	desc = "Солёная приправа на основе сои."
 	icon_state = "soysauce"
 	item_state = "soysauce"
 	emptystate = null
@@ -308,7 +324,9 @@
 
 /obj/item/weapon/reagent_containers/food/condiment/hotsauce
 	name = "hot sauce"
-	desc = "You can almost TASTE the stomach ulcers now!"
+	cases = list("острый соус", "острого соуса", "острому соусу", "острый соус", "острым соусом", "остром соусе")
+	gender = MALE
+	desc = "Вы уже почти ЧУВСТВУЕТЕ вкус язвы желудка!"
 	icon_state = "hotsauce"
 	item_state = "hotsauce"
 	emptystate = null
@@ -316,7 +334,9 @@
 
 /obj/item/weapon/reagent_containers/food/condiment/ketchup
 	name = "ketchup"
-	desc = "You feel more American already."
+	cases = list("кетчуп", "кетчупа", "кетчупу", "кетчуп", "кетчупом", "кетчупе")
+	gender = MALE
+	desc = "Вы уже чувствуете себя немного более американцем."
 	icon_state = "ketchup"
 	item_state = "ketchup"
 	emptystate = "ketchup"
@@ -324,7 +344,9 @@
 
 /obj/item/weapon/reagent_containers/food/condiment/coldsauce
 	name = "cold sauce"
-	desc = "Leaves the tongue numb in its passage."
+	cases = list("холодный соус", "холодного соуса", "холодному соусу", "холодный соус", "холодным соусом", "холодном соусе")
+	gender = MALE
+	desc = "От него немеет язык."
 	icon_state = "coldsauce"
 	item_state = "coldsauce"
 	emptystate = null
@@ -332,7 +354,9 @@
 
 /obj/item/weapon/reagent_containers/food/condiment/cornoil
 	name = "corn oil"
-	desc = "A delicious oil used in cooking. Made from corn."
+	cases = list("кукурузное масло", "кукурузного масла", "кукурузному маслу", "кукурузное масло", "кукурузным маслом", "кукурузном масле")
+	gender = NEUTER
+	desc = "Вкусное масло для готовки. Сделано из кукурузы."
 	icon_state = "cornoil"
 	item_state = "cornoil"
 	emptystate = null
@@ -342,7 +366,9 @@
 
 /obj/item/weapon/reagent_containers/food/condiment/enzyme
 	name = "universal enzyme"
-	desc = "Used in cooking various dishes."
+	cases = list("универсальный фермент", "универсального фермента", "универсальному ферменту", "универсальный фермент", "универсальным ферментом", "универсальном ферменте")
+	gender = MALE
+	desc = "Используется при приготовлении различных блюд."
 	icon_state = "enzyme"
 	item_state = "enzyme"
 	emptystate = "enzyme"
@@ -350,7 +376,9 @@
 
 /obj/item/weapon/reagent_containers/food/condiment/saltshaker
 	name = "salt shaker"
-	desc = "Salt. From space oceans, presumably."
+	cases = list("солонка", "солонки", "солонке", "солонку", "солонкой", "солонке")
+	gender = FEMALE
+	desc = "Соль. Наверное, из космических океанов."
 	icon_state = "saltshakersmall"
 	item_state = "saltshakersmall"
 	emptystate = "saltshakersmall"
@@ -361,7 +389,9 @@
 
 /obj/item/weapon/reagent_containers/food/condiment/peppermill
 	name = "pepper mill"
-	desc = "Often used to flavor food or make people sneeze."
+	cases = list("мельница для перца", "мельницы для перца", "мельнице для перца", "мельницу для перца", "мельницей для перца", "мельнице для перца")
+	gender = FEMALE
+	desc = "Часто используется, чтобы приправить еду или заставить людей чихать."
 	icon_state = "peppermillsmall"
 	item_state = "peppermillsmall"
 	emptystate = null
@@ -372,7 +402,9 @@
 
 /obj/item/weapon/reagent_containers/food/condiment/honey
 	name = "honey pot"
-	desc = "Sweet and healthy!"
+	cases = list("горшочек мёда", "горшочка мёда", "горшочку мёда", "горшочек мёда", "горшочком мёда", "горшочке мёда")
+	gender = MALE
+	desc = "Сладкий и полезный!"
 	icon_state = "honey"
 	item_state = "honey"
 	emptystate = null

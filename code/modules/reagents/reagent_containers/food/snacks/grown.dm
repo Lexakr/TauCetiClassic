@@ -1208,7 +1208,9 @@
 /obj/item/weapon/reagent_containers/food/snacks/grown/money
 	seed_type = /obj/item/seeds/cashseed
 	name = "dosh"
-	desc = "Green and lush."
+	cases = list("зелень", "зелени", "зелени", "зелень", "зеленью", "зелени")
+	gender = FEMALE
+	desc = "Зелёная и пышная."
 	icon_state = "spawner"
 	potency = 10
 

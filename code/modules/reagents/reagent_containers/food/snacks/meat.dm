@@ -1,6 +1,8 @@
 /obj/item/weapon/reagent_containers/food/snacks/meat
 	name = "meat"
-	desc = "A slab of meat."
+	cases = list("мясо", "мяса", "мясу", "мясо", "мясом", "мясе")
+	gender = NEUTER
+	desc = "Ломоть мяса."
 	icon_state = "meat"
 	max_integrity = 180
 	filling_color = "#ff1c1c"
@@ -23,34 +25,46 @@
 
 /obj/item/weapon/reagent_containers/food/snacks/meat/syntiflesh
 	name = "synthetic meat"
-	desc = "A synthetic slab of flesh."
+	cases = list("синтетическое мясо", "синтетического мяса", "синтетическому мясу", "синтетическое мясо", "синтетическим мясом", "синтетическом мясе")
+	gender = NEUTER
+	desc = "Синтетический кусок плоти."
 
 /obj/item/weapon/reagent_containers/food/snacks/meat/human
 	name = "meat"
+	cases = list("мясо", "мяса", "мясу", "мясо", "мясом", "мясе")
+	gender = NEUTER
 	var/subjectname = ""
 	var/subjectjob = null
 
 /obj/item/weapon/reagent_containers/food/snacks/meat/slab/meatproduct
 	name = "meat product"
-	desc = "A slab of station reclaimed and chemically processed meat product."
+	cases = list("мясной продукт", "мясного продукта", "мясному продукту", "мясной продукт", "мясным продуктом", "мясном продукте")
+	gender = MALE
+	desc = "Кусок переработанного и химически обработанного станционного мясного продукта."
 
 /obj/item/weapon/reagent_containers/food/snacks/meat/monkey
 	//same as plain meat
 
 /obj/item/weapon/reagent_containers/food/snacks/meat/corgi
 	name = "meat"
-	desc = "Tastes like... something korean..."
+	cases = list("мясо", "мяса", "мясу", "мясо", "мясом", "мясе")
+	gender = NEUTER
+	desc = "На вкус как... что-то корейское..."
 
 /obj/item/weapon/reagent_containers/food/snacks/meat/corgi/ian
-	desc = "Tastes like... an ID card..."
+	desc = "На вкус как... ID-карта..."
 
 /obj/item/weapon/reagent_containers/food/snacks/meat/pug
 	name = "meat"
-	desc = "Tastes like... uhhhh..."
+	cases = list("мясо", "мяса", "мясу", "мясо", "мясом", "мясе")
+	gender = NEUTER
+	desc = "На вкус как... э-э-э..."
 
 /obj/item/weapon/reagent_containers/food/snacks/meat/ham
 	name = "Ham"
-	desc = "Taste like bacon."
+	cases = list("ветчина", "ветчины", "ветчине", "ветчину", "ветчиной", "ветчине")
+	gender = FEMALE
+	desc = "На вкус как бекон."
 
 /obj/item/weapon/reagent_containers/food/snacks/meat/meatwheat
 	name = "meatwheat clump"

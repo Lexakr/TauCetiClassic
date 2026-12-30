@@ -265,7 +265,9 @@
 //Keeping this here for now, I'll ask if I should keep it here.
 /obj/item/weapon/broken_bottle
 	name = "Broken Bottle"
-	desc = "A bottle with a sharp broken bottom."
+	cases = list("разбитая бутылка", "разбитой бутылки", "разбитой бутылке", "разбитую бутылку", "разбитой бутылкой", "разбитой бутылке")
+	gender = FEMALE
+	desc = "Бутылка с острым разбитым донышком."
 	w_class = SIZE_TINY
 	icon = 'icons/obj/drinks.dmi'
 	icon_state = "broken_bottle"
@@ -306,116 +308,154 @@
 
 /obj/item/weapon/reagent_containers/food/drinks/bottle/gin
 	name = "Griffeater Gin"
-	desc = "A bottle of high quality gin, produced in the New London Space Station."
+	cases = list("джин «Гриффитер»", "джина «Гриффитер»", "джину «Гриффитер»", "джин «Гриффитер»", "джином «Гриффитер»", "джине «Гриффитер»")
+	gender = MALE
+	desc = "Бутылка высококачественного джина, произведённого на космической станции Новый Лондон."
 	icon_state = "ginbottle"
 	list_reagents = list("gin" = 100)
 
 /obj/item/weapon/reagent_containers/food/drinks/bottle/whiskey
 	name = "Uncle Git's Special Reserve"
-	desc = "A premium single-malt whiskey, gently matured inside the tunnels of a nuclear shelter. TUNNEL WHISKEY RULES."
+	cases = list("виски «Особый резерв дядюшки Гита»", "виски «Особый резерв дядюшки Гита»", "виски «Особый резерв дядюшки Гита»", "виски «Особый резерв дядюшки Гита»", "виски «Особый резерв дядюшки Гита»", "виски «Особый резерв дядюшки Гита»")
+	gender = MALE
+	desc = "Первоклассный односолодовый виски, бережно выдержанный в туннелях ядерного убежища. ТУННЕЛЬНЫЙ ВИСКИ РУЛИТ."
 	icon_state = "whiskeybottle"
 	list_reagents = list("whiskey" = 100)
 
 /obj/item/weapon/reagent_containers/food/drinks/bottle/vodka
 	name = "Tunguska Triple Distilled"
-	desc = "Aah, vodka. Prime choice of drink AND fuel by Russians worldwide."
+	cases = list("водка «Тунгуска» тройной перегонки", "водки «Тунгуска» тройной перегонки", "водке «Тунгуска» тройной перегонки", "водку «Тунгуска» тройной перегонки", "водкой «Тунгуска» тройной перегонки", "водке «Тунгуска» тройной перегонки")
+	gender = FEMALE
+	desc = "Ах, водка. Любимый напиток И топливо русских по всему миру."
 	icon_state = "vodkabottle"
 	list_reagents = list("vodka" = 100)
 
 /obj/item/weapon/reagent_containers/food/drinks/bottle/tequilla
 	name = "Caccavo Guaranteed Quality Tequilla"
-	desc = "Made from premium petroleum distillates, pure thalidomide and other fine quality ingredients!"
+	cases = list("текила «Каккаво» гарантированного качества", "текилы «Каккаво» гарантированного качества", "текиле «Каккаво» гарантированного качества", "текилу «Каккаво» гарантированного качества", "текилой «Каккаво» гарантированного качества", "текиле «Каккаво» гарантированного качества")
+	gender = FEMALE
+	desc = "Изготовлена из отборных нефтепродуктов, чистого талидомида и других первоклассных ингредиентов!"
 	icon_state = "tequillabottle"
 	list_reagents = list("tequilla" = 100)
 
 /obj/item/weapon/reagent_containers/food/drinks/bottle/bottleofnothing
 	name = "Bottle of Nothing"
-	desc = "A bottle filled with nothing."
+	cases = list("бутылка ничего", "бутылки ничего", "бутылке ничего", "бутылку ничего", "бутылкой ничего", "бутылке ничего")
+	gender = FEMALE
+	desc = "Бутылка, наполненная ничем."
 	icon_state = "bottleofnothing"
 	list_reagents = list("nothing" = 100)
 
 /obj/item/weapon/reagent_containers/food/drinks/bottle/patron
 	name = "Wrapp Artiste Patron"
-	desc = "Silver laced tequilla, served in space night clubs across the galaxy."
+	cases = list("патрон «Рэпп Артист»", "патрона «Рэпп Артист»", "патрону «Рэпп Артист»", "патрон «Рэпп Артист»", "патроном «Рэпп Артист»", "патроне «Рэпп Артист»")
+	gender = MALE
+	desc = "Текила с серебром, подаваемая в космических ночных клубах по всей галактике."
 	icon_state = "patronbottle"
 	list_reagents = list("patron" = 100)
 
 /obj/item/weapon/reagent_containers/food/drinks/bottle/rum
 	name = "Captain Pete's Cuban Spiced Rum"
-	desc = "This isn't just rum, oh no. It's practically GRIFF in a bottle."
+	cases = list("кубинский пряный ром «Капитан Пит»", "кубинского пряного рома «Капитан Пит»", "кубинскому пряному рому «Капитан Пит»", "кубинский пряный ром «Капитан Пит»", "кубинским пряным ромом «Капитан Пит»", "кубинском пряном роме «Капитан Пит»")
+	gender = MALE
+	desc = "Это не просто ром, о нет. Это буквально ГРИФ в бутылке."
 	icon_state = "rumbottle"
 	list_reagents = list("rum" = 100)
 /obj/item/weapon/reagent_containers/food/drinks/bottle/champagne
 	name = "Duc de Paris Brut"
-	desc = "Boisson elegante. Servir froid."
+	cases = list("шампанское «Дюк де Пари Брют»", "шампанского «Дюк де Пари Брют»", "шампанскому «Дюк де Пари Брют»", "шампанское «Дюк де Пари Брют»", "шампанским «Дюк де Пари Брют»", "шампанском «Дюк де Пари Брют»")
+	gender = NEUTER
+	desc = "Изысканный напиток. Подавать охлаждённым."
 	icon_state = "chambottle"
 	list_reagents = list("champagne" = 100)
 
 /obj/item/weapon/reagent_containers/food/drinks/bottle/holywater
 	name = "Holy Flask"
-	desc = "A flask of the chaplain's water."
+	cases = list("святая фляга", "святой фляги", "святой фляге", "святую флягу", "святой флягой", "святой фляге")
+	gender = FEMALE
+	desc = "Фляга со священной водой капеллана."
 	icon_state = "holyflask"
 	list_reagents = list("water" = 100)
 
 /obj/item/weapon/reagent_containers/food/drinks/bottle/vermouth
 	name = "Goldeneye Vermouth"
-	desc = "Sweet, sweet dryness~"
+	cases = list("вермут «Золотой глаз»", "вермута «Золотой глаз»", "вермуту «Золотой глаз»", "вермут «Золотой глаз»", "вермутом «Золотой глаз»", "вермуте «Золотой глаз»")
+	gender = MALE
+	desc = "Сладкая, сладкая сухость~"
 	icon_state = "vermouthbottle"
 	list_reagents = list("vermouth" = 100)
 
 /obj/item/weapon/reagent_containers/food/drinks/bottle/kahlua
 	name = "Robert Robust's Coffee Liqueur"
-	desc = "A widely known, Mexican coffee-flavoured liqueur. In production since 1936, HONK"
+	cases = list("кофейный ликёр Роберта Робуста", "кофейного ликёра Роберта Робуста", "кофейному ликёру Роберта Робуста", "кофейный ликёр Роберта Робуста", "кофейным ликёром Роберта Робуста", "кофейном ликёре Роберта Робуста")
+	gender = MALE
+	desc = "Широко известный мексиканский ликёр со вкусом кофе. Производится с 1936 года, ХОНК!"
 	icon_state = "kahluabottle"
 	list_reagents = list("kahlua" = 100)
 	is_transparent = 0
 
 /obj/item/weapon/reagent_containers/food/drinks/bottle/goldschlager
 	name = "College Girl Goldschlager"
-	desc = "Because they are the only ones who will drink 100 proof cinnamon schnapps."
+	cases = list("гольдшлегер «Студентка»", "гольдшлегера «Студентка»", "гольдшлегеру «Студентка»", "гольдшлегер «Студентка»", "гольдшлегером «Студентка»", "гольдшлегере «Студентка»")
+	gender = MALE
+	desc = "Потому что только они станут пить 50-градусный коричный шнапс."
 	icon_state = "goldschlagerbottle"
 	list_reagents = list("goldschlager" = 100)
 
 /obj/item/weapon/reagent_containers/food/drinks/bottle/cognac
 	name = "Chateau De Baton Premium Cognac"
-	desc = "A sweet and strongly alchoholic drink, made after numerous distillations and years of maturing. You might as well not scream 'SHITCURITY' this time."
+	cases = list("премиум-коньяк «Шато де Батон»", "премиум-коньяка «Шато де Батон»", "премиум-коньяку «Шато де Батон»", "премиум-коньяк «Шато де Батон»", "премиум-коньяком «Шато де Батон»", "премиум-коньяке «Шато де Батон»")
+	gender = MALE
+	desc = "Сладкий и крепкий алкогольный напиток, созданный после многочисленных перегонок и долгих лет выдержки. Может, в этот раз не стоит кричать «ШИТКЬЮРИТИ»."
 	icon_state = "cognacbottle"
 	list_reagents = list("cognac" = 100)
 
 /obj/item/weapon/reagent_containers/food/drinks/bottle/wine
 	name = "Doublebeard Bearded Special Wine"
-	desc = "A faint aura of unease and asspainery surrounds the bottle."
+	cases = list("вино «Особое бородатое»", "вина «Особое бородатое»", "вину «Особое бородатое»", "вино «Особое бородатое»", "вином «Особое бородатое»", "вине «Особое бородатое»")
+	gender = NEUTER
+	desc = "Вокруг бутылки витает слабая аура неловкости и жгучего стыда."
 	icon_state = "winebottle"
 	list_reagents = list("wine" = 100)
 	is_transparent = 0
 
 /obj/item/weapon/reagent_containers/food/drinks/bottle/absinthe
 	name = "Jailbreaker Verte"
-	desc = "One sip of this and you just know you're gonna have a good time."
+	cases = list("абсент «Побег из тюрьмы»", "абсента «Побег из тюрьмы»", "абсенту «Побег из тюрьмы»", "абсент «Побег из тюрьмы»", "абсентом «Побег из тюрьмы»", "абсенте «Побег из тюрьмы»")
+	gender = MALE
+	desc = "Один глоток — и вы точно знаете, что вечер удастся."
 	icon_state = "absinthebottle"
 	list_reagents = list("absinthe" = 100)
 
 /obj/item/weapon/reagent_containers/food/drinks/bottle/melonliquor
 	name = "Emeraldine Melon Liquor"
-	desc = "A bottle of 46 proof Emeraldine Melon Liquor. Sweet and light."
+	cases = list("дынный ликёр «Эмеральдин»", "дынного ликёра «Эмеральдин»", "дынному ликёру «Эмеральдин»", "дынный ликёр «Эмеральдин»", "дынным ликёром «Эмеральдин»", "дынном ликёре «Эмеральдин»")
+	gender = MALE
+	desc = "Бутылка 23-градусного дынного ликёра «Эмеральдин». Сладкий и лёгкий."
 	icon_state = "melonliquorbottle"
 	list_reagents = list("melonliquor" = 100)
 
 /obj/item/weapon/reagent_containers/food/drinks/bottle/bluecuracao
 	name = "Miss Blue Curacao"
-	desc = "A fruity, exceptionally azure drink. Does not allow the imbiber to use the fifth magic."
+	cases = list("ликёр «Мисс Блю Кюрасао»", "ликёра «Мисс Блю Кюрасао»", "ликёру «Мисс Блю Кюрасао»", "ликёр «Мисс Блю Кюрасао»", "ликёром «Мисс Блю Кюрасао»", "ликёре «Мисс Блю Кюрасао»")
+	gender = MALE
+	desc = "Фруктовый, исключительно лазурный напиток. Не даёт выпившему способности применять пятую магию."
 	icon_state = "bluecuracaobottle"
 	list_reagents = list("bluecuracao" = 100)
 
 /obj/item/weapon/reagent_containers/food/drinks/bottle/grenadine
 	name = "Briar Rose Grenadine Syrup"
-	desc = "Sweet and tangy, a bar syrup used to add color or flavor to drinks."
+	cases = list("сироп гренадин «Шиповник»", "сиропа гренадин «Шиповник»", "сиропу гренадин «Шиповник»", "сироп гренадин «Шиповник»", "сиропом гренадин «Шиповник»", "сиропе гренадин «Шиповник»")
+	gender = MALE
+	desc = "Сладкий с кислинкой барный сироп, используемый для придания напиткам цвета и вкуса."
 	icon_state = "grenadinebottle"
 	list_reagents = list("grenadine" = 100)
 
 /obj/item/weapon/reagent_containers/food/drinks/bottle/pwine
 	name = "Warlock's Velvet"
-	desc = "What a delightful packaging for a surely high quality wine! The vintage must be amazing!"
+	cases = list("вино «Бархат чернокнижника»", "вина «Бархат чернокнижника»", "вину «Бархат чернокнижника»", "вино «Бархат чернокнижника»", "вином «Бархат чернокнижника»", "вине «Бархат чернокнижника»")
+	gender = NEUTER
+	desc = "Какая восхитительная упаковка для наверняка первоклассного вина! Урожай, должно быть, изумительный!"
 	icon_state = "pwinebottle"
 	list_reagents = list("pwine" = 100)
 	is_transparent = 0
@@ -424,7 +464,9 @@
 
 /obj/item/weapon/reagent_containers/food/drinks/bottle/orangejuice
 	name = "Orange Juice"
-	desc = "Full of vitamins and deliciousness!"
+	cases = list("апельсиновый сок", "апельсинового сока", "апельсиновому соку", "апельсиновый сок", "апельсиновым соком", "апельсиновом соке")
+	gender = MALE
+	desc = "Полон витаминов и вкуса!"
 	icon_state = "orangejuice"
 	item_state = "carton"
 	list_reagents = list("orangejuice" = 100)
@@ -432,7 +474,9 @@
 
 /obj/item/weapon/reagent_containers/food/drinks/bottle/cream
 	name = "Milk Cream"
-	desc = "It's cream. Made from milk. What else did you think you'd find in there?"
+	cases = list("сливки", "сливок", "сливкам", "сливки", "сливками", "сливках")
+	gender = PLURAL
+	desc = "Это сливки. Сделаны из молока. А вы чего ожидали внутри?"
 	icon_state = "cream"
 	item_state = "carton"
 	list_reagents = list("cream" = 100)
@@ -440,7 +484,9 @@
 
 /obj/item/weapon/reagent_containers/food/drinks/bottle/tomatojuice
 	name = "Tomato Juice"
-	desc = "Well, at least it LOOKS like tomato juice. You can't tell with all that redness."
+	cases = list("томатный сок", "томатного сока", "томатному соку", "томатный сок", "томатным соком", "томатном соке")
+	gender = MALE
+	desc = "Ну, по крайней мере, он ВЫГЛЯДИТ как томатный сок. Из-за всей этой красноты не разберёшь."
 	icon_state = "tomatojuice"
 	item_state = "carton"
 	list_reagents = list("tomatojuice" = 100)
@@ -448,7 +494,9 @@
 
 /obj/item/weapon/reagent_containers/food/drinks/bottle/limejuice
 	name = "Lime Juice"
-	desc = "Sweet-sour goodness."
+	cases = list("лаймовый сок", "лаймового сока", "лаймовому соку", "лаймовый сок", "лаймовым соком", "лаймовом соке")
+	gender = MALE
+	desc = "Кисло-сладкая вкуснятина."
 	icon_state = "limejuice"
 	item_state = "carton"
 	list_reagents = list("limejuice" = 100)
@@ -456,13 +504,17 @@
 
 /obj/item/weapon/reagent_containers/food/drinks/bottle/ale
 	name = "Magm-Ale"
-	desc = "A true dorf's drink of choice."
+	cases = list("магм-эль", "магм-эля", "магм-элю", "магм-эль", "магм-элем", "магм-эле")
+	gender = MALE
+	desc = "Любимый напиток настоящего дворфа."
 	icon_state = "alebottle"
 	list_reagents = list("ale" = 100)
 
 /obj/item/weapon/reagent_containers/food/drinks/bottle/beer
 	name = "Space Beer"
-	desc = "Contains only water, malt, hops and antibiotics."
+	cases = list("космическое пиво", "космического пива", "космическому пиву", "космическое пиво", "космическим пивом", "космическом пиве")
+	gender = NEUTER
+	desc = "Содержит только воду, солод, хмель и антибиотики."
 	icon_state = "beer"
 	list_reagents = list("beer" = 90, "spaceacillin" = 10)
 

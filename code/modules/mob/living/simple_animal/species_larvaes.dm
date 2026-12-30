@@ -196,6 +196,8 @@
 //sweet to attract hungry assistants
 /obj/item/weapon/reagent_containers/food/snacks/candy/fudge/alien_meat
 	name = "Larva meat"
-	desc = "Meat. Sometimes liquid, sometimes jelly-like, sometimes crunchy and sweet. Despite the texture, it smells delicious."
+	cases = list("мясо личинки", "мяса личинки", "мясу личинки", "мясо личинки", "мясом личинки", "мясе личинки")
+	gender = NEUTER
+	desc = "Мясо. Иногда жидкое, иногда желеобразное, иногда хрустящее и сладкое. Несмотря на текстуру, пахнет восхитительно."
 	icon_state = "xenomeat"
 	filling_color = "#cadaba"

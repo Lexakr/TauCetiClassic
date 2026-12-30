@@ -35,6 +35,8 @@
 
 /obj/item/weapon/reagent_containers/food/snacks/meat/shiba
 	name = "shiba meat"
+	cases = list("мясо сиба-ину", "мяса сиба-ину", "мясу сиба-ину", "мясо сиба-ину", "мясом сиба-ину", "мясе сиба-ину")
+	gender = NEUTER
 	desc = "На вкус как... ну ты знаешь..."
 
 /mob/living/simple_animal/shiba/regenerate_icons()

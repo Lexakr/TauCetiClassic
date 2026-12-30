@@ -1,6 +1,8 @@
 //Food items that are eaten normally and don't leave anything behind.
 /obj/item/weapon/reagent_containers/food/snacks/glowstick
 	name = "glowstick"
+	cases = list("светящаяся палочка", "светящейся палочки", "светящейся палочке", "светящуюся палочку", "светящейся палочкой", "светящейся палочке")
+	gender = FEMALE
 	desc = ""
 	w_class = SIZE_TINY
 	icon = 'icons/obj/glowsticks.dmi'
@@ -11,6 +13,7 @@
 	light_power = 2
 	var/on = 0
 	var/colourName = null
+	var/ru_colour = null
 	var/eaten = 0
 	var/datum/reagent/liquid_fuel
 	var/start_brightness = 4
@@ -23,7 +26,9 @@
 
 /obj/item/weapon/reagent_containers/food/snacks/glowstick/atom_init()
 	name = "[colourName] glowstick"
-	desc = "A Nanotrasen issued [colourName] glowstick. There are instructions on the side, it reads 'bend it, make light'."
+	if(length(cases))
+		custom_cases = TRUE
+	desc = "Выданная НаноТрейзен [ru_colour ? "[ru_colour] " : ""]светящаяся палочка. На боку есть инструкция: «Согните, чтобы зажечь»."
 	icon_state = "glowstick_[colourName]"
 	item_state = "glowstick_[colourName]"
 	. = ..()
@@ -185,27 +190,42 @@
 
 ////////////////G L O W S T I C K - C O L O R S////////////////
 /obj/item/weapon/reagent_containers/food/snacks/glowstick/regular/green
+	cases = list("зелёная светящаяся палочка", "зелёной светящейся палочки", "зелёной светящейся палочке", "зелёную светящуюся палочку", "зелёной светящейся палочкой", "зелёной светящейся палочке")
+	gender = FEMALE
 	colourName = "green"
+	ru_colour = "зелёная"
 	light_color = "#88ebc3"
 	filling_color = "#88ebc3"
 
 /obj/item/weapon/reagent_containers/food/snacks/glowstick/regular/red
+	cases = list("красная светящаяся палочка", "красной светящейся палочки", "красной светящейся палочке", "красную светящуюся палочку", "красной светящейся палочкой", "красной светящейся палочке")
+	gender = FEMALE
 	colourName = "red"
+	ru_colour = "красная"
 	light_color = "#ea0052"
 	filling_color = "#ea0052"
 
 /obj/item/weapon/reagent_containers/food/snacks/glowstick/regular/blue
+	cases = list("синяя светящаяся палочка", "синей светящейся палочки", "синей светящейся палочке", "синюю светящуюся палочку", "синей светящейся палочкой", "синей светящейся палочке")
+	gender = FEMALE
 	colourName = "blue"
+	ru_colour = "синяя"
 	light_color = "#24c1ff"
 	filling_color = "#24c1ff"
 
 /obj/item/weapon/reagent_containers/food/snacks/glowstick/regular/yellow
+	cases = list("жёлтая светящаяся палочка", "жёлтой светящейся палочки", "жёлтой светящейся палочке", "жёлтую светящуюся палочку", "жёлтой светящейся палочкой", "жёлтой светящейся палочке")
+	gender = FEMALE
 	colourName = "yellow"
+	ru_colour = "жёлтая"
 	light_color = "#fffa18"
 	filling_color = "#fffa18"
 
 /obj/item/weapon/reagent_containers/food/snacks/glowstick/regular/orange
+	cases = list("оранжевая светящаяся палочка", "оранжевой светящейся палочки", "оранжевой светящейся палочке", "оранжевую светящуюся палочку", "оранжевой светящейся палочкой", "оранжевой светящейся палочке")
+	gender = FEMALE
 	colourName = "orange"
+	ru_colour = "оранжевая"
 	light_color = "#ff9318"
 	filling_color = "#ff9318"
 
@@ -239,26 +259,41 @@
 			return
 
 /obj/item/weapon/reagent_containers/food/snacks/glowstick/power/green
+	cases = list("усиленная зелёная светящаяся палочка", "усиленной зелёной светящейся палочки", "усиленной зелёной светящейся палочке", "усиленную зелёную светящуюся палочку", "усиленной зелёной светящейся палочкой", "усиленной зелёной светящейся палочке")
+	gender = FEMALE
 	colourName = "green"
+	ru_colour = "зелёная"
 	light_color = "#88ebc3"
 	filling_color = "#88ebc3"
 
 /obj/item/weapon/reagent_containers/food/snacks/glowstick/power/red
+	cases = list("усиленная красная светящаяся палочка", "усиленной красной светящейся палочки", "усиленной красной светящейся палочке", "усиленную красную светящуюся палочку", "усиленной красной светящейся палочкой", "усиленной красной светящейся палочке")
+	gender = FEMALE
 	colourName = "red"
+	ru_colour = "красная"
 	light_color = "#ea0052"
 	filling_color = "#ea0052"
 
 /obj/item/weapon/reagent_containers/food/snacks/glowstick/power/blue
+	cases = list("усиленная синяя светящаяся палочка", "усиленной синей светящейся палочки", "усиленной синей светящейся палочке", "усиленную синюю светящуюся палочку", "усиленной синей светящейся палочкой", "усиленной синей светящейся палочке")
+	gender = FEMALE
 	colourName = "blue"
+	ru_colour = "синяя"
 	light_color = "#24c1ff"
 	filling_color = "#24c1ff"
 
 /obj/item/weapon/reagent_containers/food/snacks/glowstick/power/yellow
+	cases = list("усиленная жёлтая светящаяся палочка", "усиленной жёлтой светящейся палочки", "усиленной жёлтой светящейся палочке", "усиленную жёлтую светящуюся палочку", "усиленной жёлтой светящейся палочкой", "усиленной жёлтой светящейся палочке")
+	gender = FEMALE
 	colourName = "yellow"
+	ru_colour = "жёлтая"
 	light_color = "#fffa18"
 	filling_color = "#fffa18"
 
 /obj/item/weapon/reagent_containers/food/snacks/glowstick/power/orange
+	cases = list("усиленная оранжевая светящаяся палочка", "усиленной оранжевой светящейся палочки", "усиленной оранжевой светящейся палочке", "усиленную оранжевую светящуюся палочку", "усиленной оранжевой светящейся палочкой", "усиленной оранжевой светящейся палочке")
+	gender = FEMALE
 	colourName = "orange"
+	ru_colour = "оранжевая"
 	light_color = "#ff9318"
 	filling_color = "#ff9318"

@@ -138,7 +138,7 @@
 | `WP-2.2a` | `[x]` | `reagent_types/Chemistry-Core.dm` (`51`) + `Chemistry-Medicine.dm` (`107`) | **Не трогать `id` и `name`!** Заполнять `cases`, `gender`, `description`, `taste_message` |
 | `WP-2.2b` | `[x]` | `reagent_types/Chemistry-Toxic.dm` (`96`) + `Chemistry-Miscellaneous.dm` (`81`) | Аналогично |
 | `WP-2.2c` | `[x]` | `reagent_types/Chemistry-Drinks.dm` (`197`) + `Chemistry-Foods.dm` (`50`) | Аналогично |
-| `WP-2.3` | `[~]` | `code/modules/reagents/reagent_containers/` (`23` файла) | Разбить на 2 PR: (a) ёмкости/шприцы/таблетки/спреи, (b) еда/напитки/снеки/мясо |
+| `WP-2.3` | `[x]` | `code/modules/reagents/reagent_containers/` (`23` файла) | Разбить на 2 PR: (a) ёмкости/шприцы/таблетки/спреи, (b) еда/напитки/снеки/мясо |
 | `WP-2.4` | `[~]` | `code/modules/surgery/organs/` (`19` файлов) | Сверить с `BodyScanner.js` |
 | `WP-2.5a` | `[ ]` | `code/modules/clothing/under/` (`15` файлов: ~`302` `name` / `265` `desc`) | Разбить на 2–3 PR по подфайлам |
 | `WP-2.5b` | `[~]` | `code/modules/clothing/suits/` + `spacesuits/` | Проверить `armor.dm` — часть уже переведена |

@@ -3,7 +3,7 @@
 ////////////////////////////////////////////////////////////////////////////////
 /obj/item/weapon/reagent_containers/food/drinks
 	name = "drink"
-	desc = "Yummy!"
+	desc = "Вкусно!"
 	icon = 'icons/obj/drinks.dmi'
 	icon_state = null
 	flags = OPENCONTAINER
@@ -192,8 +192,10 @@
 ////////////////////////////////////////////////////////////////////////////////
 
 /obj/item/weapon/reagent_containers/food/drinks/golden_cup
-	desc = "A golden cup."
+	desc = "Золотой кубок."
 	name = "golden cup"
+	cases = list("золотой кубок", "золотого кубка", "золотому кубку", "золотой кубок", "золотым кубком", "золотом кубке")
+	gender = MALE
 	icon_state = "golden_cup"
 	item_state = "" //nope :(
 	w_class = SIZE_NORMAL
@@ -205,7 +207,7 @@
 	flags = CONDUCT | OPENCONTAINER
 
 /obj/item/weapon/reagent_containers/food/drinks/golden_cup/tournament_26_06_2011
-	desc = "A golden cup. It will be presented to a winner of tournament 26 june and name of the winner will be graved on it."
+	desc = "Золотой кубок. Будет вручён победителю турнира 26 июня, и имя победителя будет выгравировано на нём."
 
 
 ///////////////////////////////////////////////Drinks
@@ -215,7 +217,9 @@
 
 /obj/item/weapon/reagent_containers/food/drinks/milk
 	name = "Space Milk"
-	desc = "It's milk. White and nutritious goodness!"
+	cases = list("космическое молоко", "космического молока", "космическому молоку", "космическое молоко", "космическим молоком", "космическом молоке")
+	gender = NEUTER
+	desc = "Это молоко. Белая и питательная вкуснятина!"
 	icon_state = "milk"
 	item_state = "carton"
 	list_reagents = list("milk" = 50)
@@ -246,7 +250,9 @@
 
 /obj/item/weapon/reagent_containers/food/drinks/soymilk
 	name = "SoyMilk"
-	desc = "It's soy milk. White and nutritious goodness!"
+	cases = list("соевое молоко", "соевого молока", "соевому молоку", "соевое молоко", "соевым молоком", "соевом молоке")
+	gender = NEUTER
+	desc = "Это соевое молоко. Белая и питательная вкуснятина!"
 	icon_state = "soymilk"
 	item_state = "carton"
 	list_reagents = list("soymilk" = 50)
@@ -262,7 +268,9 @@
 
 /obj/item/weapon/reagent_containers/food/drinks/coffee
 	name = "Robust Coffee"
-	desc = "Careful, the beverage you're about to enjoy is extremely hot."
+	cases = list("крепкий кофе", "крепкого кофе", "крепкому кофе", "крепкий кофе", "крепким кофе", "крепком кофе")
+	gender = MALE
+	desc = "Осторожно, напиток, которым вы собираетесь насладиться, чрезвычайно горячий."
 	icon_state = "coffee"
 	list_reagents = list("coffee" = 30)
 
@@ -274,7 +282,9 @@
 
 /obj/item/weapon/reagent_containers/food/drinks/tea
 	name = "Duke Purple Tea"
-	desc = "An insult to Duke Purple is an insult to the Space Queen! Any proper gentleman will fight you, if you sully this tea."
+	cases = list("чай «Герцог Пёрпл»", "чая «Герцог Пёрпл»", "чаю «Герцог Пёрпл»", "чай «Герцог Пёрпл»", "чаем «Герцог Пёрпл»", "чае «Герцог Пёрпл»")
+	gender = MALE
+	desc = "Оскорбление герцога Пёрпла — это оскорбление Космической Королевы! Любой настоящий джентльмен вызовет вас на дуэль, если вы опорочите этот чай."
 	icon_state = "teacup"
 	item_state = "coffee"
 	list_reagents = list("tea" = 30)
@@ -285,13 +295,17 @@
 
 /obj/item/weapon/reagent_containers/food/drinks/ice
 	name = "Ice Cup"
-	desc = "Careful, cold ice, do not chew."
+	cases = list("стаканчик льда", "стаканчика льда", "стаканчику льда", "стаканчик льда", "стаканчиком льда", "стаканчике льда")
+	gender = MALE
+	desc = "Осторожно, холодный лёд — не грызите."
 	icon_state = "coffee"
 	list_reagents = list("ice" = 30)
 
 /obj/item/weapon/reagent_containers/food/drinks/h_chocolate
 	name = "Dutch Hot Coco"
-	desc = "Made in Space South America."
+	cases = list("голландский горячий шоколад", "голландского горячего шоколада", "голландскому горячему шоколаду", "голландский горячий шоколад", "голландским горячим шоколадом", "голландском горячем шоколаде")
+	gender = MALE
+	desc = "Сделано в космической Южной Америке."
 	icon_state = "hot_coco"
 	item_state = "coffee"
 	list_reagents = list("hot_coco" = 30)
@@ -304,7 +318,9 @@
 
 /obj/item/weapon/reagent_containers/food/drinks/dry_ramen
 	name = "Dosi Ramen"
-	desc = "Just add 10ml water, self heats! Most cheapest and popular noodle in space. Classic ramen with chicken flavor." // Now this is a reference not to original ramen.
+	cases = list("лапша «Доси Рамен»", "лапши «Доси Рамен»", "лапше «Доси Рамен»", "лапшу «Доси Рамен»", "лапшой «Доси Рамен»", "лапше «Доси Рамен»")
+	gender = FEMALE
+	desc = "Просто добавьте 10 мл воды — саморазогревается! Самая дешёвая и популярная лапша в космосе. Классический рамен со вкусом курицы." // Now this is a reference not to original ramen.
 	icon_state = "ramen"
 	list_reagents = list("dry_ramen" = 30)
 	flags = 0 // Default - closed container
@@ -339,13 +355,17 @@
 
 /obj/item/weapon/reagent_containers/food/drinks/dry_ramen/hell_ramen
 	name = "Dosi Ramen (Spicy)"
-	desc = "Just add 10ml water, self heats! Unathi's favorite noodle with spicy flavor. DANGER: VERY SPICY! NOT TAJARAN FRIENDLY!"
+	cases = list("острая лапша «Доси Рамен»", "острой лапши «Доси Рамен»", "острой лапше «Доси Рамен»", "острую лапшу «Доси Рамен»", "острой лапшой «Доси Рамен»", "острой лапше «Доси Рамен»")
+	gender = FEMALE
+	desc = "Просто добавьте 10 мл воды — саморазогревается! Любимая острая лапша унати. ОСТОРОЖНО: ОЧЕНЬ ОСТРАЯ! НЕ РЕКОМЕНДУЕТСЯ ТАДЖАРАМ!"
 	icon_state = "ramen_spicy"
 	list_reagents = list("hell_ramen" = 30)
 
 /obj/item/weapon/reagent_containers/food/drinks/sillycup
 	name = "Paper Cup"
-	desc = "A paper water cup."
+	cases = list("бумажный стаканчик", "бумажного стаканчика", "бумажному стаканчику", "бумажный стаканчик", "бумажным стаканчиком", "бумажном стаканчике")
+	gender = MALE
+	desc = "Бумажный стаканчик для воды."
 	icon_state = "water_cup_e"
 	possible_transfer_amounts = null
 	volume = 10
@@ -363,37 +383,49 @@
 
 /obj/item/weapon/reagent_containers/food/drinks/shaker
 	name = "Shaker"
-	desc = "A metal shaker to mix drinks in."
+	cases = list("шейкер", "шейкера", "шейкеру", "шейкер", "шейкером", "шейкере")
+	gender = MALE
+	desc = "Металлический шейкер для смешивания напитков."
 	icon_state = "shaker"
 	amount_per_transfer_from_this = 10
 	volume = 100
 
 /obj/item/weapon/reagent_containers/food/drinks/flask
 	name = "Captain's Flask"
-	desc = "A metal flask belonging to the captain."
+	cases = list("фляга Капитана", "фляги Капитана", "фляге Капитана", "флягу Капитана", "флягой Капитана", "фляге Капитана")
+	gender = FEMALE
+	desc = "Металлическая фляга, принадлежащая Капитану."
 	icon_state = "flask"
 	volume = 60
 
 /obj/item/weapon/reagent_containers/food/drinks/flask/detflask
 	name = "Detective's Flask"
-	desc = "A metal flask with a leather band and golden badge belonging to the detective."
+	cases = list("фляга детектива", "фляги детектива", "фляге детектива", "флягу детектива", "флягой детектива", "фляге детектива")
+	gender = FEMALE
+	desc = "Металлическая фляга с кожаной оплёткой и золотым значком, принадлежащая детективу."
 	icon_state = "detflask"
 	volume = 60
 
 /obj/item/weapon/reagent_containers/food/drinks/flask/barflask
 	name = "flask"
-	desc = "For those who can't be bothered to hang out at the bar to drink."
+	cases = list("фляга", "фляги", "фляге", "флягу", "флягой", "фляге")
+	gender = FEMALE
+	desc = "Для тех, кому лень торчать в баре, чтобы выпить."
 	icon_state = "barflask"
 	volume = 60
 
 /obj/item/weapon/reagent_containers/food/drinks/flask/vacuumflask
 	name = "vacuum flask"
-	desc = "Keeping your drinks at the perfect temperature since 1892."
+	cases = list("термос", "термоса", "термосу", "термос", "термосом", "термосе")
+	gender = MALE
+	desc = "Сохраняет ваши напитки идеальной температуры с 1892 года."
 	icon_state = "vacuumflask"
 	volume = 60
 
 /obj/item/weapon/reagent_containers/food/drinks/britcup
 	name = "cup"
-	desc = "A cup with the British flag emblazoned on it."
+	cases = list("кружка", "кружки", "кружке", "кружку", "кружкой", "кружке")
+	gender = FEMALE
+	desc = "Кружка с изображением британского флага."
 	icon_state = "britcup"
 	volume = 30

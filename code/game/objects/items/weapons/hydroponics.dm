@@ -322,6 +322,8 @@ var/global/gourd_name = null
 
 /obj/item/weapon/broken_bottle/gourd
 	name = "shatttered gourd bottle"
+	cases = list("разбитая бутылка из тыквяка", "разбитой бутылки из тыквяка", "разбитой бутылке из тыквяка", "разбитую бутылку из тыквяка", "разбитой бутылкой из тыквяка", "разбитой бутылке из тыквяка")
+	gender = FEMALE
 	desc = "Сломан, но не сломлен. Тыквяк годен ко второму удару!"
 	var/const/duration = 13 //Directly relates to the 'weaken' duration. Lowered by armor (i.e. helmets)
 
@@ -332,6 +334,7 @@ var/global/gourd_name = null
 /obj/item/weapon/broken_bottle/gourd/atom_init()
 	. = ..()
 	name = "shattered [get_gourd_name()] bottle"
+	custom_cases = TRUE
 
 /obj/item/weapon/broken_bottle/gourd/magic
 	icon_state = "gourd_magic_flask_broken"

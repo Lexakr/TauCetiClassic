@@ -20,6 +20,8 @@
 
 /obj/item/weapon/reagent_containers/food/snacks/candy/lollipop
 	name = "lollipop"
+	cases = list("леденец на палочке", "леденца на палочке", "леденцу на палочке", "леденец на палочке", "леденцом на палочке", "леденце на палочке")
+	gender = MALE
 	desc = "Леденец на палочке."
 	icon = 'icons/holidays/new_year/food.dmi'
 	icon_state = "lollipop"

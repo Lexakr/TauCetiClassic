@@ -13,7 +13,9 @@
 
 /obj/item/weapon/reagent_containers/food/snacks/csandwich
 	name = "sandwich"
-	desc = "The best thing since sliced bread."
+	cases = list("сэндвич", "сэндвича", "сэндвичу", "сэндвич", "сэндвичем", "сэндвиче")
+	gender = MALE
+	desc = "Лучшее изобретение со времён нарезанного хлеба."
 	icon_state = "breadslice"
 	trash = /obj/item/trash/plate
 	bitesize = 2
@@ -50,37 +52,66 @@
 	return ..()
 
 /obj/item/weapon/reagent_containers/food/snacks/csandwich/proc/add_ingredient()
+	var/list/ru_cases
 	if(contents.len > 5)
 		name = ""
+		var/ru_prefix = ""
 		if(contents.len > 100)
 			name += "very "
+			ru_prefix = "очень "
 
-		name += "[pick(list("absurd", "colossal", "enormous", "ridiculous"))] sandwich"
+		var/adj = pick(list("absurd", "colossal", "enormous", "ridiculous"))
+		name += "[adj] sandwich"
+		switch(adj)
+			if("absurd")
+				ru_cases = list("[ru_prefix]абсурдный сэндвич", "[ru_prefix]абсурдного сэндвича", "[ru_prefix]абсурдному сэндвичу", "[ru_prefix]абсурдный сэндвич", "[ru_prefix]абсурдным сэндвичем", "[ru_prefix]абсурдном сэндвиче")
+			if("colossal")
+				ru_cases = list("[ru_prefix]колоссальный сэндвич", "[ru_prefix]колоссального сэндвича", "[ru_prefix]колоссальному сэндвичу", "[ru_prefix]колоссальный сэндвич", "[ru_prefix]колоссальным сэндвичем", "[ru_prefix]колоссальном сэндвиче")
+			if("enormous")
+				ru_cases = list("[ru_prefix]громадный сэндвич", "[ru_prefix]громадного сэндвича", "[ru_prefix]громадному сэндвичу", "[ru_prefix]громадный сэндвич", "[ru_prefix]громадным сэндвичем", "[ru_prefix]громадном сэндвиче")
+			else
+				ru_cases = list("[ru_prefix]нелепый сэндвич", "[ru_prefix]нелепого сэндвича", "[ru_prefix]нелепому сэндвичу", "[ru_prefix]нелепый сэндвич", "[ru_prefix]нелепым сэндвичем", "[ru_prefix]нелепом сэндвиче")
 
+		var/ru_suffix = ""
 		if(prob(30))
 			var/obj/item/O1 = pick(contents)
+			var/o1_abl = CASE(O1, ABLATIVE_CASE)
 			name += " with \a [O1.name]"
+			ru_suffix += " с [o1_abl]"
 			if(prob(10))
 				var/obj/item/O2 = pick(contents)
+				var/o2_abl = CASE(O2, ABLATIVE_CASE)
 				name += " and \a [O2.name]"
+				ru_suffix += " и [o2_abl]"
+		if(ru_suffix)
+			for(var/c_idx in NOMINATIVE_CASE to PREPOSITIONAL_CASE)
+				ru_cases[c_idx] = "[ru_cases[c_idx]][ru_suffix]"
 
 	else
 		name = ""
+		var/ru_suffix = ""
 		var/i = 0
 		for(var/obj/item/weapon/reagent_containers/food/snacks/O in contents)
+			var/o_abl = CASE(O, ABLATIVE_CASE)
 			i++
 			if(i == 1)
 				name += "[O.name]"
+				ru_suffix += " с [o_abl]"
 			else if(i == contents.len)
 				name += " and [O.name]"
+				ru_suffix += " и [o_abl]"
 			else
 				name += ", [O.name]"
+				ru_suffix += ", [o_abl]"
+		ru_cases = list("сэндвич[ru_suffix]", "сэндвича[ru_suffix]", "сэндвичу[ru_suffix]", "сэндвич[ru_suffix]", "сэндвичем[ru_suffix]", "сэндвиче[ru_suffix]")
 
+	set_ru_cases(ru_cases)
 	w_class = clamp(contents.len, SIZE_TINY, SIZE_GARGANTUAN)
 
 	if(contents.len >= MAX_SANDWICH_LIMIT)
 		name = "finished sandwich"
-		desc = "The best thing since sliced bread. This work is done. Complete. Nothing left to do with it."
+		set_ru_cases(list("завершённый сэндвич", "завершённого сэндвича", "завершённому сэндвичу", "завершённый сэндвич", "завершённым сэндвичем", "завершённом сэндвиче"))
+		desc = "Лучшее изобретение со времён нарезанного хлеба. Это творение завершено. Идеально. Добавить больше нечего."
 
 /obj/item/weapon/reagent_containers/food/snacks/csandwich/proc/add_filling_overlay(obj/item/weapon/reagent_containers/food/snacks/filling)
 	if(contents.len >= MAX_RENDERED_SANDWICH_LIMIT)
