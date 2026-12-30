@@ -12,7 +12,7 @@ export const NoticeBoard = (props, context) => {
         {!notices.length ? (
           <Section>
             <Box color="white" align="center">
-              The notice board is empty!
+              Доска объявлений пуста!
             </Box>
           </Section>
         ) : (
@@ -30,7 +30,7 @@ export const NoticeBoard = (props, context) => {
                 {(notice.isphoto && (
                   <Button
                     icon="image"
-                    content="Look"
+                    content="Посмотреть"
                     onClick={() => act('look', { ref: notice.ref })}
                   />
                 )) ||
@@ -38,17 +38,20 @@ export const NoticeBoard = (props, context) => {
                     <>
                       <Button
                         icon="eye"
+                        tooltip="Прочитать"
                         onClick={() => act('read', { ref: notice.ref })}
                       />
                       <Button
                         icon="pen"
+                        tooltip="Написать"
                         onClick={() => act('write', { ref: notice.ref })}
                       />
                     </>
                   )) ||
-                  'Unknown Entity'}
+                  'Неизвестный объект'}
                 <Button
                   icon="eject"
+                  tooltip="Снять"
                   onClick={() => act('remove', { ref: notice.ref })}
                 />
               </Flex.Item>

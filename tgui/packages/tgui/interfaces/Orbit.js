@@ -5,6 +5,64 @@ import { Window } from '../layouts';
 
 const PATTERN_NUMBER = / \(([0-9]+)\)$/;
 
+const ANTAG_LABELS = {
+  'Abductor Agent': 'Агент абдукторов',
+  'Abductor Scientist': 'Учёный абдукторов',
+  'Abductor Assistant': 'Ассистент абдукторов',
+  Abducted: 'Похищенный',
+  'Cortical Borer': 'Кортикальный борер',
+  'Blob Overmind': 'Сверхразум блоба',
+  'Blob Cerebrate': 'Церебрат блоба',
+  Blobbernaut: 'Блоббернавт',
+  Changeling: 'Генокрад',
+  Cultist: 'Культист',
+  'Cult Harbinger': 'Предвестник культа',
+  'Death Commando': 'Отряд смерти',
+  Gangster: 'Гангстер',
+  'Gangster Leader': 'Лидер банды',
+  'Gangster Dealer': 'Дилер банды',
+  'Head Revolutionary': 'Глава революции',
+  'Malf AI': 'Сбойный ИИ',
+  'Malf-Slaved Cyborg': 'Взломанный киборг',
+  'Nuclear Operative': 'Ядерный оперативник',
+  'Nuclear Operative Leader': 'Лидер ядерных оперативников',
+  'Solo Nuclear Operative': 'Одиночный ядерный оперативник',
+  'Space Ninja': 'Космический ниндзя',
+  Prop: 'Проп',
+  Revolutionary: 'Революционер',
+  'Emergency Responder': 'Боец ОБР',
+  Shadowling: 'Шедоулинг',
+  Thrall: 'Раб шедоулинга',
+  Slave: 'Раб',
+  'OCD Officer': 'Офицер ОБОП',
+  'Syndicate Commando': 'Коммандос Синдиката',
+  Traitor: 'Предатель',
+  'Traitor Wishgranter': 'Предатель (Исполнитель желаний)',
+  'Traitor Syndbeacon': 'Предатель (Маяк Синдиката)',
+  'Traitor Syndcall': 'Предатель (Вызов Синдиката)',
+  TraitorChan: 'Предатель-генокрад',
+  'Undercover Officer': 'Офицер под прикрытием',
+  'Vox Raider': 'Вокс-налётчик',
+  Wizard: 'Волшебник',
+  'Wizard Apprentice': 'Ученик волшебника',
+  Xenomorph: 'Ксеноморф',
+  Replicator: 'Репликатор',
+  Pirate: 'Пират',
+  Prisoner: 'Заключённый',
+  'Malf Drone': 'Сбойный дрон',
+  'Space Trader': 'Космический торговец',
+  Thief: 'Вор',
+  Zombie: 'Зомби',
+  Animal: 'Дикое животное',
+  Custom: 'Особая роль',
+  'USSP Soldier': 'Солдат СССП',
+  'Security Officer': 'Офицер Службы Безопасности',
+  Marine: 'Морпех',
+  'Clown That Emags Things': 'Клоун с емагом',
+};
+
+const getAntagLabel = (name) => ANTAG_LABELS[name] || name;
+
 const searchFor = (searchText) =>
   createSearch(searchText, (thing) => thing.name);
 
@@ -44,7 +102,7 @@ const BasicSection = (props, context) => {
   things.sort(compareNumberedText);
   return (
     source.length > 0 && (
-      <Section title={`${title} - (${source.length})`}>
+      <Section title={`${title} (${source.length})`}>
         {things.map((thing) => (
           <Button
             key={thing.name}
@@ -96,7 +154,7 @@ export const Orbit = (props, context) => {
 
   const sortedAntagonists = Object.entries(collatedAntagonists);
   sortedAntagonists.sort((a, b) => {
-    return compareString(a[0], b[0]);
+    return compareString(getAntagLabel(a[0]), getAntagLabel(b[0]));
   });
 
   const orbitMostRelevant = (searchText) => {
@@ -128,7 +186,7 @@ export const Orbit = (props, context) => {
             </Flex.Item>
             <Flex.Item grow={1}>
               <Input
-                placeholder="Search..."
+                placeholder="Поиск..."
                 autoFocus
                 fluid
                 value={searchText}
@@ -143,7 +201,7 @@ export const Orbit = (props, context) => {
               <Button
                 inline
                 color="transparent"
-                tooltip="Refresh"
+                tooltip="Обновить"
                 tooltipPosition="bottom-start"
                 icon="sync-alt"
                 onClick={() => act('refresh')}
@@ -152,9 +210,9 @@ export const Orbit = (props, context) => {
           </Flex>
         </Section>
         {antagonists.length > 0 && (
-          <Section title="Antagonists">
+          <Section title="Антагонисты">
             {sortedAntagonists.map(([name, antags]) => (
-              <Section key={name} title={name} level={2}>
+              <Section key={name} title={getAntagLabel(name)} level={2}>
                 {antags
                   .filter(searchFor(searchText))
                   .sort(compareNumberedText)
@@ -166,7 +224,7 @@ export const Orbit = (props, context) => {
           </Section>
         )}
 
-        <Section title={`Alive - (${alive.length})`}>
+        <Section title={`Живые (${alive.length})`}>
           {alive
             .filter(searchFor(searchText))
             .sort(compareNumberedText)
@@ -175,7 +233,7 @@ export const Orbit = (props, context) => {
             ))}
         </Section>
 
-        <Section title={`Ghosts - (${ghosts.length})`}>
+        <Section title={`Призраки (${ghosts.length})`}>
           {ghosts
             .filter(searchFor(searchText))
             .sort(compareNumberedText)
@@ -184,11 +242,11 @@ export const Orbit = (props, context) => {
             ))}
         </Section>
 
-        <BasicSection title="Dead" source={dead} searchText={searchText} />
+        <BasicSection title="Мёртвые" source={dead} searchText={searchText} />
 
-        <BasicSection title="NPCs" source={npcs} searchText={searchText} />
+        <BasicSection title="NPC" source={npcs} searchText={searchText} />
 
-        <BasicSection title="Misc" source={misc} searchText={searchText} />
+        <BasicSection title="Прочее" source={misc} searchText={searchText} />
       </Window.Content>
     </Window>
   );

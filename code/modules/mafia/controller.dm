@@ -557,7 +557,7 @@
 		if(MAFIA_PHASE_NIGHT)
 			.["phase"] = "Ночь [turn]"
 		else
-			.["phase"] = "Нет Игры"
+			.["phase"] = "Нет игры"
 	if(user.client?.holder)
 		.["admin_controls"] = TRUE //show admin buttons to start/setup/stop
 	if(phase == MAFIA_PHASE_JUDGEMENT)
@@ -580,7 +580,7 @@
 			lobby_member["name"] = key
 			lobby_member["status"] = "Готов"
 			if(key in global.mafia_bad_signup)
-				lobby_member["status"] = "Отключен"
+				lobby_member["status"] = "Отключён"
 			lobby_member["spectating"] = "Игрок"
 			if(key in spectators)
 				lobby_member["spectating"] = "Наблюдатель"
@@ -928,7 +928,7 @@
 			global.mafia_signup -= key
 
 /datum/action/innate/mafia_panel
-	name = "Mafia Panel"
+	name = "Панель Мафии"
 	button_icon_state = "board"
 	action_type = AB_INNATE
 	var/datum/mafia_controller/parent

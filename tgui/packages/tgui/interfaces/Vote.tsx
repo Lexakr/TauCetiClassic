@@ -100,18 +100,19 @@ const VoteInfoModal = (_, context) => {
           ? 'за несколько вариантов'
           : 'только за один вариант'}
       </Box>
+      .
       <br />
       Вы{' '}
       <Box inline bold>
         {currentPoll.canRevote ? 'можете изменить' : 'не можете изменить'}
       </Box>{' '}
-      свой голос
+      свой голос.
       <br />
       Вы{' '}
       <Box inline bold>
         {currentPoll.canUnvote ? 'можете отменить' : 'не можете отменить'}
       </Box>{' '}
-      свой голос
+      свой голос.
       <br />
       {currentPoll.minimumWinPercentage ? (
         <Fragment>
@@ -119,7 +120,7 @@ const VoteInfoModal = (_, context) => {
           <Box inline bold>
             {currentPoll.minimumWinPercentage * 100}%
           </Box>
-          , чтобы вариант победил
+          , чтобы вариант победил.
         </Fragment>
       ) : (
         ''
@@ -199,7 +200,10 @@ const Choices = (_, context) => {
                           choiceRef: choice.ref,
                         })
                       }>
-                      {choice.name.replace(/^\w/, (c) => c.toUpperCase())}
+                      {choice.name
+                        ? choice.name.charAt(0).toUpperCase() +
+                          choice.name.slice(1)
+                        : ''}
                     </Button>
                     {!!choice.selected && (
                       <Icon
@@ -300,7 +304,7 @@ const Timer = (_, context) => {
       <Section>
         <Stack justify="space-between">
           <Box fontSize={1.5}>
-            Осталось времени: {currentPoll?.timeRemaining || 0}с
+            Осталось времени: {currentPoll?.timeRemaining || 0} с
           </Box>
           {!!isAdmin && !!currentPoll && (
             <Button

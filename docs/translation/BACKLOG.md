@@ -105,7 +105,7 @@
 - **Ловушки:** **Не менять `var/title`** (`preferences_savefile.dm`, БД, баны, `assigned_role ==`).
 - **DoD:** Все должности и отделы имеют `ru_title`+`cases`; список доступов и консоль навыков на русском.
 
-### `[~]` `WP-1.5` — TGUI Batch 1: общие модалки и системные панели (~11 файлов)
+### `[x]` `WP-1.5` — TGUI Batch 1: общие модалки и системные панели (~11 файлов)
 - **Файлы:** `AlertModal.js`, `ListInput.js`, `ProfileSettings.js` (добивка), `EmotePanelEditor.js`, `InteractionPanel.tsx` (ревью — уже RU), `Orbit.js`, `Vote.tsx` (ревью), `CustomAnnounce.js`, `MafiaPanel.js` (добивка), `BloomEdit.js` (добивка), `NoticeBoard.js`.
 - **DoD:** `build_tgui.sh` зелёный; `act()`/`data.*` не изменены.
 

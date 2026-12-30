@@ -240,7 +240,7 @@
 
 /datum/mafia_role/chaplain
 	name = "Священник"
-	desc = "Вы можете общаться с духами мертвых каждой ночью, чтобы раскрыть роли мертвых членов экипажа."
+	desc = "Вы можете общаться с духами мёртвых каждой ночью, чтобы раскрыть роли мёртвых членов экипажа."
 	revealed_outfit = /datum/outfit/mafia/chaplain
 	role_type = TOWN_INVEST
 	hud_icon = "hudchaplain"
@@ -405,7 +405,7 @@
 
 /datum/mafia_role/lawyer
 	name = "Адвокат"
-	desc = "Днем вы можете выбрать человека, которому будете давать ночью подробную юридическую консультацию, предотвращая ночные действия."
+	desc = "Днём вы можете выбрать человека, которому будете давать ночью подробную юридическую консультацию, предотвращая ночные действия."
 	revealed_outfit = /datum/outfit/mafia/lawyer
 	role_type = TOWN_SUPPORT
 	hud_icon = "hudlawyer"
@@ -463,7 +463,7 @@
 
 /datum/mafia_role/hop
 	name = "Начальник Персонала"
-	desc = "Один раз за игру вы можете раскрыть себя, утраивая силу своего голоса, но потеряв возможность быть защищенным."
+	desc = "Один раз за игру вы можете раскрыть себя, утраивая силу своего голоса, но потеряв возможность быть защищённым."
 	role_type = TOWN_SUPPORT
 	role_flags = ROLE_UNIQUE
 	hud_icon = "hudheadofpersonnel"
@@ -485,7 +485,7 @@
 
 /datum/mafia_role/hos
 	name = "Начальник Охраны"
-	desc = "Вы можете решить казнить кого-то ночью, раскрывая его роль. Если ваша цель будет мирным членом экипажа, вы умрете в начале следующей ночи."
+	desc = "Вы можете решить казнить кого-то ночью, раскрывая его роль. Если ваша цель будет мирным членом экипажа, вы умрёте в начале следующей ночи."
 	role_type = TOWN_KILLING
 	role_flags = ROLE_CAN_KILL | ROLE_UNIQUE
 	revealed_outfit = /datum/outfit/mafia/hos
@@ -603,7 +603,7 @@
 
 /datum/mafia_role/mafia
 	name = "Генокрад"
-	desc = "Вы член улья генокрадов. Используй ':z' чтобы разговаривать со своими коллегами."
+	desc = "Вы член улья генокрадов. Используйте ':z', чтобы разговаривать со своими коллегами."
 	team = MAFIA_TEAM_MAFIA
 	role_type = MAFIA_REGULAR
 	hud_icon = "hudchangeling"
@@ -611,7 +611,7 @@
 
 	revealed_outfit = /datum/outfit/mafia/changeling
 	special_theme = "syndicate"
-	win_condition = "превзойдите численностью город и никакая роль одиночного убийцы не сможет Вас остановить."
+	win_condition = "превзойдите численностью город и никакая роль одиночного убийцы не сможет вас остановить."
 
 /datum/mafia_role/mafia/New(datum/mafia_controller/game)
 	. = ..()
@@ -625,7 +625,7 @@
 //better detective for mafia
 /datum/mafia_role/mafia/thoughtfeeder
 	name = "Пожиратель Разума"
-	desc = "Вы - вариация генокрада, которая питается памятью других. Используй ':z' чтобы разговаривать со своими коллегами и посещайте людей по ночам, чтобы узнать их роль."
+	desc = "Вы - вариация генокрада, которая питается памятью других. Используйте ':z', чтобы разговаривать со своими коллегами, и посещайте людей по ночам, чтобы узнать их роль."
 	role_type = MAFIA_SPECIAL
 	hud_icon = "hudthoughtfeeder"
 	revealed_icon = "thoughtfeeder"
@@ -669,7 +669,7 @@
 /datum/mafia_role/traitor
 	name = "Предатель"
 	desc = "Вы предатель-одиночка. Вы невосприимчивы к ночным убийствам, но можете убивать каждую ночь. Убейте всех, чтобы победить."
-	win_condition = "убей всех."
+	win_condition = "убейте всех."
 	team = MAFIA_TEAM_SOLO
 	role_type = NEUTRAL_KILL
 	role_flags = ROLE_CAN_KILL
@@ -729,7 +729,7 @@
 /datum/mafia_role/nightmare
 	name = "Кошмар"
 	desc = "Вы монстр-одиночка. Вас нельзя обнаружить с помощью детективных ролей. Вы можете мерцать светом в любой комнате каждую ночь, становясь невосприимчивым к атакам из них. Дальше, по желанию можете убить всех людей в выбранных комнатах, либо продолжить в них мерцать. Убейте всех, чтобы победить."
-	win_condition = "убей всех."
+	win_condition = "убейте всех."
 	revealed_outfit = /datum/outfit/mafia/nightmare
 	role_flags = ROLE_UNDETECTABLE | ROLE_CAN_KILL
 	team = MAFIA_TEAM_SOLO
@@ -883,8 +883,8 @@
 
 /datum/mafia_role/obsessed
 	name = "Одержимый"
-	desc = "Вы полностью потерялись в своём разуме. Вы победите, казнив свою Одержимость, прежде чем убьют тебя в этой суматохе. Одержимость назначается в первую же ночь."
-	win_condition = "казни свою Одержимость."
+	desc = "Вы полностью потерялись в своём разуме. Вы победите, казнив свою Одержимость, прежде чем убьют вас в этой суматохе. Одержимость назначается в первую же ночь."
+	win_condition = "казните свою Одержимость."
 	revealed_outfit = /datum/outfit/mafia/obsessed
 	team = MAFIA_TEAM_SOLO
 	role_type = NEUTRAL_DISRUPT

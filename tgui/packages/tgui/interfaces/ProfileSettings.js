@@ -23,7 +23,7 @@ export const ProfileSettings = (props, context) => {
   } = data;
 
   return (
-    <Window title="Profile Settings" width={500} height={300}>
+    <Window title="Настройки профиля" width={500} height={300}>
       <Window.Content>
         <Section
           title={`Добро пожаловать, ${key}`}
@@ -52,7 +52,7 @@ export const ProfileSettings = (props, context) => {
           {guest ? (
             <>
               <NoticeBox warning>
-                Вы не верифицированы. Ввойдите в свой аккаунт в Byond Pager, или
+                Вы не верифицированы. Войдите в свой аккаунт в BYOND Pager или
                 авторизуйтесь через серверный пароль.
               </NoticeBox>
               {!!guest_lobby_warning && (
@@ -66,7 +66,7 @@ export const ProfileSettings = (props, context) => {
             <>
               {!!hub_authenticated && (
                 <NoticeBox success>
-                  Вы верифицированы через Byond Hub.
+                  Вы верифицированы через BYOND Hub.
                 </NoticeBox>
               )}
               {!!password_authenticated && (
@@ -76,10 +76,10 @@ export const ProfileSettings = (props, context) => {
               )}
               <p>
                 Установите пароль, чтобы иметь доступ к своему аккаунту на
-                сервере, даже если Byond Hub недоступен.
+                сервере, даже если BYOND Hub недоступен.
               </p>
               <p>
-                Если Byond Hub не работает, подключитесь к серверу без входа в
+                Если BYOND Hub не работает, подключитесь к серверу без входа в
                 BYOND (в режиме гостевого аккаунта) и введите свой серверный
                 пароль.
               </p>

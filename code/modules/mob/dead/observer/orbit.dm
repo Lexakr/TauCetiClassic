@@ -9,7 +9,7 @@
 /datum/orbit_menu/tgui_interact(mob/user, datum/tgui/ui)
 	ui = SStgui.try_update_ui(user, src, ui)
 	if(!ui)
-		ui = new(user, src, "Orbit", "Orbit Menu", 800, 600)
+		ui = new(user, src, "Orbit", "Меню орбиты", 800, 600)
 		ui.open()
 
 /datum/orbit_menu/tgui_act(action, list/params, datum/tgui/ui)

@@ -91,7 +91,7 @@ export const InteractionPanel = (props, context) => {
       <Window.Content scrollable>
         <Section>
           <Box color="label" fontSize="0.85em">
-            Взаимодействие с
+            Цель взаимодействия
           </Box>
           <Box fontSize="1.4em" bold>
             {targetName}

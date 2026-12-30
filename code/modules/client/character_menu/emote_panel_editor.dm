@@ -12,7 +12,7 @@
 /datum/emote_panel_editor/tgui_interact(mob/user, datum/tgui/ui)
 	ui = SStgui.try_update_ui(user, src, ui)
 	if(!ui)
-		ui = new(user, src, "EmotePanelEditor", "Настройки")
+		ui = new(user, src, "EmotePanelEditor", "Панель эмоций")
 		ui.open()
 
 /datum/emote_panel_editor/tgui_act(action, list/params, datum/tgui/ui, datum/tgui_state/state)

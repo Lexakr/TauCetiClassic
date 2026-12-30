@@ -27,7 +27,7 @@
 /datum/interaction_panel/tgui_interact(mob/user, datum/tgui/ui)
 	ui = SStgui.try_update_ui(user, src, ui)
 	if(!ui)
-		ui = new(user, src, "InteractionPanel", "Интеракции", 340, 460)
+		ui = new(user, src, "InteractionPanel", "Взаимодействия", 340, 460)
 		ui.open()
 
 // The window lives as long as its target stays in the owner's view, which no shared state knows about.

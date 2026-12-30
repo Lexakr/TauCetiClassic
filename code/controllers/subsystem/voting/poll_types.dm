@@ -20,12 +20,12 @@
 	minimum_win_percentage = 0.75
 
 	description = "У вас будет больше вес голоса, если вы глава или антагонист, и меньше, если вы мертвы или призрак."
-	warning_message = "Рестарт не подводит итоги раунда и не сохраняет статистику, поэтому используйте его как экстренное средство в случае технических проблем. Для корректного завершения раунда используйте голосование за Crew Transfer!"
+	warning_message = "Рестарт не подводит итоги раунда и не сохраняет статистику, поэтому используйте его как экстренное средство в случае технических проблем. Для корректного завершения раунда используйте голосование «Конец смены»!"
 
 /datum/poll/restart/get_force_blocking_reason()
 	. = ..()
 	if(!world.has_round_started())
-		return "Раунд ещё не началася"
+		return "Раунд ещё не начался"
 	if(world.has_round_finished())
 		return "Раунд закончен"
 
@@ -59,7 +59,7 @@
 		sleep(50)
 		world.Reboot(end_state = "restart vote")
 	else
-		to_chat(world, "<span class='boldannounce'>Notice: Restart vote will not restart the server automatically because there are active admins on.</span>")
+		to_chat(world, "<span class='boldannounce'>Внимание: голосование за рестарт не перезапустит сервер автоматически, так как в сети есть активные администраторы.</span>")
 		message_admins("A restart vote has passed, but there are active admins on with +server, so it has been canceled. If you wish, you may restart the server.")
 
 
@@ -131,7 +131,7 @@
 	GameMode
 **********************/
 /datum/poll/gamemode
-	name = "Режим Игры"
+	name = "Режим игры"
 	question = "Выбрать режим игры"
 	choice_types = list()
 	minimum_voters = 0
@@ -223,12 +223,12 @@
 
 	vote_period = 600 // same as ticker.restart_timeout
 
-	description = "Некоторые карты могут быть не доступны в голосовании из-за ограничений на количество игроков или других настроек сервера."
+	description = "Некоторые карты могут быть недоступны в голосовании из-за ограничений на количество игроков или других настроек сервера."
 
 /datum/poll/nextmap/get_force_blocking_reason()
 	. = ..()
 	if(!world.has_round_finished())
-		return "Доступно только по окончанию раунда"
+		return "Доступно только по окончании раунда"
 	if(!config.maplist.len)
 		return "Отсутствует конфиг карт"
 
@@ -257,7 +257,7 @@
 			VM.voteweight = max(0.4, VM.voteweight * voteweights[map_name])
 		vc.text = VM.GetFullMapName()
 		if(VM.voteweight != 1)
-			vc.text += "\[vote weight: [VM.voteweight]\]"
+			vc.text += " \[вес голоса: [VM.voteweight]\]"
 		vc.mapname = VM.map_name
 		vc.vote_weight = VM.voteweight
 		choices.Add(vc)

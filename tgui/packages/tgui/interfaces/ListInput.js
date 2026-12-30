@@ -109,7 +109,11 @@ export const ListInput = (props, context) => {
                   return;
                 }
 
-                const charCode = String.fromCharCode(e.keyCode).toLowerCase();
+                const charCode = (
+                  e.key && e.key.length === 1
+                    ? e.key
+                    : String.fromCharCode(e.keyCode)
+                ).toLowerCase();
                 if (!charCode) {
                   return;
                 }
@@ -148,7 +152,7 @@ export const ListInput = (props, context) => {
                   icon="search"
                   color="transparent"
                   selected={showSearchBar}
-                  tooltip="Search Bar"
+                  tooltip="Строка поиска"
                   tooltipPosition="left"
                   onClick={() => {
                     setShowSearchBar(!showSearchBar);
@@ -203,6 +207,7 @@ export const ListInput = (props, context) => {
             <Flex.Item mt={1}>
               <Input
                 fluid
+                placeholder="Поиск..."
                 onInput={(e, value) =>
                   setDisplayedArray(buttons.filter(createSearch(value)))
                 }
@@ -216,7 +221,7 @@ export const ListInput = (props, context) => {
                   fluid
                   color="bad"
                   lineHeight={2}
-                  content="Cancel"
+                  content="Отмена"
                   onClick={() => act('cancel')}
                 />
               </Flex.Item>
@@ -225,7 +230,7 @@ export const ListInput = (props, context) => {
                   fluid
                   color="good"
                   lineHeight={2}
-                  content="Confirm"
+                  content="Подтвердить"
                   disabled={selectedButton === null}
                   onClick={() => act('choose', { choice: selectedButton })}
                 />

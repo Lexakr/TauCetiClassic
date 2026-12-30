@@ -58,7 +58,9 @@
 
 /obj/structure/noticeboard
 	name = "notice board"
-	desc = "A board for pinning important notices upon."
+	cases = list("доска объявлений", "доски объявлений", "доске объявлений", "доску объявлений", "доской объявлений", "доске объявлений")
+	gender = FEMALE
+	desc = "Доска для закрепления важных объявлений."
 	icon = 'icons/obj/notice_board.dmi'
 	icon_state = "notice_board_wood"
 	density = FALSE
@@ -266,17 +268,17 @@
 		return ..()
 
 	if(length(notices) >= NOTICEBOARD_MAX_NOTICES)
-		to_chat(user, "<span class='warning'>You hesitate, certain [I] will not be seen among the many others already attached to \the [src].</span>")
+		to_chat(user, "<span class='warning'>Вы сомневаетесь, что [CASE(I, ACCUSATIVE_CASE)] кто-нибудь заметит среди множества других бумаг на [CASE(src, PREPOSITIONAL_CASE)].</span>")
 		return
 	if(length(hash_removal_timers) >= NOTICEBOARD_MAX_NOTICES)
-		to_chat(user, "<span class='warning'>You hesitate, certain [I] will not be noticed when so many papers were attached and remove from \the [src].</span>")
+		to_chat(user, "<span class='warning'>Вы сомневаетесь, что [CASE(I, ACCUSATIVE_CASE)] кто-нибудь заметит после того, как с [CASE(src, GENITIVE_CASE)] сняли и прикрепили столько бумаг.</span>")
 		return
 	if(!user.drop_from_inventory(I, src))
 		return
 
 	add_fingerprint(user)
 	add_note(I)
-	to_chat(user, "<span class='notice'>You pin [I] to [src].</span>")
+	to_chat(user, "<span class='notice'>Вы прикрепляете [CASE(I, ACCUSATIVE_CASE)] к [CASE(src, DATIVE_CASE)].</span>")
 
 /obj/structure/noticeboard/deconstruct(disassembled)
 	if(!(flags & NODECONSTRUCT))
@@ -296,7 +298,7 @@
 /obj/structure/noticeboard/tgui_interact(mob/user, datum/tgui/ui)
 	ui = SStgui.try_update_ui(user, src, ui)
 	if(!ui)
-		ui = new(user, src, "NoticeBoard", name)
+		ui = new(user, src, "NoticeBoard", C_CASE(src, NOMINATIVE_CASE))
 		ui.open()
 
 	return ui
@@ -358,7 +360,7 @@
 						add_fingerprint(usr)
 						P.attackby(usr.l_hand, usr)
 					else
-						to_chat(usr, "<span class='notice'>You'll need something to write with!</span>")
+						to_chat(usr, "<span class='notice'>Вам нечем писать!</span>")
 				return TRUE
 
 		if("read")

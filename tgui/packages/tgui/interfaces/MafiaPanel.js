@@ -13,6 +13,24 @@ import {
 } from '../components';
 import { Window } from '../layouts';
 
+const ACTION_LABELS = {
+  Vote: 'Голос',
+  'Kill Vote': 'Убить',
+  Investigate: 'Проверить',
+  Reveal: 'Раскрыть',
+  Pray: 'Помолиться',
+  Protect: 'Защитить',
+  Defend: 'Охранять',
+  Advise: 'Консультация',
+  Execute: 'Казнить',
+  Lockdown: 'Запереться на ночь',
+  'Learn Role': 'Узнать роль',
+  'Night Kill': 'Убить',
+  Flicker: 'Мерцать',
+  Hunt: 'Охотиться',
+  SelfPreservation: 'Самосохранение',
+};
+
 export const MafiaPanel = (props, context) => {
   const { act, data } = useBackend(context);
   const { actions, phase, roleinfo, role_theme, admin_controls } = data;
@@ -38,7 +56,7 @@ export const MafiaPanel = (props, context) => {
                     atype: action,
                   })
                 }>
-                {action}
+                {ACTION_LABELS[action] || action}
               </Button>
             </Stack.Item>
           ))}
@@ -47,7 +65,7 @@ export const MafiaPanel = (props, context) => {
               <MafiaJudgement />
             </Stack.Item>
           )}
-          {phase !== 'Нет Игры' && (
+          {phase !== 'Нет игры' && (
             <Stack.Item grow>
               <Stack fill>
                 <Stack.Item grow={1.34} basis={0}>
@@ -93,10 +111,10 @@ const MafiaLobby = (props, context) => {
     <Section
       fill
       scrollable
-      title="Lobby"
+      title="Лобби"
       buttons={
         <>
-          Стадия = {phase}
+          Стадия: {phase}
           {' | '}
           <TimeDisplay auto="down" value={timeleft} />{' '}
           <Button
@@ -104,7 +122,7 @@ const MafiaLobby = (props, context) => {
             tooltipPosition="bottom-start"
             tooltip={multiline`
             Регистрация в игру. Если она уже идёт, то
-            Вы войдёте в следующую.
+            вы войдёте в следующую.
             `}
             content="Войти"
             onClick={() => act('mf_signup')}
@@ -113,9 +131,9 @@ const MafiaLobby = (props, context) => {
             icon="eye"
             tooltipPosition="bottom-start"
             tooltip={multiline`
-            Вы будете наблюдателем, пока не Выключите это.
-            Автоматически включается, когда Вы умираете, чтобы увидеть результат игры.
-            Сообщения не будут приходить, если Вы войдёте в раунд.
+            Вы будете наблюдателем, пока не выключите этот режим.
+            Включается автоматически, когда вы умираете, чтобы видеть результат игры.
+            Сообщения не будут приходить, если вы войдёте в раунд.
             `}
             content="Наблюдать"
             onClick={() => act('mf_spectate')}
@@ -123,7 +141,7 @@ const MafiaLobby = (props, context) => {
         </>
       }>
       <NoticeBox info>
-        В лобби {readyGhosts ? readyGhosts.length : '0'}/12 валидных игроков.
+        В лобби {readyGhosts ? readyGhosts.length : '0'}/12 готовых игроков.
       </NoticeBox>
       {lobbydata?.map((lobbyist) => (
         <Stack key={lobbyist} className="candystripe" p={1} align="baseline">
@@ -159,7 +177,7 @@ const MafiaRole = (props, context) => {
       }>
       <Stack align="center">
         <Stack.Item grow textAlign="center">
-          <Box bold>Вы - {roleinfo.role}</Box>
+          <Box bold>Вы — {roleinfo.role}</Box>
           <Box italic>{roleinfo.desc}</Box>
         </Stack.Item>
         <Stack.Item>
@@ -190,7 +208,7 @@ const MafiaListOfRoles = (props, context) => {
     <Section
       fill
       scrollable
-      title="Роли и Заметки"
+      title="Роли и заметки"
       minHeight="120px"
       buttons={
         <>
@@ -199,7 +217,7 @@ const MafiaListOfRoles = (props, context) => {
             icon="address-book"
             tooltipPosition="bottom-start"
             tooltip={multiline`
-            Верхний раздел - это роли в игре. Вы можете нажать на знак вопроса,
+            Верхний раздел — это роли в игре. Вы можете нажать на знак вопроса,
             чтобы узнать информацию о роли.`}
           />
           <Button
@@ -207,8 +225,8 @@ const MafiaListOfRoles = (props, context) => {
             icon="edit"
             tooltipPosition="bottom-start"
             tooltip={multiline`
-            Нижний раздел - ваши текущие заметки. На некоторых ролях он будет пустой,
-            но на других туда будут записываться ваши действия(детективные расследования)`}
+            Нижний раздел — ваши текущие заметки. Для некоторых ролей он будет пустым,
+            но для других туда будут записываться ваши действия (например, детективные расследования).`}
           />
         </>
       }>
@@ -266,9 +284,9 @@ const MafiaJudgement = (props, context) => {
           disabled={!judgement_phase}
           onClick={() => act('vote_innocent')}
         />
-        {!judgement_phase && <Box>В данный момент никто не судится.</Box>}
+        {!judgement_phase && <Box>В данный момент никого не судят.</Box>}
         {!!judgement_phase && (
-          <Box>Время голосования. Проголосуй или воздержись.</Box>
+          <Box>Время голосования. Проголосуйте или воздержитесь.</Box>
         )}
         <Button
           icon="angry"
@@ -295,7 +313,7 @@ const MafiaPlayers = (props, context) => {
   const { act, data } = useBackend(context);
   const { players } = data;
   return (
-    <Section fill scrollable title="Играцфоки">
+    <Section fill scrollable title="Игроки">
       <Flex direction="column">
         {players?.map((player) => (
           <Flex.Item
@@ -321,7 +339,7 @@ const MafiaPlayers = (props, context) => {
                         target: player.ref,
                       })
                     }>
-                    {action}
+                    {ACTION_LABELS[action] || action}
                   </Button>
                 ))}
               </Stack.Item>
@@ -336,15 +354,17 @@ const MafiaPlayers = (props, context) => {
 const MafiaAdmin = (props, context) => {
   const { act, data } = useBackend(context);
   return (
-    <Collapsible title="АДМИН ПАНЕЛЬ УПРАВЛЕНИЯ" color="red">
+    <Collapsible title="ПАНЕЛЬ УПРАВЛЕНИЯ АДМИНИСТРАТОРА" color="red">
       <Section>
-        <Collapsible title="Предупреждение от Кодеров!" color="transparent">
-          Почти все это создано для того, чтобы помочь мне отладить игру (ой,
-          отладка игры на 12 игроков!). Так что, оно все грубоватое и склонно
-          ломаться по малейшему поводу. Убедитесь, что Вы знаете действие
-          кнопки, когда жмёте на неё. Так же(один из администраторов это
-          сделал), никого не гибайте и не удаляйте любыми способами! Это
-          приведёт к рантайму, который сломает всю игру, которая сломает сервер!
+        <Collapsible
+          title="Предупреждение от разработчиков!"
+          color="transparent">
+          Почти всё это создано для того, чтобы помочь мне отладить игру (ой,
+          отладка игры на 12 игроков!). Так что оно всё грубоватое и склонно
+          ломаться по малейшему поводу. Убедитесь, что вы знаете действие
+          кнопки, когда жмёте на неё. Также (один из администраторов это уже
+          сделал) никого не гибайте и не удаляйте любыми способами! Это приведёт
+          к рантайму, который сломает игру и может сломать сервер!
         </Collapsible>
         <Button icon="arrow-right" onClick={() => act('next_phase')}>
           Следующая стадия
@@ -353,28 +373,28 @@ const MafiaAdmin = (props, context) => {
           icon="home"
           onClick={() => act('players_home')}
           tooltip={multiline`
-                    Надеюсь, Вы не будете нажимать эту кнопку очень часто,
+                    Надеюсь, вы не будете нажимать эту кнопку очень часто —
                     это нужно на тот случай, если какой-то игрок
-                    каким-то образом сбегает (nullspace, телепортации, открытая дверь).
-                    В любом случае, ОЧЕНЬ ПЛОХО ЕСЛИ ЭТО ПРОИЗОЙДЕТ.
-                    Используй это, чтобы игроков вернуть, а затем сообщи на гитхаб.`}>
-          Отправить Всех Домой
+                    каким-то образом сбегает (nullspace, телепортация, открытая дверь).
+                    В любом случае, ОЧЕНЬ ПЛОХО, ЕСЛИ ЭТО ПРОИЗОЙДЁТ.
+                    Используйте это, чтобы вернуть игроков, а затем сообщите на GitHub.`}>
+          Отправить всех домой
         </Button>
         <Button
           icon="sync-alt"
           onClick={() => act('new_game')}
           tooltip={multiline`
-                    Это незамедлительно завершает текущую игру и попытается начать новую`}>
-          Новая Игра
+                    Незамедлительно завершает текущую игру и пытается начать новую.`}>
+          Новая игра
         </Button>
         <Button
           icon="skull"
           onClick={() => act('nuke')}
           tooltip={multiline`
-                    Удаляет датумы, очищает все landmarks, убивает всех жителей и мафию,
-                    стирает место игры. Нажми это, если действительно всё поломано.
-                    Ты ведь уже всё сломал, не так ли?`}>
-          Nuke
+                    Удаляет датумы, очищает все маркеры (landmarks), убивает всех жителей и мафию,
+                    стирает карту игры. Нажмите, если действительно всё сломано.
+                    Вы ведь уже всё сломали, не так ли?`}>
+          Полный сброс
         </Button>
         <br />
         <Button
@@ -384,7 +404,7 @@ const MafiaAdmin = (props, context) => {
                     Это позволит создать свою настройку для игры, это так... просто.
                     Вы добавляете роль до тех пор, пока не нажмёте CANCEL или FINISH.
                     Сбрасывается после завершения раунда, возвращая случайные настройки.`}>
-          Создать Свою Игру
+          Создать свою игру
         </Button>
         <Button
           icon="paint-roller"
@@ -392,7 +412,7 @@ const MafiaAdmin = (props, context) => {
           tooltip={multiline`
                     Если вы что-то напутали, то можете сюда нажать, чтобы сбросить свою настройку.
                     Игра автоматически сбрасывает её после каждой игры.`}>
-          Сбросить Свою Игру
+          Сбросить свою игру
         </Button>
       </Section>
     </Collapsible>

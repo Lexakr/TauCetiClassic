@@ -12,93 +12,93 @@ import {
 export const CustomAnnounce = (props, context) => {
   const { act, data } = useBackend(context);
   return (
-    <Window width={600} height={500}>
+    <Window title="Создание объявления" width={650} height={500}>
       <Flex height="100%" direction="column">
         <Flex.Item grow={1} position="relative">
           <Window.Content>
-            <Section title="Preview" fill>
+            <Section title="Предпросмотр" fill>
               <Box bold fontSize="24px">
-                {data.title === null ? '<NO TITLE>' : data.title}
+                {data.title === null ? '<БЕЗ ЗАГОЛОВКА>' : data.title}
               </Box>
               <Box fontSize="18px">
-                {data.subtitle === null ? '<NO SUBTITLE>' : data.subtitle}
+                {data.subtitle === null ? '<БЕЗ ПОДЗАГОЛОВКА>' : data.subtitle}
               </Box>
               <Box mt={2}>
-                {data.message === null ? '<NO MESSAGE>' : data.message}
+                {data.message === null ? '<БЕЗ СООБЩЕНИЯ>' : data.message}
               </Box>
               <Box italic>
                 {data.announcer !== null && '-'} {data.announcer}
               </Box>
-              <Box mt={2}>Current sound is &quot;{data.sound}&quot;</Box>
+              <Box mt={2}>Текущий звук: «{data.sound}»</Box>
             </Section>
           </Window.Content>
         </Flex.Item>
         <Flex.Item mx={1} mb={1}>
-          <Section title="Settings">
+          <Section title="Настройки">
             <LabeledList>
-              <LabeledList.Item label="Content">
+              <LabeledList.Item label="Содержимое">
                 <Button
-                  content="Title"
+                  content="Заголовок"
                   icon="heading"
                   onClick={() => act('title')}
                 />
                 <Button
                   ml={1}
-                  content="Subtitle"
+                  content="Подзаголовок"
                   icon="paragraph"
                   onClick={() => act('subtitle')}
                 />
                 <Button
                   ml={1}
-                  content="Message"
+                  content="Сообщение"
                   icon="pencil-alt"
                   onClick={() => act('message')}
                 />
                 <Button
                   ml={1}
                   mr={2}
-                  content="Announcer"
+                  content="Отправитель"
                   icon="bullhorn"
                   onClick={() => act('announcer')}
                 />
               </LabeledList.Item>
-              <LabeledList.Item label="Output">
+              <LabeledList.Item label="Вывод">
                 <Button
-                  content="Chat"
+                  content="Чат"
                   icon="comments"
                   selected={data.flags.text}
                   onClick={() => act('flag_text')}
                 />
                 <Button
                   mx={1}
-                  content="Sound"
+                  content="Звук"
                   icon="volume-up"
                   selected={data.flags.sound}
                   onClick={() => act('flag_sound')}
                 />
                 <Button
-                  content="Consoles"
+                  content="Консоли"
                   icon="sticky-note"
                   selected={data.flags.comms}
                   onClick={() => act('flag_comms')}
                 />
               </LabeledList.Item>
-              <LabeledList.Item label="Sound">
+              <LabeledList.Item label="Звук">
                 <Button
-                  content="Existing"
+                  content="Из списка"
                   icon="list"
                   disabled={!data.rights.funevent}
                   onClick={() => act('sound_select')}
                 />
                 <Button
                   ml={1}
-                  content="Upload"
+                  content="Загрузить"
                   icon="file-upload"
                   disabled={!(data.rights.sound && data.rights.funevent)}
                   onClick={() => act('sound_upload')}
                 />
               </LabeledList.Item>
-              <LabeledList.Item label="Volume">
+              <LabeledList.Item label="Громкость">
                 <NumberInput
                   animated
                   ml={1}
@@ -117,7 +117,7 @@ export const CustomAnnounce = (props, context) => {
                 />
                 <Button
                   ml={1}
-                  content="Test"
+                  content="Тест"
                   icon="user"
                   onClick={() =>
                     act('test', {
@@ -127,7 +127,7 @@ export const CustomAnnounce = (props, context) => {
                 />
                 <Button
                   ml={1}
-                  content="Sample"
+                  content="Образец"
                   icon="closed-captioning"
                   onClick={() =>
                     act('test', {
@@ -139,7 +139,7 @@ export const CustomAnnounce = (props, context) => {
             </LabeledList>
             <Box mt={2} mb={1}>
               <Button
-                content="Select preset"
+                content="Выбрать шаблон"
                 icon="archive"
                 disabled={!data.rights.funevent}
                 onClick={() => act('preset_select')}
@@ -147,7 +147,7 @@ export const CustomAnnounce = (props, context) => {
             </Box>
             <Box>
               <Button
-                content="Make an announcement"
+                content="Отправить объявление"
                 onClick={() => act('announce')}
               />
             </Box>

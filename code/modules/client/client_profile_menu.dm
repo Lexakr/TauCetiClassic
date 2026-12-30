@@ -3,7 +3,7 @@
 /datum/profile_settings/tgui_interact(mob/user, datum/tgui/ui)
 	ui = SStgui.try_update_ui(user, src, ui)
 	if(!ui)
-		ui = new(user, src, "ProfileSettings")
+		ui = new(user, src, "ProfileSettings", "Настройки профиля")
 		ui.set_autoupdate(FALSE)
 		ui.open()
 

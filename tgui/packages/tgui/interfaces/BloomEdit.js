@@ -19,12 +19,12 @@ export const BloomEdit = (props, context) => {
   } = data;
 
   return (
-    <Window title="BloomEdit" width={500} height={500}>
+    <Window title="Настройка свечения" width={580} height={500}>
       <Window.Content>
-        <Section title="Bloom Edit">
+        <Section title="Параметры свечения (Bloom)">
           <LabeledList>
-            <LabeledList.Item label="Lamp Brightness Base">
-              <Box inline>Базовая яркость лампочки, независимо от света</Box>
+            <LabeledList.Item label="Базовая яркость лампы">
+              <Box inline>Базовая яркость лампы, независимо от силы света</Box>
               <NumberInput
                 fluid
                 value={glow_brightness_base}
@@ -39,8 +39,8 @@ export const BloomEdit = (props, context) => {
                 }
               />
             </LabeledList.Item>
-            <LabeledList.Item label="Lamp Brightness Power">
-              <Box inline>Яркость лампочки на power света</Box>
+            <LabeledList.Item label="Множитель яркости лампы">
+              <Box inline>Яркость лампы на единицу силы света</Box>
               <NumberInput
                 fluid
                 value={glow_brightness_power}
@@ -55,8 +55,8 @@ export const BloomEdit = (props, context) => {
                 }
               />
             </LabeledList.Item>
-            <LabeledList.Item label="Lamp Contrast Base">
-              <Box inline>Базовый контраст лампочки, независимо от света</Box>
+            <LabeledList.Item label="Базовый контраст лампы">
+              <Box inline>Базовый контраст лампы, независимо от силы света</Box>
               <NumberInput
                 fluid
                 value={glow_contrast_base}
@@ -71,8 +71,8 @@ export const BloomEdit = (props, context) => {
                 }
               />
             </LabeledList.Item>
-            <LabeledList.Item label="Lamp Contrast Power">
-              <Box inline>Контраст лампочки на power света</Box>
+            <LabeledList.Item label="Множитель контраста лампы">
+              <Box inline>Контраст лампы на единицу силы света</Box>
               <NumberInput
                 fluid
                 value={glow_contrast_power}
@@ -87,8 +87,8 @@ export const BloomEdit = (props, context) => {
                 }
               />
             </LabeledList.Item>
-            <LabeledList.Item label="Exposure Brightness Base">
-              <Box inline>Яркость свечения конуса</Box>
+            <LabeledList.Item label="Базовая яркость конуса">
+              <Box inline>Базовая яркость свечения конуса</Box>
               <NumberInput
                 fluid
                 value={exposure_brightness_base}
@@ -103,8 +103,8 @@ export const BloomEdit = (props, context) => {
                 }
               />
             </LabeledList.Item>
-            <LabeledList.Item label="Exposure Brightness Power">
-              <Box inline>Яркость свечения конуса на power света</Box>
+            <LabeledList.Item label="Множитель яркости конуса">
+              <Box inline>Яркость свечения конуса на единицу силы света</Box>
               <NumberInput
                 fluid
                 value={exposure_brightness_power}
@@ -119,8 +119,8 @@ export const BloomEdit = (props, context) => {
                 }
               />
             </LabeledList.Item>
-            <LabeledList.Item label="Exposure Contrast Base">
-              <Box inline>Контраст свечения конуса</Box>
+            <LabeledList.Item label="Базовый контраст конуса">
+              <Box inline>Базовый контраст свечения конуса</Box>
               <NumberInput
                 fluid
                 value={exposure_contrast_base}
@@ -135,8 +135,8 @@ export const BloomEdit = (props, context) => {
                 }
               />
             </LabeledList.Item>
-            <LabeledList.Item label="Exposure Contrast Power">
-              <Box inline>Контраст свечения конуса на power света</Box>
+            <LabeledList.Item label="Множитель контраста конуса">
+              <Box inline>Контраст свечения конуса на единицу силы света</Box>
               <NumberInput
                 fluid
                 value={exposure_contrast_power}
