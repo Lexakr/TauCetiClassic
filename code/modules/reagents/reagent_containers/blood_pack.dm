@@ -1,6 +1,8 @@
 /obj/item/weapon/reagent_containers/blood
 	name = "bloodpack"
-	desc = "Contains blood used for transfusion."
+	cases = list("пакет с кровью", "пакета с кровью", "пакету с кровью", "пакет с кровью", "пакетом с кровью", "пакете с кровью")
+	gender = MALE
+	desc = "Содержит кровь для переливания."
 	icon = 'icons/obj/bloodpack.dmi'
 	icon_state = "empty"
 	item_state_world = "empty_w"
@@ -37,30 +39,44 @@
 
 /obj/item/weapon/reagent_containers/blood/APlus
 	name = "bloodpack A(II) Rh+"
+	cases = list("пакет с кровью A(II) Rh+", "пакета с кровью A(II) Rh+", "пакету с кровью A(II) Rh+", "пакет с кровью A(II) Rh+", "пакетом с кровью A(II) Rh+", "пакете с кровью A(II) Rh+")
+	gender = MALE
 	blood_type = BLOOD_A_PLUS
 
 /obj/item/weapon/reagent_containers/blood/AMinus
 	name = "bloodpack A(II) Rh-"
+	cases = list("пакет с кровью A(II) Rh-", "пакета с кровью A(II) Rh-", "пакету с кровью A(II) Rh-", "пакет с кровью A(II) Rh-", "пакетом с кровью A(II) Rh-", "пакете с кровью A(II) Rh-")
+	gender = MALE
 	blood_type = BLOOD_A_MINUS
 
 /obj/item/weapon/reagent_containers/blood/BPlus
 	name = "bloodpack B(III) Rh+"
+	cases = list("пакет с кровью B(III) Rh+", "пакета с кровью B(III) Rh+", "пакету с кровью B(III) Rh+", "пакет с кровью B(III) Rh+", "пакетом с кровью B(III) Rh+", "пакете с кровью B(III) Rh+")
+	gender = MALE
 	blood_type = BLOOD_B_PLUS
 
 /obj/item/weapon/reagent_containers/blood/BMinus
 	name = "bloodpack B(III) Rh-"
+	cases = list("пакет с кровью B(III) Rh-", "пакета с кровью B(III) Rh-", "пакету с кровью B(III) Rh-", "пакет с кровью B(III) Rh-", "пакетом с кровью B(III) Rh-", "пакете с кровью B(III) Rh-")
+	gender = MALE
 	blood_type = BLOOD_B_MINUS
 
 /obj/item/weapon/reagent_containers/blood/OPlus
 	name = "bloodpack O(I) Rh+"
+	cases = list("пакет с кровью O(I) Rh+", "пакета с кровью O(I) Rh+", "пакету с кровью O(I) Rh+", "пакет с кровью O(I) Rh+", "пакетом с кровью O(I) Rh+", "пакете с кровью O(I) Rh+")
+	gender = MALE
 	blood_type = BLOOD_O_PLUS
 
 /obj/item/weapon/reagent_containers/blood/OMinus
 	name = "bloodpack O(I) Rh-"
+	cases = list("пакет с кровью O(I) Rh-", "пакета с кровью O(I) Rh-", "пакету с кровью O(I) Rh-", "пакет с кровью O(I) Rh-", "пакетом с кровью O(I) Rh-", "пакете с кровью O(I) Rh-")
+	gender = MALE
 	blood_type = BLOOD_O_MINUS
 
 /obj/item/weapon/reagent_containers/blood/empty
 	name = "empty bloodpack"
-	desc = "Seems pretty useless... Maybe if there were a way to fill it?"
+	cases = list("пустой пакет с кровью", "пустого пакета с кровью", "пустому пакету с кровью", "пустой пакет с кровью", "пустым пакетом с кровью", "пустом пакете с кровью")
+	gender = MALE
+	desc = "Выглядит довольно бесполезным... Может, его как-нибудь можно наполнить?"
 	icon_state = "empty"
 	item_state_world = "empty_w"

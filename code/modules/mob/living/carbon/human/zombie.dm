@@ -426,7 +426,9 @@ var/global/list/zombie_list = list()
 
 /obj/item/weapon/reagent_containers/hypospray/autoinjector/romerol
 	name = "Z-virus"
-	desc = "Makes warcrimes"
+	cases = list("автоинъектор с Z-вирусом", "автоинъектора с Z-вирусом", "автоинъектору с Z-вирусом", "автоинъектор с Z-вирусом", "автоинъектором с Z-вирусом", "автоинъекторе с Z-вирусом")
+	gender = MALE
+	desc = "Для совершения военных преступлений."
 	icon_state = "bonepen"
 	item_state = "bonepen"
 	volume = 35

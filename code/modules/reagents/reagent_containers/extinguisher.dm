@@ -1,7 +1,9 @@
 ADD_TO_GLOBAL_LIST(/obj/item/weapon/reagent_containers/spray/extinguisher, extinguisher_list)
 /obj/item/weapon/reagent_containers/spray/extinguisher
 	name = "fire extinguisher"
-	desc = "A traditional red fire extinguisher."
+	cases = list("огнетушитель", "огнетушителя", "огнетушителю", "огнетушитель", "огнетушителем", "огнетушителе")
+	gender = MALE
+	desc = "Классический красный огнетушитель."
 	icon = 'icons/obj/items.dmi'
 	icon_state = "fire_extinguisher"
 	item_state = "fire_extinguisher"
@@ -78,7 +80,9 @@ ADD_TO_GLOBAL_LIST(/obj/item/weapon/reagent_containers/spray/extinguisher, extin
 
 /obj/item/weapon/reagent_containers/spray/extinguisher/mini
 	name = "fire extinguisher"
-	desc = "A light and compact fibreglass-framed model fire extinguisher."
+	cases = list("компактный огнетушитель", "компактного огнетушителя", "компактному огнетушителю", "компактный огнетушитель", "компактным огнетушителем", "компактном огнетушителе")
+	gender = MALE
+	desc = "Лёгкий и компактный огнетушитель в стеклопластиковом корпусе."
 	icon_state = "miniFE"
 	item_state = "miniFE"
 	hitsound = null // It is much lighter, after all.
@@ -99,7 +103,9 @@ ADD_TO_GLOBAL_LIST(/obj/item/weapon/reagent_containers/spray/extinguisher, extin
 
 /obj/item/weapon/reagent_containers/spray/extinguisher/golden
 	name = "golden fire extinguisher"
-	desc = "A rare golden extinguisher filled to the top with the finest champagne. Weighs a ton."
+	cases = list("золотой огнетушитель", "золотого огнетушителя", "золотому огнетушителю", "золотой огнетушитель", "золотым огнетушителем", "золотом огнетушителе")
+	gender = MALE
+	desc = "Редкий золотой огнетушитель, доверху заполненный отборным шампанским. Весит целую тонну."
 	icon_state = "goldenFE"
 	item_state = "goldenFE"
 	throwforce = 22
@@ -113,7 +119,9 @@ ADD_TO_GLOBAL_LIST(/obj/item/weapon/reagent_containers/spray/extinguisher, extin
 
 /obj/item/weapon/reagent_containers/spray/extinguisher/cyborg
 	name = "rechargeable fire extinguisher"
-	desc = "self-recharging traditional red fire extinguisher."
+	cases = list("перезаряжаемый огнетушитель", "перезаряжаемого огнетушителя", "перезаряжаемому огнетушителю", "перезаряжаемый огнетушитель", "перезаряжаемым огнетушителем", "перезаряжаемом огнетушителе")
+	gender = MALE
+	desc = "Самоперезаряжающийся классический красный огнетушитель."
 
 /obj/item/weapon/reagent_containers/spray/extinguisher/cyborg/attackby(obj/item/I, mob/user, params)
 	to_chat(user, "<span class='notice'>[src] reagents under pressure, don't open.</span>")
@@ -136,7 +144,9 @@ ADD_TO_GLOBAL_LIST(/obj/item/weapon/reagent_containers/spray/extinguisher, extin
 
 /obj/item/weapon/reagent_containers/spray/extinguisher/cyborg/mini
 	name = "rechargeable fire extinguisher"
-	desc = "A light, self-recharging and compact fibreglass-framed model fire extinguisher."
+	cases = list("перезаряжаемый огнетушитель", "перезаряжаемого огнетушителя", "перезаряжаемому огнетушителю", "перезаряжаемый огнетушитель", "перезаряжаемым огнетушителем", "перезаряжаемом огнетушителе")
+	gender = MALE
+	desc = "Лёгкий самоперезаряжающийся компактный огнетушитель в стеклопластиковом корпусе."
 	icon_state = "miniFE"
 	item_state = "miniFE"
 	hitsound = null

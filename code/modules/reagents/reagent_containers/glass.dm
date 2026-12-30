@@ -17,6 +17,7 @@
 	flags = OPENCONTAINER
 	item_action_types = list(/datum/action/item_action/hands_free/switch_lid)
 	var/label_text = ""
+	var/list/base_cases
 	var/pickup_empty_sound = 'sound/items/glass_containers/bottle_take-empty.ogg'
 	var/pickup_full_sound = 'sound/items/glass_containers/bottle_take-liquid.ogg'
 	var/dropped_empty_sound = 'sound/items/glass_containers/bottle_put-empty.ogg'
@@ -64,6 +65,8 @@
 /obj/item/weapon/reagent_containers/glass/atom_init()
 	. = ..()
 	base_name = name
+	if(length(cases))
+		base_cases = cases.Copy()
 	if(is_open_container())
 		verbs += /obj/item/weapon/reagent_containers/glass/proc/gulp_whole
 
@@ -246,8 +249,14 @@
 /obj/item/weapon/reagent_containers/glass/proc/update_name_label()
 	if(label_text == "")
 		name = base_name
+		if(base_cases)
+			cases = base_cases.Copy()
+		custom_cases = FALSE
 	else
 		name = "[base_name] ([label_text])"
+		if(base_cases)
+			cases = base_cases.Copy()
+			append_ru_cases_suffix(" ([label_text])")
 
 /obj/item/weapon/reagent_containers/glass/bullet_act(obj/item/projectile/Proj, def_zone)
 	if(Proj.checkpass(PASSGLASS))

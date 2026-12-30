@@ -3,7 +3,9 @@
 ////////////////////////////////////////////////////////////////////////////////
 /obj/item/weapon/reagent_containers/dropper
 	name = "Dropper"
-	desc = "A dropper. Transfers 5 units."
+	cases = list("пипетка", "пипетки", "пипетке", "пипетку", "пипеткой", "пипетке")
+	gender = FEMALE
+	desc = "Пипетка. Переносит 5 юнитов."
 	icon = 'icons/obj/chemical.dmi'
 	icon_state = "dropper"
 	amount_per_transfer_from_this = 5
@@ -116,7 +118,9 @@
 
 /obj/item/weapon/reagent_containers/dropper/precision
 	name = "pipette"
-	desc = "A high precision pippette. Holds 1 unit."
+	cases = list("точная пипетка", "точной пипетки", "точной пипетке", "точную пипетку", "точной пипеткой", "точной пипетке")
+	gender = FEMALE
+	desc = "Высокоточная пипетка. Вмещает 1 юнит."
 	icon = 'icons/obj/chemical.dmi'
 	icon_state = "pipette"
 	amount_per_transfer_from_this = 1

@@ -107,7 +107,9 @@
 // watertank object will likely lead to weird behaviour or runtimes.
 /obj/item/weapon/reagent_containers/spray/mister
 	name = "water mister"
-	desc = "A mister nozzle attached to a water tank."
+	cases = list("распылитель воды", "распылителя воды", "распылителю воды", "распылитель воды", "распылителем воды", "распылителе воды")
+	gender = MALE
+	desc = "Распылительная насадка, присоединённая к баку с водой."
 	icon = 'icons/obj/hydroponics/equipment.dmi'
 	icon_state = "mister"
 	item_state = "mister"
@@ -158,7 +160,9 @@
 
 /obj/item/weapon/reagent_containers/spray/mister/janitor
 	name = "janitor spray nozzle"
-	desc = "A janitorial spray nozzle attached to a watertank, designed to clean up large messes."
+	cases = list("распылительная насадка уборщика", "распылительной насадки уборщика", "распылительной насадке уборщика", "распылительную насадку уборщика", "распылительной насадкой уборщика", "распылительной насадке уборщика")
+	gender = FEMALE
+	desc = "Уборочная распылительная насадка, присоединённая к баку, для быстрой очистки больших загрязнений."
 	icon = 'icons/obj/hydroponics/equipment.dmi'
 	icon_state = "misterjani"
 	item_state = "misterjani"
@@ -194,7 +198,9 @@
 
 /obj/item/weapon/reagent_containers/spray/mister/syndie
 	name = "chemical spray nozzle"
-	desc = "Breath of death."
+	cases = list("химическая распылительная насадка", "химической распылительной насадки", "химической распылительной насадке", "химическую распылительную насадку", "химической распылительной насадкой", "химической распылительной насадке")
+	gender = FEMALE
+	desc = "Дыхание смерти."
 	icon_state = "misternuke"
 	item_state = "misternuke"
 	item_state_world = "misternuke"

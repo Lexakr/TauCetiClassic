@@ -1,7 +1,9 @@
 
 /obj/item/weapon/reagent_containers/borghypo
 	name = "Cyborg Hypospray"
-	desc = "An advanced chemical synthesizer and injection system, designed for heavy-duty medical equipment."
+	cases = list("гипоспрей киборга", "гипоспрея киборга", "гипоспрею киборга", "гипоспрей киборга", "гипоспреем киборга", "гипоспрее киборга")
+	gender = MALE
+	desc = "Продвинутый химический синтезатор и система инъекций, созданная для тяжёлого медицинского оборудования."
 	icon = 'icons/obj/syringe.dmi'
 	item_state = "hypo"
 	icon_state = "borghypo"
@@ -119,6 +121,8 @@
 
 /obj/item/weapon/reagent_containers/borghypo/peace
 	name = "Peace Hypospray"
+	cases = list("миротворческий гипоспрей", "миротворческого гипоспрея", "миротворческому гипоспрею", "миротворческий гипоспрей", "миротворческим гипоспреем", "миротворческом гипоспрее")
+	gender = MALE
 	charge_cost = 150
 	volume = 15
 	reagent_ids = list("cryptobiolin", "ethylredoxrazine", "inaprovaline", "anti_toxin", "metatrombine", "tramadol")

@@ -7,7 +7,9 @@
 
 /obj/item/weapon/reagent_containers/syringe
 	name = "syringe"
-	desc = "A syringe."
+	cases = list("шприц", "шприца", "шприцу", "шприц", "шприцем", "шприце")
+	gender = MALE
+	desc = "Шприц."
 	icon = 'icons/obj/syringe.dmi'
 	item_state = "syringe_0"
 	icon_state = "0"
@@ -215,7 +217,7 @@
 	playsound(target, 'sound/items/tools/screwdriver-stab.ogg', VOL_EFFECTS_MASTER)
 	user.visible_message("<span class='warning'><B>[user] stabs [target] with [src.name]!</B></span>")
 
-	desc += " It is broken."
+	desc += " Он сломан."
 	mode = SYRINGE_BROKEN
 	add_blood(target)
 	add_fingerprint(usr)
@@ -265,7 +267,9 @@
 
 /obj/item/weapon/reagent_containers/ld50_syringe
 	name = "Lethal Injection Syringe"
-	desc = "A syringe used for lethal injections."
+	cases = list("шприц для смертельной инъекции", "шприца для смертельной инъекции", "шприцу для смертельной инъекции", "шприц для смертельной инъекции", "шприцем для смертельной инъекции", "шприце для смертельной инъекции")
+	gender = MALE
+	desc = "Шприц, используемый для смертельных инъекций."
 	icon = 'icons/obj/syringe.dmi'
 	item_state = "syringe_0"
 	icon_state = "0"
@@ -383,7 +387,9 @@
 
 /obj/item/weapon/reagent_containers/syringe/inaprovaline
 	name = "Syringe (inaprovaline)"
-	desc = "Contains inaprovaline - used to stabilize patients."
+	cases = list("шприц (инапровалин)", "шприца (инапровалин)", "шприцу (инапровалин)", "шприц (инапровалин)", "шприцем (инапровалин)", "шприце (инапровалин)")
+	gender = MALE
+	desc = "Содержит инапровалин — используется для стабилизации пациентов."
 
 /obj/item/weapon/reagent_containers/syringe/inaprovaline/atom_init()
 	. = ..()
@@ -393,7 +399,9 @@
 
 /obj/item/weapon/reagent_containers/syringe/antitoxin
 	name = "Syringe (anti-toxin)"
-	desc = "Contains anti-toxins."
+	cases = list("шприц (антитоксин)", "шприца (антитоксин)", "шприцу (антитоксин)", "шприц (антитоксин)", "шприцем (антитоксин)", "шприце (антитоксин)")
+	gender = MALE
+	desc = "Содержит антитоксин (диловен)."
 
 /obj/item/weapon/reagent_containers/syringe/antitoxin/atom_init()
 	. = ..()
@@ -403,7 +411,9 @@
 
 /obj/item/weapon/reagent_containers/syringe/antiviral
 	name = "Syringe (spaceacillin)"
-	desc = "Contains antiviral agents."
+	cases = list("шприц (спейсациллин)", "шприца (спейсациллин)", "шприцу (спейсациллин)", "шприц (спейсациллин)", "шприцем (спейсациллин)", "шприце (спейсациллин)")
+	gender = MALE
+	desc = "Содержит противовирусные вещества."
 
 /obj/item/weapon/reagent_containers/syringe/antiviral/atom_init()
 	. = ..()
@@ -424,7 +434,9 @@
 //Not special in any way, code wise. They don't have added variables or procs.
 /obj/item/weapon/reagent_containers/syringe/robot/antitoxin
 	name = "Syringe (anti-toxin)"
-	desc = "Contains anti-toxins."
+	cases = list("шприц (антитоксин)", "шприца (антитоксин)", "шприцу (антитоксин)", "шприц (антитоксин)", "шприцем (антитоксин)", "шприце (антитоксин)")
+	gender = MALE
+	desc = "Содержит антитоксин (диловен)."
 
 /obj/item/weapon/reagent_containers/syringe/robot/antitoxin/atom_init()
 	. = ..()
@@ -434,7 +446,9 @@
 
 /obj/item/weapon/reagent_containers/syringe/robot/inoprovaline
 	name = "Syringe (inoprovaline)"
-	desc = "Contains inaprovaline - used to stabilize patients."
+	cases = list("шприц (инапровалин)", "шприца (инапровалин)", "шприцу (инапровалин)", "шприц (инапровалин)", "шприцем (инапровалин)", "шприце (инапровалин)")
+	gender = MALE
+	desc = "Содержит инапровалин — используется для стабилизации пациентов."
 
 /obj/item/weapon/reagent_containers/syringe/robot/inoprovaline/atom_init()
 	. = ..()
@@ -444,7 +458,9 @@
 
 /obj/item/weapon/reagent_containers/syringe/robot/mixed
 	name = "Syringe (mixed)"
-	desc = "Contains inaprovaline & anti-toxins."
+	cases = list("шприц (смесь)", "шприца (смесь)", "шприцу (смесь)", "шприц (смесь)", "шприцем (смесь)", "шприце (смесь)")
+	gender = MALE
+	desc = "Содержит инапровалин и антитоксин (диловен)."
 
 /obj/item/weapon/reagent_containers/syringe/robot/mixed/atom_init()
 	. = ..()
@@ -455,7 +471,9 @@
 
 /obj/item/weapon/reagent_containers/syringe/mulligan
 	name = "Mulligan"
-	desc = "A syringe used to completely change the users identity."
+	cases = list("шприц «Маллиган»", "шприца «Маллиган»", "шприцу «Маллиган»", "шприц «Маллиган»", "шприцем «Маллиган»", "шприце «Маллиган»")
+	gender = MALE
+	desc = "Шприц для полного изменения внешности и личности."
 	amount_per_transfer_from_this = 1
 
 /obj/item/weapon/reagent_containers/syringe/mulligan/atom_init()

@@ -4,7 +4,9 @@
 
 /obj/item/weapon/reagent_containers/hypospray
 	name = "hypospray"
-	desc = "The DeForest Medical Corporation hypospray is a sterile, air-needle autoinjector for rapid administration of drugs to patients."
+	cases = list("гипоспрей", "гипоспрея", "гипоспрею", "гипоспрей", "гипоспреем", "гипоспрее")
+	gender = MALE
+	desc = "Гипоспрей корпорации DeForest Medical — стерильный безыгольный автоинъектор для быстрого введения препаратов пациентам."
 	icon = 'icons/obj/syringe.dmi'
 	item_state = "hypo"
 	icon_state = "hypo"
@@ -68,7 +70,9 @@
 
 /obj/item/weapon/reagent_containers/hypospray/autoinjector
 	name = "inaprovaline autoinjector"
-	desc = "A rapid and safe way to administer small amounts of drugs by untrained or trained personnel."
+	cases = list("автоинъектор инапровалина", "автоинъектора инапровалина", "автоинъектору инапровалина", "автоинъектор инапровалина", "автоинъектором инапровалина", "автоинъекторе инапровалина")
+	gender = MALE
+	desc = "Быстрый и безопасный способ введения небольших доз препаратов обученным или необученным персоналом."
 	icon_state = "autoinjector"
 	item_state = "autoinjector"
 	volume = 5
@@ -76,7 +80,9 @@
 
 /obj/item/weapon/reagent_containers/hypospray/autoinjector/stimpack //goliath kiting
 	name = "stimpack"
-	desc = "A rapid way to stimulate healing of minor wounds."
+	cases = list("стимпак", "стимпака", "стимпаку", "стимпак", "стимпаком", "стимпаке")
+	gender = MALE
+	desc = "Быстрый способ ускорить заживление лёгких ран."
 	icon_state = "stimpen"
 	item_state = "autoinjector_empty"
 	volume = 20
@@ -102,7 +108,9 @@
 
 /obj/item/weapon/reagent_containers/hypospray/autoinjector/metatrombine
 	name = "metatrombine autoinjector"
-	desc = "Accelerates blood clotting."
+	cases = list("автоинъектор метатромбина", "автоинъектора метатромбина", "автоинъектору метатромбина", "автоинъектор метатромбина", "автоинъектором метатромбина", "автоинъекторе метатромбина")
+	gender = MALE
+	desc = "Ускоряет свёртывание крови."
 	icon_state = "autobrut"
 	item_state = "autobrut"
 	volume = 5

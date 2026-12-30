@@ -1,7 +1,9 @@
 //AUTOINJECTOR
 /obj/item/weapon/reagent_containers/hypospray/autoinjector/combat
 	name = "combat autoinjector"
-	desc = "Younger brother of combat autoinjector."
+	cases = list("боевой автоинъектор", "боевого автоинъектора", "боевому автоинъектору", "боевой автоинъектор", "боевым автоинъектором", "боевом автоинъекторе")
+	gender = MALE
+	desc = "Младший брат боевого гипоспрея."
 	icon_state = "stimpen"
 	item_state = "autoinjector_empty"
 	volume = 15
@@ -9,7 +11,9 @@
 
 /obj/item/weapon/reagent_containers/hypospray/autoinjector/bicaridine
 	name = "bicaridine autoinjector"
-	desc = "For physical injuries."
+	cases = list("автоинъектор бикаридина", "автоинъектора бикаридина", "автоинъектору бикаридина", "автоинъектор бикаридина", "автоинъектором бикаридина", "автоинъекторе бикаридина")
+	gender = MALE
+	desc = "От механических повреждений."
 	icon_state = "autobrut"
 	item_state = "autobrut"
 	volume = 20
@@ -17,7 +21,9 @@
 
 /obj/item/weapon/reagent_containers/hypospray/autoinjector/dermaline
 	name = "dermaline autoinjector"
-	desc = "For burns."
+	cases = list("автоинъектор дермалина", "автоинъектора дермалина", "автоинъектору дермалина", "автоинъектор дермалина", "автоинъектором дермалина", "автоинъекторе дермалина")
+	gender = MALE
+	desc = "От термических ожогов."
 	icon_state = "autoburn"
 	item_state = "autoburn"
 	volume = 15
@@ -25,7 +31,9 @@
 
 /obj/item/weapon/reagent_containers/hypospray/autoinjector/tramadol
 	name = "tramadol autoinjector"
-	desc = "Painkiller."
+	cases = list("автоинъектор трамадола", "автоинъектора трамадола", "автоинъектору трамадола", "автоинъектор трамадола", "автоинъектором трамадола", "автоинъекторе трамадола")
+	gender = MALE
+	desc = "Обезболивающее."
 	icon_state = "autopainkiller"
 	item_state = "autopainkiller"
 	volume = 15
@@ -33,7 +41,9 @@
 
 /obj/item/weapon/reagent_containers/hypospray/autoinjector/antitox
 	name = "anti-toxin autoinjector"
-	desc = "Neutralizes many common toxins."
+	cases = list("автоинъектор антитоксина", "автоинъектора антитоксина", "автоинъектору антитоксина", "автоинъектор антитоксина", "автоинъектором антитоксина", "автоинъекторе антитоксина")
+	gender = MALE
+	desc = "Нейтрализует многие распространённые токсины."
 	icon_state = "autoantitox"
 	item_state = "autoantitox"
 	volume = 20
@@ -41,7 +51,9 @@
 
 /obj/item/weapon/reagent_containers/hypospray/autoinjector/stimpack_imp
 	name = "improved stimpack"
-	desc = "It does not contain caffeine"
+	cases = list("улучшенный стимпак", "улучшенного стимпака", "улучшенному стимпаку", "улучшенный стимпак", "улучшенным стимпаком", "улучшенном стимпаке")
+	gender = MALE
+	desc = "Не содержит кофеина."
 	icon_state = "auto_minig_t2"
 	item_state = "autoburn"
 	volume = 20
@@ -49,7 +61,9 @@
 
 /obj/item/weapon/reagent_containers/hypospray/autoinjector/stimpack_adv
 	name = "advanced stimpack"
-	desc = "Even more ore mined"
+	cases = list("продвинутый стимпак", "продвинутого стимпака", "продвинутому стимпаку", "продвинутый стимпак", "продвинутым стимпаком", "продвинутом стимпаке")
+	gender = MALE
+	desc = "Ещё больше добытой руды!"
 	icon_state = "auto_minig_t3"
 	item_state = "autobrut"
 	volume = 25
@@ -57,14 +71,18 @@
 
 /obj/item/weapon/reagent_containers/hypospray/autoinjector/leporazine
 	name = "leporazine autoinjector"
-	desc = "Leporazine can be use to stabilize an individuals body temperature."
+	cases = list("автоинъектор лепоразина", "автоинъектора лепоразина", "автоинъектору лепоразина", "автоинъектор лепоразина", "автоинъектором лепоразина", "автоинъекторе лепоразина")
+	gender = MALE
+	desc = "Лепоразин помогает стабилизировать температуру тела."
 	icon_state = "autoinjector"
 	volume = 15
 	list_reagents = list("leporazine" = 15)
 
 /obj/item/weapon/reagent_containers/hypospray/autoinjector/nutriment
 	name = "nutriment autoinjector"
-	desc = "To satisfy hunger."
+	cases = list("автоинъектор с нутриентами", "автоинъектора с нутриентами", "автоинъектору с нутриентами", "автоинъектор с нутриентами", "автоинъектором с нутриентами", "автоинъекторе с нутриентами")
+	gender = MALE
+	desc = "Утоляет голод."
 	icon_state = "autonutriment"
 	item_state = "autonutriment"
 	volume = 10
@@ -72,7 +90,9 @@
 
 /obj/item/weapon/reagent_containers/hypospray/autoinjector/bonepen
 	name = "Bone-R"
-	desc = "Getting your bones repaired. Use carefully."
+	cases = list("автоинъектор «Кост-Р»", "автоинъектора «Кост-Р»", "автоинъектору «Кост-Р»", "автоинъектор «Кост-Р»", "автоинъектором «Кост-Р»", "автоинъекторе «Кост-Р»")
+	gender = MALE
+	desc = "Восстанавливает кости. Использовать с осторожностью."
 	icon_state = "bonepen"
 	item_state = "bonepen"
 	volume = 30
@@ -80,7 +100,9 @@
 
 /obj/item/weapon/reagent_containers/hypospray/autoinjector/nuka_cola
 	name = "nuka cola autoinjector"
-	desc = "Drugs, drugs never change."
+	cases = list("автоинъектор ядер-колы", "автоинъектора ядер-колы", "автоинъектору ядер-колы", "автоинъектор ядер-колы", "автоинъектором ядер-колы", "автоинъекторе ядер-колы")
+	gender = MALE
+	desc = "Наркотики... наркотики никогда не меняются."
 	icon_state = "autobrut"
 	item_state = "autobrut"
 	volume = 15
@@ -88,7 +110,9 @@
 
 /obj/item/weapon/reagent_containers/hypospray/autoinjector/hippiesdelight
 	name = "hippie's delight autoinjector"
-	desc = "Drugs, drugs never change."
+	cases = list("автоинъектор «Восторга хиппи»", "автоинъектора «Восторга хиппи»", "автоинъектору «Восторга хиппи»", "автоинъектор «Восторга хиппи»", "автоинъектором «Восторга хиппи»", "автоинъекторе «Восторга хиппи»")
+	gender = MALE
+	desc = "Наркотики... наркотики никогда не меняются."
 	icon_state = "autoantitox"
 	item_state = "autoantitox"
 	volume = 15
@@ -96,7 +120,9 @@
 
 /obj/item/weapon/reagent_containers/hypospray/autoinjector/lean
 	name = "lean autoinjector"
-	desc = "Drugs, drugs never change."
+	cases = list("автоинъектор лина", "автоинъектора лина", "автоинъектору лина", "автоинъектор лина", "автоинъектором лина", "автоинъекторе лина")
+	gender = MALE
+	desc = "Наркотики... наркотики никогда не меняются."
 	icon_state = "autopainkiller"
 	item_state = "autopainkiller"
 	volume = 15
@@ -104,7 +130,9 @@
 
 /obj/item/weapon/reagent_containers/hypospray/autoinjector/space_drugs
 	name = "space drugs autoinjector"
-	desc = "Drugs, drugs never change."
+	cases = list("автоинъектор космических наркотиков", "автоинъектора космических наркотиков", "автоинъектору космических наркотиков", "автоинъектор космических наркотиков", "автоинъектором космических наркотиков", "автоинъекторе космических наркотиков")
+	gender = MALE
+	desc = "Наркотики... наркотики никогда не меняются."
 	icon_state = "autonutriment"
 	item_state = "autonutriment"
 	volume = 15

@@ -10,7 +10,9 @@
 
 /obj/item/weapon/reagent_containers/glass/bottle/robot/inaprovaline
 	name = "internal inaprovaline bottle"
-	desc = "A small bottle. Contains inaprovaline - used to stabilize patients."
+	cases = list("внутренняя бутылочка инапровалина", "внутренней бутылочки инапровалина", "внутренней бутылочке инапровалина", "внутреннюю бутылочку инапровалина", "внутренней бутылочкой инапровалина", "внутренней бутылочке инапровалина")
+	gender = FEMALE
+	desc = "Небольшая бутылочка. Содержит инапровалин — используется для стабилизации пациентов."
 	icon = 'icons/obj/chemical.dmi'
 	icon_state = "bottle1"
 	reagent = "inaprovaline"
@@ -22,7 +24,9 @@
 
 /obj/item/weapon/reagent_containers/glass/bottle/robot/antitoxin
 	name = "internal anti-toxin bottle"
-	desc = "A small bottle of Anti-toxins. Counters poisons, and repairs damage, a wonder drug."
+	cases = list("внутренняя бутылочка антитоксина", "внутренней бутылочки антитоксина", "внутренней бутылочке антитоксина", "внутреннюю бутылочку антитоксина", "внутренней бутылочкой антитоксина", "внутренней бутылочке антитоксина")
+	gender = FEMALE
+	desc = "Небольшая бутылочка с антитоксином. Нейтрализует яды и устраняет повреждения — чудесное лекарство."
 	icon = 'icons/obj/chemical.dmi'
 	icon_state = "bottle1"
 	reagent = "anti_toxin"

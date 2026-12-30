@@ -1,6 +1,8 @@
 /obj/item/weapon/reagent_containers/hypospray/combat
 	name = "combat stimulant injector"
-	desc = "A modified air-needle autoinjector, used by operatives trained in medical practices to quickly heal injuries in the field."
+	cases = list("боевой гипоспрей", "боевого гипоспрея", "боевому гипоспрею", "боевой гипоспрей", "боевым гипоспреем", "боевом гипоспрее")
+	gender = MALE
+	desc = "Модифицированный безыгольный автоинъектор, используемый подготовленными боевыми медиками для быстрого лечения ранений в полевых условиях."
 	amount_per_transfer_from_this = 10
 	icon = 'icons/obj/items.dmi'
 	icon_state = "combat_hypo"
@@ -149,21 +151,27 @@
 
 /obj/item/weapon/reagent_containers/hypospray/combat/bleed
 	name = "bloodloss hypospray"
-	desc = "A modified air-needle autoinjector, used by operatives trained in medical practices to quickly heal injuries in the field. This one is filled with reagents to stop the bleedings."
+	cases = list("кровоостанавливающий гипоспрей", "кровоостанавливающего гипоспрея", "кровоостанавливающему гипоспрею", "кровоостанавливающий гипоспрей", "кровоостанавливающим гипоспреем", "кровоостанавливающем гипоспрее")
+	gender = MALE
+	desc = "Модифицированный безыгольный автоинъектор, используемый подготовленными боевыми медиками для быстрого лечения ранений в полевых условиях. Этот заполнен реагентами для остановки кровотечения."
 	icon_state = "qc_hypo"
 	volume = 100
 	list_reagents = list("metatrombine" = 5, "iron" = 25, "dexalin" = 25, "bicaridine" = 25, "inaprovaline" = 20)
 
 /obj/item/weapon/reagent_containers/hypospray/combat/bruteburn
 	name = "bruteburn hypospray"
-	desc = "A modified air-needle autoinjector, used by operatives trained in medical practices to quickly heal injuries in the field. This one is filled with reagents to heal brute and burn damage."
+	cases = list("гипоспрей от травм и ожогов", "гипоспрея от травм и ожогов", "гипоспрею от травм и ожогов", "гипоспрей от травм и ожогов", "гипоспреем от травм и ожогов", "гипоспрее от травм и ожогов")
+	gender = MALE
+	desc = "Модифицированный безыгольный автоинъектор, используемый подготовленными боевыми медиками для быстрого лечения ранений в полевых условиях. Этот заполнен реагентами от механических и термических повреждений."
 	icon_state = "bruteburn_hypo"
 	volume = 100
 	list_reagents = list("kelotane" = 25, "dermaline" = 25, "bicaridine" = 25, "tricordrazine" = 25)
 
 /obj/item/weapon/reagent_containers/hypospray/combat/dexalin
 	name = "dexalin+ hypospray"
-	desc = "A modified air-needle autoinjector, used by operatives trained in medical practices to quickly heal injuries in the field. This one is filled with pure dexalin plus."
+	cases = list("гипоспрей дексалина плюс", "гипоспрея дексалина плюс", "гипоспрею дексалина плюс", "гипоспрей дексалина плюс", "гипоспреем дексалина плюс", "гипоспрее дексалина плюс")
+	gender = MALE
+	desc = "Модифицированный безыгольный автоинъектор, используемый подготовленными боевыми медиками для быстрого лечения ранений в полевых условиях. Этот заполнен чистым дексалином плюс."
 	amount_per_transfer_from_this = 1
 	icon_state = "dex_hypo"
 	volume = 10
@@ -171,28 +179,36 @@
 
 /obj/item/weapon/reagent_containers/hypospray/combat/atoxin
 	name = "anti-toxin hypospray"
-	desc = "A modified air-needle autoinjector, used by operatives trained in medical practices to quickly heal injuries in the field. This one is filled with reagents that combat radioactive and regular poisoning."
+	cases = list("антитоксинный гипоспрей", "антитоксинного гипоспрея", "антитоксинному гипоспрею", "антитоксинный гипоспрей", "антитоксинным гипоспреем", "антитоксинном гипоспрее")
+	gender = MALE
+	desc = "Модифицированный безыгольный автоинъектор, используемый подготовленными боевыми медиками для быстрого лечения ранений в полевых условиях. Этот заполнен реагентами против радиационных и обычных отравлений."
 	icon_state = "atox_hypo"
 	volume = 100
 	list_reagents = list("anti_toxin" = 60, "hyronalin" = 40)
 
 /obj/item/weapon/reagent_containers/hypospray/combat/intdam
 	name = "internal damage hypospray"
-	desc = "A modified air-needle autoinjector, used by operatives trained in medical practices to quickly heal injuries in the field. This one is filled with reagents which will restore internal organs of patient."
+	cases = list("гипоспрей для внутренних органов", "гипоспрея для внутренних органов", "гипоспрею для внутренних органов", "гипоспрей для внутренних органов", "гипоспреем для внутренних органов", "гипоспрее для внутренних органов")
+	gender = MALE
+	desc = "Модифицированный безыгольный автоинъектор, используемый подготовленными боевыми медиками для быстрого лечения ранений в полевых условиях. Этот заполнен реагентами для восстановления внутренних органов пациента."
 	icon_state = "intdam_hypo"
 	volume = 100
 	list_reagents = list("peridaxon" = 25, "dextromethorphan" = 25, "alkysine" = 25, "imidazoline" = 25)
 
 /obj/item/weapon/reagent_containers/hypospray/combat/pain
 	name = "painstop hypospray"
-	desc = "A modified air-needle autoinjector, used by operatives trained in medical practices to quickly heal injuries in the field. This one is filled with reagents which will quench the pain."
+	cases = list("обезболивающий гипоспрей", "обезболивающего гипоспрея", "обезболивающему гипоспрею", "обезболивающий гипоспрей", "обезболивающим гипоспреем", "обезболивающем гипоспрее")
+	gender = MALE
+	desc = "Модифицированный безыгольный автоинъектор, используемый подготовленными боевыми медиками для быстрого лечения ранений в полевых условиях. Этот заполнен реагентами для снятия боли."
 	icon_state = "pain_hypo"
 	volume = 100
 	list_reagents = list("tramadol" = 25, "paracetamol" = 25, "oxycodone" = 25, "inaprovaline" = 25)
 
 /obj/item/weapon/reagent_containers/hypospray/combat/bone
 	name = "Bone-repair hypospray"
-	desc = "A modified air-needle autoinjector, used by operatives trained in medical practices to quickly heal injuries in the field. This one is filled with reagents which will mend the bones."
+	cases = list("гипоспрей для сращивания костей", "гипоспрея для сращивания костей", "гипоспрею для сращивания костей", "гипоспрей для сращивания костей", "гипоспреем для сращивания костей", "гипоспрее для сращивания костей")
+	gender = MALE
+	desc = "Модифицированный безыгольный автоинъектор, используемый подготовленными боевыми медиками для быстрого лечения ранений в полевых условиях. Этот заполнен реагентами для восстановления костей."
 	icon_state = "bone_hypo"
 	amount_per_transfer_from_this = 10.3
 	volume = 100

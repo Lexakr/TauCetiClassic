@@ -1,6 +1,8 @@
 /obj/item/weapon/reagent_containers/spray
 	name = "spray bottle"
-	desc = "A spray bottle, with an unscrewable top."
+	cases = list("распылитель", "распылителя", "распылителю", "распылитель", "распылителем", "распылителе")
+	gender = MALE
+	desc = "Распылитель со съёмной крышкой."
 	icon = 'icons/obj/janitor.dmi'
 	icon_state = "cleaner"
 	item_state = "cleaner"
@@ -200,7 +202,9 @@
 //hair dyes!
 /obj/item/weapon/reagent_containers/spray/hair_color_spray
 	name = "hair color spray"
-	desc = "Changes hair colour! Don't forget to read the label!"
+	cases = list("спрей для окрашивания волос", "спрея для окрашивания волос", "спрею для окрашивания волос", "спрей для окрашивания волос", "спреем для окрашивания волос", "спрее для окрашивания волос")
+	gender = MALE
+	desc = "Меняет цвет волос! Не забудьте прочитать этикетку!"
 	icon = 'icons/obj/items.dmi'
 	icon_state = "hairspraywhite"
 	item_state = "hairspraywhite"
@@ -209,9 +213,28 @@
 	spray_size = 1
 	spray_sizes = list(1)
 
+/obj/item/weapon/reagent_containers/spray/hair_color_spray/proc/set_spray_color_cases(colour_spray)
+	gender = MALE
+	switch(colour_spray)
+		if("red")
+			set_ru_cases(list("спрей с красной краской для волос", "спрея с красной краской для волос", "спрею с красной краской для волос", "спрей с красной краской для волос", "спреем с красной краской для волос", "спрее с красной краской для волос"))
+		if("green")
+			set_ru_cases(list("спрей с зелёной краской для волос", "спрея с зелёной краской для волос", "спрею с зелёной краской для волос", "спрей с зелёной краской для волос", "спреем с зелёной краской для волос", "спрее с зелёной краской для волос"))
+		if("blue")
+			set_ru_cases(list("спрей с синей краской для волос", "спрея с синей краской для волос", "спрею с синей краской для волос", "спрей с синей краской для волос", "спреем с синей краской для волос", "спрее с синей краской для волос"))
+		if("black")
+			set_ru_cases(list("спрей с чёрной краской для волос", "спрея с чёрной краской для волос", "спрею с чёрной краской для волос", "спрей с чёрной краской для волос", "спреем с чёрной краской для волос", "спрее с чёрной краской для волос"))
+		if("brown")
+			set_ru_cases(list("спрей с коричневой краской для волос", "спрея с коричневой краской для волос", "спрею с коричневой краской для волос", "спрей с коричневой краской для волос", "спреем с коричневой краской для волос", "спрее с коричневой краской для волос"))
+		if("blond")
+			set_ru_cases(list("спрей со светлой краской для волос", "спрея со светлой краской для волос", "спрею со светлой краской для волос", "спрей со светлой краской для волос", "спреем со светлой краской для волос", "спрее со светлой краской для волос"))
+		else
+			set_ru_cases(list("спрей с белой краской для волос", "спрея с белой краской для волос", "спрею с белой краской для волос", "спрей с белой краской для волос", "спреем с белой краской для волос", "спрее с белой краской для волос"))
+
 /obj/item/weapon/reagent_containers/spray/hair_color_spray/atom_init()
 	. = ..()
 	name = "white hair color spray"
+	set_spray_color_cases("white")
 	icon_state = "hairspraywhite"
 
 /obj/item/weapon/reagent_containers/spray/hair_color_spray/verb/change_label()
@@ -222,10 +245,12 @@
 	var/colour_spray = input(usr, "Choose desired label colour") as null|anything in list("white", "red", "green", "blue", "black", "brown", "blond")
 	if(colour_spray)
 		name = "[colour_spray] hair color spray"
+		set_spray_color_cases(colour_spray)
 		icon_state = "hairspray[colour_spray]"
 		item_state = "hairspray[colour_spray]"
 	else
 		name = "white hair color spray"
+		set_spray_color_cases("white")
 		icon_state = "hairspraywhite"
 	update_icon()
 	update_inv_mob()
@@ -233,7 +258,9 @@
 //thurible
 /obj/item/weapon/reagent_containers/spray/thurible
 	name = "thurible"
-	desc = "Is used to burn incense. Or heretics. Both? Both is good."
+	cases = list("кадило", "кадила", "кадилу", "кадило", "кадилом", "кадиле")
+	gender = NEUTER
+	desc = "Используется для воскурения благовоний. Или еретиков. И то, и другое? Да, оба варианта хороши."
 	icon = 'icons/obj/items.dmi'
 	icon_state = "thurible"
 	item_state = "thurible"
@@ -406,7 +433,9 @@
 ADD_TO_GLOBAL_LIST(/obj/item/weapon/reagent_containers/spray/cleaner, cleaners_list)
 /obj/item/weapon/reagent_containers/spray/cleaner
 	name = "space cleaner"
-	desc = "BLAM!-brand non-foaming space cleaner!"
+	cases = list("космический очиститель", "космического очистителя", "космическому очистителю", "космический очиститель", "космическим очистителем", "космическом очистителе")
+	gender = MALE
+	desc = "Непенящийся космический очиститель марки «BLAM!»!"
 	item_state_world = "cleaner_world"
 	item_state_inventory = "cleaner"
 
@@ -430,7 +459,9 @@ ADD_TO_GLOBAL_LIST(/obj/item/weapon/reagent_containers/spray/cleaner, cleaners_l
 
 /obj/item/weapon/reagent_containers/spray/cleaner/drone
 	name = "space cleaner"
-	desc = "BLAM!-brand non-foaming space cleaner!"
+	cases = list("космический очиститель", "космического очистителя", "космическому очистителю", "космический очиститель", "космическим очистителем", "космическом очистителе")
+	gender = MALE
+	desc = "Непенящийся космический очиститель марки «BLAM!»!"
 	volume = 50
 
 /obj/item/weapon/reagent_containers/spray/cleaner/atom_init()
@@ -439,11 +470,15 @@ ADD_TO_GLOBAL_LIST(/obj/item/weapon/reagent_containers/spray/cleaner, cleaners_l
 
 /obj/item/weapon/reagent_containers/spray/cleaner/cyborg //Credit @Deahaka for rechargable extinguisher
 	name = "Cyborg cleaner"
-	desc = "Self-recharging cleaner spray."
+	cases = list("очиститель киборга", "очистителя киборга", "очистителю киборга", "очиститель киборга", "очистителем киборга", "очистителе киборга")
+	gender = MALE
+	desc = "Самоперезаряжающийся чистящий спрей."
 
 /obj/item/weapon/reagent_containers/spray/cleaner/cyborg/drone
 	name = "Drone cleaner"
-	desc = "Self-recharging cleaner spray."
+	cases = list("очиститель дрона", "очистителя дрона", "очистителю дрона", "очиститель дрона", "очистителем дрона", "очистителе дрона")
+	gender = MALE
+	desc = "Самоперезаряжающийся чистящий спрей."
 	volume = 50
 
 /obj/item/weapon/reagent_containers/spray/cleaner/cyborg/attackby(obj/item/I, mob/user, params)
@@ -469,7 +504,9 @@ ADD_TO_GLOBAL_LIST(/obj/item/weapon/reagent_containers/spray/cleaner, cleaners_l
 //pepperspray
 /obj/item/weapon/reagent_containers/spray/pepper
 	name = "pepperspray"
-	desc = "Manufactured by UhangInc, used to blind and down an opponent quickly."
+	cases = list("перцовый баллончик", "перцового баллончика", "перцовому баллончику", "перцовый баллончик", "перцовым баллончиком", "перцовом баллончике")
+	gender = MALE
+	desc = "Произведено UhangInc. Используется, чтобы быстро ослепить и обездвижить противника."
 	icon = 'icons/obj/weapons.dmi'
 	icon_state = "pepperspray"
 	item_state = "pepperspray"
@@ -496,7 +533,9 @@ ADD_TO_GLOBAL_LIST(/obj/item/weapon/reagent_containers/spray/cleaner, cleaners_l
 //water flower
 /obj/item/weapon/reagent_containers/spray/waterflower
 	name = "water flower"
-	desc = "A seemingly innocent sunflower...with a twist."
+	cases = list("водяной цветок", "водяного цветка", "водяному цветку", "водяной цветок", "водяным цветком", "водяном цветке")
+	gender = MALE
+	desc = "На вид безобидный подсолнух... но с сюрпризом."
 	icon = 'icons/obj/hydroponics/harvest.dmi'
 	icon_state = "sunflower"
 	item_state = "sunflower"
@@ -511,7 +550,9 @@ ADD_TO_GLOBAL_LIST(/obj/item/weapon/reagent_containers/spray/cleaner, cleaners_l
 //chemsprayer
 /obj/item/weapon/reagent_containers/spray/chemsprayer
 	name = "chem sprayer"
-	desc = "A utility used to spray large amounts of reagent in a given area."
+	cases = list("химический распылитель", "химического распылителя", "химическому распылителю", "химический распылитель", "химическим распылителем", "химическом распылителе")
+	gender = MALE
+	desc = "Устройство для распыления большого количества реагентов по площади."
 	icon = 'icons/obj/gun.dmi'
 	icon_state = "chemsprayer"
 	item_state = "chemsprayer"
@@ -527,7 +568,9 @@ ADD_TO_GLOBAL_LIST(/obj/item/weapon/reagent_containers/spray/cleaner, cleaners_l
 // Plant-B-Gone
 /obj/item/weapon/reagent_containers/spray/plantbgone // -- Skie
 	name = "Plant-B-Gone"
-	desc = "Kills those pesky weeds!"
+	cases = list("гербицид «Plant-B-Gone»", "гербицида «Plant-B-Gone»", "гербициду «Plant-B-Gone»", "гербицид «Plant-B-Gone»", "гербицидом «Plant-B-Gone»", "гербициде «Plant-B-Gone»")
+	gender = MALE
+	desc = "Уничтожает надоедливые сорняки!"
 	icon = 'icons/obj/hydroponics/equipment.dmi'
 	icon_state = "plantbgone"
 	item_state = "plantbgone"
@@ -567,7 +610,9 @@ ADD_TO_GLOBAL_LIST(/obj/item/weapon/reagent_containers/spray/cleaner, cleaners_l
 //Water Gun
 /obj/item/weapon/reagent_containers/spray/watergun
 	name = "hyper soaker"
-	desc = "A water gun that uses manually-pressurized air to shoot water with great power, range, and accuracy."
+	cases = list("гипербрызгалка", "гипербрызгалки", "гипербрызгалке", "гипербрызгалку", "гипербрызгалкой", "гипербрызгалке")
+	gender = FEMALE
+	desc = "Водяной пистолет с ручной накачкой воздуха, стреляющий водой с огромной силой, дальностью и точностью."
 	icon = 'icons/obj/weapons.dmi'
 	icon_state = "watergun"
 	item_state = "watergun"
