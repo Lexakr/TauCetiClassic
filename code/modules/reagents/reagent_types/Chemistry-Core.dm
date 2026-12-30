@@ -1,7 +1,9 @@
 /datum/reagent/water
 	name = "Water"
 	id = "water"
-	description = "A ubiquitous chemical substance that is composed of hydrogen and oxygen."
+	cases = list("вода", "воды", "воде", "воду", "водой", "воде")
+	gender = FEMALE
+	description = "Повсеместно распространённое химическое вещество, состоящее из водорода и кислорода."
 	reagent_state = LIQUID
 	color = "#0064c8" // rgb: 0, 100, 200
 	custom_metabolism = 0.01
@@ -94,7 +96,9 @@
 /datum/reagent/water/holywater // May not be a "core" reagent, but I decided to keep the subtypes near  their parents.
 	name = "Holy Water"
 	id = "holywater"
-	description = "An ashen-obsidian-water mix, this solution will alter certain sections of the brain's rationality."
+	cases = list("святая вода", "святой воды", "святой воде", "святую воду", "святой водой", "святой воде")
+	gender = FEMALE
+	description = "Смесь пепла, обсидиана и воды. Этот раствор воздействует на определённые участки мозга, отвечающие за рассудок."
 	color = "#e0e8ef" // rgb: 224, 232, 239
 
 	needed_aspects = list(ASPECT_RESCUE = 1)
@@ -157,7 +161,9 @@
 /datum/reagent/water/unholywater
 	name = "Unholy Water"
 	id = "unholywater"
-	description = "A corpsen-ectoplasmic-water mix, this solution could alter concepts of reality itself."
+	cases = list("нечестивая вода", "нечестивой воды", "нечестивой воде", "нечестивую воду", "нечестивой водой", "нечестивой воде")
+	gender = FEMALE
+	description = "Смесь трупной материи, эктоплазмы и воды. Этот раствор способен искажать саму природу реальности."
 	color = "#c80064" // rgb: 200,0, 100
 
 	data = list()
@@ -241,7 +247,9 @@
 /datum/reagent/oxygen
 	name = "Oxygen"
 	id = "oxygen"
-	description = "A colorless, odorless gas."
+	cases = list("кислород", "кислорода", "кислороду", "кислород", "кислородом", "кислороде")
+	gender = MALE
+	description = "Бесцветный газ без запаха."
 	reagent_state = GAS
 	color = "#808080" // rgb: 128, 128, 128
 	taste_message = null
@@ -255,7 +263,9 @@
 /datum/reagent/copper
 	name = "Copper"
 	id = "copper"
-	description = "A highly ductile metal."
+	cases = list("медь", "меди", "меди", "медь", "медью", "меди")
+	gender = FEMALE
+	description = "Высокопластичный металл."
 	color = "#6e3b08" // rgb: 110, 59, 8
 	taste_message = null
 	custom_metabolism = 0.01
@@ -263,7 +273,9 @@
 /datum/reagent/nitrogen
 	name = "Nitrogen"
 	id = "nitrogen"
-	description = "A colorless, odorless, tasteless gas."
+	cases = list("азот", "азота", "азоту", "азот", "азотом", "азоте")
+	gender = MALE
+	description = "Бесцветный газ без запаха и вкуса."
 	reagent_state = GAS
 	color = "#808080" // rgb: 128, 128, 128
 	taste_message = null
@@ -285,7 +297,9 @@
 /datum/reagent/hydrogen
 	name = "Hydrogen"
 	id = "hydrogen"
-	description = "A colorless, odorless, nonmetallic, tasteless, highly combustible diatomic gas."
+	cases = list("водород", "водорода", "водороду", "водород", "водородом", "водороде")
+	gender = MALE
+	description = "Бесцветный неметаллический двухатомный газ без запаха и вкуса, крайне горючий."
 	reagent_state = GAS
 	color = "#808080" // rgb: 128, 128, 128
 	taste_message = null
@@ -294,20 +308,24 @@
 /datum/reagent/potassium
 	name = "Potassium"
 	id = "potassium"
-	description = "A soft, low-melting solid that can easily be cut with a knife. Reacts violently with water."
+	cases = list("калий", "калия", "калию", "калий", "калием", "калии")
+	gender = MALE
+	description = "Мягкое легкоплавкое твёрдое вещество, которое легко режется ножом. Бурно реагирует с водой."
 	reagent_state = SOLID
 	color = "#a0a0a0" // rgb: 160, 160, 160
-	taste_message = "bad ideas"
+	taste_message = "плохих идей"
 	custom_metabolism = 0.01
 
 /datum/reagent/mercury
 	name = "Mercury"
 	id = "mercury"
-	description = "A chemical element."
+	cases = list("ртуть", "ртути", "ртути", "ртуть", "ртутью", "ртути")
+	gender = FEMALE
+	description = "Химический элемент."
 	reagent_state = LIQUID
 	color = "#484848" // rgb: 72, 72, 72
 	overdose = REAGENTS_OVERDOSE
-	taste_message = "druggie poison"
+	taste_message = "дурманящего яда"
 
 /datum/reagent/mercury/on_general_digest(mob/living/M)
 	. = ..()
@@ -326,19 +344,23 @@
 /datum/reagent/sulfur
 	name = "Sulfur"
 	id = "sulfur"
-	description = "A chemical element with a pungent smell."
+	cases = list("сера", "серы", "сере", "серу", "серой", "сере")
+	gender = FEMALE
+	description = "Химический элемент с резким запахом."
 	reagent_state = SOLID
 	color = "#bf8c00" // rgb: 191, 140, 0
-	taste_message = "impulsive decisions"
+	taste_message = "импульсивных решений"
 	custom_metabolism = 0.01
 
 /datum/reagent/carbon
 	name = "Carbon"
 	id = "carbon"
-	description = "A chemical element, the builing block of life."
+	cases = list("углерод", "углерода", "углероду", "углерод", "углеродом", "углероде")
+	gender = MALE
+	description = "Химический элемент, строительный блок жизни."
 	reagent_state = SOLID
 	color = "#1c1300" // rgb: 30, 20, 0
-	taste_message = "like a pencil or something"
+	taste_message = "карандаша или чего-то подобного"
 	custom_metabolism = 0.01
 
 	toxin_absorption = 2.0
@@ -356,11 +378,13 @@
 /datum/reagent/chlorine
 	name = "Chlorine"
 	id = "chlorine"
-	description = "A chemical element with a characteristic odour."
+	cases = list("хлор", "хлора", "хлору", "хлор", "хлором", "хлоре")
+	gender = MALE
+	description = "Химический элемент с характерным запахом."
 	reagent_state = GAS
 	color = "#808080" // rgb: 128, 128, 128
 	overdose = REAGENTS_OVERDOSE
-	taste_message = "characteristic taste"
+	taste_message = "чего-то характерного"
 
 /datum/reagent/chlorine/on_general_digest(mob/living/M)
 	. = ..()
@@ -372,11 +396,13 @@
 /datum/reagent/fluorine
 	name = "Fluorine"
 	id = "fluorine"
-	description = "A highly-reactive chemical element."
+	cases = list("фтор", "фтора", "фтору", "фтор", "фтором", "фторе")
+	gender = MALE
+	description = "Крайне химически активный элемент."
 	reagent_state = GAS
 	color = "#808080" // rgb: 128, 128, 128
 	overdose = REAGENTS_OVERDOSE
-	taste_message = "toothpaste"
+	taste_message = "зубной пасты"
 
 /datum/reagent/fluorine/on_general_digest(mob/living/M)
 	..()
@@ -385,19 +411,23 @@
 /datum/reagent/sodium
 	name = "Sodium"
 	id = "sodium"
-	description = "A chemical element, readily reacts with water."
+	cases = list("натрий", "натрия", "натрию", "натрий", "натрием", "натрии")
+	gender = MALE
+	description = "Химический элемент, бурно реагирующий с водой."
 	reagent_state = SOLID
 	color = "#808080" // rgb: 128, 128, 128
-	taste_message = "horrible misjudgement"
+	taste_message = "рокового просчёта"
 	custom_metabolism = 0.01
 
 /datum/reagent/phosphorus
 	name = "Phosphorus"
 	id = "phosphorus"
-	description = "A chemical element, the backbone of biological energy carriers."
+	cases = list("фосфор", "фосфора", "фосфору", "фосфор", "фосфором", "фосфоре")
+	gender = MALE
+	description = "Химический элемент, основа биологических переносчиков энергии."
 	reagent_state = SOLID
 	color = "#832828" // rgb: 131, 40, 40
-	taste_message = "misguided choices"
+	taste_message = "ошибочного выбора"
 	custom_metabolism = 0.01
 
 /datum/reagent/phosphorus/on_diona_digest(mob/living/M)
@@ -411,11 +441,13 @@
 /datum/reagent/lithium
 	name = "Lithium"
 	id = "lithium"
-	description = "A chemical element, used as antidepressant."
+	cases = list("литий", "лития", "литию", "литий", "литием", "литии")
+	gender = MALE
+	description = "Химический элемент, применяемый в качестве антидепрессанта."
 	reagent_state = SOLID
 	color = "#808080" // rgb: 128, 128, 128
 	overdose = REAGENTS_OVERDOSE
-	taste_message = "happiness"
+	taste_message = "счастья"
 
 /datum/reagent/lithium/on_general_digest(mob/living/M)
 	. = ..()
@@ -433,10 +465,12 @@
 /datum/reagent/sugar
 	name = "Sugar"
 	id = "sugar"
-	description = "The organic compound commonly known as table sugar and sometimes called saccharose. This white, odorless, crystalline powder has a pleasing, sweet taste."
+	cases = list("сахар", "сахара", "сахару", "сахар", "сахаром", "сахаре")
+	gender = MALE
+	description = "Органическое соединение, широко известное как столовый сахар, а также называемое сахарозой. Белый кристаллический порошок без запаха с приятным сладким вкусом."
 	reagent_state = SOLID
 	color = "#ffffff" // rgb: 255, 255, 255
-	taste_message = "sweetness"
+	taste_message = "сладости"
 	custom_metabolism = 0.5
 
 	needed_aspects = list(ASPECT_FOOD = 1)
@@ -455,10 +489,12 @@
 /datum/reagent/radium
 	name = "Radium"
 	id = "radium"
-	description = "Radium is an alkaline earth metal. It is extremely radioactive."
+	cases = list("радий", "радия", "радию", "радий", "радием", "радии")
+	gender = MALE
+	description = "Радий — щёлочноземельный металл. Крайне радиоактивен."
 	reagent_state = SOLID
 	color = "#c7c7c7" // rgb: 199,199,199
-	taste_message = "bonehurting juice"
+	taste_message = "сока, от которого болят кости"
 
 /datum/reagent/radium/on_general_digest(mob/living/M)
 	. = ..()
@@ -493,11 +529,13 @@
 /datum/reagent/iron
 	name = "Iron"
 	id = "iron"
-	description = "Pure iron is a metal."
+	cases = list("железо", "железа", "железу", "железо", "железом", "железе")
+	gender = NEUTER
+	description = "Чистое железо — это металл."
 	reagent_state = SOLID
 	color = "#c8a5dc" // rgb: 200, 165, 220
 	overdose = REAGENTS_OVERDOSE
-	taste_message = "metal"
+	taste_message = "металла"
 
 /datum/reagent/iron/on_skrell_digest(mob/living/M)
 	if(prob(15))
@@ -509,30 +547,36 @@
 /datum/reagent/gold
 	name = "Gold"
 	id = "gold"
-	description = "Gold is a dense, soft, shiny metal and the most malleable and ductile metal known."
+	cases = list("золото", "золота", "золоту", "золото", "золотом", "золоте")
+	gender = NEUTER
+	description = "Золото — плотный, мягкий, блестящий металл, самый ковкий и пластичный из всех известных металлов."
 	reagent_state = SOLID
 	color = "#f7c430" // rgb: 247, 196, 48
-	taste_message = "bling"
+	taste_message = "роскоши"
 
 	needed_aspects = list(ASPECT_GREED = 1)
 
 /datum/reagent/silver
 	name = "Silver"
 	id = "silver"
-	description = "A soft, white, lustrous transition metal, it has the highest electrical conductivity of any element and the highest thermal conductivity of any metal."
+	cases = list("серебро", "серебра", "серебру", "серебро", "серебром", "серебре")
+	gender = NEUTER
+	description = "Мягкий белый блестящий переходный металл; обладает наивысшей электропроводностью среди всех элементов и наивысшей теплопроводностью среди всех металлов."
 	reagent_state = SOLID
 	color = "#d0d0d0" // rgb: 208, 208, 208
-	taste_message = "sub-par bling"
+	taste_message = "дешёвой роскоши"
 
 	needed_aspects = list(ASPECT_GREED = 1)
 
 /datum/reagent/uranium
 	name ="Uranium"
 	id = "uranium"
-	description = "A silvery-white metallic chemical element in the actinide series, weakly radioactive."
+	cases = list("уран", "урана", "урану", "уран", "ураном", "уране")
+	gender = MALE
+	description = "Серебристо-белый металлический химический элемент из семейства актиноидов, слабо радиоактивен."
 	reagent_state = SOLID
 	color = "#b8b8c0" // rgb: 184, 184, 192
-	taste_message = "bonehurting juice"
+	taste_message = "сока, от которого болят кости"
 
 /datum/reagent/uranium/on_general_digest(mob/living/M)
 	. = ..()
@@ -552,7 +596,9 @@
 /datum/reagent/aluminum
 	name = "Aluminum"
 	id = "aluminum"
-	description = "A silvery white and ductile member of the boron group of chemical elements."
+	cases = list("алюминий", "алюминия", "алюминию", "алюминий", "алюминием", "алюминии")
+	gender = MALE
+	description = "Серебристо-белый пластичный металл из группы бора."
 	reagent_state = SOLID
 	color = "#a8a8a8" // rgb: 168, 168, 168
 	taste_message = null
@@ -560,7 +606,9 @@
 /datum/reagent/silicon
 	name = "Silicon"
 	id = "silicon"
-	description = "A tetravalent metalloid, silicon is less reactive than its chemical analog carbon."
+	cases = list("кремний", "кремния", "кремнию", "кремний", "кремнием", "кремнии")
+	gender = MALE
+	description = "Четырёхвалентный металлоид, химически менее активный, чем его аналог — углерод."
 	reagent_state = SOLID
 	color = "#a8a8a8" // rgb: 168, 168, 168
-	taste_message = "a CPU"
+	taste_message = "процессора"

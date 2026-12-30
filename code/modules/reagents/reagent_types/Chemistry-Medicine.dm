@@ -1,7 +1,9 @@
 /datum/reagent/srejuvenate
 	name = "Soporific Rejuvenant"
 	id = "stoxin2"
-	description = "Put people to sleep, and heals them."
+	cases = list("снотворный восстановитель", "снотворного восстановителя", "снотворному восстановителю", "снотворный восстановитель", "снотворным восстановителем", "снотворном восстановителе")
+	gender = MALE
+	description = "Усыпляет людей и исцеляет их."
 	reagent_state = LIQUID
 	color = "#c8a5dc" // rgb: 200, 165, 220
 	custom_metabolism = REAGENTS_METABOLISM * 0.5
@@ -43,7 +45,9 @@
 /datum/reagent/inaprovaline
 	name = "Inaprovaline"
 	id = "inaprovaline"
-	description = "Inaprovaline is a synaptic stimulant and cardiostimulant. Commonly used to stabilize patients."
+	cases = list("инапровалин", "инапровалина", "инапровалину", "инапровалин", "инапровалином", "инапровалине")
+	gender = MALE
+	description = "Инапровалин — синаптический стимулятор и кардиостимулятор. Обычно используется для стабилизации пациентов."
 	reagent_state = LIQUID
 	color = "#00bfff" // rgb: 200, 165, 220
 	custom_metabolism = REAGENTS_METABOLISM * 0.5
@@ -67,7 +71,9 @@
 /datum/reagent/ryetalyn
 	name = "Ryetalyn"
 	id = "ryetalyn"
-	description = "Ryetalyn can cure all genetic abnomalities via a catalytic process."
+	cases = list("риеталин", "риеталина", "риеталину", "риеталин", "риеталином", "риеталине")
+	gender = MALE
+	description = "Риеталин способен излечивать все генетические отклонения посредством каталитического процесса."
 	reagent_state = SOLID
 	color = "#004000" // rgb: 200, 165, 220
 	overdose = REAGENTS_OVERDOSE
@@ -96,7 +102,9 @@
 /datum/reagent/paracetamol
 	name = "Paracetamol"
 	id = "paracetamol"
-	description = "Most probably know this as Tylenol, but this chemical is a mild, simple painkiller."
+	cases = list("парацетамол", "парацетамола", "парацетамолу", "парацетамол", "парацетамолом", "парацетамоле")
+	gender = MALE
+	description = "Многим он больше известен под названием «Тайленол», но по сути это мягкое простое обезболивающее."
 	reagent_state = LIQUID
 	color = "#c8a5dc"
 	overdose = REAGENTS_OVERDOSE * 2
@@ -116,7 +124,9 @@
 /datum/reagent/tramadol
 	name = "Tramadol"
 	id = "tramadol"
-	description = "A simple, yet effective painkiller."
+	cases = list("трамадол", "трамадола", "трамадолу", "трамадол", "трамадолом", "трамадоле")
+	gender = MALE
+	description = "Простое, но эффективное обезболивающее."
 	reagent_state = LIQUID
 	color = "#cb68fc"
 	overdose = REAGENTS_OVERDOSE
@@ -140,7 +150,9 @@
 /datum/reagent/oxycodone
 	name = "Oxycodone"
 	id = "oxycodone"
-	description = "An effective and very addictive painkiller."
+	cases = list("оксикодон", "оксикодона", "оксикодону", "оксикодон", "оксикодоном", "оксикодоне")
+	gender = MALE
+	description = "Эффективное обезболивающее, вызывающее сильное привыкание."
 	reagent_state = LIQUID
 	color = "#800080"
 	overdose = 20
@@ -165,7 +177,9 @@
 /datum/reagent/endorphine
 	name = "Endorphine"
 	id = "endorphine"
-	description = "Naturally produced hormone that helps human body combat pain."
+	cases = list("эндорфин", "эндорфина", "эндорфину", "эндорфин", "эндорфином", "эндорфине")
+	gender = MALE
+	description = "Естественно вырабатываемый гормон, помогающий человеческому организму справляться с болью."
 	reagent_state = LIQUID
 	color = "#cb68fc"
 	overdose = 0
@@ -177,7 +191,9 @@
 /datum/reagent/sterilizine
 	name = "Sterilizine"
 	id = "sterilizine"
-	description = "Sterilizes wounds in preparation for surgery."
+	cases = list("стерилизин", "стерилизина", "стерилизину", "стерилизин", "стерилизином", "стерилизине")
+	gender = MALE
+	description = "Стерилизует раны при подготовке к хирургической операции."
 	reagent_state = LIQUID
 	color = "#c8a5dc" // rgb: 200, 165, 220
 
@@ -202,7 +218,9 @@
 /datum/reagent/leporazine
 	name = "Leporazine"
 	id = "leporazine"
-	description = "Leporazine can be use to stabilize an individuals body temperature."
+	cases = list("лепоразин", "лепоразина", "лепоразину", "лепоразин", "лепоразином", "лепоразине")
+	gender = MALE
+	description = "Лепоразин используется для стабилизации температуры тела."
 	reagent_state = LIQUID
 	color = "#c8a5dc" // rgb: 200, 165, 220
 	overdose = REAGENTS_OVERDOSE
@@ -221,7 +239,9 @@
 /datum/reagent/kelotane
 	name = "Kelotane"
 	id = "kelotane"
-	description = "Kelotane is a drug used to treat burns."
+	cases = list("келотан", "келотана", "келотану", "келотан", "келотаном", "келотане")
+	gender = MALE
+	description = "Келотан — препарат, используемый для лечения ожогов."
 	reagent_state = LIQUID
 	color = "#ffc600" // rgb: 200, 165, 220
 	overdose = REAGENTS_OVERDOSE
@@ -240,7 +260,9 @@
 /datum/reagent/dermaline
 	name = "Dermaline"
 	id = "dermaline"
-	description = "Dermaline is the next step in burn medication. Works twice as good as kelotane and enables the body to restore even the direst heat-damaged tissue."
+	cases = list("дермалин", "дермалина", "дермалину", "дермалин", "дермалином", "дермалине")
+	gender = MALE
+	description = "Дермалин — следующее поколение препаратов от ожогов. Действует вдвое эффективнее келотана и позволяет организму восстанавливать даже самые тяжело обожжённые ткани."
 	reagent_state = LIQUID
 	color = "#ff8000" // rgb: 200, 165, 220
 	overdose = REAGENTS_OVERDOSE * 0.5
@@ -267,11 +289,13 @@
 /datum/reagent/dexalin
 	name = "Dexalin"
 	id = "dexalin"
-	description = "Dexalin is used in the treatment of oxygen deprivation."
+	cases = list("дексалин", "дексалина", "дексалину", "дексалин", "дексалином", "дексалине")
+	gender = MALE
+	description = "Дексалин используется для лечения кислородного голодания."
 	reagent_state = LIQUID
 	color = "#0080ff" // rgb: 200, 165, 220
 	overdose = REAGENTS_OVERDOSE
-	taste_message = "oxygen"
+	taste_message = "кислорода"
 
 /datum/reagent/dexalin/on_general_digest(mob/living/M)
 	. = ..()
@@ -293,12 +317,14 @@
 /datum/reagent/dextromethorphan
 	name = "Dextromethorphan"
 	id = "dextromethorphan"
-	description = "Analgesic chemical that heals lung damage and coughing."
+	cases = list("декстрометорфан", "декстрометорфана", "декстрометорфану", "декстрометорфан", "декстрометорфаном", "декстрометорфане")
+	gender = MALE
+	description = "Анальгетическое вещество, лечащее повреждения лёгких и кашель."
 	reagent_state = LIQUID
 	color = "#ffc0cb" // rgb: 255, 192, 203
 	overdose = REAGENTS_OVERDOSE / 3
 	custom_metabolism = REAGENTS_METABOLISM * 0.5
-	taste_message = "sickening bitterness"
+	taste_message = "тошнотворной горечи"
 
 	data = list()
 
@@ -332,11 +358,13 @@
 /datum/reagent/dexalinp
 	name = "Dexalin Plus"
 	id = "dexalinp"
-	description = "Dexalin Plus is used in the treatment of oxygen deprivation. It is highly effective."
+	cases = list("дексалин плюс", "дексалина плюс", "дексалину плюс", "дексалин плюс", "дексалином плюс", "дексалине плюс")
+	gender = MALE
+	description = "Дексалин плюс используется для лечения кислородного голодания. Обладает высокой эффективностью."
 	reagent_state = LIQUID
 	color = "#0040ff" // rgb: 200, 165, 220
 	overdose = REAGENTS_OVERDOSE * 0.5
-	taste_message = "ability to breath"
+	taste_message = "возможности дышать"
 
 /datum/reagent/dexalinp/on_general_digest(mob/living/M)
 	. = ..()
@@ -366,7 +394,9 @@
 /datum/reagent/tricordrazine
 	name = "Tricordrazine"
 	id = "tricordrazine"
-	description = "Tricordrazine is a highly potent stimulant, originally derived from cordrazine. Can be used to treat a wide range of injuries."
+	cases = list("трикордразин", "трикордразина", "трикордразину", "трикордразин", "трикордразином", "трикордразине")
+	gender = MALE
+	description = "Трикордразин — сильнодействующий стимулятор, изначально полученный из кордразина. Может применяться для лечения широкого спектра травм."
 	reagent_state = LIQUID
 	color = "#00b080" // rgb: 200, 165, 220
 	overdose = REAGENTS_OVERDOSE * 2
@@ -401,7 +431,9 @@
 /datum/reagent/anti_toxin
 	name = "Anti-Toxin (Dylovene)"
 	id = "anti_toxin"
-	description = "Dylovene is a broad-spectrum antitoxin."
+	cases = list("антитоксин (диловен)", "антитоксина (диловена)", "антитоксину (диловену)", "антитоксин (диловен)", "антитоксином (диловеном)", "антитоксине (диловене)")
+	gender = MALE
+	description = "Диловен — антитоксин широкого спектра действия."
 	reagent_state = LIQUID
 	color = "#00a000" // rgb: 200, 165, 220
 	taste_message = null
@@ -424,10 +456,12 @@
 /datum/reagent/thermopsis
 	name = "Thermopsis"
 	id = "thermopsis"
-	description = "Irritates stomach receptors, that leads to reflex rise of vomiting."
+	cases = list("термопсис", "термопсиса", "термопсису", "термопсис", "термопсисом", "термопсисе")
+	gender = MALE
+	description = "Раздражает рецепторы желудка, вызывая рефлекторную рвоту."
 	reagent_state = LIQUID
 	color = "#a0a000"
-	taste_message = "vomit"
+	taste_message = "рвоты"
 
 	data = list()
 
@@ -451,10 +485,12 @@
 /datum/reagent/adminordrazine //An OP chemical for admins
 	name = "Adminordrazine"
 	id = "adminordrazine"
-	description = "It's magic. We don't have to explain it."
+	cases = list("админордразин", "админордразина", "админордразину", "админордразин", "админордразином", "админордразине")
+	gender = MALE
+	description = "Это магия. Мы не обязаны это объяснять."
 	reagent_state = LIQUID
 	color = "#c8a5dc" // rgb: 200, 165, 220
-	taste_message = "admin abuse"
+	taste_message = "админского произвола"
 
 /datum/reagent/adminordrazine/on_general_digest(mob/living/M)
 	. = ..()
@@ -487,7 +523,9 @@
 /datum/reagent/synaptizine
 	name = "Synaptizine"
 	id = "synaptizine"
-	description = "Synaptizine is used to treat various diseases."
+	cases = list("синаптизин", "синаптизина", "синаптизину", "синаптизин", "синаптизином", "синаптизине")
+	gender = MALE
+	description = "Синаптизин применяется для лечения различных заболеваний."
 	reagent_state = LIQUID
 	color = "#99ccff" // rgb: 200, 165, 220
 	custom_metabolism = 0.01
@@ -514,7 +552,9 @@
 /datum/reagent/hyronalin
 	name = "Hyronalin"
 	id = "hyronalin"
-	description = "Hyronalin is a medicinal drug used to counter the effect of radiation poisoning."
+	cases = list("гироналин", "гироналина", "гироналину", "гироналин", "гироналином", "гироналине")
+	gender = MALE
+	description = "Гироналин — лекарственный препарат, применяемый для устранения последствий лучевой болезни."
 	reagent_state = LIQUID
 	color = "#408000" // rgb: 200, 165, 220
 	custom_metabolism = 0.05
@@ -531,7 +571,9 @@
 /datum/reagent/arithrazine
 	name = "Arithrazine"
 	id = "arithrazine"
-	description = "Arithrazine is an unstable medication used for the most extreme cases of radiation poisoning."
+	cases = list("аритразин", "аритразина", "аритразину", "аритразин", "аритразином", "аритразине")
+	gender = MALE
+	description = "Аритразин — нестабильный препарат, применяемый при наиболее тяжёлых случаях радиационного поражения."
 	reagent_state = LIQUID
 	color = "#008000" // rgb: 200, 165, 220
 	custom_metabolism = 0.05
@@ -551,7 +593,9 @@
 /datum/reagent/alkysine
 	name = "Alkysine"
 	id = "alkysine"
-	description = "Alkysine is a drug used to lessen the damage to neurological tissue after a catastrophic injury. Can heal brain tissue."
+	cases = list("алкизин", "алкизина", "алкизину", "алкизин", "алкизином", "алкизине")
+	gender = MALE
+	description = "Алкизин — препарат, снижающий повреждение нервной ткани после тяжёлых травм. Способен восстанавливать ткани мозга."
 	reagent_state = LIQUID
 	color = "#8b00ff" // rgb: 200, 165, 220
 	custom_metabolism = 0.05
@@ -568,11 +612,13 @@
 /datum/reagent/imidazoline
 	name = "Imidazoline"
 	id = "imidazoline"
-	description = "Heals eye damage."
+	cases = list("имидазолин", "имидазолина", "имидазолину", "имидазолин", "имидазолином", "имидазолине")
+	gender = MALE
+	description = "Лечит повреждения глаз."
 	reagent_state = LIQUID
 	color = "#a0dbff" // rgb: 200, 165, 220
 	overdose = REAGENTS_OVERDOSE
-	taste_message = "carrot"
+	taste_message = "моркови"
 
 /datum/reagent/imidazoline/on_general_digest(mob/living/M)
 	. = ..()
@@ -594,11 +640,13 @@
 /datum/reagent/aurisine
 	name = "Aurisine"
 	id = "aurisine"
-	description = "Aurisine is a chemical compound used to heal ear damage."
+	cases = list("ауризин", "ауризина", "ауризину", "ауризин", "ауризином", "ауризине")
+	gender = MALE
+	description = "Ауризин — химическое соединение, используемое для лечения повреждений ушей."
 	reagent_state = LIQUID
 	color = "#87cefa" // rgb: 135, 206, 250
 	overdose = REAGENTS_OVERDOSE
-	taste_message = "earwax"
+	taste_message = "ушной серы"
 
 /datum/reagent/aurisine/on_general_digest(mob/living/M)
 	. = ..()
@@ -613,7 +661,9 @@
 /datum/reagent/peridaxon
 	name = "Peridaxon"
 	id = "peridaxon"
-	description = "Used to encourage recovery of organs and nervous systems. Medicate cautiously."
+	cases = list("перидаксон", "перидаксона", "перидаксону", "перидаксон", "перидаксоном", "перидаксоне")
+	gender = MALE
+	description = "Применяется для восстановления внутренних органов и нервной системы. Использовать с осторожностью."
 	reagent_state = LIQUID
 	color = "#561ec3" // rgb: 200, 165, 220
 	overdose = REAGENTS_OVERDOSE / 3
@@ -644,12 +694,14 @@
 /datum/reagent/kyphotorin
 	name = "Kyphotorin"
 	id = "kyphotorin"
-	description = "Prototype military nanites, can heal a person of almost any damage in the blink of an eye, however, they only start working at very high temperatures."
+	cases = list("кифоторин", "кифоторина", "кифоторину", "кифоторин", "кифоторином", "кифоторине")
+	gender = MALE
+	description = "Экспериментальные военные наниты, способные в мгновение ока исцелить почти любые повреждения, однако они начинают действовать только при очень высоких температурах."
 	reagent_state = LIQUID
 	color = "#551a8b" // rgb: 85, 26, 139
 	overdose = 5.1
 	custom_metabolism = 0.01
-	taste_message = "machines"
+	taste_message = "механизмов"
 
 /datum/reagent/kyphotorin/on_general_digest(mob/living/M)
 	. = ..()
@@ -682,7 +734,9 @@
 /datum/reagent/bicaridine
 	name = "Bicaridine"
 	id = "bicaridine"
-	description = "Bicaridine is an analgesic medication and can be used to treat blunt trauma."
+	cases = list("бикаридин", "бикаридина", "бикаридину", "бикаридин", "бикаридином", "бикаридине")
+	gender = MALE
+	description = "Бикаридин — анальгетический препарат, применяемый для лечения механических травм."
 	reagent_state = LIQUID
 	color = "#bf0000" // rgb: 200, 165, 220
 	overdose = REAGENTS_OVERDOSE
@@ -701,7 +755,9 @@
 /datum/reagent/xenojelly_un
 	name = "Unnatural xenojelly"
 	id = "xenojelly_un"
-	description  = "Usually, this jelly is found in the meat of xenomorphs, but it is less useful than natural."
+	cases = list("ненатуральное ксеножеле", "ненатурального ксеножеле", "ненатуральному ксеножеле", "ненатуральное ксеножеле", "ненатуральным ксеножеле", "ненатуральном ксеножеле")
+	gender = NEUTER
+	description = "Обычно это желе содержится в мясе ксеноморфов, но оно менее полезно, чем натуральное."
 	reagent_state = LIQUID
 	color = "#457a45"
 	custom_metabolism = 2
@@ -727,12 +783,14 @@
 /datum/reagent/hyperzine
 	name = "Hyperzine"
 	id = "hyperzine"
-	description = "Hyperzine is a highly effective, long lasting, muscle stimulant."
+	cases = list("гиперзин", "гиперзина", "гиперзину", "гиперзин", "гиперзином", "гиперзине")
+	gender = MALE
+	description = "Гиперзин — высокоэффективный мышечный стимулятор длительного действия."
 	reagent_state = LIQUID
 	color = "#ff4f00" // rgb: 200, 165, 220
 	custom_metabolism = 0.03
 	overdose = REAGENTS_OVERDOSE * 0.5
-	taste_message = "speed"
+	taste_message = "скорости"
 
 /datum/reagent/hyperizine/on_general_digest(mob/living/M)
 	. = ..()
@@ -748,7 +806,9 @@
 /datum/reagent/cryoxadone
 	name = "Cryoxadone"
 	id = "cryoxadone"
-	description = "A chemical mixture with almost magical healing powers. Its main limitation is that the targets body temperature must be under 170K for it to metabolise correctly."
+	cases = list("криоксадон", "криоксадона", "криоксадону", "криоксадон", "криоксадоном", "криоксадоне")
+	gender = MALE
+	description = "Химическая смесь с почти магическими целебными свойствами. Главное ограничение: для правильного усвоения температура тела пациента должна быть ниже 170 К."
 	reagent_state = LIQUID
 	color = "#80bfff" // rgb: 200, 165, 220
 	taste_message = null
@@ -767,7 +827,9 @@
 /datum/reagent/clonexadone
 	name = "Clonexadone"
 	id = "clonexadone"
-	description = "A liquid compound similar to that used in the cloning process. Can be used to 'finish' the cloning process when used in conjunction with a cryo tube."
+	cases = list("клонексадон", "клонексадона", "клонексадону", "клонексадон", "клонексадоном", "клонексадоне")
+	gender = MALE
+	description = "Жидкое соединение, сходное с тем, что используется при клонировании. Может применяться совместно с криокапсулой для «завершения» процесса клонирования."
 	reagent_state = LIQUID
 	color = "#8080ff" // rgb: 200, 165, 220
 	taste_message = null
@@ -786,7 +848,9 @@
 /datum/reagent/rezadone
 	name = "Rezadone"
 	id = "rezadone"
-	description = "A powder derived from fish toxin, this substance can effectively treat genetic damage in humanoids, though excessive consumption has side effects."
+	cases = list("резадон", "резадона", "резадону", "резадон", "резадоном", "резадоне")
+	gender = MALE
+	description = "Порошок, получаемый из рыбьего токсина. Эффективно лечит генетические повреждения у гуманоидов, однако чрезмерное употребление вызывает побочные эффекты."
 	reagent_state = SOLID
 	color = "#669900" // rgb: 102, 153, 0
 	overdose = REAGENTS_OVERDOSE
@@ -823,7 +887,9 @@
 /datum/reagent/spaceacillin
 	name = "Spaceacillin"
 	id = "spaceacillin"
-	description = "An all-purpose antiviral agent."
+	cases = list("спейсациллин", "спейсациллина", "спейсациллину", "спейсациллин", "спейсациллином", "спейсациллине")
+	gender = MALE
+	description = "Универсальное противовирусное средство."
 	reagent_state = LIQUID
 	color = "#ffffff" // rgb: 200, 165, 220
 	custom_metabolism = 0.01
@@ -833,7 +899,9 @@
 /datum/reagent/ethylredoxrazine // FUCK YOU, ALCOHOL
 	name = "Ethylredoxrazine"
 	id = "ethylredoxrazine"
-	description = "A powerful oxidizer that reacts with ethanol."
+	cases = list("этилредоксразин", "этилредоксразина", "этилредоксразину", "этилредоксразин", "этилредоксразином", "этилредоксразине")
+	gender = MALE
+	description = "Мощный окислитель, вступающий в реакцию с этанолом."
 	reagent_state = SOLID
 	color = "#605048" // rgb: 96, 80, 72
 	overdose = REAGENTS_OVERDOSE
@@ -862,7 +930,9 @@
 /datum/reagent/vitamin //Helps to regen blood and hunger(but doesn't really regen hunger because of the commented code below).
 	name = "Vitamin"
 	id = "vitamin"
-	description = "All the best vitamins, minerals, and carbohydrates the body needs in pure form."
+	cases = list("витамин", "витамина", "витамину", "витамин", "витамином", "витамине")
+	gender = MALE
+	description = "Все лучшие витамины, минералы и углеводы, необходимые организму, в чистом виде."
 	reagent_state = SOLID
 	color = "#664330" // rgb: 102, 67, 48
 	taste_message = null
@@ -885,7 +955,9 @@
 /datum/reagent/lipozine
 	name = "Lipozine" // The anti-nutriment.
 	id = "lipozine"
-	description = "A chemical compound that causes an accelerated fat-burning reaction."
+	cases = list("липозин", "липозина", "липозину", "липозин", "липозином", "липозине")
+	gender = MALE
+	description = "Химическое соединение, вызывающее ускоренную реакцию сжигания жира."
 	reagent_state = LIQUID
 	nutriment_factor = 10 * REAGENTS_METABOLISM
 	color = "#bbeda4" // rgb: 187, 237, 164
@@ -902,7 +974,9 @@
 /datum/reagent/stimulants
 	name = "Stimulants"
 	id = "stimulants"
-	description = "Stimulants to keep you up in a critical moment"
+	cases = list("стимуляторы", "стимуляторов", "стимуляторам", "стимуляторы", "стимуляторами", "стимуляторах")
+	gender = PLURAL
+	description = "Стимуляторы, способные удержать вас на ногах в критический момент."
 	reagent_state = LIQUID
 	color = "#99ccff" // rgb: 200, 165, 220
 	custom_metabolism = 0.5
@@ -926,12 +1000,14 @@
 /datum/reagent/nanocalcium
 	name = "Nano-Calcium"
 	id = "nanocalcium"
-	description = "Highly advanced nanites equipped with calcium payloads designed to repair bones. Nanomachines son."
+	cases = list("нанокальций", "нанокальция", "нанокальцию", "нанокальций", "нанокальцием", "нанокальции")
+	gender = MALE
+	description = "Высокотехнологичные наниты с зарядом кальция, предназначенные для восстановления костей. Наномашины, сынок."
 	reagent_state = LIQUID
 	color = "#9b3401"
 	overdose = REAGENTS_OVERDOSE
 	custom_metabolism = 0.0001
-	taste_message = "wholeness"
+	taste_message = "целостности"
 	data = list()
 
 /datum/reagent/nanocalcium/on_general_digest(mob/living/carbon/human/M)
@@ -968,7 +1044,9 @@
 /datum/reagent/metatrombine
 	name = "Metatrombine"
 	id = "metatrombine"
-	description = "Metatrombine is a drug that induces high plateletes production. Can be used to temporarily coagulate blood in internal bleedings."
+	cases = list("метатромбин", "метатромбина", "метатромбину", "метатромбин", "метатромбином", "метатромбине")
+	gender = MALE
+	description = "Метатромбин — препарат, стимулирующий усиленную выработку тромбоцитов. Может применяться для временного свёртывания крови при внутренних кровотечениях."
 	reagent_state = LIQUID
 	color = "#990000"
 	custom_metabolism = REAGENTS_METABOLISM * 0.5
