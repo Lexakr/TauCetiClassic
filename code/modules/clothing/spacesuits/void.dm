@@ -2,7 +2,9 @@
 //NASA Voidsuit
 /obj/item/clothing/head/helmet/space/nasavoid
 	name = "NASA void helmet"
-	desc = "A high tech, NASA Centcom branch designed, dark red space suit helmet. Used for AI satellite maintenance."
+	cases = list("вакуумный шлем НАСА", "вакуумного шлема НАСА", "вакуумному шлему НАСА", "вакуумный шлем НАСА", "вакуумным шлемом НАСА", "вакуумном шлеме НАСА")
+	gender = MALE
+	desc = "Высокотехнологичный тёмно-красный космический шлем, разработанный отделением НАСА в Центкоме. Используется для обслуживания спутника ИИ."
 	icon_state = "void"
 	item_state = "void"
 	force = 0
@@ -10,7 +12,9 @@
 
 /obj/item/clothing/suit/space/nasavoid
 	name = "NASA voidsuit"
+	cases = list("вакуумный скафандр НАСА", "вакуумного скафандра НАСА", "вакуумному скафандру НАСА", "вакуумный скафандр НАСА", "вакуумным скафандром НАСА", "вакуумном скафандре НАСА")
+	gender = MALE
 	icon_state = "void"
 	item_state = "void"
-	desc = "A high tech, NASA Centcom branch designed, dark red Space suit. Used for AI satellite maintenance."
+	desc = "Высокотехнологичный тёмно-красный скафандр, разработанный отделением НАСА в Центкоме. Используется для обслуживания спутника ИИ."
 	slowdown = 0.5

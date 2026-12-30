@@ -1,9 +1,11 @@
 //Regular syndicate space suit
 /obj/item/clothing/head/helmet/space/syndicate
 	name = "red space helmet"
+	cases = list("красный космический шлем", "красного космического шлема", "красному космическому шлему", "красный космический шлем", "красным космическим шлемом", "красном космическом шлеме")
+	gender = MALE
 	icon_state = "syndicate-helm"
 	item_state = "syndicate-helm"
-	desc = "Has a tag: Totally not property of an enemy corporation, honest."
+	desc = "На бирке написано: «Точно не собственность враждебной корпорации, честно»."
 	armor = list(melee = 60, bullet = 35, laser = 30,energy = 15, bomb = 30, bio = 30, rad = 30)
 	var/brightness = 3 //light_range when on
 	var/lit = FALSE
@@ -21,9 +23,11 @@
 
 /obj/item/clothing/suit/space/syndicate
 	name = "red space suit"
+	cases = list("красный скафандр", "красного скафандра", "красному скафандру", "красный скафандр", "красным скафандром", "красном скафандре")
+	gender = MALE
 	icon_state = "syndicate"
 	item_state = "space_suit_syndicate"
-	desc = "Has a tag on it: Totally not property of of a hostile corporation, honest!"
+	desc = "На бирке написано: «Точно не собственность враждебной корпорации, честно!»"
 	w_class = SIZE_SMALL
 	allowed = list(/obj/item/weapon/gun,
 	               /obj/item/ammo_box/magazine,
@@ -52,7 +56,9 @@
 //Civilian syndicate space suit
 /obj/item/clothing/head/helmet/space/syndicate/civilian
 	name = "civilian space helmet"
-	desc = "Space helmet made by unknown manufacturer."
+	cases = list("гражданский космический шлем", "гражданского космического шлема", "гражданскому космическому шлему", "гражданский космический шлем", "гражданским космическим шлемом", "гражданском космическом шлеме")
+	gender = MALE
+	desc = "Космический шлем неизвестного производителя."
 	icon_state = "syndicate-helm-civ"
 	item_state = "syndicate-helm-jailbreaker"
 	armor = list(melee = 0, bullet = 0, laser = 0,energy = 0, bomb = 0, bio = 100, rad = 20)
@@ -60,7 +66,9 @@
 
 /obj/item/clothing/suit/space/syndicate/civilian
 	name = "civilian space suit"
-	desc = "Space suit made by unknown manufacturer."
+	cases = list("гражданский скафандр", "гражданского скафандра", "гражданскому скафандру", "гражданский скафандр", "гражданским скафандром", "гражданском скафандре")
+	gender = MALE
+	desc = "Космический скафандр неизвестного производителя."
 	icon_state = "syndicate-civ"
 	item_state = "s_suit"
 	armor = list(melee = 0, bullet = 0, laser = 0,energy = 0, bomb = 0, bio = 100, rad = 20)
@@ -69,7 +77,9 @@
 //Striker syndicate space suit
 /obj/item/clothing/head/helmet/space/syndicate/striker
 	name = "striker space helmet"
-	desc = "That's obviously some kind of military space helmet."
+	cases = list("штурмовой космический шлем", "штурмового космического шлема", "штурмовому космическому шлему", "штурмовой космический шлем", "штурмовым космическим шлемом", "штурмовом космическом шлеме")
+	gender = MALE
+	desc = "Очевидно, какой-то военный космический шлем."
 	icon_state = "syndicate-helm-striker"
 	item_state = "syndicate-helm-striker"
 	armor = list(melee = 60, bullet = 45, laser = 40,energy = 45, bomb = 50, bio = 100, rad = 30)
@@ -77,7 +87,9 @@
 
 /obj/item/clothing/suit/space/syndicate/striker
 	name = "striker space suit"
-	desc = "That's obviously some kind of military space suit."
+	cases = list("штурмовой скафандр", "штурмового скафандра", "штурмовому скафандру", "штурмовой скафандр", "штурмовым скафандром", "штурмовом скафандре")
+	gender = MALE
+	desc = "Очевидно, какой-то военный космический скафандр."
 	icon_state = "syndicate-striker"
 	item_state = "syndicate-striker"
 	armor = list(melee = 60, bullet = 45, laser = 40,energy = 45, bomb = 50, bio = 100, rad = 30)
@@ -87,13 +99,17 @@
 //Jailbreaker syndicate space suit
 /obj/item/clothing/head/helmet/space/syndicate/jailbreaker
 	name = "jailbreaker space helmet"
-	desc = "The look of this space helmet gives you an urge to buckle up and dismantle the floor in a crowded room."
+	cases = list("космический шлем диверсанта", "космического шлема диверсанта", "космическому шлему диверсанта", "космический шлем диверсанта", "космическим шлемом диверсанта", "космическом шлеме диверсанта")
+	gender = MALE
+	desc = "При взгляде на этот шлем хочется пристегнуться и разобрать пол в переполненной комнате."
 	icon_state = "syndicate-helm-jailbreaker"
 	item_state = "syndicate-helm-jailbreaker"
 
 /obj/item/clothing/suit/space/syndicate/jailbreaker
 	name = "jailbreaker space suit"
-	desc = "The look of this space suit gives you an urge to buckle up and dismantle the floor in a crowded room."
+	cases = list("скафандр диверсанта", "скафандра диверсанта", "скафандру диверсанта", "скафандр диверсанта", "скафандром диверсанта", "скафандре диверсанта")
+	gender = MALE
+	desc = "При взгляде на этот скафандр хочется пристегнуться и разобрать пол в переполненной комнате."
 	icon_state = "syndicate-jailbreaker"
 	item_state = "syndicate-jailbreaker"
 
@@ -101,14 +117,18 @@
 //Infiltrator syndicate space suit
 /obj/item/clothing/head/helmet/space/syndicate/infiltrator
 	name = "infiltrator space helmet"
-	desc = "Space helmet made by unknown manufacturer. It's made from some strange composite material."
+	cases = list("космический шлем инфильтратора", "космического шлема инфильтратора", "космическому шлему инфильтратора", "космический шлем инфильтратора", "космическим шлемом инфильтратора", "космическом шлеме инфильтратора")
+	gender = MALE
+	desc = "Космический шлем неизвестного производителя из странного композитного материала."
 	icon_state = "syndicate-helm-infiltrator"
 	item_state = "syndicate-helm-elite"
 	item_action_types = null
 
 /obj/item/clothing/suit/space/syndicate/infiltrator
 	name = "infiltrator space suit"
-	desc = "Space suit made by unknown manufacturer. It's made from some strange composite material."
+	cases = list("скафандр инфильтратора", "скафандра инфильтратора", "скафандру инфильтратора", "скафандр инфильтратора", "скафандром инфильтратора", "скафандре инфильтратора")
+	gender = MALE
+	desc = "Космический скафандр неизвестного производителя из странного композитного материала."
 	icon_state = "syndicate-infiltrator"
 	item_state = "syndicate-elite"
 
@@ -119,7 +139,9 @@
 //Striketeam syndicate space suit
 /obj/item/clothing/head/helmet/space/syndicate/elite
 	name = "elite striker space helmet"
-	desc = "It looks like the person wearing this should be death incarnate wannabe."
+	cases = list("элитный штурмовой шлем", "элитного штурмового шлема", "элитному штурмовому шлему", "элитный штурмовой шлем", "элитным штурмовым шлемом", "элитном штурмовом шлеме")
+	gender = MALE
+	desc = "Похоже, тот, кто это носит, мнит себя воплощением смерти."
 	icon_state = "syndicate-helm-elite"
 	item_state = "syndicate-helm-elite"
 	armor = list(melee = 75, bullet = 65, laser = 65, energy = 65, bomb = 70, bio = 100, rad = 20)
@@ -135,7 +157,9 @@
 
 /obj/item/clothing/suit/space/syndicate/elite
 	name = "elite striker space suit"
-	desc = "It looks like the person wearing this should be death incarnate wannabe."
+	cases = list("элитный штурмовой скафандр", "элитного штурмового скафандра", "элитному штурмовому скафандру", "элитный штурмовой скафандр", "элитным штурмовым скафандром", "элитном штурмовом скафандре")
+	gender = MALE
+	desc = "Похоже, тот, кто это носит, мнит себя воплощением смерти."
 	icon_state = "syndicate-elite"
 	item_state = "syndicate-elite"
 	armor = list(melee = 75, bullet = 65, laser = 65, energy = 65, bomb = 70, bio = 100, rad = 20)
@@ -144,12 +168,16 @@
 
 /obj/item/clothing/head/helmet/space/syndicate/elite/commander
 	name = "striker commander space helmet"
-	desc = "Person wearing this was the death incarnate. You still feel edgy vibes coming from the inside."
+	cases = list("шлем командира штурмовиков", "шлема командира штурмовиков", "шлему командира штурмовиков", "шлем командира штурмовиков", "шлемом командира штурмовиков", "шлеме командира штурмовиков")
+	gender = MALE
+	desc = "Тот, кто носил это, был воплощением смерти. Изнутри всё ещё веет мрачным пафосом."
 	icon_state = "syndicate-helm-commander"
 	item_state = "syndicate-helm-commander"
 
 /obj/item/clothing/suit/space/syndicate/elite/commander
 	name = "striker commander space suit"
-	desc = "Person wearing this was the death incarnate. You still feel edgy vibes coming from the inside."
+	cases = list("скафандр командира штурмовиков", "скафандра командира штурмовиков", "скафандру командира штурмовиков", "скафандр командира штурмовиков", "скафандром командира штурмовиков", "скафандре командира штурмовиков")
+	gender = MALE
+	desc = "Тот, кто носил это, был воплощением смерти. Изнутри всё ещё веет мрачным пафосом."
 	icon_state = "syndicate-commander"
 	item_state = "syndicate-commander"

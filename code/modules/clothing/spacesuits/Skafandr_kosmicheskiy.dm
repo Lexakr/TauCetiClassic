@@ -1,6 +1,8 @@
 /obj/item/clothing/head/helmet/space/sk
 	name = "ERVOS helmet"
-	desc = "Emergency Rescue VOid Suit helmet"
+	cases = list("шлем АСК", "шлема АСК", "шлему АСК", "шлем АСК", "шлемом АСК", "шлеме АСК")
+	gender = MALE
+	desc = "Шлем аварийно-спасательного скафандра."
 	icon_state = "ervos"
 	item_state = "ervos_head"
 	flags_pressure = STOPS_LOWPRESSUREDMAGE
@@ -12,9 +14,11 @@
 
 /obj/item/clothing/suit/space/sk
 	name = "ERVOS"
+	cases = list("аварийный спасательный скафандр", "аварийного спасательного скафандра", "аварийному спасательному скафандру", "аварийный спасательный скафандр", "аварийным спасательным скафандром", "аварийном спасательном скафандре")
+	gender = MALE
 	icon_state = "ervos"
 	item_state = "ervos"
-	desc = "Emergency Rescue VOid Suit"
+	desc = "Аварийно-спасательный космический скафандр."
 	flags_pressure = STOPS_LOWPRESSUREDMAGE
 	armor = list(melee = 0, bullet = 0, laser = 0,energy = 0, bomb = 0, bio = 100, rad = 0)
 	slowdown = 2

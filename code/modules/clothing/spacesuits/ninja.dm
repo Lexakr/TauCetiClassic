@@ -1,6 +1,8 @@
 /obj/item/clothing/head/helmet/space/space_ninja
-	desc = "What may appear to be a simple black garment is in fact a highly sophisticated nano-weave helmet. Standard issue ninja gear."
+	desc = "То, что кажется простым чёрным капюшоном, на деле — высокотехнологичный шлем из наноткани. Стандартное снаряжение ниндзя."
 	name = "ninja hood"
+	cases = list("капюшон ниндзя", "капюшона ниндзя", "капюшону ниндзя", "капюшон ниндзя", "капюшоном ниндзя", "капюшоне ниндзя")
+	gender = MALE
 	icon_state = "s-ninja"
 	item_state = "s-ninja_mask"
 	allowed = list(/obj/item/weapon/stock_parts/cell)
@@ -27,7 +29,9 @@
 
 /obj/item/clothing/suit/space/space_ninja
 	name = "ninja suit"
-	desc = "A unique, vaccum-proof suit of nano-enhanced armor designed specifically for Spider Clan assassins."
+	cases = list("костюм ниндзя", "костюма ниндзя", "костюму ниндзя", "костюм ниндзя", "костюмом ниндзя", "костюме ниндзя")
+	gender = MALE
+	desc = "Уникальный герметичный костюм из наноусиленной брони, созданный специально для убийц Клана Паука."
 	icon_state = "s-ninja"
 	item_state = "s-ninja_suit"
 	allowed = list(/obj/item/weapon/gun,/obj/item/ammo_box/magazine,/obj/item/ammo_casing,/obj/item/weapon/melee/baton,/obj/item/weapon/handcuffs,/obj/item/weapon/tank,/obj/item/device/suit_cooling_unit,/obj/item/weapon/stock_parts/cell)

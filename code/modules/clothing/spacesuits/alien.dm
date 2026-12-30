@@ -1,7 +1,9 @@
 //Skrell space gear. Sleek like a wetsuit.
 /obj/item/clothing/head/helmet/space/skrell
 	name = "skrellian helmet"
-	desc = "Smoothly contoured and polished to a shine. Still looks like a fishbowl."
+	cases = list("скрелльский шлем", "скрелльского шлема", "скрелльскому шлему", "скрелльский шлем", "скрелльским шлемом", "скрелльском шлеме")
+	gender = MALE
+	desc = "Обтекаемый и отполированный до блеска. Всё равно похож на аквариум."
 	armor = list(melee = 20, bullet = 20, laser = 25,energy = 50, bomb = 50, bio = 100, rad = 100)
 	max_heat_protection_temperature = SPACE_SUIT_MAX_HEAT_PROTECTION_TEMPERATURE
 	species_restricted = list(SKRELL , HUMAN, PODMAN)
@@ -37,7 +39,9 @@
 
 /obj/item/clothing/suit/space/skrell
 	name = "skrellian hardsuit"
-	desc = "Seems like a wetsuit with reinforced plating seamlessly attached to it. Very chic."
+	cases = list("скрелльский скафандр", "скрелльского скафандра", "скрелльскому скафандру", "скрелльский скафандр", "скрелльским скафандром", "скрелльском скафандре")
+	gender = MALE
+	desc = "Похож на гидрокостюм с бесшовно встроенными бронепластинами. Очень стильно."
 	armor = list(melee = 20, bullet = 20, laser = 25,energy = 50, bomb = 50, bio = 100, rad = 100)
 	allowed = list(/obj/item/device/flashlight,/obj/item/weapon/tank,/obj/item/weapon/storage/bag/ore,/obj/item/weapon/storage/bag/holding,/obj/item/device/t_scanner,/obj/item/weapon/pickaxe, /obj/item/weapon/rcd)
 	heat_protection = UPPER_TORSO|LOWER_TORSO|LEGS|ARMS
@@ -62,7 +66,9 @@
 
 /obj/item/clothing/head/helmet/space/unathi/helmet_cheap
 	name = "NT breacher helmet"
-	desc = "Hey! Watch it with that thing! It's a knock-off of a Unathi battle-helm, and that spike could put someone's eye out."
+	cases = list("штурмовой шлем НТ", "штурмового шлема НТ", "штурмовому шлему НТ", "штурмовой шлем НТ", "штурмовым шлемом НТ", "штурмовом шлеме НТ")
+	gender = MALE
+	desc = "Эй, осторожнее с этой штукой! Это подделка боевого шлема унатхов, и этим шипом можно выколоть кому-нибудь глаз."
 	icon_state = "unathi_helm_cheap"
 	item_state = "unathi_helm_cheap"
 
@@ -96,20 +102,26 @@
 
 /obj/item/clothing/suit/space/unathi/rig_cheap
 	name = "NT breacher chassis"
-	desc = "A cheap NT knock-off of a Unathi battle-rig. Looks like a fish, moves like a fish, steers like a cow."
+	cases = list("штурмовой каркас НТ", "штурмового каркаса НТ", "штурмовому каркасу НТ", "штурмовой каркас НТ", "штурмовым каркасом НТ", "штурмовом каркасе НТ")
+	gender = MALE
+	desc = "Дешёвая подделка НаноТрейзен боевого скафандра унатхов. Выглядит как рыба, двигается как рыба, управляется как корова."
 	icon_state = "rig-unathi-cheap"
 	item_state = "rig-unathi-cheap"
 	slowdown = 1.6
 
 /obj/item/clothing/head/helmet/space/unathi/breacher
 	name = "breacher helm"
-	desc = "Weathered, ancient and battle-scarred. The helmet is too."
+	cases = list("штурмовой шлем унатхов", "штурмового шлема унатхов", "штурмовому шлему унатхов", "штурмовой шлем унатхов", "штурмовым шлемом унатхов", "штурмовом шлеме унатхов")
+	gender = MALE
+	desc = "Потрёпанный, древний и покрытый боевыми шрамами. Как и сам шлем."
 	icon_state = "unathi_breacher"
 	item_state = "unathi_breacher"
 
 /obj/item/clothing/suit/space/unathi/breacher
 	name = "breacher chassis"
-	desc = "Huge, bulky and absurdly heavy. It must be like wearing a tank."
+	cases = list("штурмовой каркас унатхов", "штурмового каркаса унатхов", "штурмовому каркасу унатхов", "штурмовой каркас унатхов", "штурмовым каркасом унатхов", "штурмовом каркасе унатхов")
+	gender = MALE
+	desc = "Огромный, громоздкий и нелепо тяжёлый. По ощущениям — словно носишь на себе танк."
 	icon_state = "unathi_breacher"
 	item_state = "unathi_breacher"
 	slowdown = 0.5
@@ -137,45 +149,57 @@
 
 /obj/item/clothing/head/helmet/space/vox/pressure
 	name = "alien helmet"
+	cases = list("инопланетный шлем", "инопланетного шлема", "инопланетному шлему", "инопланетный шлем", "инопланетным шлемом", "инопланетном шлеме")
+	gender = MALE
 	icon_state = "vox-pressure"
 	item_state = "vox-pressure"
-	desc = "Hey, wasn't this a prop in \'The Abyss\'?"
+	desc = "Эй, разве это не реквизит из «Бездны»?"
 	armor = list(melee = 80, bullet = 75, laser = 50, energy = 10, bomb = 35, bio = 30, rad = 30)
 
 /obj/item/clothing/suit/space/vox/pressure
 	name = "alien pressure suit"
+	cases = list("инопланетный скафандр", "инопланетного скафандра", "инопланетному скафандру", "инопланетный скафандр", "инопланетным скафандром", "инопланетном скафандре")
+	gender = MALE
 	icon_state = "vox-pressure"
 	item_state = "vox-pressure"
-	desc = "A huge, armoured, pressurized suit, designed for distinctly nonhuman proportions."
+	desc = "Огромный бронированный герметичный скафандр под явно нечеловеческие пропорции."
 	slowdown = 1
 	armor = list(melee = 80, bullet = 75, laser = 50, energy = 10, bomb = 35, bio = 30, rad = 30)
 
 /obj/item/clothing/head/helmet/space/vox/carapace
 	name = "alien visor"
+	cases = list("инопланетный визор", "инопланетного визора", "инопланетному визору", "инопланетный визор", "инопланетным визором", "инопланетном визоре")
+	gender = MALE
 	icon_state = "vox-carapace"
 	item_state = "vox-carapace"
-	desc = "A glowing visor, perhaps stolen from a depressed Cylon."
+	desc = "Светящийся визор, возможно, украденный у впавшего в депрессию сайлона."
 	armor = list(melee = 65, bullet = 50, laser = 70, energy = 20, bomb = 30, bio = 30, rad = 30)
 
 /obj/item/clothing/suit/space/vox/carapace
 	name = "alien carapace armour"
+	cases = list("инопланетный панцирный доспех", "инопланетного панцирного доспеха", "инопланетному панцирному доспеху", "инопланетный панцирный доспех", "инопланетным панцирным доспехом", "инопланетном панцирном доспехе")
+	gender = MALE
 	icon_state = "vox-carapace"
 	item_state = "vox-carapace"
-	desc = "An armoured, segmented carapace with glowing purple lights. It looks pretty run-down."
+	desc = "Бронированный сегментированный панцирь с фиолетовыми огнями. Выглядит довольно потрёпанным."
 	armor = list(melee = 65, bullet = 50, laser = 70, energy = 20, bomb = 30, bio = 30, rad = 30)
 
 /obj/item/clothing/head/helmet/space/vox/medic
 	name = "alien goggled helmet"
+	cases = list("инопланетный шлем с окулярами", "инопланетного шлема с окулярами", "инопланетному шлему с окулярами", "инопланетный шлем с окулярами", "инопланетным шлемом с окулярами", "инопланетном шлеме с окулярами")
+	gender = MALE
 	icon_state = "vox-medic"
 	item_state = "vox-medic"
-	desc = "An alien helmet with enormous goggled lenses."
+	desc = "Инопланетный шлем с огромными линзами-окулярами."
 	armor = list(melee = 50, bullet = 40, laser = 45, energy = 15, bomb = 25, bio = 30, rad = 30)
 
 /obj/item/clothing/suit/space/vox/medic
 	name = "alien armour"
+	cases = list("инопланетная броня", "инопланетной брони", "инопланетной броне", "инопланетную броню", "инопланетной бронёй", "инопланетной броне")
+	gender = FEMALE
 	icon_state = "vox-medic"
 	item_state = "vox-medic"
-	desc = "An almost organic looking nonhuman pressure suit."
+	desc = "Нечеловеческий герметичный скафандр, выглядящий почти органическим."
 	slowdown = 0.5
 	var/mob/living/carbon/human/wearer
 	armor = list(melee = 50, bullet = 40, laser = 45, energy = 15, bomb = 25, bio = 30, rad = 30)
@@ -219,17 +243,21 @@
 
 /obj/item/clothing/head/helmet/space/vox/stealth
 	name = "alien stealth helmet"
+	cases = list("инопланетный стелс-шлем", "инопланетного стелс-шлема", "инопланетному стелс-шлему", "инопланетный стелс-шлем", "инопланетным стелс-шлемом", "инопланетном стелс-шлеме")
+	gender = MALE
 	icon_state = "vox-stealth"
 	item_state = "vox-stealth"
-	desc = "A smoothly contoured, matte-black alien helmet."
+	desc = "Обтекаемый матово-чёрный инопланетный шлем."
 
 	armor = list(melee = 45, bullet = 20, laser = 25, energy = 5, bomb = 15, bio = 30, rad = 30)
 
 /obj/item/clothing/suit/space/vox/stealth
 	name = "alien stealth suit"
+	cases = list("инопланетный стелс-костюм", "инопланетного стелс-костюма", "инопланетному стелс-костюму", "инопланетный стелс-костюм", "инопланетным стелс-костюмом", "инопланетном стелс-костюме")
+	gender = MALE
 	icon_state = "vox-stealth"
 	item_state = "vox-stealth"
-	desc = "A sleek black suit. It seems to have a tail, and is very heavy."
+	desc = "Гладкий чёрный скафандр. Похоже, у него есть хвост, и он очень тяжёлый."
 
 	armor = list(melee = 45, bullet = 20, laser = 25, energy = 5, bomb = 15, bio = 30, rad = 30)
 
@@ -381,20 +409,26 @@
 
 /obj/item/clothing/under/vox/vox_casual
 	name = "alien clothing"
-	desc = "This doesn't look very comfortable."
+	cases = list("инопланетная одежда", "инопланетной одежды", "инопланетной одежде", "инопланетную одежду", "инопланетной одеждой", "инопланетной одежде")
+	gender = FEMALE
+	desc = "Выглядит не слишком удобно."
 	icon_state = "vox-casual-1"
 	item_state = "vox-casual-1"
 	body_parts_covered = LEGS
 
 /obj/item/clothing/under/vox/vox_robes
 	name = "alien robes"
-	desc = "Weird and flowing!"
+	cases = list("инопланетные одеяния", "инопланетных одеяний", "инопланетным одеяниям", "инопланетные одеяния", "инопланетными одеяниями", "инопланетных одеяниях")
+	gender = PLURAL
+	desc = "Странные и струящиеся!"
 	icon_state = "vox-casual-2"
 	item_state = "vox-casual-2"
 
 /obj/item/clothing/gloves/insulated/vox
-	desc = "These bizarre gauntlets seem to be fitted for... bird claws?"
+	desc = "Эти причудливые рукавицы, похоже, сшиты под... птичьи когти?"
 	name = "insulated gauntlets"
+	cases = list("изолированные перчатки воксов", "изолированных перчаток воксов", "изолированным перчаткам воксов", "изолированные перчатки воксов", "изолированными перчатками воксов", "изолированных перчатках воксов")
+	gender = PLURAL
 	icon_state = "gloves-vox"
 	item_state = "gloves-vox"
 	siemens_coefficient = 0
@@ -402,8 +436,10 @@
 	species_restricted = list(VOX , VOX_ARMALIS)
 
 /obj/item/clothing/shoes/magboots/vox
-	desc = "A pair of heavy, jagged armoured foot pieces, seemingly suitable for a velociraptor."
+	desc = "Пара тяжёлых зубчатых бронированных захватов для ног, словно созданных для велоцираптора."
 	name = "vox magclaws"
+	cases = list("магнитные когти воксов", "магнитных когтей воксов", "магнитным когтям воксов", "магнитные когти воксов", "магнитными когтями воксов", "магнитных когтях воксов")
+	gender = PLURAL
 	item_state = "boots-vox"
 	icon_state = "boots-vox"
 
