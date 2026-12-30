@@ -147,6 +147,11 @@
 		BP.transfer_identity(src)
 
 		BP.name = "[real_name]'s head"
+		if(!BP.base_cases && length(BP.cases))
+			BP.base_cases = BP.cases.Copy()
+		if(BP.base_cases)
+			BP.cases = BP.base_cases.Copy()
+			BP.append_ru_cases_suffix(" ([real_name])")
 
 		if(BP.vital)
 			death()

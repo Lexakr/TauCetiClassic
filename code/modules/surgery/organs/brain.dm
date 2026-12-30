@@ -1,6 +1,6 @@
 /obj/item/organ/internal/brain
 	name = "brain"
-	desc = "A piece of juicy meat found in a persons head."
+	desc = "Кусок сочной плоти, который можно найти в чьей-нибудь голове."
 	cases = list("мозг", "мозга", "мозгу", "мозг", "мозгом", "мозге")
 	gender = MALE
 	organ_tag = O_BRAIN
@@ -28,9 +28,12 @@
 	var/mob/living/carbon/brain/brainmob = null
 
 	var/oxy = 0
+	var/list/base_cases
 
 /obj/item/organ/internal/brain/atom_init()
 	. = ..()
+	if(length(cases))
+		base_cases = cases.Copy()
 	//Shifting the brain "mob" over to the brain object so it's easier to keep track of. --NEO
 	//WASSSSSUUUPPPP /N
 	spawn(5)
@@ -131,6 +134,11 @@
 
 /obj/item/organ/internal/brain/proc/transfer_identity(mob/living/carbon/H)
 	name = "[H]'s brain"
+	if(!base_cases && length(cases))
+		base_cases = cases.Copy()
+	if(base_cases)
+		cases = base_cases.Copy()
+		append_ru_cases_suffix(" ([H])")
 	brainmob = new(src)
 	brainmob.name = H.real_name
 	brainmob.real_name = H.real_name
@@ -183,7 +191,7 @@
 
 /obj/item/organ/internal/brain/unathi
 	icon = 'icons/obj/special_organs/unathi.dmi'
-	desc = "A smallish looking brain."
+	desc = "Довольно небольшой на вид мозг."
 
 /obj/item/organ/internal/brain/vox
 //	name = "cortical-stack"
@@ -194,7 +202,7 @@
 
 /obj/item/organ/internal/brain/skrell
 	icon = 'icons/obj/special_organs/skrell.dmi'
-	desc = "A brain with a odd division in the middle."
+	desc = "Мозг со странным разделением посередине."
 
 /obj/item/organ/internal/brain/ipc
 	name = "positronic brain"

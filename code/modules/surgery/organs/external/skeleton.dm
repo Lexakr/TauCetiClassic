@@ -116,7 +116,7 @@
 	name = "skeleton head"
 	cases = list("голова скелета", "головы скелета", "голове скелета", "голову скелета", "головой скелета", "голове скелета")
 	gender = FEMALE
-	desc = "Poor Yorick!"
+	desc = "Бедный Йорик!"
 	vital = FALSE
 	leaves_stump = FALSE
 	force = 8

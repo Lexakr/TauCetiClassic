@@ -48,7 +48,7 @@
 	cases = list("печень унатха", "печени унатха", "печени унатха", "печень унатха", "печенью унатха", "печени унатха")
 	gender = FEMALE
 	icon = 'icons/obj/special_organs/unathi.dmi'
-	desc = "A large looking liver."
+	desc = "Крупная на вид печень."
 	alcohol_intensity = 0.8
 
 /obj/item/organ/internal/liver/skrell
@@ -63,7 +63,7 @@
 	cases = list("кибернетическая печень", "кибернетической печени", "кибернетической печени", "кибернетическую печень", "кибернетической печенью", "кибернетической печени")
 	gender = FEMALE
 	icon_state = "liver-prosthetic"
-	desc = "An electronic device designed to mimic the functions of a human liver. It has better resistance to toxins compared to organic liver."
+	desc = "Электронное устройство, имитирующее функции человеческой печени. Обладает повышенной устойчивостью к токсинам по сравнению с органической печенью."
 	item_state_world = "liver-prosthetic_world"
 	origin_tech = "biotech=4"
 	status = ORGAN_ROBOT

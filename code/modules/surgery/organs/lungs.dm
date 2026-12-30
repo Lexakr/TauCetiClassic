@@ -245,7 +245,7 @@
 	name = "air capillary sack"
 	cases = list("воздушно-капиллярный мешок", "воздушно-капиллярного мешка", "воздушно-капиллярному мешку", "воздушно-капиллярный мешок", "воздушно-капиллярным мешком", "воздушно-капиллярном мешке")
 	gender = MALE
-	desc = "They're filled with dust....wow."
+	desc = "Он наполнен пылью... ого."
 	parent_bodypart = BP_GROIN
 	icon = 'icons/obj/special_organs/vox.dmi'
 	compability = list(VOX)
@@ -275,7 +275,7 @@
 
 /obj/item/organ/internal/lungs/diona
 	name = "virga inopinatus"
-	cases = list("полая ветка", "полой ветки", "полой ветки", "полую ветку", "полой веткой", "полой ветке")
+	cases = list("полая ветка", "полой ветки", "полой ветке", "полую ветку", "полой веткой", "полой ветке")
 	gender = FEMALE
 	process_accuracy = 10
 	icon = 'icons/obj/objects.dmi'
@@ -288,7 +288,7 @@
 	name = "cybernetic lungs"
 	cases = list("кибернетические лёгкие", "кибернетических лёгких", "кибернетическим лёгким", "кибернетические лёгкие", "кибернетическими лёгкими", "кибернетических лёгких")
 	gender = PLURAL
-	desc = "A cybernetic version of the lungs found in traditional humanoid entities. They have increased durability compared to organic lungs."
+	desc = "Кибернетическая версия лёгких, характерных для обычных гуманоидных существ. Обладают повышенной прочностью по сравнению с органическими лёгкими."
 	icon_state = "lungs-prosthetic"
 	item_state_world = "lungs-prosthetic_world"
 	origin_tech = "biotech=4"

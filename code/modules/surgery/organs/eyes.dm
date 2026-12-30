@@ -105,7 +105,7 @@
 	name = "strange eye"
 	cases = list("странные глаза", "странных глаз", "странным глазам", "странные глаза", "странными глазами", "странных глазах")
 	gender = PLURAL
-	desc = "A pair of eyes that copy the abilities of the Tajaran."
+	desc = "Пара глаз, копирующих способности таяран."
 	darksight = 8
 	nighteyes = TRUE
 
@@ -113,7 +113,7 @@
 	name = "shadow eyes"
 	cases = list("теневые глаза", "теневых глаз", "теневым глазам", "теневые глаза", "теневыми глазами", "теневых глазах")
 	gender = PLURAL
-	desc = "A spooky set of eyes that can bit better see in the dark."
+	desc = "Жутковатые глаза, способные немного лучше видеть в темноте."
 	darksight = 8
 
 /obj/item/organ/internal/eyes/cybernetic
@@ -121,7 +121,7 @@
 	cases = list("кибернетические глаза", "кибернетических глаз", "кибернетическим глазам", "кибернетические глаза", "кибернетическими глазами", "кибернетических глазах")
 	gender = PLURAL
 	icon_state = "eyes-prosthetic"
-	desc = "An electronic device designed to mimic the functions of a pair of human eyes. Have a built-in basic night vision device."
+	desc = "Электронное устройство, имитирующее функции человеческих глаз. Оснащено встроенным базовым прибором ночного видения."
 	item_state_world = "eyes-prosthetic_world"
 	origin_tech = "biotech=4"
 	status = ORGAN_ROBOT

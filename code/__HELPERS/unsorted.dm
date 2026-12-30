@@ -1101,6 +1101,12 @@ Turf and target are seperate in case you want to teleport some distance from a t
 
 /proc/parse_zone_ru(zone)
 	switch(zone)
+		if(BP_CHEST)
+			return "грудь"
+		if(BP_GROIN)
+			return "пах"
+		if(BP_HEAD)
+			return "голова"
 		if(BP_L_ARM)
 			return "левая рука"
 		if(BP_R_ARM)
@@ -1109,11 +1115,23 @@ Turf and target are seperate in case you want to teleport some distance from a t
 			return "левая нога"
 		if(BP_R_LEG)
 			return "правая нога"
+		if(BP_TAIL)
+			return "хвост"
+		if(BP_WINGS)
+			return "крылья"
+		if(BP_EARS)
+			return "уши"
 		else
 			return zone
 // Genitive case organs for translation
 /proc/parse_zone_ru_genitive(zone)
 	switch(zone)
+		if(BP_CHEST)
+			return "груди"
+		if(BP_GROIN)
+			return "паха"
+		if(BP_HEAD)
+			return "головы"
 		if(BP_L_ARM)
 			return "левой руки"
 		if(BP_R_ARM)
@@ -1122,6 +1140,12 @@ Turf and target are seperate in case you want to teleport some distance from a t
 			return "левой ноги"
 		if(BP_R_LEG)
 			return "правой ноги"
+		if(BP_TAIL)
+			return "хвоста"
+		if(BP_WINGS)
+			return "крыльев"
+		if(BP_EARS)
+			return "ушей"
 		else
 			return zone
 

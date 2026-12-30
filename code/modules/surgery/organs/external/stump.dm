@@ -1,7 +1,7 @@
 // Appears when you cut away limbs non-cleany, causes pain
 /obj/item/organ/external/stump
 	name = "limb stump"
-	cases = list("культя", "культи", "культе", "культю", "культей", "культе")
+	cases = list("культя", "культи", "культе", "культю", "культёй", "культе")
 	gender = FEMALE
 	icon_state = ""
 	is_stump = TRUE
@@ -11,11 +11,19 @@
 
 /obj/item/organ/external/stump/proc/copy_original_limb(obj/item/organ/external/limb)
 	name = "[limb.is_robotic_part() ? "mechanical " : ""]stump of \a [limb.name]"
-	cases = list(
-		"культя [CASE(limb, GENITIVE_CASE)]", "культи [CASE(limb, GENITIVE_CASE)]",
-		"культе [CASE(limb, GENITIVE_CASE)]", "культю [CASE(limb, GENITIVE_CASE)]",
-		"культей [CASE(limb, GENITIVE_CASE)]", "культе [CASE(limb, GENITIVE_CASE)]"
-		)
+	var/limb_gen = CASE(limb, GENITIVE_CASE)
+	if(limb.is_robotic_part())
+		set_ru_cases(list(
+			"механическая культя [limb_gen]", "механической культи [limb_gen]",
+			"механической культе [limb_gen]", "механическую культю [limb_gen]",
+			"механической культёй [limb_gen]", "механической культе [limb_gen]"
+		))
+	else
+		set_ru_cases(list(
+			"культя [limb_gen]", "культи [limb_gen]",
+			"культе [limb_gen]", "культю [limb_gen]",
+			"культёй [limb_gen]", "культе [limb_gen]"
+		))
 	limb_layer = limb.limb_layer
 	body_part = limb.body_part
 	body_zone = limb.body_zone

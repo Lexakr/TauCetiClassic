@@ -38,11 +38,11 @@
 	cases = list("почки скрелла", "почек скрелла", "почкам скрелла", "почки скрелла", "почками скрелла", "почках скрелла")
 	gender = PLURAL
 	icon = 'icons/obj/special_organs/skrell.dmi'
-	desc = "The smallest kidneys you have ever seen, it probably doesn't even work."
+	desc = "Самые маленькие почки, какие вам доводилось видеть — вероятно, они даже не работают."
 
 /obj/item/organ/internal/kidneys/diona
 	name = "vacuole"
-	cases = list("вакуоль", "вакуоли", "вакуолям", "вакуоль", "вакуолью", "вакуоли")
+	cases = list("вакуоль", "вакуоли", "вакуоли", "вакуоль", "вакуолью", "вакуоли")
 	gender = FEMALE
 	parent_bodypart = BP_GROIN
 	icon = 'icons/obj/objects.dmi'
@@ -56,7 +56,7 @@
 	cases = list("кибернетические почки", "кибернетических почек", "кибернетическим почкам", "кибернетические почки", "кибернетическими почками", "кибернетических почках")
 	gender = PLURAL
 	icon_state = "kidneys-prosthetic"
-	desc = "An electronic device designed to mimic the functions of human kidneys. They clear toxins in the blood much better than regular kidneys."
+	desc = "Электронное устройство, имитирующее функции человеческих почек. Очищает кровь от токсинов гораздо лучше обычных почек."
 	item_state_world = "kidneys-prosthetic_world"
 	origin_tech = "biotech=4"
 	status = ORGAN_ROBOT

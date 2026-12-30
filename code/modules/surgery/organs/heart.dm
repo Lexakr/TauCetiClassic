@@ -257,7 +257,7 @@
 	name = "cybernetic heart"
 	cases = list("кибернетическое сердце", "кибернетического сердца", "кибернетическому сердцу", "кибернетическое сердце", "кибернетическим сердцем", "кибернетическом сердце")
 	gender = NEUTER
-	desc = "An electronic device designed to mimic the functions of an organic human heart. It has a built-in coagulator that slows bleeding."
+	desc = "Электронное устройство, имитирующее функции органического человеческого сердца. Оснащено встроенным коагулятором, замедляющим кровотечение."
 	icon_state = "heart-prosthetic-on"
 	item_state_world = "heart-prosthetic-on_world"
 	base_icon_state = "heart-prosthetic"
@@ -273,7 +273,7 @@
 
 /obj/item/organ/internal/heart/ipc
 	name = "cooling pump"
-	cases = list("помпа системы охлаждения", "помпы системы охлаждения", "помпе системы охлаждения", "помпу системы охлаждения", "помпой системы охлаждения", "помпой системы охлаждения")
+	cases = list("помпа системы охлаждения", "помпы системы охлаждения", "помпе системы охлаждения", "помпу системы охлаждения", "помпой системы охлаждения", "помпе системы охлаждения")
 	gender = FEMALE
 
 	var/pumping_rate = 5
@@ -333,14 +333,14 @@
 	cases = list("сердце унатха", "сердца унатха", "сердцу унатха", "сердце унатха", "сердцем унатха", "сердце унатха")
 	gender = NEUTER
 	icon = 'icons/obj/special_organs/unathi.dmi'
-	desc = "A large looking heart."
+	desc = "Крупное на вид сердце."
 
 /obj/item/organ/internal/heart/skrell
 	name = "skrell heart"
 	cases = list("сердце скрелла", "сердца скрелла", "сердцу скрелла", "сердце скрелла", "сердцем скрелла", "сердце скрелла")
 	gender = NEUTER
 	icon = 'icons/obj/special_organs/skrell.dmi'
-	desc = "A stream lined heart."
+	desc = "Сердце обтекаемой формы."
 
 /obj/item/organ/internal/heart/diona
 	name = "circulatory siphonostele"
