@@ -1,6 +1,6 @@
 // Hotkeys
 /atom/movable/screen/pull
-	name = "stop pulling"
+	name = "перестать тянуть"
 	icon = 'icons/hud/screen1_Midnight.dmi'
 	icon_state = "pull1"
 	screen_loc = ui_pull_resist
@@ -20,7 +20,7 @@
 	hud.mymob.pullin = src
 
 /atom/movable/screen/equip
-	name = "equip"
+	name = "надеть"
 	icon_state = "act_equip"
 	screen_loc = ui_equip
 	plane = ABOVE_HUD_PLANE
@@ -35,7 +35,7 @@
 		H.quick_equip()
 
 /atom/movable/screen/resist
-	name = "resist"
+	name = "сопротивляться"
 	icon_state = "act_resist"
 	screen_loc = ui_pull_resist
 	plane = HUD_PLANE
@@ -48,7 +48,7 @@
 		L.resist()
 
 /atom/movable/screen/throw
-	name = "throw"
+	name = "бросить"
 	icon_state = "act_throw_off"
 	screen_loc = ui_drop_throw
 
@@ -64,7 +64,7 @@
 	hud.mymob.throw_icon = src
 
 /atom/movable/screen/drop
-	name = "drop"
+	name = "выронить"
 	icon_state = "act_drop"
 	screen_loc = ui_drop_throw
 	plane = HUD_PLANE
@@ -76,7 +76,7 @@
 
 // Status screens
 /atom/movable/screen/health
-	name = "health"
+	name = "здоровье"
 	icon = 'icons/hud/screen_gen.dmi'
 	icon_state = "health0"
 	screen_loc = ui_health
@@ -108,7 +108,7 @@
 
 /atom/movable/screen/health_doll
 	icon = 'icons/hud/screen_gen.dmi'
-	name = "health doll"
+	name = "индикатор повреждений"
 	screen_loc = ui_healthdoll
 
 	copy_flags = NONE
@@ -131,7 +131,7 @@
 	hud.mymob.healthdoll = src
 
 /atom/movable/screen/nutrition
-	name = "nutrition"
+	name = "сытость"
 	icon_state = "starving"
 	screen_loc = ui_nutrition
 
@@ -154,25 +154,25 @@
 	if(H.species.flags[IS_SYNTHETIC])
 		return
 	if(H.nutrition < NUTRITION_LEVEL_STARVING)
-		to_chat(H, "<span class='boldwarning'>You are starving to death!</span>")
+		to_chat(H, "<span class='boldwarning'>Вы умираете от голода!</span>")
 	else if(H.nutrition < NUTRITION_LEVEL_HUNGRY)
-		to_chat(H, "<span class='boldwarning'>You are starving!</span>")
+		to_chat(H, "<span class='boldwarning'>Вы истощены от голода!</span>")
 	else if(H.nutrition < NUTRITION_LEVEL_FED)
-		to_chat(H, "<span class='boldwarning'>You are very hungry.</span>")
+		to_chat(H, "<span class='boldwarning'>Вы очень голодны.</span>")
 	else if(H.nutrition < NUTRITION_LEVEL_NORMAL)
-		to_chat(H, "<span class='boldwarning'>You are hungry.</span>")
+		to_chat(H, "<span class='boldwarning'>Вы голодны.</span>")
 	else if(H.nutrition < NUTRITION_LEVEL_WELL_FED)
-		to_chat(H, "<span class='nicegreen'>You don't feel hungry.</span>")
+		to_chat(H, "<span class='nicegreen'>Вы не чувствуете голода.</span>")
 	else if(H.nutrition < NUTRITION_LEVEL_FULL)
-		to_chat(H, "<span class='nicegreen'>You feel well fed!</span>")
+		to_chat(H, "<span class='nicegreen'>Вы хорошо поели!</span>")
 	else if(H.nutrition < NUTRITION_LEVEL_FAT)
-		to_chat(H, "<span class='nicegreen'>You feel full.</span>")
+		to_chat(H, "<span class='nicegreen'>Вы сыты.</span>")
 	else
-		to_chat(H, "<span class='nicegreen'>Your belly feels great!</span>")
+		to_chat(H, "<span class='nicegreen'>Ваш желудок полон и доволен!</span>")
 
 // Gun screens
 /atom/movable/screen/gun
-	name = "gun"
+	name = "оружие"
 	icon = 'icons/hud/screen1.dmi'
 	COOLDOWN_DECLARE(gun_click_time)
 
@@ -182,18 +182,18 @@
 	if(!COOLDOWN_FINISHED(src, gun_click_time))
 		return FALSE
 	if(!istype(usr.get_active_hand(), /obj/item/weapon/gun))
-		to_chat(usr, "You need your gun in your active hand to do that!")
+		to_chat(usr, "Чтобы сделать это, возьмите оружие в активную руку!")
 		return FALSE
 	COOLDOWN_START(src, gun_click_time, 3 SECONDS) //give them 3 seconds between mode changes.
 	return TRUE
 
 /atom/movable/screen/gun/move
-	name = "Allow Walking"
+	name = "Разрешить ходьбу"
 	icon_state = "no_walk0"
 	screen_loc = ui_gun2
 
 /atom/movable/screen/gun/move/update_icon(client/client)
-	name = "[client.target_can_move ? "Disallow" : "Allow"] Walking"
+	name = "[client.target_can_move ? "Запретить" : "Разрешить"] ходьбу"
 	icon_state = "no_walk[client.target_can_move]"
 
 /atom/movable/screen/gun/move/action()
@@ -201,14 +201,14 @@
 		usr.client.AllowTargetMove()
 
 /atom/movable/screen/gun/run
-	name = "Allow Running"
+	name = "Разрешить бег"
 	icon_state = "no_run0"
 	screen_loc = ui_gun3
 
 /atom/movable/screen/gun/run/update_icon(client/client)
 	if(client.target_can_move)
 		invisibility = INVISIBILITY_NONE
-		name = "[client.target_can_run ? "Disallow" : "Allow"] Running"
+		name = "[client.target_can_run ? "Запретить" : "Разрешить"] бег"
 		icon_state = "no_run[client.target_can_run]"
 	else
 		invisibility = INVISIBILITY_ABSTRACT
@@ -218,12 +218,12 @@
 		usr.client.AllowTargetRun()
 
 /atom/movable/screen/gun/item
-	name = "Allow Item Use"
+	name = "Разрешить использование предметов"
 	icon_state = "no_item0"
 	screen_loc = ui_gun1
 
 /atom/movable/screen/gun/item/update_icon(client/client)
-	name = "[client.target_can_click ? "Disallow" : "Allow"] Item Use"
+	name = "[client.target_can_click ? "Запретить" : "Разрешить"] использование предметов"
 	icon_state = "no_item[client.target_can_click]"
 
 /atom/movable/screen/gun/item/action()
@@ -232,7 +232,7 @@
 
 // Zone selecting
 /atom/movable/screen/zone_sel
-	name = "damage zone"
+	name = "зона прицеливания"
 	icon_state = "zone_sel"
 	screen_loc = ui_zonesel
 	var/selecting = BP_CHEST
@@ -345,7 +345,7 @@
 
 // Move intent
 /atom/movable/screen/move_intent
-	name = "mov_intent"
+	name = "режим передвижения"
 	screen_loc = ui_movi
 	plane = ABOVE_HUD_PLANE
 
@@ -414,7 +414,7 @@
 
 // Holomap
 /atom/movable/screen/holomap
-	name = "holomap"
+	name = "голокарта"
 	icon = null
 	icon_state = null
 	screen_loc = ui_holomap

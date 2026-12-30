@@ -1,7 +1,7 @@
 // changeling
 /atom/movable/screen/current_sting
 	icon = 'icons/hud/screen_gen.dmi'
-	name = "current sting"
+	name = "выбранное жало"
 	screen_loc = ui_lingstingdisplay
 	plane = ABOVE_HUD_PLANE
 	invisibility = INVISIBILITY_ABSTRACT
@@ -14,7 +14,7 @@
 		U.unset_sting()
 
 /atom/movable/screen/chemical_display
-	name = "chemical storage"
+	name = "запас химикатов"
 	icon = 'icons/hud/screen_gen.dmi'
 	icon_state = "power_display"
 	screen_loc = ui_lingchemdisplay
@@ -24,8 +24,8 @@
 
 // families
 /atom/movable/screen/wanted
-	name = "NanoTrasen Alertness"
-	desc = "Shows the current level of hostility NanoTrasen is planning to rain down on you. Better be careful."
+	name = "Настороженность НаноТрейзен"
+	desc = "Показывает текущий уровень враждебности, с которым НаноТрейзен планирует обрушиться на вас. Лучше будьте осторожны."
 	icon = 'icons/obj/gang/wanted_160x32.dmi'
 	icon_state = "wanted_0"
 	screen_loc = ui_wanted_lvl

@@ -6,7 +6,7 @@
 	copy_flags = NONE
 
 /atom/movable/screen/essence/voice
-	name = "Voice"
+	name = "Голос"
 	screen_loc = ui_rhand
 
 /atom/movable/screen/essence/voice/update_icon(mob/living/parasite/essence/mymob)
@@ -23,13 +23,13 @@
 	if(!E.host)
 		return
 	if(!(E.flags_allowed & ESSENCE_SELF_VOICE))
-		to_chat(E, "<span class='userdanger'>Your host forbade you speaking with your voice.</span>")
+		to_chat(E, "<span class='userdanger'>Ваш носитель запретил вам говорить собственным голосом.</span>")
 		return
 	E.self_voice = !E.self_voice
 	update_icon(usr)
 
 /atom/movable/screen/essence/phantom
-	name = "Phantom"
+	name = "Фантом"
 	screen_loc = ui_lhand
 
 /atom/movable/screen/essence/phantom/update_icon(mob/living/parasite/essence/mymob)
@@ -46,7 +46,7 @@
 	if(!E.host)
 		return
 	if(!(E.flags_allowed & ESSENCE_PHANTOM))
-		to_chat(E, "<span class='userdanger'>Your host forbade you own phantom.</span>")
+		to_chat(E, "<span class='userdanger'>Ваш носитель запретил вам использовать фантома.</span>")
 		return
 	if(E.phantom.showed)
 		E.phantom.hide_phantom()
@@ -54,7 +54,7 @@
 		E.phantom.show_phantom()
 
 /atom/movable/screen/essence/ling_abilities
-	name = "Host Abilities"
+	name = "Способности носителя"
 	icon_state = "power_list"
 	screen_loc = ui_belt
 
@@ -67,12 +67,12 @@
 		if(P.genomecost < 1)
 			continue
 		dat += "[P.name]<br>"
-	var/datum/browser/popup = new(E, "ling_abilities", "Host Abilities", 140)
+	var/datum/browser/popup = new(E, "ling_abilities", "Способности носителя", 140)
 	popup.set_content(dat)
 	popup.open()
 
 /atom/movable/screen/essence/return_to_body
-	name = "Return to Body"
+	name = "Вернуться в тело"
 	icon_state = "facingOLD"
 	screen_loc = ui_zonesel
 

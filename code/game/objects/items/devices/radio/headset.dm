@@ -44,25 +44,25 @@
 /obj/item/device/radio/headset/attackby(obj/item/I, mob/user, params)
 	if(istype(I, /obj/item/device/radio_grid))
 		if(grid)
-			to_chat(user, "<span class='userdanger'>There is already installed Shielded grid!</span>")
+			to_chat(user, "<span class='userdanger'>Экранирующая сетка уже установлена!</span>")
 			return
-		to_chat(user, "<span class='notice'>You attach [I] to [src]!</span>")
+		to_chat(user, "<span class='notice'>Вы прикрепляете [CASE(I, ACCUSATIVE_CASE)] к [CASE(src, DATIVE_CASE)]!</span>")
 		user.drop_from_inventory(I)
 		var/obj/item/device/radio_grid/new_grid = I
 		new_grid.attach(src)
 
 	else if(iscutter(I))
 		if(!grid)
-			to_chat(user, "<span class='userdanger'>Nothing to cut here!</span>")
+			to_chat(user, "<span class='userdanger'>Здесь нечего перерезать!</span>")
 			return
-		to_chat(user, "<span class='notice'>You pop out Shielded grid from [src]!</span>")
+		to_chat(user, "<span class='notice'>Вы снимаете экранирующую сетку с [CASE(src, GENITIVE_CASE)]!</span>")
 
 		var/obj/item/device/radio_grid/new_grid = new(get_turf(loc))
 		new_grid.dettach(src)
 
 	else if(isscrewing(I))
 		if(!keyslot1 && !keyslot2)
-			to_chat(user, "<span class='notice'>This headset doesn't have any encryption keys!  How useless...</span>")
+			to_chat(user, "<span class='notice'>В [CASE(src, PREPOSITIONAL_CASE)] нет ключей шифрования! Как бесполезно...</span>")
 			return
 
 		for(var/ch_name in channels)
@@ -77,11 +77,11 @@
 			keyslot2 = null
 		recalculateChannels()
 		playsound(user, 'sound/items/Screwdriver.ogg', VOL_EFFECTS_MASTER)
-		to_chat(user, "<span class='notice'>You pop out the encryption keys in the headset!</span>")
+		to_chat(user, "<span class='notice'>Вы извлекаете ключи шифрования из [CASE(src, GENITIVE_CASE)]!</span>")
 
 	else if(istype(I, /obj/item/device/encryptionkey))
 		if(keyslot1 && keyslot2)
-			to_chat(user, "<span class='notice'>The headset can't hold another key!</span>")
+			to_chat(user, "<span class='notice'>В [CASE(src, ACCUSATIVE_CASE)] нельзя вставить ещё один ключ!</span>")
 			return
 		if(!keyslot1)
 			user.drop_from_inventory(I, src)

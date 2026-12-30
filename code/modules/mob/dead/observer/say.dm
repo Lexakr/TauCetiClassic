@@ -14,7 +14,7 @@
 
 	if(client)
 		if(client.prefs.muted & MUTE_OOC || IS_ON_ADMIN_CD(client, ADMIN_CD_OOC))
-			to_chat(src, "<span class='alert'>You cannot emote in deadchat (muted).</span>")
+			to_chat(src, "<span class='alert'>Вы не можете использовать эмоции в чате мёртвых (мут).</span>")
 			return
 
 		if(client.handle_spam_prevention(message, ADMIN_CD_OOC))

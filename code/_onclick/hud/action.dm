@@ -10,7 +10,7 @@
 
 
 /datum/action
-	var/name = "Generic Action"
+	var/name = "Действие"
 	var/action_type = AB_ITEM
 	var/atom/movable/target = null
 	var/check_flags = 0
@@ -213,7 +213,7 @@
 
 //Hide/Show Action Buttons ... Button
 /atom/movable/screen/movable/action_button/hide_toggle
-	name = "Hide Buttons"
+	name = "Скрыть кнопки"
 	icon = 'icons/hud/actions.dmi'
 	icon_state = "bg_default"
 	var/hidden = 0
@@ -223,9 +223,9 @@
 
 	hidden = usr.hud_used.action_buttons_hidden
 	if(hidden)
-		name = "Show Buttons"
+		name = "Показать кнопки"
 	else
-		name = "Hide Buttons"
+		name = "Скрыть кнопки"
 	UpdateIcon()
 	usr.update_action_buttons()
 

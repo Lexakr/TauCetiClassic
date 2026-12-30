@@ -5,7 +5,7 @@
 	flick(icon_state + "_anim", src)
 
 /atom/movable/screen/ghost/jumptomob
-	name = "Jump to mob"
+	name = "Перейти к мобу"
 	icon_state = "jumptomob"
 	screen_loc = ui_ghost_jumptomob
 
@@ -14,7 +14,7 @@
 	G.jumptomob()
 
 /atom/movable/screen/ghost/orbit
-	name = "Orbit"
+	name = "Наблюдать"
 	icon_state = "orbit"
 	screen_loc = ui_ghost_orbit
 
@@ -23,7 +23,7 @@
 	G.follow()
 
 /atom/movable/screen/ghost/reenter_corpse
-	name = "Reenter corpse"
+	name = "Вернуться в тело"
 	icon_state = "reenter_corpse"
 	screen_loc = ui_ghost_reenter_corpse
 
@@ -32,7 +32,7 @@
 	G.reenter_corpse()
 
 /atom/movable/screen/ghost/teleport
-	name = "Teleport"
+	name = "Телепорт"
 	icon_state = "teleport"
 	screen_loc = ui_ghost_teleport
 
@@ -41,7 +41,7 @@
 	G.dead_tele()
 
 /atom/movable/screen/ghost/mafia
-	name = "Mafia Signup"
+	name = "Запись в Мафию"
 	icon_state = "mafia"
 	screen_loc = ui_ghost_mafia
 
@@ -50,7 +50,7 @@
 	G.mafia_signup()
 
 /atom/movable/screen/ghost/spawners_menu
-	name = "Spawners menu"
+	name = "Меню спавнеров"
 	icon_state = "spawners"
 	screen_loc = ui_ghost_spawners_menu
 
@@ -59,7 +59,7 @@
 	observer.open_spawners_menu()
 
 /atom/movable/screen/ghost/toggle_darkness
-	name = "Toggle Darkness"
+	name = "Переключить темноту"
 	icon_state = "toggle_darkness"
 	screen_loc = ui_ghost_toggle_darkness
 

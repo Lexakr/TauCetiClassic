@@ -232,7 +232,7 @@ var/global/message_delay = 0 // To make sure restarting the recentmessages list 
 /proc/Broadcast_Message(datum/radio_frequency/connection, mob/M,
 						vmask, vmessage, obj/item/device/radio/radio,
 						message, name, job, realname, vname,
-						data, compression, list/level, freq, verbage = "says", datum/language/speaking = null)
+						data, compression, list/level, freq, verbage = "говорит", datum/language/speaking = null)
 
 
   /* ###### Prepare the radio connection ###### */
@@ -355,29 +355,29 @@ var/global/message_delay = 0 // To make sure restarting the recentmessages list 
 		switch(display_freq)
 
 			if(SYND_FREQ)
-				freq_text = "#unkn"
+				freq_text = "#неизв"
 			if(HEIST_FREQ)
-				freq_text = "Shoal"
+				freq_text = "Стая"
 			if(COMM_FREQ)
-				freq_text = "Command"
+				freq_text = "Командование"
 			if(SCI_FREQ)
-				freq_text = "Science"
+				freq_text = "Наука"
 			if(MED_FREQ)
-				freq_text = "Medical"
+				freq_text = "Медицина"
 			if(ENG_FREQ)
-				freq_text = "Engineering"
+				freq_text = "Инженерия"
 			if(SEC_FREQ)
-				freq_text = "Security"
+				freq_text = "СБ"
 			if(SUP_FREQ)
-				freq_text = "Supply"
+				freq_text = "Снабжение"
 			if(1341)
-				freq_text = "Special Ops"
+				freq_text = "Спецоперации"
 			if(1245)
-				freq_text = "Velocity"
+				freq_text = "Велосити"
 			if(1345)
-				freq_text = "Response Team"
+				freq_text = "ОБР"
 			if(1447)
-				freq_text = "AI Private"
+				freq_text = "Канал ИИ"
 		//There's probably a way to use the list var of channels in code\game\communications.dm to make the dept channels non-hardcoded, but I wasn't in an experimentive mood. --NEO
 
 
@@ -430,7 +430,7 @@ var/global/message_delay = 0 // To make sure restarting the recentmessages list 
 		var/part_a = "<span class='[part_a_span]'><span class='name'>" // goes in the actual output
 		var/part_b_extra = ""
 		if(data == BROADCAST_MODE_SYNDICATE) // intercepted radio message
-			part_b_extra = " <i>(Intercepted)</i>"
+			part_b_extra = " <i>(Перехвачено)</i>"
 		var/part_b = "</span><b> \[[freq_text]\][part_b_extra]</b> <span class='message'>" // Tweaked for security headsets -- TLE
 		var/part_c = "</span></span>"
 
@@ -440,7 +440,7 @@ var/global/message_delay = 0 // To make sure restarting the recentmessages list 
 		if(M)
 			quotedmsg = M.say_quote(message)
 		else
-			quotedmsg = "says, \"[message]\""
+			quotedmsg = "говорит, \"[message]\""
 
 		// --- This following recording is intended for research and feedback in the use of department radio channels ---
 
@@ -620,21 +620,21 @@ var/global/message_delay = 0 // To make sure restarting the recentmessages list 
 		switch(display_freq)
 
 			if(SYND_FREQ)
-				freq_text = "#unkn"
+				freq_text = "#неизв"
 			if(HEIST_FREQ)
-				freq_text = "Shoal"
+				freq_text = "Стая"
 			if(COMM_FREQ)
-				freq_text = "Command"
+				freq_text = "Командование"
 			if(1351)
-				freq_text = "Science"
+				freq_text = "Наука"
 			if(1355)
-				freq_text = "Medical"
+				freq_text = "Медицина"
 			if(1357)
-				freq_text = "Engineering"
+				freq_text = "Инженерия"
 			if(1359)
-				freq_text = "Security"
+				freq_text = "СБ"
 			if(1347)
-				freq_text = "Supply"
+				freq_text = "Снабжение"
 		//There's probably a way to use the list var of channels in code\game\communications.dm to make the dept channels non-hardcoded, but I wasn't in an experimentive mood. --NEO
 
 
@@ -659,7 +659,7 @@ var/global/message_delay = 0 // To make sure restarting the recentmessages list 
 		var/part_a = "<span class='[part_a_span]'><span class='name'>" // goes in the actual output
 		var/part_b_extra = ""
 		if(data == BROADCAST_MODE_SYNDICATE) // intercepted radio message
-			part_b_extra = " <i>(Intercepted)</i>"
+			part_b_extra = " <i>(Перехвачено)</i>"
 		var/part_b = "</span><b> \[[freq_text]\][part_b_extra]</b> <span class='message'>" // Tweaked for security headsets -- TLE
 		var/part_c = "</span></span>"
 

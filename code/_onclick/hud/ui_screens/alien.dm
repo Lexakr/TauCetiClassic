@@ -7,7 +7,7 @@
 	icon = 'icons/hud/screen1_xeno.dmi'
 
 /atom/movable/screen/xenomorph/plasma_display
-	name = "plasma stored"
+	name = "запас плазмы"
 	icon_state = "power_display3"
 	screen_loc = ui_alienplasmadisplay
 
@@ -21,7 +21,7 @@
 	update_icon(hud.mymob)
 
 /atom/movable/screen/xenomorph/nightvision
-	name = "toggle night-vision"
+	name = "ночное зрение"
 	icon_state = "nightvision1"
 	screen_loc = ui_alien_nightvision
 
@@ -36,7 +36,7 @@
 
 // adult xenos screes
 /atom/movable/screen/xenomorph/leap
-	name = "toggle leap"
+	name = "прыжок"
 	icon_state = "leap_off"
 	screen_loc = ui_storage2
 
@@ -53,7 +53,7 @@
 	hud.mymob.leap_icon = src
 
 /atom/movable/screen/xenomorph/neurotoxin
-	name = "toggle neurotoxin"
+	name = "нейротоксин"
 	icon_state = "neurotoxin0"
 	screen_loc = ui_storage1
 
@@ -67,7 +67,7 @@
 
 // larva
 /atom/movable/screen/inventory/larva_mouth
-	name = "mouth"
+	name = "пасть"
 	icon = 'icons/hud/screen1_xeno.dmi'
 	icon_state = "hand_larva_active"
 	screen_loc = ui_rhand
@@ -79,7 +79,7 @@
 
 // facehugger
 /atom/movable/screen/inventory/tail
-	name = "tail"
+	name = "хвост"
 	icon = 'icons/hud/screen1_xeno.dmi'
 	icon_state = "hand_tail_active"
 	screen_loc = ui_rhand

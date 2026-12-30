@@ -9,7 +9,7 @@
 	hand_index = 0
 
 /atom/movable/screen/inventory/corgi_neck
-	name = "neck"
+	name = "шея"
 	icon_state = "id"
 	screen_loc = ui_ian_neck
 	slot_id = SLOT_IAN_NECK
@@ -18,7 +18,7 @@
 	screen_loc = ui_drop_throw
 
 /atom/movable/screen/corgi/ability
-	name = "toggle licking or sniffing"
+	name = "лизать или нюхать"
 	icon_state = "ability0"
 	screen_loc = ui_ian_ability
 
@@ -35,27 +35,27 @@
 	if(IAN.stat != CONSCIOUS)
 		return
 
-	switch(tgui_alert(usr, "Do you want to lick or sniff something?",, list("Nothing","Tongue","Nose")))
-		if("Nothing")
+	switch(tgui_alert(usr, "Хотите что-нибудь лизнуть или понюхать?",, list("Ничего", "Язык", "Нос")))
+		if("Ничего")
 			if(IAN.ian_action == IAN_STANDARD) // Do nothing, if we already using this mode.
 				return
 			IAN.nose_memory = null
-			to_chat(IAN, "<span class='notice'>Click action is now back to normal.</span>")
+			to_chat(IAN, "<span class='notice'>Обычное действие по клику восстановлено.</span>")
 			IAN.ian_action = IAN_STANDARD
-		if("Tongue")
+		if("Язык")
 			if(IAN.ian_action == IAN_LICK)
 				return
-			to_chat(IAN, "<span class='notice'>I want lick something!</span>") //>_<, you dummy!
+			to_chat(IAN, "<span class='notice'>Хочу что-нибудь лизнуть!</span>") //>_<, you dummy!
 			IAN.ian_action = IAN_LICK
-		if("Nose")
+		if("Нос")
 			if(IAN.ian_action == IAN_SNIFF)
 				return
-			to_chat(IAN, "<span class='notice'>I want sniff something! (Click yourself to drop current smell)</span>")
+			to_chat(IAN, "<span class='notice'>Хочу что-нибудь понюхать! (Нажмите на себя, чтобы сбросить текущий запах)</span>")
 			IAN.ian_action = IAN_SNIFF
 	update_icon(IAN)
 
 /atom/movable/screen/corgi/stamina_bar
-	name = "stamina"
+	name = "выносливость"
 	icon = 'icons/effects/staminabar.dmi'
 	icon_state = "stam_bar_100"
 	screen_loc = ui_stamina
@@ -71,7 +71,7 @@
 	update_icon(hud.mymob)
 
 /atom/movable/screen/corgi/sit_lie
-	name = "pose selector"
+	name = "выбор позы"
 	icon_state = "sit_lie"
 	screen_loc = ui_ian_pselect
 

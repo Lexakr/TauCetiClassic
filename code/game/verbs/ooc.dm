@@ -7,7 +7,7 @@ var/global/bridge_ooc_colour = "#7b804f"
 	set category = "OOC"
 
 	if(say_disabled)	//This is here to try to identify lag problems
-		to_chat(usr, "<span class='red'>Speech is currently admin-disabled.</span>")
+		to_chat(usr, "<span class='red'>Речь сейчас отключена администрацией.</span>")
 		return
 
 	if(!mob)
@@ -18,29 +18,29 @@ var/global/bridge_ooc_colour = "#7b804f"
 	if(!msg)	return
 
 	if(!(prefs.chat_toggles & CHAT_OOC))
-		to_chat(src, "<span class='red'>You have OOC muted.</span>")
+		to_chat(src, "<span class='red'>У вас отключён OOC.</span>")
 		return
 
 	if(prefs.muted & MUTE_OOC || IS_ON_ADMIN_CD(src, ADMIN_CD_OOC))
-		to_chat(src, "<span class='red'>You cannot use OOC (muted).</span>")
+		to_chat(src, "<span class='red'>Вы не можете использовать OOC (мут).</span>")
 		return
 
 	if(!holder)
 
 		if(!dooc_allowed && (mob.stat == DEAD))
-			to_chat(usr, "<span class='red'>OOC for dead mobs has been turned off.</span>")
+			to_chat(usr, "<span class='red'>OOC для мёртвых игроков отключён.</span>")
 			return
 		if(!ooc_allowed) // can be disabled globally, or autodisabled for round only
-			var/user_message = "OOC is globally muted."
+			var/user_message = "OOC глобально отключён."
 
 			if(config.ooc_round_autotoggle && SSticker.current_state == GAME_STATE_PLAYING) //disabled for round only
-				user_message += " Try again after the round ends."
+				user_message += " Попробуйте снова после окончания раунда."
 
 			if(looc_allowed)
 				if(istype(mob, /mob/dead/new_player))
-					user_message += "<br>While in lobby, you can still use LOOC to chat with others people in lobby."
+					user_message += "<br>Находясь в лобби, вы всё ещё можете использовать LOOC для общения с другими игроками в лобби."
 				else
-					user_message += "<br>You can still use LOOC to chat with others people in view."
+					user_message += "<br>Вы всё ещё можете использовать LOOC для общения с игроками в поле зрения."
 
 			to_chat(src, "<span class='red'>[user_message]</span>")
 			return
@@ -48,7 +48,7 @@ var/global/bridge_ooc_colour = "#7b804f"
 		if(handle_spam_prevention(msg,ADMIN_CD_OOC))
 			return
 		if(findtext(msg, "byond://"))
-			to_chat(src, "<b>Advertising other servers is not allowed.</b>")
+			to_chat(src, "<b>Реклама других серверов запрещена.</b>")
 			log_admin("[key_name(src)] has attempted to advertise in OOC: [msg]")
 			message_admins("[key_name_admin(src)] has attempted to advertise in OOC: [msg]")
 			return
@@ -113,10 +113,10 @@ var/global/bridge_ooc_colour = "#7b804f"
 	set category = "OOC"
 
 	if(!supporter)
-		to_chat(usr, "<span class='warning'>This is only for [config.donate_info_url ? "<a href='[config.donate_info_url]'>supporters</a>" : "supporters"][config.allow_byond_membership ? " <a href='http://www.byond.com/membership'>and Byond Members</a>" : ""].</span>")
+		to_chat(usr, "<span class='warning'>Эта функция доступна только для [config.donate_info_url ? "<a href='[config.donate_info_url]'>поддержавших проект</a>" : "поддержавших проект"][config.allow_byond_membership ? " <a href='http://www.byond.com/membership'>и подписчиков BYOND</a>" : ""].</span>")
 		return
 
-	var/new_ooccolor = input(src, "Please select your OOC colour.", "OOC colour") as color|null
+	var/new_ooccolor = input(src, "Выберите цвет вашего OOC.", "Цвет OOC") as color|null
 	if(new_ooccolor)
 		prefs.ooccolor = normalize_color(new_ooccolor)
 		prefs.save_preferences()
@@ -127,7 +127,7 @@ var/global/bridge_ooc_colour = "#7b804f"
 	set category = "OOC"
 
 	if(say_disabled)	//This is here to try to identify lag problems
-		to_chat(usr, "<span class='red'>Speech is currently admin-disabled.</span>")
+		to_chat(usr, "<span class='red'>Речь сейчас отключена администрацией.</span>")
 		return
 
 	if(!mob)	return
@@ -136,23 +136,23 @@ var/global/bridge_ooc_colour = "#7b804f"
 	if(!msg)	return
 
 	if(!(prefs.chat_toggles & CHAT_LOOC))
-		to_chat(src, "<span class='red'>You have LOOC muted.</span>")
+		to_chat(src, "<span class='red'>У вас отключён LOOC.</span>")
 		return
 
 	if(!holder)
 		if(!looc_allowed)
-			to_chat(src, "<span class='red'>LOOC is globally muted</span>")
+			to_chat(src, "<span class='red'>LOOC глобально отключён.</span>")
 			return
 		if(!dooc_allowed && (mob.stat == DEAD))
-			to_chat(usr, "<span class='red'>OOC for dead mobs has been turned off.</span>")
+			to_chat(usr, "<span class='red'>OOC для мёртвых игроков отключён.</span>")
 			return
 		if(prefs.muted & MUTE_OOC || IS_ON_ADMIN_CD(src, ADMIN_CD_OOC))
-			to_chat(src, "<span class='red'>You cannot use OOC (muted).</span>")
+			to_chat(src, "<span class='red'>Вы не можете использовать OOC (мут).</span>")
 			return
 		if(handle_spam_prevention(msg,ADMIN_CD_OOC))
 			return
 		if(findtext(msg, "byond://"))
-			to_chat(src, "<B>Advertising other servers is not allowed.</B>")
+			to_chat(src, "<B>Реклама других серверов запрещена.</B>")
 			log_admin("[key_name(src)] has attempted to advertise in OOC: [msg]")
 			message_admins("[key_name_admin(src)] has attempted to advertise in OOC: [msg]")
 			return
@@ -163,7 +163,7 @@ var/global/bridge_ooc_colour = "#7b804f"
 		display_name = holder.fakekey
 		is_fake_key = TRUE
 	if(isobserver(mob))
-		display_name = "(Ghost) [key]"
+		display_name = "(Призрак) [key]"
 	else if(prefs.chat_toggles & CHAT_CKEY)
 		display_name += " ([key])"
 
@@ -176,7 +176,7 @@ var/global/bridge_ooc_colour = "#7b804f"
 	// so currently admins can't jump to lobby location for lobby looc
 	if(isnewplayer(mob))
 		heard = new_player_list
-		prefix = "(LOBBY)[prefix]"
+		prefix = "(ЛОББИ)[prefix]"
 	else
 		heard = get_mobs_in_view(7, src.mob)
 
@@ -209,7 +209,8 @@ var/global/bridge_ooc_colour = "#7b804f"
 	set category = "OOC"
 
 	if(last_ui_resource_send > world.time)
-		to_chat(usr, "<span class='warning'>You requested your TGUI/NanoUI resource files too quickly. This will reload your NanoUI and TGUI/NanoUI resources. If you have any open UIs this may break them. Please try again in [(last_ui_resource_send - world.time)/10] seconds.</span>")
+		var/wait_sec = round((last_ui_resource_send - world.time) / 10, 0.1)
+		to_chat(usr, "<span class='warning'>Вы слишком часто запрашиваете файлы ресурсов TGUI/NanoUI. Это перезагрузит ваши ресурсы NanoUI и TGUI. Если у вас есть открытые окна интерфейсов, они могут перестать работать. Повторите попытку через [wait_sec] [PLUR_SECONDS_IN(wait_sec)].</span>")
 		return
 	last_ui_resource_send = world.time + 60 SECONDS
 
@@ -225,7 +226,7 @@ var/global/bridge_ooc_colour = "#7b804f"
 	get_asset_datum(/datum/asset/nanoui)
 	get_asset_datum(/datum/asset/simple/tgui)
 
-	to_chat(src, "<span class='notice'>UI resource files resent successfully. If you are still having issues, please try manually clearing your BYOND cache.</span>")
+	to_chat(src, "<span class='notice'>Файлы ресурсов интерфейса успешно отправлены повторно. Если проблема сохраняется, попробуйте вручную очистить кэш BYOND.</span>")
 
 /client/verb/show_test_merges()
 	set name = "Show Test Merges"
@@ -233,10 +234,10 @@ var/global/bridge_ooc_colour = "#7b804f"
 	set category = "OOC"
 
 	if(!test_merges)
-		to_chat(src, "<div class='test_merges'>No test merges are currently active</div>")
+		to_chat(src, "<div class='test_merges'>Сейчас нет активных тест-мерджей.</div>")
 		return
 
-	var/joined_text = "[EMBED_TIP("<b>Test merged PRs</b>", "Данные изменения временно залиты на сервер, для теста перед окончательным принятием изменений или сбора отзывов")]<b>:</b><br>"
+	var/joined_text = "[EMBED_TIP("<b>Тест-мерджи PR</b>", "Данные изменения временно залиты на сервер для теста перед окончательным принятием изменений или сбора отзывов")]<b>:</b><br>"
 	var/is_loading = FALSE
 	for(var/pr in test_merges)
 		if(test_merges[pr])
@@ -245,6 +246,6 @@ var/global/bridge_ooc_colour = "#7b804f"
 				is_loading = TRUE
 
 	if(is_loading)
-		joined_text += "<br><i>You can use OOC - Show Test Merges a bit later for more information about current test merges.</i>"
+		joined_text += "<br><i>Вы можете использовать OOC — Show Test Merges чуть позже, чтобы получить подробную информацию о текущих тест-мерджах.</i>"
 
 	to_chat(src, "<div class='test_merges'>[joined_text]</div>")

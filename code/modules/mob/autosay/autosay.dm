@@ -6,4 +6,4 @@
 	invisibility = 101 // No one can see us
 
 /mob/autosay/say_quote(text)
-	return "says, \"[text]\""
+	return "говорит, \"[text]\""

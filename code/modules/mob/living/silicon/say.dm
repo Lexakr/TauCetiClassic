@@ -2,11 +2,11 @@
 	var/ending = copytext(text, -1)
 
 	if (ending == "?")
-		return "queries"
+		return "запрашивает"
 	else if (ending == "!")
-		return "declares"
+		return "заявляет"
 
-	return "states"
+	return "сообщает"
 
 #define IS_AI 1
 #define IS_ROBOT 2
@@ -73,12 +73,12 @@
 			message = trim(copytext(message,2 + length(message[2])))
 
 	if(message_mode && bot_type == IS_ROBOT && message_mode != "binary" && !R.is_component_functioning("radio"))
-		to_chat(src, "<span class='warning'>Your radio isn't functional at this time.</span>")
+		to_chat(src, "<span class='warning'>Ваш радиопередатчик сейчас не работает.</span>")
 		return
 	if(bot_type == IS_ROBOT && message_mode != "binary")
 		var/datum/robot_component/radio/RA = R.get_component("radio")
 		if (!R.cell_use_power(RA.active_usage))
-			to_chat(usr, "<span class='warning'>Not enough power to transmit message.</span>")
+			to_chat(usr, "<span class='warning'>Недостаточно заряда для передачи сообщения.</span>")
 			return
 
 	//parse language key and consume it
@@ -109,18 +109,18 @@
 			switch(bot_type)
 				if(IS_ROBOT)
 					if(!R.is_component_functioning("comms"))
-						to_chat(src, "<span class='warning'>Your binary communications component isn't functional.</span>")
+						to_chat(src, "<span class='warning'>Ваш модуль бинарной связи не работает.</span>")
 						return
 					var/datum/robot_component/binary_communication/B = R.get_component("comms")
 					if(!R.cell_use_power(B.active_usage))
-						to_chat(src, "<span class='warning'>Not enough power to transmit message.</span>")
+						to_chat(src, "<span class='warning'>Недостаточно заряда для передачи сообщения.</span>")
 						return
 				if(IS_PAI)
-					to_chat(src, "You do not appear to have that function")
+					to_chat(src, "Похоже, у вас нет этой функции.")
 					return
 				if(IS_AI)
 					if (AI.aiRadio.disabledAi)
-						to_chat(src, "<span class='warning'>System Error - Transceiver Disabled</span>")
+						to_chat(src, "<span class='warning'>Системная ошибка — приёмопередатчик отключён.</span>")
 						return
 
 			robot_talk(message)
@@ -129,7 +129,7 @@
 			switch(bot_type)
 				if(IS_AI)
 					if (AI.aiRadio.disabledAi)
-						to_chat(src, "<span class='warning'>System Error - Transceiver Disabled</span>")
+						to_chat(src, "<span class='warning'>Системная ошибка — приёмопередатчик отключён.</span>")
 						return
 					else
 						log_say("[key_name(src)] : \[[A.name][message_mode?"/[message_mode]":""]\]]: [message]")
@@ -147,7 +147,7 @@
 				switch(bot_type)
 					if(IS_AI)
 						if (AI.aiRadio.disabledAi)
-							to_chat(src, "<span class='warning'>System Error - Transceiver Disabled</span>")
+							to_chat(src, "<span class='warning'>Системная ошибка — приёмопередатчик отключён.</span>")
 							return
 						else
 							log_say("[key_name(src)] : \[[A.name][message_mode?"/[message_mode]":""]\]]: [message]")
@@ -184,11 +184,11 @@
 		if(speaking)
 			rendered_a = "<span class='game say'><span class='name'>[name]</span> [speaking.format_message(message, verb)]</span>"
 			rendered_b = "<span class='game say'><span class='name'>[voice_name]</span> [speaking.format_message(message_stars, verb)]</span>"
-			to_chat(src, "<i><span class='game say'>Holopad transmitted, <span class='name'>[real_name]</span> [speaking.format_message(message, verb)]</span></i>")//The AI can "hear" its own message.
+			to_chat(src, "<i><span class='game say'>Передано через голопад, <span class='name'>[real_name]</span> [speaking.format_message(message, verb)]</span></i>")//The AI can "hear" its own message.
 		else
 			rendered_a = "<span class='game say'><span class='name'>[name]</span> [verb], <span class='message'>\"[message]\"</span></span>"
 			rendered_b = "<span class='game say'><span class='name'>[voice_name]</span> [verb], <span class='message'>\"[message_stars]\"</span></span>"
-			to_chat(src, "<i><span class='game say'>Holopad transmitted, <span class='name'>[real_name]</span> [verb], <span class='message'><span class='body'>\"[message]\"</span></span></span></i>")//The AI can "hear" its own message.
+			to_chat(src, "<i><span class='game say'>Передано через голопад, <span class='name'>[real_name]</span> [verb], <span class='message'><span class='body'>\"[message]\"</span></span></span></i>")//The AI can "hear" its own message.
 
 		for(var/mob/M in hearers(T.loc))//The location is the object, default distance.
 			if(M.say_understands(src))//If they understand AI speak. Humans and the like will be able to.
@@ -198,7 +198,7 @@
 		/*Radios "filter out" this conversation channel so we don't need to account for them.
 		This is another way of saying that we won't bother dealing with them.*/
 	else
-		to_chat(src, "No holopad connected.")
+		to_chat(src, "Голопад не подключён.")
 		return
 	return 1
 
@@ -215,12 +215,12 @@
 	var/verb = say_quote(message)
 
 
-	var/rendered = "<i><span class='binarysay'>Robotic Talk, <span class='name'>[name]</span> <span class='message'>[verb], \"[message]\"</span></span></i>"
+	var/rendered = "<i><span class='binarysay'>Бинарный канал, <span class='name'>[name]</span> <span class='message'>[verb], \"[message]\"</span></span></i>"
 
 	for (var/mob/living/S in alive_mob_list)
 		if(S.robot_talk_understand && (S.robot_talk_understand == robot_talk_understand)) // This SHOULD catch everything caught by the one below, but I'm not going to change it.
 			if(istype(S , /mob/living/silicon/ai))
-				var/renderedAI = "<i><span class='binarysay'>Robotic Talk, <a href='byond://?src=\ref[S];track2=\ref[S];track=\ref[src];trackname=[html_encode(src.name)]'><span class='name'>[name]</span></a> <span class='message'>[verb], \"[message]\"</span></span></i>"
+				var/renderedAI = "<i><span class='binarysay'>Бинарный канал, <a href='byond://?src=\ref[S];track2=\ref[S];track=\ref[src];trackname=[html_encode(src.name)]'><span class='name'>[name]</span></a> <span class='message'>[verb], \"[message]\"</span></span></i>"
 				S.show_message(renderedAI, SHOWMSG_AUDIO)
 			else if(isbrain(S))
 				S.show_message(rendered, SHOWMSG_AUDIO)
@@ -236,7 +236,7 @@
 
 		else if (S.binarycheck())
 			if(istype(S , /mob/living/silicon/ai))
-				var/renderedAI = "<i><span class='binarysay'>Robotic Talk, <a href='byond://?src=\ref[S];track2=\ref[S];track=\ref[src];trackname=[html_encode(src.name)]'><span class='name'>[name]</span></a> <span class='message'>[verb], \"[message]\"</span></span></i>"
+				var/renderedAI = "<i><span class='binarysay'>Бинарный канал, <a href='byond://?src=\ref[S];track2=\ref[S];track=\ref[src];trackname=[html_encode(src.name)]'><span class='name'>[name]</span></a> <span class='message'>[verb], \"[message]\"</span></span></i>"
 				S.show_message(renderedAI, SHOWMSG_AUDIO)
 			else
 				S.show_message(rendered, SHOWMSG_AUDIO)
@@ -250,15 +250,15 @@
 			heard += M
 	if (length(heard))
 		var/message_beep
-		verb = "beeps"
-		message_beep = "beep beep beep"
+		verb = "пищит"
+		message_beep = "бип-бип-бип"
 
 		rendered = "<i><span class='binarysay'><span class='name'>[voice_name]</span> <span class='message'>[verb], \"[message_beep]\"</span></span></i>"
 
 		for (var/mob/M in heard)
 			M.show_message(rendered, SHOWMSG_AUDIO)
 
-	rendered = "<i><span class='binarysay'>Robotic Talk, <span class='name'>[name]</span> <span class='message'>[verb], \"[message]\"</span></span></i>"
+	rendered = "<i><span class='binarysay'>Бинарный канал, <span class='name'>[name]</span> <span class='message'>[verb], \"[message]\"</span></span></i>"
 
 	to_chat(observer_list, rendered)
 

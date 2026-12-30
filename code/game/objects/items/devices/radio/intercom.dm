@@ -17,7 +17,7 @@ ADD_TO_GLOBAL_LIST(/obj/item/device/radio/intercom, intercom_list)
 	INVOKE_ASYNC(src, PROC_REF(attack_self), user)
 
 /obj/item/device/radio/intercom/attack_paw(mob/user)
-	to_chat(user, "<span class='info'>The console controls are far too complicated for your tiny brain!</span>")
+	to_chat(user, "<span class='info'>Элементы управления слишком сложны для вашего крошечного мозга!</span>")
 	return
 
 /obj/item/device/radio/intercom/attack_hand(mob/user)

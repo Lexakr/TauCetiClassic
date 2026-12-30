@@ -90,11 +90,11 @@ var/global/GLOBAL_RADIO_TYPE = 1 // radio type to use
 	var/dat
 
 	if(!istype(src, /obj/item/device/radio/headset)) //Headsets dont get a mic button
-		dat += "Microphone: [broadcasting ? "<A href='byond://?src=\ref[src];talk=0'>Engaged</A>" : "<A href='byond://?src=\ref[src];talk=1'>Disengaged</A>"]<BR>"
+		dat += "Микрофон: [broadcasting ? "<A href='byond://?src=\ref[src];talk=0'>Вкл.</A>" : "<A href='byond://?src=\ref[src];talk=1'>Выкл.</A>"]<BR>"
 
 	dat += {"
-				Speaker: [listening ? "<A href='byond://?src=\ref[src];listen=0'>Engaged</A>" : "<A href='byond://?src=\ref[src];listen=1'>Disengaged</A>"]<BR>
-				Frequency:
+				Динамик: [listening ? "<A href='byond://?src=\ref[src];listen=0'>Вкл.</A>" : "<A href='byond://?src=\ref[src];listen=1'>Выкл.</A>"]<BR>
+				Частота:
 				<A href='byond://?src=\ref[src];freq=-10'>-</A>
 				<A href='byond://?src=\ref[src];freq=-2'>-</A>
 				[format_frequency(frequency)]
@@ -105,16 +105,31 @@ var/global/GLOBAL_RADIO_TYPE = 1 // radio type to use
 	for (var/ch_name in channels)
 		dat+=text_sec_channel(ch_name, channels[ch_name])
 
-	var/datum/browser/popup = new(user, "window=radio", "[src]")
+	var/datum/browser/popup = new(user, "window=radio", "[C_CASE(src, NOMINATIVE_CASE)]")
 	popup.set_content(dat)
 	popup.open()
 	return
 
 /obj/item/device/radio/proc/text_sec_channel(chan_name, chan_stat)
+	var/static/list/channel_ru_names = list(
+		"Common" = "Общий",
+		"Science" = "Наука",
+		"Command" = "Командование",
+		"Medical" = "Медицина",
+		"Engineering" = "Инженерия",
+		"Security" = "СБ",
+		"Response Team" = "ОБР",
+		"Velocity" = "Велосити",
+		"Deathsquad" = "Спецоперации",
+		"Syndicate" = "Синдикат",
+		"Heist" = "Стая",
+		"Supply" = "Снабжение",
+	)
+	var/chan_display = channel_ru_names[chan_name] || chan_name
 	var/list = !!(chan_stat&FREQ_LISTENING)!=0
 	return {"
-			<B>[chan_name]</B><br>
-			Speaker: <A href='byond://?src=\ref[src];ch_name=[chan_name];listen=[!list]'>[list ? "Engaged" : "Disengaged"]</A><BR>
+			<B>[chan_display]</B><br>
+			Динамик: <A href='byond://?src=\ref[src];ch_name=[chan_name];listen=[!list]'>[list ? "Вкл." : "Выкл."]</A><BR>
 			"}
 
 /obj/item/device/radio/Topic(href, href_list)
@@ -138,15 +153,17 @@ var/global/GLOBAL_RADIO_TYPE = 1 // radio type to use
 		var/mob/living/silicon/ai/A = locate(href_list["track2"])
 		if(A && target)
 
-			A:cameraFollow = target
-			to_chat(A, text("Now tracking [] on camera.", target.name))
+			A.cameraFollow = target
+			to_chat(A, "Отслеживание [target.name] по камерам.")
 			if (usr.machine == null)
 				usr.machine = usr
 
-			while (usr:cameraFollow == target)
-				to_chat(usr, "Target is not on or near any active cameras on the station. We'll check again in 5 seconds (unless you use the cancel-camera verb).")
-				sleep(40)
-				continue
+			if(isliving(usr))
+				var/mob/living/L = usr
+				while (L.cameraFollow == target)
+					to_chat(usr, "Цель не находится в поле зрения активных камер станции. Повторная проверка через 5 секунд (если вы не отмените отслеживание).")
+					sleep(40)
+					continue
 
 		return
 
@@ -201,13 +218,13 @@ var/global/GLOBAL_RADIO_TYPE = 1 // radio type to use
 	var/mob/autosay/A = new /mob/autosay(src)
 	A.real_name = from
 	Broadcast_Message(connection, A,
-						0, "*garbled automated announcement*", src,
-						message, from, "Automated Announcement", from, "synthesized voice",
+						0, "*искажённое автоматическое объявление*", src,
+						message, from, "Автоматическое объявление", from, "синтезированный голос",
 						broadcast_mode, 0, SSmapping.levels_by_trait(ZTRAIT_STATION), freq)
 	qdel(A)
 	return
 
-/obj/item/device/radio/talk_into(mob/living/M, message, channel, verb = "says", datum/language/speaking = null)
+/obj/item/device/radio/talk_into(mob/living/M, message, channel, verb = "говорит", datum/language/speaking = null)
 	if(!on) return FALSE // the device has to be on
 	//  Fix for permacell radios, but kinda eh about actually fixing them.
 	if(!M || !message) return FALSE
@@ -485,21 +502,21 @@ var/global/GLOBAL_RADIO_TYPE = 1 // radio type to use
 			var/freq_text
 			switch(display_freq)
 				if(SYND_FREQ)
-					freq_text = "#unkn"
+					freq_text = "#неизв"
 				if(HEIST_FREQ)
-					freq_text = "Shoal"
+					freq_text = "Стая"
 				if(COMM_FREQ)
-					freq_text = "Command"
+					freq_text = "Командование"
 				if(1351)
-					freq_text = "Science"
+					freq_text = "Наука"
 				if(1355)
-					freq_text = "Medical"
+					freq_text = "Медицина"
 				if(1357)
-					freq_text = "Engineering"
+					freq_text = "Инженерия"
 				if(1359)
-					freq_text = "Security"
+					freq_text = "СБ"
 				if(1347)
-					freq_text = "Supply"
+					freq_text = "Снабжение"
 			//There's probably a way to use the list var of channels in code\game\communications.dm to make the dept channels non-hardcoded, but I wasn't in an experimentive mood. --NEO
 
 			if(!freq_text)
@@ -598,7 +615,7 @@ var/global/GLOBAL_RADIO_TYPE = 1 // radio type to use
 					else
 						R.show_message(rendered, SHOWMSG_AUDIO)
 
-/obj/item/device/radio/hear_talk(mob/M, msg, verb = "says", datum/language/speaking = null)
+/obj/item/device/radio/hear_talk(mob/M, msg, verb = "говорит", datum/language/speaking = null)
 
 	if (broadcasting)
 		if(get_dist(src, M) <= canhear_range)
@@ -661,25 +678,25 @@ var/global/GLOBAL_RADIO_TYPE = 1 // radio type to use
 /obj/item/device/radio/examine(mob/user)
 	..()
 	if (src in view(1, user))
-		to_chat(user, "<span class='notice'>\the [src] can[b_stat ? "" : " not"] be attached or modified!</span>")
+		to_chat(user, "<span class='notice'>[C_CASE(src, ACCUSATIVE_CASE)] [b_stat ? "можно" : "нельзя"] закрепить или модифицировать!</span>")
 
 /obj/item/device/radio/attackby(obj/item/I, mob/user, params)
 	if(istype(I, /obj/item/device/radio_grid))
 		if(grid)
-			to_chat(user, "<span class='userdanger'>There is already installed Shielded grid!</span>")
+			to_chat(user, "<span class='userdanger'>Экранирующая сетка уже установлена!</span>")
 			return
 
-		to_chat(user, "<span class='notice'>You attach [I] to [src]!</span>")
+		to_chat(user, "<span class='notice'>Вы прикрепляете [CASE(I, ACCUSATIVE_CASE)] к [CASE(src, DATIVE_CASE)]!</span>")
 		user.drop_from_inventory(I)
 		var/obj/item/device/radio_grid/new_grid = I
 		new_grid.attach(src)
 
 	else if(iscutter(I))
 		if(!grid)
-			to_chat(user, "<span class='userdanger'>Nothing to cut here!</span>")
+			to_chat(user, "<span class='userdanger'>Здесь нечего перерезать!</span>")
 			return
 
-		to_chat(user, "<span class='notice'>You pop out Shielded grid from [src]!</span>")
+		to_chat(user, "<span class='notice'>Вы снимаете экранирующую сетку с [CASE(src, GENITIVE_CASE)]!</span>")
 		var/obj/item/device/radio_grid/new_grid = new(get_turf(loc))
 		new_grid.dettach(src)
 
@@ -688,7 +705,7 @@ var/global/GLOBAL_RADIO_TYPE = 1 // radio type to use
 		add_fingerprint(user)
 		playsound(user, 'sound/items/Screwdriver.ogg', VOL_EFFECTS_MASTER)
 		if(!istype(src, /obj/item/device/radio/beacon))
-			to_chat(user, "<span class='notice'>The radio can [b_stat ? "now" : "no longer"] be attached and modified!</span>")
+			to_chat(user, "<span class='notice'>[C_CASE(src, ACCUSATIVE_CASE)] [b_stat ? "теперь можно" : "больше нельзя"] закрепить и модифицировать!</span>")
 
 	else
 		return ..()
@@ -731,13 +748,13 @@ var/global/GLOBAL_RADIO_TYPE = 1 // radio type to use
 					keyslot = null
 
 			recalculateChannels()
-			to_chat(user, "You pop out the encryption key in the radio!")
+			to_chat(user, "Вы извлекаете ключ шифрования из [CASE(src, GENITIVE_CASE)]!")
 		else
-			to_chat(user, "This radio doesn't have any encryption keys!")
+			to_chat(user, "В [CASE(src, PREPOSITIONAL_CASE)] нет ключей шифрования!")
 
 	else if(istype(I, /obj/item/device/encryptionkey))
 		if(keyslot)
-			to_chat(user, "The radio can't hold another key!")
+			to_chat(user, "В [CASE(src, ACCUSATIVE_CASE)] нельзя вставить ещё один ключ!")
 			return
 
 		if(!keyslot)
@@ -788,10 +805,10 @@ var/global/GLOBAL_RADIO_TYPE = 1 // radio type to use
 	if (href_list["mode"])
 		if(subspace_transmission != 1)
 			subspace_transmission = 1
-			to_chat(usr, "Subspace Transmission is disabled")
+			to_chat(usr, "Подпространственная передача отключена.")
 		else
 			subspace_transmission = 0
-			to_chat(usr, "Subspace Transmission is enabled")
+			to_chat(usr, "Подпространственная передача включена.")
 		if(subspace_transmission == 1)//Simple as fuck, clears the channel list to prevent talking/listening over them if subspace transmission is disabled
 			channels = list()
 		else
@@ -804,21 +821,21 @@ var/global/GLOBAL_RADIO_TYPE = 1 // radio type to use
 
 	var/dat = "<TT>"
 	dat += {"
-				Speaker: [listening ? "<A href='byond://?src=\ref[src];listen=0'>Engaged</A>" : "<A href='byond://?src=\ref[src];listen=1'>Disengaged</A>"]<BR>
-				Frequency:
+				Динамик: [listening ? "<A href='byond://?src=\ref[src];listen=0'>Вкл.</A>" : "<A href='byond://?src=\ref[src];listen=1'>Выкл.</A>"]<BR>
+				Частота:
 				<A href='byond://?src=\ref[src];freq=-10'>-</A>
 				<A href='byond://?src=\ref[src];freq=-2'>-</A>
 				[format_frequency(frequency)]
 				<A href='byond://?src=\ref[src];freq=2'>+</A>
 				<A href='byond://?src=\ref[src];freq=10'>+</A><BR>
-				<A href='byond://?src=\ref[src];mode=1'>Toggle Broadcast Mode</A><BR>
+				<A href='byond://?src=\ref[src];mode=1'>Переключить режим вещания</A><BR>
 				"}
 
 	if(!subspace_transmission)//Don't even bother if subspace isn't turned on
 		for (var/ch_name in channels)
 			dat+=text_sec_channel(ch_name, channels[ch_name])
 
-	var/datum/browser/popup = new(user, "radio", "[src]")
+	var/datum/browser/popup = new(user, "radio", "[C_CASE(src, NOMINATIVE_CASE)]")
 	popup.set_content(dat)
 	popup.open()
 	return

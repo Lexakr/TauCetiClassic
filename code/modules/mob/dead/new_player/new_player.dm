@@ -480,8 +480,8 @@
 /mob/dead/new_player/is_ready()
 	return ready && ..()
 
-/mob/dead/new_player/hear_say(message, verb = "says", datum/language/language = null, alt_name = "",italics = 0, mob/speaker = null)
+/mob/dead/new_player/hear_say(message, verb = "говорит", datum/language/language = null, alt_name = "",italics = 0, mob/speaker = null)
 	return
 
-/mob/dead/new_player/hear_radio(message, verb="says", datum/language/language=null, part_a, part_b, part_c, mob/speaker = null, hard_to_hear = 0, vname ="")
+/mob/dead/new_player/hear_radio(message, verb="говорит", datum/language/language=null, part_a, part_b, part_c, mob/speaker = null, hard_to_hear = 0, vname ="")
 	return

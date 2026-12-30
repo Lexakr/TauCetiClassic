@@ -1,5 +1,5 @@
 /atom/movable/screen/crew_manifest
-	name = "Show Crew Manifest"
+	name = "Список экипажа"
 	icon = 'icons/hud/screen_ai.dmi'
 	icon_state = "manifest"
 	screen_loc = ui_ai_crew_manifest
@@ -16,7 +16,7 @@
 	screen_loc = ui_borg_show_manifest
 
 /atom/movable/screen/alerts
-	name = "Show Alerts"
+	name = "Оповещения"
 	icon = 'icons/hud/screen_ai.dmi'
 	icon_state = "alerts"
 	screen_loc = ui_ai_alerts
@@ -33,7 +33,7 @@
 	screen_loc = ui_borg_show_alerts
 
 /atom/movable/screen/sensor_augmentation
-	name = "Sensor Augmentation"
+	name = "Режим сенсоров"
 	icon = 'icons/hud/screen_ai.dmi'
 	icon_state = "ai_sensor"
 	screen_loc = ui_ai_sensor
@@ -50,7 +50,7 @@
 	screen_loc = ui_borg_sensor
 
 /atom/movable/screen/state_laws
-	name = "State Laws"
+	name = "Зачитать законы"
 	icon = 'icons/hud/screen_ai.dmi'
 	icon_state = "state_laws"
 	screen_loc = ui_ai_state_laws
@@ -75,7 +75,7 @@
 	screen_loc = ui_borg_pull
 
 /atom/movable/screen/module
-	name = "module"
+	name = "модуль"
 	icon = 'icons/hud/screen1_robot.dmi'
 	icon_state = "nomod"
 	screen_loc = ui_borg_module
@@ -93,7 +93,7 @@
 	hud.mymob.module_icon = src
 
 /atom/movable/screen/robot_inventory
-	name = "inventory"
+	name = "инвентарь"
 	icon = 'icons/hud/screen1_robot.dmi'
 	icon_state = "inventory"
 	screen_loc = ui_borg_inventory
@@ -104,10 +104,10 @@
 		if(R.module)
 			R.hud_used.toggle_show_robot_modules()
 		else
-			to_chat(R, "You haven't selected a module yet.")
+			to_chat(R, "Вы ещё не выбрали модуль.")
 
 /atom/movable/screen/radio
-	name = "radio"
+	name = "радио"
 	icon = 'icons/hud/screen1_robot.dmi'
 	icon_state = "radio"
 	screen_loc = ui_movi
@@ -119,7 +119,7 @@
 		R.radio_menu()
 
 /atom/movable/screen/panel
-	name = "panel"
+	name = "панель"
 	icon = 'icons/hud/screen1_robot.dmi'
 	icon_state = "panel"
 	screen_loc = ui_borg_panel
@@ -130,7 +130,7 @@
 		R.installed_modules()
 
 /atom/movable/screen/store
-	name = "store"
+	name = "убрать"
 	icon = 'icons/hud/screen1_robot.dmi'
 	icon_state = "store"
 	screen_loc = ui_borg_store
@@ -141,7 +141,7 @@
 		if(R.module)
 			R.uneq_active()
 		else
-			to_chat(R, "You haven't selected a module yet.")
+			to_chat(R, "Вы ещё не выбрали модуль.")
 
 /atom/movable/screen/robot_hands
 	icon = 'icons/hud/screen1_robot.dmi'
@@ -156,7 +156,7 @@
 		R.toggle_module(module_index)
 
 /atom/movable/screen/robot_hands/first
-	name = "module1"
+	name = "модуль 1"
 	icon_state = "inv1"
 	screen_loc = ui_inv1
 	module_index = 1
@@ -167,7 +167,7 @@
 	R.inv1 = src
 
 /atom/movable/screen/robot_hands/second
-	name = "module2"
+	name = "модуль 2"
 	icon_state = "inv2"
 	screen_loc = ui_inv2
 	module_index = 2
@@ -178,7 +178,7 @@
 	R.inv2 = src
 
 /atom/movable/screen/robot_hands/third
-	name = "module3"
+	name = "модуль 3"
 	icon_state = "inv3"
 	screen_loc = ui_inv3
 	module_index = 3
@@ -190,7 +190,7 @@
 
 // AI
 /atom/movable/screen/ai_core
-	name = "AI Core"
+	name = "Ядро ИИ"
 	icon = 'icons/hud/screen_ai.dmi'
 	icon_state = "ai_core"
 	screen_loc = ui_ai_core
@@ -202,7 +202,7 @@
 		AI.view_core()
 
 /atom/movable/screen/camera_list
-	name = "Show Camera List"
+	name = "Список камер"
 	icon = 'icons/hud/screen_ai.dmi'
 	icon_state = "camera"
 	screen_loc = ui_ai_camera_list
@@ -215,7 +215,7 @@
 		AI.ai_camera_list(camera)
 
 /atom/movable/screen/camera_track
-	name = "Track With Camera"
+	name = "Отслеживать камерой"
 	icon = 'icons/hud/screen_ai.dmi'
 	icon_state = "track"
 	screen_loc = ui_ai_track_with_camera
@@ -228,7 +228,7 @@
 		AI.ai_camera_track(target_name)
 
 /atom/movable/screen/camera_light
-	name = "Toggle Camera Light"
+	name = "Подсветка камеры"
 	icon = 'icons/hud/screen_ai.dmi'
 	icon_state = "camera_light"
 	screen_loc = ui_ai_camera_light
@@ -240,7 +240,7 @@
 		AI.toggle_camera_light()
 
 /atom/movable/screen/radio_settings
-	name = "Radio Settings"
+	name = "Настройки радио"
 	icon = 'icons/hud/screen_ai.dmi'
 	icon_state = "radio_control"
 	screen_loc = ui_ai_control_integrated_radio
@@ -252,7 +252,7 @@
 		AI.control_integrated_radio()
 
 /atom/movable/screen/announcement
-	name = "Announcement"
+	name = "Объявление"
 	icon = 'icons/hud/screen_ai.dmi'
 	icon_state = "announcement"
 	screen_loc = ui_ai_announcement
@@ -264,7 +264,7 @@
 		AI.ai_announcement()
 
 /atom/movable/screen/call_shuttle
-	name = "Call Emergency Shuttle"
+	name = "Вызвать эвакуационный шаттл"
 	icon = 'icons/hud/screen_ai.dmi'
 	icon_state = "call_shuttle"
 	screen_loc = ui_ai_shuttle
@@ -277,7 +277,7 @@
 
 // Robot
 /atom/movable/screen/show_laws
-	name = "Show Laws"
+	name = "Показать законы"
 	icon = 'icons/hud/screen1_robot.dmi'
 	icon_state = "showlaws"
 	screen_loc = ui_borg_show_laws
@@ -289,7 +289,7 @@
 		R.show_laws()
 
 /atom/movable/screen/toggle_lights
-	name = "Toggle Lights"
+	name = "Фонарь"
 	icon = 'icons/hud/screen1_robot.dmi'
 	icon_state = "togglelights"
 	screen_loc = ui_borg_light
@@ -301,7 +301,7 @@
 		R.toggle_lights()
 
 /atom/movable/screen/self_diagnosis
-	name = "Self Diagnosis"
+	name = "Самодиагностика"
 	icon = 'icons/hud/screen1_robot.dmi'
 	icon_state = "selfdiagnosis"
 	screen_loc = ui_borg_diagnostic
@@ -313,7 +313,7 @@
 		R.self_diagnosis()
 
 /atom/movable/screen/namepick
-	name = "Namepick"
+	name = "Выбор имени"
 	icon = 'icons/hud/screen1_robot.dmi'
 	icon_state = "changename"
 	screen_loc = ui_borg_namepick
@@ -325,7 +325,7 @@
 		R.Namepick()
 
 /atom/movable/screen/toggle_components
-	name = "Toggle Components"
+	name = "Управление компонентами"
 	icon = 'icons/hud/screen1_robot.dmi'
 	icon_state = "togglecompanent"
 	screen_loc = ui_borg_component
@@ -350,7 +350,7 @@
 		pda_action(S.pda)
 
 /atom/movable/screen/robot_pda/send
-	name = "PDA - Send Message"
+	name = "КПК — Отправить сообщение"
 	icon_state = "pda_send"
 
 /atom/movable/screen/robot_pda/send/pda_action(obj/item/device/pda/silicon/PDA)
@@ -361,7 +361,7 @@
 	screen_loc = ui_ai_pda_send
 
 /atom/movable/screen/robot_pda/log
-	name = "PDA - Show Message Log"
+	name = "КПК — Журнал сообщений"
 	icon_state = "pda_log"
 
 /atom/movable/screen/robot_pda/log/pda_action(obj/item/device/pda/silicon/PDA)
@@ -373,14 +373,14 @@
 	screen_loc = ui_ai_pda_log
 
 /atom/movable/screen/robot_pda/ringtone
-	name = "Pda - Ringtone"
+	name = "КПК — Звук уведомлений"
 	icon_state = "ringtone"
 
 /atom/movable/screen/robot_pda/ringtone/pda_action(obj/item/device/pda/silicon/PDA)
 	PDA.cmd_toggle_pda_silent()
 
 /atom/movable/screen/robot_pda/toggle
-	name = "Pda - Toggle"
+	name = "КПК — Приём сообщений"
 	icon_state = "toggleringer"
 
 /atom/movable/screen/robot_pda/toggle/pda_action(obj/item/device/pda/silicon/PDA)
@@ -399,7 +399,7 @@
 		camera_action(S.aiCamera)
 
 /atom/movable/screen/robot_image/take
-	name = "Take Image"
+	name = "Сделать снимок"
 	icon_state = "takephoto"
 
 /atom/movable/screen/robot_image/take/camera_action(obj/item/device/camera/siliconcam/camera)
@@ -411,7 +411,7 @@
 	screen_loc = ui_ai_take_picture
 
 /atom/movable/screen/robot_image/view
-	name = "View Images"
+	name = "Просмотр снимков"
 	icon_state = "photos"
 
 /atom/movable/screen/robot_image/view/camera_action(obj/item/device/camera/siliconcam/camera)
@@ -423,7 +423,7 @@
 	screen_loc = ui_ai_view_images
 
 /atom/movable/screen/robot_image/delete
-	name = "Delete Image"
+	name = "Удалить снимок"
 	icon_state = "deletthis"
 
 /atom/movable/screen/robot_image/delete/camera_action(obj/item/device/camera/siliconcam/camera)

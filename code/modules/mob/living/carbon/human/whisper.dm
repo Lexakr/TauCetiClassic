@@ -4,14 +4,14 @@
 	var/alt_name = ""
 
 	if(say_disabled)	//This is here to try to identify lag problems
-		to_chat(usr, "<span class='warning'>Speech is currently admin-disabled.</span>")
+		to_chat(usr, "<span class='warning'>Речь сейчас отключена администрацией.</span>")
 		return FALSE
 
 	log_whisper("[key_name(src)]: [message]")
 
 	if(client)
 		if (client.prefs.muted & MUTE_IC || IS_ON_ADMIN_CD(client, ADMIN_CD_IC))
-			to_chat(src, "<span class='warning'>You cannot whisper (muted).</span>")
+			to_chat(src, "<span class='warning'>Вы не можете шептать (мут).</span>")
 			return FALSE
 
 		if (client.handle_spam_prevention(message,ADMIN_CD_IC))
@@ -37,7 +37,7 @@
 			message = turret_talk(message)
 
 	if(name != GetVoice())
-		alt_name = "(as [get_id_name("Unknown")])"
+		alt_name = " (как [get_id_name("Неизвестный")])"
 
 	//parse the language code and consume it
 	var/list/parsed = parse_language(message)
@@ -49,7 +49,7 @@
 
 //This is used by both the whisper verb and human/say() to handle whispering
 // Returns FALSE if speaking was not succesful.
-/mob/living/carbon/human/proc/whisper_say(message, datum/language/speaking = null, alt_name="", verb="whispers")
+/mob/living/carbon/human/proc/whisper_say(message, datum/language/speaking = null, alt_name="", verb="шепчет")
 	// Whispering with gestures? You mad bro?
 	if(speaking && (speaking.flags & SIGNLANG) || !message)
 		return FALSE
@@ -83,7 +83,7 @@
 		message = stutter(message)
 
 	if (speaking)
-		verb = speaking.speech_verb + pick(" quietly", " softly")
+		verb = speaking.speech_verb + pick(" тихо", " вполголоса")
 
 	var/list/listening = hearers(message_range, src)
 	listening |= src
@@ -137,7 +137,7 @@
 			M.hear_say(new_message, verb, speaking, alt_name, italics, src)
 
 	if(watching.len)
-		var/rendered = "<span class='game say'><span class='name'>[src.name]</span> whispers something.</span>"
+		var/rendered = "<span class='game say'><span class='name'>[src.name]</span> что-то шепчет.</span>"
 		for (var/mob/M in watching)
 			M.show_message(rendered, SHOWMSG_VISUAL|SHOWMSG_AUDIO)
 

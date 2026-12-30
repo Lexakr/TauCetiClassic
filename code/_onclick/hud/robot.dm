@@ -58,11 +58,11 @@
 		//r.client.screen += robot_inventory	//"store" icon
 
 		if(!r.module)
-			to_chat(usr, "<span class='danger'>No module selected</span>")
+			to_chat(usr, "<span class='danger'>Модуль не выбран</span>")
 			return
 
 		if(!r.module.modules)
-			to_chat(usr, "<span class='danger'>Selected module has no modules to select</span>")
+			to_chat(usr, "<span class='danger'>У выбранного модуля нет инструментов</span>")
 			return
 
 		if(!r.robot_modules_background)

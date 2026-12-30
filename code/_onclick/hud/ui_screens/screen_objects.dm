@@ -91,7 +91,7 @@
 	maptext_width = 480
 
 /atom/movable/screen/grab
-	name = "grab"
+	name = "захват"
 
 /atom/movable/screen/grab/action()
 	if(master)
@@ -130,7 +130,7 @@
 	return ..()
 
 /atom/movable/screen/temp/cult_teleportation
-	name = "cult teleportation"
+	name = "телепортация культа"
 	icon = 'icons/effects/bloodTP.dmi'
 	icon_state = "cult_tp"
 	screen_loc = "1,1"
@@ -200,7 +200,7 @@
 	return cooldown
 
 /atom/movable/screen/mood
-	name = "mood"
+	name = "настроение"
 	icon_state = "mood5"
 	screen_loc = ui_mood
 

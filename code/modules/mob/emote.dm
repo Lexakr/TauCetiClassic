@@ -8,24 +8,24 @@
 /mob/proc/emote_dead(message)
 
 	if(client.prefs.muted & MUTE_OOC || IS_ON_ADMIN_CD(client, ADMIN_CD_OOC))
-		to_chat(src, "<span class='warning'>You cannot send deadchat emotes (muted).</span>")
+		to_chat(src, "<span class='warning'>Вы не можете использовать эмоции в чате мёртвых (мут).</span>")
 		return
 
 	if(!(client.prefs.chat_toggles & CHAT_DEAD))
-		to_chat(src, "<span class='warning'>You have deadchat muted.</span>")
+		to_chat(src, "<span class='warning'>У вас отключён чат мёртвых.</span>")
 		return
 
 	if(!src.client.holder)
 		if(!dsay_allowed)
-			to_chat(src, "<span class='warning'>Deadchat is globally muted</span>")
+			to_chat(src, "<span class='warning'>Чат мёртвых глобально отключён.</span>")
 			return
 
 
 	if(!message)
-		message = sanitize(input(src, "Choose an emote to display.") as text|null)
+		message = sanitize(input(src, "Введите эмоцию для отображения.") as text|null)
 
 	if(message)
-		message = "<span class='game deadsay'><span class='prefix'>DEAD:</span> <span class='name'>[src]</span> <span class='message'>[message]</span></span>"
+		message = "<span class='game deadsay'><span class='prefix'>МЁРТВЫЕ:</span> <span class='name'>[src]</span> <span class='message'>[message]</span></span>"
 	else
 		return
 

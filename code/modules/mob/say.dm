@@ -10,12 +10,13 @@
 	set name = "Say"
 	set category = "IC"
 	if(say_disabled)	//This is here to try to identify lag problems
-		to_chat(usr, "<span class='warning'>Speech is currently admin-disabled.</span>")
+		to_chat(usr, "<span class='warning'>Речь сейчас отключена администрацией.</span>")
 		return
 
 	if(client && SSlag_switch.measures[SLOWMODE_IC_CHAT] && !HAS_TRAIT(src, TRAIT_BYPASS_MEASURES))
 		if(!COOLDOWN_FINISHED(client, say_slowmode))
-			to_chat(src, to_chat("<span class='warning'>Message not sent due to slowmode. Please wait [SSlag_switch.slowmode_cooldown/10] seconds between messages.\n\"[message]\"</span>"))
+			var/wait_sec = SSlag_switch.slowmode_cooldown / 10
+			to_chat(src, "<span class='warning'>Сообщение не отправлено из-за медленного режима. Подождите [wait_sec] [PLUR_SECONDS_IN(wait_sec)] между сообщениями.<br>\"[message]\"</span>")
 			return
 		COOLDOWN_START(client, say_slowmode, SSlag_switch.slowmode_cooldown)
 
@@ -26,7 +27,7 @@
 	set category = "IC"
 
 	if(say_disabled)	//This is here to try to identify lag problems
-		to_chat(usr, "<span class='warning'>Speech is currently admin-disabled.</span>")
+		to_chat(usr, "<span class='warning'>Речь сейчас отключена администрацией.</span>")
 		return
 
 	if(!message)
@@ -34,7 +35,8 @@
 
 	if(client && SSlag_switch.measures[SLOWMODE_IC_CHAT] && !HAS_TRAIT(src, TRAIT_BYPASS_MEASURES))
 		if(!COOLDOWN_FINISHED(client, say_slowmode))
-			to_chat(src, to_chat("<span class='warning'>Message not sent due to slowmode. Please wait [SSlag_switch.slowmode_cooldown/10] seconds between messages.\n\"[message]\"</span>"))
+			var/wait_sec = SSlag_switch.slowmode_cooldown / 10
+			to_chat(src, "<span class='warning'>Сообщение не отправлено из-за медленного режима. Подождите [wait_sec] [PLUR_SECONDS_IN(wait_sec)] между сообщениями.<br>\"[message]\"</span>")
 			return
 		COOLDOWN_START(client, say_slowmode, SSlag_switch.slowmode_cooldown)
 
@@ -46,7 +48,7 @@
 	if(me_verb_allowed)
 		usr.me_emote(message, message_type=usr.emote_type, intentional=TRUE)
 	else
-		to_chat(usr, "You are unable to emote.")
+		to_chat(usr, "Вы не можете использовать эмоции.")
 		return
 
 /mob/proc/say_dead(message)
@@ -54,21 +56,21 @@
 	var/alt_name = ""
 
 	if(say_disabled)	//This is here to try to identify lag problems
-		to_chat(usr, "<span class='red'> Speech is currently admin-disabled.</span>")
+		to_chat(usr, "<span class='red'>Речь сейчас отключена администрацией.</span>")
 		return
 
 	if(!src.client.holder)
 		if(!dsay_allowed)
-			to_chat(src, "<span class='red'> Deadchat is globally muted.</span>")
+			to_chat(src, "<span class='red'>Чат мёртвых глобально отключён.</span>")
 			return
 
 	if(client)
 		if (!(client.prefs.chat_toggles & CHAT_DEAD)) // User preference check
-			to_chat(src, "<span class='red'> You have deadchat muted.</span>")
+			to_chat(src, "<span class='red'>У вас отключён чат мёртвых.</span>")
 			return
 
 		if(client.prefs.muted & MUTE_OOC || IS_ON_ADMIN_CD(client, ADMIN_CD_OOC)) // Admin/autospam mute check
-			to_chat(src, "<span class='alert'>You cannot talk in deadchat (muted).</span>")
+			to_chat(src, "<span class='alert'>Вы не можете писать в чат мёртвых (мут).</span>")
 			return
 
 		if (client.handle_spam_prevention(message, ADMIN_CD_OOC)) // Autospam
@@ -79,11 +81,11 @@
 	else
 		name = real_name
 	if(name != real_name)
-		alt_name = " (died as [real_name])"
+		alt_name = " (погиб как [real_name])"
 	if(client.prefs.chat_toggles & CHAT_CKEY)
 		name += " ([key])"
 
-	var/rendered = "<span class='game deadsay linkify emojify'><span class='prefix'>DEAD:</span> <span class='name'>[name]</span>[alt_name] [pick("complains","moans","whines","laments","blubbers")], <span class='message'>\"[message]\"</span></span>"
+	var/rendered = "<span class='game deadsay linkify emojify'><span class='prefix'>МЁРТВЫЕ:</span> <span class='name'>[name]</span>[alt_name] [pick("жалуется", "стонет", "ноет", "причитает", "хнычет")], <span class='message'>\"[message]\"</span></span>"
 
 	for(var/mob/M in player_list)
 		var/tracker = "[FOLLOW_LINK(M, src)] "
@@ -134,12 +136,12 @@
 */
 
 /mob/proc/say_quote(message, datum/language/speaking = null)
-	var/say_verb = "says"
+	var/say_verb = "говорит"
 	var/ending = copytext(message, -1)
-	if(ending=="!")
-		say_verb=pick("exclaims","shouts","yells")
-	else if(ending=="?")
-		say_verb="asks"
+	if(ending == "!")
+		say_verb = pick("восклицает", "кричит", "орёт")
+	else if(ending == "?")
+		say_verb = "спрашивает"
 
 	return say_verb
 

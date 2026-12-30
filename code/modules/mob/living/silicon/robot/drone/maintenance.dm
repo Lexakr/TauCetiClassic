@@ -54,7 +54,7 @@
 
 	if (src.client)
 		if(client.prefs.muted & MUTE_IC || IS_ON_ADMIN_CD(client, ADMIN_CD_IC))
-			to_chat(src, "You cannot send IC messages (muted).")
+			to_chat(src, "Вы не можете отправлять IC-сообщения (мут).")
 			return
 		if (client.handle_spam_prevention(message,ADMIN_CD_IC))
 			return
@@ -72,16 +72,16 @@
 	else if(length(message) >= 2)
 		if(parse_message_mode(message, "NONE") == "dronechat")
 			if(!is_component_functioning("radio"))
-				to_chat(src, "<span class='warning'>Your radio transmitter isn't functional.</span>")
+				to_chat(src, "<span class='warning'>Ваш радиопередатчик не работает.</span>")
 				return
 
 			for (var/mob/living/S as anything in drone_list)
 				if(S.stat != DEAD)
-					to_chat(S, "<i><span class='game say'>Drone Talk, <span class='name'>[name]</span><span class='message'> transmits, \"[trim(copytext(message,2 + length(message[2])))]\"</span></span></i>")
+					to_chat(S, "<i><span class='game say'>Канал дронов, <span class='name'>[name]</span><span class='message'> передаёт, \"[trim(copytext(message,2 + length(message[2])))]\"</span></span></i>")
 
 			for (var/mob/M as anything in observer_list)
 				if(M.client && M.client.prefs.chat_toggles & CHAT_GHOSTEARS)
-					to_chat(M, "<i><span class='game say'>Drone Talk, <span class='name'>[name]</span><span class='message'> transmits, \"[trim(copytext(message,2 + length(message[2])))]\"</span></span></i>")
+					to_chat(M, "<i><span class='game say'>Канал дронов, <span class='name'>[name]</span><span class='message'> передаёт, \"[trim(copytext(message,2 + length(message[2])))]\"</span></span></i>")
 
 		else
 			var/list/listeners = hearers(5,src)
@@ -89,11 +89,11 @@
 
 			for(var/mob/living/silicon/robot/drone/D in listeners)
 				if(D.client)
-					to_chat(D, "<b>[src]</b> transmits, \"[message]\"")
+					to_chat(D, "<b>[src]</b> передаёт, \"[message]\"")
 
 			for(var/mob/M as anything in observer_list)
 				if(M.client && M.client.prefs.chat_toggles & CHAT_GHOSTEARS)
-					to_chat(M, "<b>[src]</b> transmits, \"[message]\"")
+					to_chat(M, "<b>[src]</b> передаёт, \"[message]\"")
 
 /mob/living/silicon/robot/drone/maintenance/request_player()
 	var/list/candidates = pollGhostCandidates("Someone is attempting to reboot a maintenance drone. Would you like to play as one?", ROLE_GHOSTLY, IGNORE_DRONE, 100, TRUE)

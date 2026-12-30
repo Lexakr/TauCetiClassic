@@ -57,7 +57,7 @@
 	var/mob/M = hearer
 	if(ismob(hearer))
 		if(M.next_telepathy_clue < world.time && prob(CLEAR_TELEPATHY_RANGE - dist))
-			to_chat(M, "<span class='warning'>You feel as if somebody is eavesdropping on you.</span>")
+			to_chat(M, "<span class='warning'>Вы чувствуете, будто кто-то вас подслушивает.</span>")
 			M.next_telepathy_clue = world.time + 30 SECONDS
 
 
@@ -91,7 +91,7 @@
 		for(var/mob/M in remote_hearing)
 			targets += M
 
-	var/mob/target = tgui_input_list(usr, "Who do you want to telepathically link up with?", "Choose wisely", targets)
+	var/mob/target = tgui_input_list(usr, "С кем вы хотите установить телепатическую связь?", "Выбирайте с умом", targets)
 
 	if(isnull(target))
 		return
@@ -100,16 +100,16 @@
 		return
 
 	if(!target?.telepathy_targetable())
-		to_chat(src, "<span class='notice'>They don't have a mind to eavesdrop on.</span>")
+		to_chat(src, "<span class='notice'>У цели нет разума, чтобы подслушивать.</span>")
 		return
 
 	if(src in target?.remote_hearers)
 		target.remove_remote_hearer(src)
-		to_chat(src, "<span class='notice'>You stop telepathically eavesdropping on [target].</span>")
+		to_chat(src, "<span class='notice'>Вы прекращаете телепатически подслушивать [target].</span>")
 
 	else if(length(remote_hearing) < CLEAR_TELEPATHY_TARGETS)
 		target.add_remote_hearer(src)
-		to_chat(src, "<span class='notice'>You start telepathically eavesdropping on [target].</span>")
+		to_chat(src, "<span class='notice'>Вы начинаете телепатически подслушивать [target].</span>")
 
 	return target
 
@@ -143,11 +143,11 @@
 
 	var/mob/M = source
 	if(ismob(M) && (REMOTE_TALK in mutations))
-		to_chat(src, "<span class='notice'>You hear <b>[M.real_name]'s voice</b>:</span> [msg]")
+		to_chat(src, "<span class='notice'>Вы слышите <b>голос [M.real_name]</b>:</span> [msg]")
 	else
-		to_chat(src, "<span class='notice'>You hear a voice that seems to echo around the room:</span> [msg]")
+		to_chat(src, "<span class='notice'>Вы слышите голос, эхом разносящийся по помещению:</span> [msg]")
 
-	telepathy_eavesdrop(source, msg, "has heard a voice speak", null, msg)
+	telepathy_eavesdrop(source, msg, "слышит голос", null, msg)
 
 /mob/proc/multi_telepathy_say()
 	var/list/mob/targets = list()
@@ -159,7 +159,7 @@
 		if(M.client)
 			bubble_recipients += M.client
 
-	var/msg = input("What do you wish to say?", "Telepathic Message") as text|null
+	var/msg = input("Что вы хотите сказать?", "Телепатическое сообщение") as text|null
 	if(!msg)
 		return
 	msg = add_period(capitalize(sanitize(trim(msg))))
@@ -179,7 +179,7 @@
 		return
 	if(target.client)
 		bubble_recipients += target
-	var/msg = input("What do you wish to say?", "Telepathic Message") as text|null
+	var/msg = input("Что вы хотите сказать?", "Телепатическое сообщение") as text|null
 	if(!msg)
 		return
 	msg = add_period(capitalize(sanitize(trim(msg))))
@@ -195,7 +195,7 @@
 	INVOKE_ASYNC(GLOBAL_PROC, GLOBAL_PROC_REF(flick_overlay), typing_bubble, bubble_recipients, 3 SECONDS)
 
 /datum/action/telepathy/project_mind
-	name = "Project Mind"
+	name = "Проекция мыслей"
 	action_type = AB_GENERIC
 	button_icon_state = "genetic_project"
 
@@ -204,7 +204,7 @@
 	C.telepathy_say()
 
 /datum/action/telepathy/toggle_telepathy_hear
-	name = "Toggle Telepathy Hear"
+	name = "Телепатическое подслушивание"
 	action_type = AB_GENERIC
 	button_icon_state = "genetic_empath"
 

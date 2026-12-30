@@ -42,7 +42,7 @@
 
 // Human inventory
 /atom/movable/screen/complex/human
-	name = "toggle"
+	name = "инвентарь"
 	icon_state = "other"
 	screen_loc = ui_inventory
 	plane = ABOVE_HUD_PLANE
@@ -67,7 +67,7 @@
 
 // Act intent
 /atom/movable/screen/complex/act_intent
-	name = "act_intent"
+	name = "намерение"
 	screen_loc = ui_acti
 
 	hud_slot = HUD_SLOT_MAIN
@@ -116,7 +116,7 @@
 		position++
 
 /atom/movable/screen/complex/ordered/robot_pda
-	name = "Show Pda Screens"
+	name = "Показать меню КПК"
 	icon = 'icons/hud/screen1_robot.dmi'
 	icon_state = "pda"
 	screen_loc = ui_borg_show_pda
@@ -131,7 +131,7 @@
 	start_position = 2
 
 /atom/movable/screen/complex/ordered/robot_image
-	name = "Show Foto Screens"
+	name = "Показать меню фото"
 	icon = 'icons/hud/screen1_robot.dmi'
 	icon_state = "photo"
 	screen_loc = ui_borg_show_foto
@@ -147,7 +147,7 @@
 
 // Gun
 /atom/movable/screen/complex/gun
-	name = "Toggle Gun Mode"
+	name = "Режим прицеливания"
 	icon_state = "gun0"
 	screen_loc = ui_gun_select
 	copy_flags = NONE

@@ -1,5 +1,5 @@
 // Processes the message and outputs whatever the mob should actually hear
-/mob/proc/process_speech(message, verb = "says", datum/language/language = null, alt_name = "",italics = 0, mob/speaker = null, used_radio, sound/speech_sound, sound_vol)
+/mob/proc/process_speech(message, verb = "говорит", datum/language/language = null, alt_name = "",italics = 0, mob/speaker = null, used_radio, sound/speech_sound, sound_vol)
 	//non-verbal languages are garbled if you can't see the speaker. Yes, this includes if they are inside a closet.
 	if (language && (language.flags & NONVERBAL))
 		if (!speaker || (src.sdisabilities & BLIND || src.blinded) || !(speaker in viewers(src)))
@@ -55,9 +55,9 @@
 
 	if((sdisabilities & DEAF || ear_deaf) && !((REMOTE_TALK in mutations)))
 		if(speaker == src)
-			message = "<span class='warning'>You cannot hear yourself speak!</span>"
+			message = "<span class='warning'>Вы не слышите собственного голоса!</span>"
 		else
-			message = "<span class='name'>[speaker_name]</span>[alt_name] talks but you cannot hear [P_THEM(speaker)]."
+			message = "<span class='name'>[speaker_name]</span>[alt_name] что-то говорит, но вы не слышите [THEM_RU(speaker)]."
 	else
 		if(isliving(src))
 			message = highlight_traitor_codewords(message, src.mind)
@@ -69,14 +69,14 @@
 	return message
 
 // At minimum every mob has a hear_say proc.
-/mob/proc/hear_say(message, verb = "says", datum/language/language = null, alt_name = "",italics = 0, mob/speaker = null, used_radio, sound/speech_sound, sound_vol)
+/mob/proc/hear_say(message, verb = "говорит", datum/language/language = null, alt_name = "",italics = 0, mob/speaker = null, used_radio, sound/speech_sound, sound_vol)
 	var/not_processed_message = message
 	if(!client)
 		if(!remote_hearers)
 			return FALSE
 		message = process_speech(message, verb, language, alt_name, italics, speaker, used_radio, speech_sound, sound_vol)
 		if(message)
-			telepathy_eavesdrop(speaker, message, "has heard", language, not_processed_message)
+			telepathy_eavesdrop(speaker, message, "слышит", language, not_processed_message)
 
 		return FALSE
 
@@ -89,7 +89,7 @@
 		return FALSE
 
 	if(length(remote_hearers))
-		telepathy_eavesdrop(speaker, message, "has heard", language)
+		telepathy_eavesdrop(speaker, message, "слышит", language)
 	to_chat(src, message)
 
 	if(ishuman(speaker))
@@ -103,7 +103,7 @@
 
 			H.loc.shake_act(2)
 
-			to_chat(H, "<span class='bold userdanger'>As punishment for breaking the vow, you will forget all your languages!</span>")
+			to_chat(H, "<span class='bold userdanger'>В наказание за нарушение обета вы забываете все языки!</span>")
 
 			for(var/datum/language/L as anything in H.languages)
 				H.remove_language(L.name)
@@ -162,7 +162,7 @@
 		return get_sound_by_voice(src, global.SOUNDIN_IPC_MALE_VOICES, global.SOUNDIN_IPC_FEMALE_VOICES)
 	return get_sound_by_voice(src, global.SOUNDIN_HUMAN_MALE_VOICES, global.SOUNDIN_HUMAN_FEMALE_VOICES)
 
-/mob/proc/hear_radio(message, verb="says", datum/language/language=null, part_a, part_b, part_c, mob/speaker = null, hard_to_hear = 0, vname ="")
+/mob/proc/hear_radio(message, verb="говорит", datum/language/language=null, part_a, part_b, part_c, mob/speaker = null, hard_to_hear = 0, vname ="")
 
 	if(!client)
 		return
@@ -219,7 +219,7 @@
 					message = stars(message, 40)
 
 	if(hard_to_hear)
-		speaker_name = "unknown"
+		speaker_name = "неизвестный"
 
 	var/changed_voice
 
@@ -237,22 +237,27 @@
 
 				if(I)
 					impersonating = I
-					jobname = impersonating.get_assignment()
+					jobname = job_ru_title(impersonating.get_assignment("Без ID", "Без должности"))
 				else
-					jobname = "Unknown"
+					jobname = "Неизвестно"
 			else
-				jobname = H.get_assignment()
+				jobname = job_ru_title(H.get_assignment("Без ID", "Без должности"))
+
+			if(jobname == "No id")
+				jobname = "Без ID"
+			else if(jobname == "No job")
+				jobname = "Без должности"
 
 		else if (iscarbon(speaker)) // Nonhuman carbon mob
-			jobname = "No id"
+			jobname = "Без ID"
 		else if (isAI(speaker) || isautosay(speaker))
-			jobname = "AI"
+			jobname = "ИИ"
 		else if (isrobot(speaker))
-			jobname = "Cyborg"
+			jobname = "Киборг"
 		else if (ispAI(speaker))
-			jobname = "Personal AI"
+			jobname = "пИИ"
 		else
-			jobname = "Unknown"
+			jobname = "Неизвестно"
 
 		if(isautosay(speaker))
 			var/turf/T = get_turf(speaker)
@@ -296,16 +301,16 @@
 
 	if(sdisabilities & DEAF || ear_deaf)
 		if(prob(20))
-			to_chat(src, "<span class='warning'>You feel your headset vibrate but can hear nothing from it!</span>")
+			to_chat(src, "<span class='warning'>Вы чувствуете, как ваша гарнитура вибрирует, но ничего не слышите!</span>")
 	else if(track)
 		to_chat(src, "[part_a][track][part_b][formatted][part_c]")
 	else
 		to_chat(src, "[part_a][speaker_name][part_b][formatted][part_c]")
 
 	if(speaker != src)
-		telepathy_eavesdrop(speaker, "[speaker_name] [formatted]", "has heard", language, "[speaker_name] [formatted]")
+		telepathy_eavesdrop(speaker, "[speaker_name] [formatted]", "слышит", language, "[speaker_name] [formatted]")
 
-/mob/proc/hear_signlang(message, verb = "gestures", datum/language/language, mob/speaker = null)
+/mob/proc/hear_signlang(message, verb = "жестикулирует", datum/language/language, mob/speaker = null)
 	var/speaker_name = speaker.name
 	var/runechat_message
 	if(!client)
@@ -324,7 +329,7 @@
 	show_runechat_message(speaker, null, runechat_message, null, SHOWMSG_VISUAL)
 	show_message(message, SHOWMSG_VISUAL)
 
-	telepathy_eavesdrop(speaker, message, "has seen", language, runechat_message)
+	telepathy_eavesdrop(speaker, message, "видит", language, runechat_message)
 
 /mob/proc/hear_sleep(message, datum/language/language)
 	var/heard = ""
@@ -349,4 +354,4 @@
 
 	to_chat(src, heard)
 
-	telepathy_eavesdrop(src, message, pick("has seen", "has heard"), null, message)
+	telepathy_eavesdrop(src, message, pick("видит", "слышит"), null, message)

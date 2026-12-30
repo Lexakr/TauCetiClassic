@@ -364,7 +364,7 @@
 	if(message[1] == "*")
 		return emote(copytext(message, 2))
 
-	var/verb = "says"
+	var/verb = "говорит"
 	var/ending = copytext(message, -1)
 	var/list/parsed = parse_language(message)
 	message = parsed[1]

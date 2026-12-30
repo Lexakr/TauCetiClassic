@@ -6,10 +6,10 @@
 
 /datum/language
 	var/name = "an unknown language" // Fluff name of language if any.
-	var/desc = "A language."         // Short description for 'Check Languages'.
-	var/speech_verb = "says"         // 'says', 'hisses', 'farts'.
-	var/ask_verb = "asks"            // Used when sentence ends in a ?
-	var/exclaim_verb = "exclaims" // Used when sentence ends in a !
+	var/desc = "Язык."         // Short description for 'Check Languages'.
+	var/speech_verb = "говорит"         // 'says', 'hisses', 'farts'.
+	var/ask_verb = "спрашивает"            // Used when sentence ends in a ?
+	var/exclaim_verb = "восклицает" // Used when sentence ends in a !
 	var/signlang_verb = list()       // list of emotes that might be displayed if this language has NONVERBAL or SIGNLANG flags
 	var/colour = "body"         // CSS style to use for strings in this language.
 	var/list/key = list()                    // Character used to speak in language eg. :o for Unathi.
@@ -36,7 +36,7 @@
 		return
 
 	if(isnull(M.languages[src]))
-		to_chat(M, "<span class='warning'>You do not know this language.</span>")
+		to_chat(M, "<span class='warning'>Вы не знаете этот язык.</span>")
 		return
 
 	// Can't speak and not native.
@@ -46,14 +46,14 @@
 	if(M.default_language == name)
 		// Please make Galactic Common a language one day? ~Luduk
 		if(ismonkey(M))
-			to_chat(M, "<span class='notice'>You try your best to mimic human speech...</span>")
+			to_chat(M, "<span class='notice'>Вы изо всех сил пытаетесь подражать человеческой речи...</span>")
 		else
-			to_chat(M, "<span class='notice'>Now speaking in Galactic Common by default.</span>")
+			to_chat(M, "<span class='notice'>Теперь по умолчанию вы говорите на Общегалактическом.</span>")
 		M.default_language = null
 		M.check_languages()
 		return
 
-	to_chat(M, "<span class='notice'>Now speaking in [name] by default.</span>")
+	to_chat(M, "<span class='notice'>Теперь по умолчанию вы говорите на [name].</span>")
 	M.default_language = name
 	M.check_languages()
 
@@ -110,10 +110,10 @@
 
 /datum/language/unathi
 	name = LANGUAGE_SINTAUNATHI
-	desc = "The common language of Moghes, composed of sibilant hisses and rattles. Spoken natively by Unathi."
-	speech_verb = "hisses"
-	ask_verb = "hisses"
-	exclaim_verb = "roars"
+	desc = "Общий язык Могеса, состоящий из свистящего шипения и хриплых звуков. Родной язык унатхов."
+	speech_verb = "шипит"
+	ask_verb = "шипит"
+	exclaim_verb = "рычит"
 	colour = "soghun"
 	key = list("o", "щ")
 	syllables = list("çs","ss","ss","ꚗs","skak","seeki","resh","las","esi","kor","sh")
@@ -134,10 +134,10 @@
 
 /datum/language/tajaran
 	name = LANGUAGE_SIIKMAAS
-	desc = "The traditionally employed tongue of Ahdomai, composed of expressive yowls and chirps. Native to the Tajaran."
-	speech_verb = "mrowls"
-	ask_verb = "mrowls"
-	exclaim_verb = "yowls"
+	desc = "Традиционный язык Адомая, состоящий из выразительного мяуканья и урчания. Родной язык таяран."
+	speech_verb = "мурлычет"
+	ask_verb = "мурлычет"
+	exclaim_verb = "воет"
 	colour = "tajaran"
 	allowed_speak = list(IPC)
 	key = list("j", "о")
@@ -166,21 +166,21 @@
 
 /datum/language/tajaran_sign
 	name = LANGUAGE_SIIKTAJR
-	desc = "An expressive language that combines yowls and chirps with posture, tail and ears. Spoken by many Tajaran."
-	speech_verb = "mrowls"
-	ask_verb = "mrowls"
-	exclaim_verb = "yowls"
+	desc = "Выразительный язык, сочетающий мяуканье и урчание с языком тела, движением хвоста и ушей. Используется многими таяранами."
+	speech_verb = "мурлычет"
+	ask_verb = "мурлычет"
+	exclaim_verb = "воет"
 	colour = "tajaran_signlang"
 	key = list("y", "н")
-	signlang_verb = list("flicks their left ear", "flicks their right ear", "swivels their ears", "twitches their tail", "curls the end of their tail", "arches their tail", "wiggles the end of their tail", "waves their tail about", "holds up a claw", "gestures with their left hand", "gestures with their right hand", "gestures with their tail", "gestures with their ears")
+	signlang_verb = list("шевелит левым ухом", "шевелит правым ухом", "поворачивает уши", "подёргивает хвостом", "загибает кончик хвоста", "выгибает хвост", "виляет кончиком хвоста", "машет хвостом", "поднимает коготь", "жестикулирует левой рукой", "жестикулирует правой рукой", "делает жест хвостом", "делает жест ушами")
 	flags = NONVERBAL
 
 /datum/language/skrell
 	name = LANGUAGE_SKRELLIAN
-	desc = "A melodic and complex language spoken by the Skrell of Qerrbalak. Some of the notes are inaudible to humans."
-	speech_verb = "warbles"
-	ask_verb = "warbles"
-	exclaim_verb = "warbles"
+	desc = "Мелодичный и сложный язык скреллов Керрбалака. Некоторые его ноты неразличимы для человеческого слуха."
+	speech_verb = "булькает"
+	ask_verb = "булькает"
+	exclaim_verb = "булькает"
 	colour = "skrell"
 	key = list("k", "л")
 	allowed_speak = list(IPC)
@@ -188,10 +188,10 @@
 
 /datum/language/vox
 	name = LANGUAGE_VOXPIDGIN
-	desc = "The common tongue of the various Vox ships making up the Shoal. It sounds like chaotic shrieking to everyone else."
-	speech_verb = "shrieks"
-	ask_verb = "creels"
-	exclaim_verb = "SHRIEKS"
+	desc = "Общий язык кораблей воксов, составляющих Стаю. Для всех остальных звучит как хаотичный визг."
+	speech_verb = "визжит"
+	ask_verb = "клекочет"
+	exclaim_verb = "ВИЗЖИТ"
 	colour = "vox"
 	key = list("v", "м")
 	syllables = list("ti","ti","ti","hi","hi","ki","ki","ki","ki","ya","ta","ha","ka","ya","chi","cha","kah", \
@@ -200,10 +200,10 @@
 
 /datum/language/diona
 	name = LANGUAGE_ROOTSPEAK
-	desc = "A creaking, subvocal language spoken instinctively by the Dionaea. Due to the unique makeup of the average Diona, a phrase of Rootspeak can be a combination of anywhere from one to twelve individual voices and notes."
-	speech_verb = "creaks and rustles"
-	ask_verb = "creaks"
-	exclaim_verb = "rustles"
+	desc = "Скрипучий субвокальный язык, на котором инстинктивно говорят дионы. Из-за уникального строения дионы одна фраза может сочетать от одного до двенадцати отдельных голосов и тонов."
+	speech_verb = "скрипит и шелестит"
+	ask_verb = "скрипит"
+	exclaim_verb = "шелестит"
 	allowed_speak = list(IPC)
 	colour = "soghun"
 	key = list("q", "й")
@@ -211,16 +211,16 @@
 
 /datum/language/diona_space
 	name = LANGUAGE_ROOTSONG
-	desc = "A language represented by series of high frequency waves, similiar to those of radio waves. Can not be picked up without advanced equipment, but waves do spread in space."
+	desc = "Язык, представляющий собой серию высокочастотных волн, похожих на радиоволны. Их невозможно уловить без специального оборудования, но они распространяются в космосе."
 	allowed_speak = list(IPC, DIONA)
 	colour = "soghun"
 	key = list("f", "а")
-	signlang_verb = list("emits a series of short beeps", "screeches in boops", "eminates short pings", "projects a series of screeches")
+	signlang_verb = list("издаёт серию коротких писков", "пищит серией сигналов", "издаёт короткие импульсы", "передаёт серию скрипучих сигналов")
 	flags = SIGNLANG // For all intents and purposes, this is basically a sign language.
 
 /datum/language/human
 	name = LANGUAGE_SOLCOMMON
-	desc = "A bastardized hybrid of informal English and elements of Mandarin Chinese; the common language of the Sol system."
+	desc = "Упрощённый гибрид разговорного английского с элементами китайского (мандаринского); общий язык системы Сол."
 	colour = "rough"
 	key = list("1")
 	allowed_speak = list(IPC, DIONA, SKRELL, UNATHI, TAJARAN, VOX)
@@ -228,10 +228,10 @@
 
 /datum/language/ipc
 	name = LANGUAGE_TRINARY
-	desc = "A modified binary fuzzy logic based language spoken by IPC. Basically, is just a sequence of zeros, ones and twos."
-	speech_verb = "pings"
-	ask_verb = "beeps"
-	exclaim_verb = "boops"
+	desc = "Модифицированный язык IPC на основе троичной нечёткой логики. По сути представляет собой последовательность нулей, единиц и двоек."
+	speech_verb = "пищит"
+	ask_verb = "пикает"
+	exclaim_verb = "гудит"
 	colour = "ipc"
 	key = list("p", "з")
 	syllables = list("000", "111", "222", "001", "010", "100", "002", "020", "200", "011", "101", "110", "022", "202", "220", "112", "121", "211", "122", "212", "221", "012", "021", "120", "210", "102", "201")
@@ -239,8 +239,8 @@
 // Galactic common languages (systemwide accepted standards).
 /datum/language/trader
 	name = LANGUAGE_TRADEBAND
-	desc = "Maintained by the various trading cartels in major systems, this elegant, structured language is used for bartering and bargaining."
-	speech_verb = "enunciates"
+	desc = "Поддерживаемый торговыми картелями крупнейших систем, этот изящный структурированный язык используется для торговли и переговоров."
+	speech_verb = "произносит"
 	colour = "say_quote"
 	key = list("2")
 	allowed_speak = list(IPC, HUMAN, DIONA, SKRELL, UNATHI, TAJARAN, VOX, PLUVIAN)
@@ -258,8 +258,8 @@
 
 /datum/language/gutter
 	name = LANGUAGE_GUTTER
-	desc = "Much like Standard, this crude pidgin tongue descended from numerous languages and serves as Tradeband for criminal elements."
-	speech_verb = "growls"
+	desc = "Подобно Общегалактическому, этот грубый жаргонный язык произошёл из множества наречий и служит торговым языком преступного мира."
+	speech_verb = "рычит"
 	colour = "rough"
 	key = list("3")
 	allowed_speak = list(IPC, HUMAN, DIONA, SKRELL, UNATHI, TAJARAN, VOX, PLUVIAN)
@@ -270,8 +270,8 @@
 
 /datum/language/syndi
 	name = LANGUAGE_SYCODE
-	desc = "Constructed language, used by syndicate agents and operatives. Consists of NATO alphabet and booze. The definition of each syllable is predetermined by current operation."
-	speech_verb = "signals"
+	desc = "Искусственный язык, используемый агентами и оперативниками Синдиката. Состоит из фонетического алфавита НАТО и названий алкоголя. Значение каждого слога заранее задаётся условиями операции."
+	speech_verb = "передаёт"
 	colour = "syndcode"
 	key = list("0")
 	syllables = list ("alpha","bravo","charlie","delta","echo","foxtrot","golf","hotel","india","juliett","kilo","lima","mike","november","oscar",
@@ -283,19 +283,19 @@
 
 /datum/language/unisign
 	name = LANGUAGE_USL
-	desc = "Standart language made of gestures. Common language of deaf and muted people."
+	desc = "Стандартный язык жестов. Общий язык глухих и немых."
 	colour = "rough"
 	key = list("4")
 	allowed_speak = list(IPC, HUMAN, DIONA, SKRELL, UNATHI, TAJARAN, VOX, PLUVIAN)
-	signlang_verb = list("makes signs with hands", "gestures", "waves hands", "gesticulates")
+	signlang_verb = list("показывает знаки руками", "жестикулирует", "размахивает руками", "делает знаки руками")
 	flags = SIGNLANG
 
 /datum/language/monkey
 	name = LANGUAGE_MONKEY
-	desc = "A primitive language of grunts and hoots shared among the monkey population of known space."
-	speech_verb = "hoots"
-	ask_verb = "screeches"
-	exclaim_verb = "shrieks"
+	desc = "Примитивный язык хрюканья и уханья, распространённый среди обезьян изученного космоса."
+	speech_verb = "ухает"
+	ask_verb = "визжит"
+	exclaim_verb = "вопит"
 	colour = "monkey"
 	syllables = list("УУ", "У-А", "УУУ", "АА", "АУ", "УА", "ААА", "ИИ", "ОО")
 	flags = RESTRICTED
@@ -303,20 +303,20 @@
 
 /datum/language/xenomorph
 	name = LANGUAGE_XENOMORPH
-	desc = "Xenomorph language."
-	speech_verb = "hisses"
-	ask_verb = "hisses"
-	exclaim_verb = "hisses"
+	desc = "Язык ксеноморфов."
+	speech_verb = "шипит"
+	ask_verb = "шипит"
+	exclaim_verb = "шипит"
 	colour = "alien"
 	syllables = list("сс", "хсс", "ссс", "щсс", "щсхх", "ссс", "сс")
 	flags = RESTRICTED
 
 /datum/language/shkiondioniovioion
 	name = LANGUAGE_SHKIONDIONIOVIOION
-	desc = "Ёn ёncёёnt, fёrgёttёn lёngёёgё, ёt's rёёts stёm frёm tёmё ёmmёmёrёёl."
-	speech_verb = "says"
-	ask_verb = "asks"
-	exclaim_verb = "exclaims"
+	desc = "Дрёвнёй, зёбётёй ёзёк, ёгё кёрнё ёхёдёт в нёзёпёмётнёё врёмёнё."
+	speech_verb = "говорит"
+	ask_verb = "спрашивает"
+	exclaim_verb = "восклицает"
 	colour = "body"
 	key = list("`", "ё")
 	syllables = list("ёх", "ёс", "ёс", "ём", "ён", "бён", "вёл", "гёр", "мёг", "трё", "лёс", "рёйд", "ё", "мём", "ёнт")
@@ -346,10 +346,10 @@
 
 /datum/language/salackyi
 	name = LANGUAGE_SALACKYI
-	desc = "One of the most prominent space-slavic languages out there. Consists of many funny sounds, as well as deep, melodic structure."
-	speech_verb = "says"
-	ask_verb = "asks"
-	exclaim_verb = "exclaims"
+	desc = "Один из самых заметных космославянских языков. Состоит из множества забавных звуков и обладает глубокой мелодичной структурой."
+	speech_verb = "говорит"
+	ask_verb = "спрашивает"
+	exclaim_verb = "восклицает"
 	colour = "body"
 	key = list("x", "ч")
 	syllables = list("на", "ня", "ні", "нає", "ма", "мі", "та", "тя", "ко", "нко", "ля", "ла", "ша", "шо", "ха", "хо", "хи", "ги", "ґи", "юк", "як")
@@ -470,11 +470,11 @@
 
 		var/remark = ""
 		if(languages[L] == LANGUAGE_CAN_UNDERSTAND)
-			remark += " <i>(can't speak)</i>"
+			remark += " <i>(не может говорить)</i>"
 
 		dat += " </b><br/>[L.desc][remark]<br/><br/>"
 
-	var/datum/browser/popup = new(src, "checklanguage", "Known Languages")
+	var/datum/browser/popup = new(src, "checklanguage", "Известные языки")
 	popup.set_content(dat)
 	popup.open()
 

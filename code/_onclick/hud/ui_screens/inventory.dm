@@ -91,7 +91,7 @@
 	hud.mymob.l_hand_hud_object = src
 
 /atom/movable/screen/swap
-	name = "hand"
+	name = "сменить руку"
 
 	hud_slot = HUD_SLOT_HOTKEYS
 
@@ -109,7 +109,7 @@
 	screen_loc = ui_swaphand2
 
 /atom/movable/screen/inventory/craft
-	name = "crafting menu"
+	name = "меню крафта"
 	icon = 'icons/hud/screen1_Midnight.dmi'
 	icon_state = "craft"
 	screen_loc = ui_crafting
@@ -123,7 +123,7 @@
 		usr.next_move = world.time + 6
 
 /atom/movable/screen/inventory/crawl
-	name = "toggle crawl"
+	name = "лечь/встать"
 	icon = 'icons/hud/screen1_Midnight.dmi'
 	icon_state = "crawl"
 	screen_loc = ui_crawl
@@ -143,7 +143,7 @@
 	hud.mymob.crawl_hud_icon = src
 
 /atom/movable/screen/inventory/mask
-	name = "mask"
+	name = "маска"
 	icon_state = "mask"
 	screen_loc = ui_mask
 	slot_id = SLOT_WEAR_MASK
@@ -155,7 +155,7 @@
 	screen_loc = ui_monkey_neck
 
 /atom/movable/screen/inventory/back
-	name = "back"
+	name = "спина"
 	icon_state = "back"
 	screen_loc = ui_back
 	slot_id = SLOT_BACK
@@ -164,7 +164,7 @@
 	screen_loc = ui_ian_back
 
 /atom/movable/screen/inventory/head
-	name = "head"
+	name = "голова"
 	icon_state = "hair"
 	screen_loc = ui_head
 	slot_id = SLOT_HEAD
@@ -173,79 +173,79 @@
 	screen_loc = ui_ian_head
 
 /atom/movable/screen/inventory/uniform
-	name = "i_clothing"
+	name = "комбинезон"
 	slot_id = SLOT_W_UNIFORM
 	icon_state = "center"
 	screen_loc = ui_iclothing
 
 /atom/movable/screen/inventory/suit
-	name = "o_clothing"
+	name = "верхняя одежда"
 	slot_id = SLOT_WEAR_SUIT
 	icon_state = "suit"
 	screen_loc = ui_oclothing
 
 /atom/movable/screen/inventory/id
-	name = "id"
+	name = "ID-карта"
 	icon_state = "id"
 	screen_loc = ui_id
 	slot_id = SLOT_WEAR_ID
 
 /atom/movable/screen/inventory/pocket1
-	name = "storage1"
+	name = "левый карман"
 	icon_state = "pocket"
 	screen_loc = ui_storage1
 	slot_id = SLOT_L_STORE
 
 /atom/movable/screen/inventory/pocket2
-	name = "storage2"
+	name = "правый карман"
 	icon_state = "pocket"
 	screen_loc = ui_storage2
 	slot_id = SLOT_R_STORE
 
 /atom/movable/screen/inventory/suit_storage
-	name = "suit storage"
+	name = "крепление на костюме"
 	icon_state = "suitstorage"
 	screen_loc = ui_sstore1
 	slot_id = SLOT_S_STORE
 
 /atom/movable/screen/inventory/gloves
-	name = "gloves"
+	name = "перчатки"
 	icon_state = "gloves"
 	screen_loc = ui_gloves
 	slot_id = SLOT_GLOVES
 
 /atom/movable/screen/inventory/eyes
-	name = "eyes"
+	name = "глаза"
 	icon_state = "glasses"
 	screen_loc = ui_glasses
 	slot_id = SLOT_GLASSES
 
 /atom/movable/screen/inventory/l_ear
-	name = "l_ear"
+	name = "левое ухо"
 	icon_state = "ears"
 	screen_loc = ui_l_ear
 	slot_id = SLOT_L_EAR
 
 /atom/movable/screen/inventory/r_ear
-	name = "r_ear"
+	name = "правое ухо"
 	icon_state = "ears"
 	screen_loc = ui_r_ear
 	slot_id = SLOT_R_EAR
 
 /atom/movable/screen/inventory/shoes
-	name = "shoes"
+	name = "обувь"
 	icon_state = "shoes"
 	screen_loc = ui_shoes
 	slot_id = SLOT_SHOES
 
 /atom/movable/screen/inventory/belt
-	name = "belt"
+	name = "пояс"
 	icon_state = "belt"
 	screen_loc = ui_belt
 	slot_id = SLOT_BELT
 
 /atom/movable/screen/inventory/neck
-	name = "neck"
+	name = "шея"
 	icon_state = "neck"
 	screen_loc = ui_neck
 	slot_id = SLOT_NECK

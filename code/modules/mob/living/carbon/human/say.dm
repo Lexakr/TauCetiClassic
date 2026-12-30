@@ -68,7 +68,7 @@
 		set_social_state(new_social_state)
 
 /mob/living/carbon/human/say(message, ignore_appearance)
-	var/verb = "says"
+	var/verb = "говорит"
 	var/message_range = world.view
 	var/italics = 0
 	var/alt_name = ""
@@ -76,7 +76,7 @@
 	var/sound_vol
 	if(client)
 		if(client.prefs.muted & MUTE_IC || IS_ON_ADMIN_CD(client, ADMIN_CD_IC))
-			to_chat(src, "<span class='userdanger'>You cannot speak in IC (Muted).</span>")
+			to_chat(src, "<span class='userdanger'>Вы не можете говорить в IC (мут).</span>")
 			return
 
 	message =  sanitize(message)
@@ -98,11 +98,11 @@
 
 	//check if we are miming
 	if (HAS_TRAIT(src, TRAIT_MIMING) && !(message_mode == "changeling" || message_mode == "alientalk" || message_mode == "mafia"))
-		to_chat(usr, "<span class='userdanger'>You are mute.</span>")
+		to_chat(usr, "<span class='userdanger'>Вы немы.</span>")
 		return
 
 	if(!ignore_appearance && name != GetVoice())
-		alt_name = "(as [get_id_name("Unknown")])"
+		alt_name = " (как [get_id_name("Неизвестный")])"
 
 	//parse the radio code and consume it
 	if (message_mode)
@@ -121,14 +121,14 @@
 	//check if we're muted and not using gestures
 	if (HAS_TRAIT(src, TRAIT_MUTE) && !(message_mode == "changeling" || message_mode == "alientalk" || message_mode == "mafia"))
 		if (!(speaking && (speaking.flags & SIGNLANG)))
-			to_chat(usr, "<span class='userdanger'>You are mute.</span>")
+			to_chat(usr, "<span class='userdanger'>Вы немы.</span>")
 			return
 
 	if (speaking && (speaking.flags & SIGNLANG))
 		var/obj/item/organ/external/LH = get_bodypart(BP_L_ARM)
 		var/obj/item/organ/external/RH = get_bodypart(BP_R_ARM)
 		if (!(LH && LH.is_usable() && RH && RH.is_usable()))
-			to_chat(usr, "<span class='userdanger'>You tried to make a gesture, but your hands are not responding.</span>")
+			to_chat(usr, "<span class='userdanger'>Вы пытаетесь сделать жест, но руки не слушаются.</span>")
 			return
 
 	message = approximate_sounds(message, speaking)
@@ -178,9 +178,9 @@
 		verb = speaking.get_spoken_verb(ending)
 	else
 		if(ending == "!")
-			verb = pick("exclaims","shouts","yells")
+			verb = pick("восклицает", "кричит", "орёт")
 		if(ending == "?")
-			verb = "asks"
+			verb = "спрашивает"
 
 	if(speech_problem_flag)
 		var/list/handle_r = handle_speech_problems(message, message_mode, verb)
@@ -347,7 +347,7 @@
 
 /mob/living/carbon/human/get_alt_name()
 	if(name != GetVoice())
-		return " (as [get_id_name("Unknown")])"
+		return " (как [get_id_name("Неизвестный")])"
 	return ""
 
 /*
@@ -360,16 +360,16 @@
 */
 
 /mob/living/carbon/human/say_quote(message, datum/language/speaking = null)
-	var/verb = "says"
+	var/verb = "говорит"
 	var/ending = copytext(message, -1)
 
 	if(speaking)
 		verb = speaking.get_spoken_verb(ending)
 	else
 		if(ending == "!")
-			verb=pick("exclaims","shouts","yells")
+			verb = pick("восклицает", "кричит", "орёт")
 		else if(ending == "?")
-			verb="asks"
+			verb = "спрашивает"
 
 	return verb
 
@@ -392,11 +392,11 @@
 			handled = 1
 			if((message_mode != "changeling") && prob(40))
 				if(prob(80))
-					message = pick("A-HA-HA-HA!", "U-HU-HU-HU!", "I'm a GN-NOME!", "I'm a GnOme!", "Don't GnoMe me!", "I'm gnot a gnoblin!", "You've been GNOMED!")
+					message = pick("А-ХА-ХА-ХА!", "У-ХУ-ХУ-ХУ!", "Я ГН-НОМ!", "Я ГнОм!", "Не гномь меня!", "Я не гноблин!", "Тебя ЗАГНОМИЛИ!")
 				else
 					message =  "[message]... Но я ГНОМ!"
 
-				verb = pick("yells like an idiot", "says rather loudly")
+				verb = pick("орёт как идиот", "говорит довольно громко")
 				speech_sound = 'sound/magic/GNOMED.ogg'
 
 		if(wear_mask)
@@ -406,18 +406,18 @@
 
 		if((HULK in mutations) && health >= 25 && length(message) && !HAS_TRAIT(src, TRAIT_STRONGMIND))
 			message = "[uppertext(message)]!!!"
-			verb = pick("yells","roars","hollers")
+			verb = pick("орёт", "ревёт", "вопит")
 			handled = 1
 		if(disabilities & TOURETTES || HAS_TRAIT(src, TRAIT_TOURETTE))
 			if(prob(50))
 				message = turret_talk(message, get_species())
 		if(slurring)
 			message = slur(message)
-			verb = pick("stammers","stutters")
+			verb = pick("заикается", "бормочет")
 			handled = 1
 		if (stuttering)
 			message = stutter(message)
-			verb = pick("stammers","stutters")
+			verb = pick("заикается", "бормочет")
 			handled = 1
 
 		var/braindam = getBrainLoss()
@@ -425,10 +425,10 @@
 			handled = 1
 			if(prob(braindam/4))
 				message = stutter(message)
-				verb = pick("stammers", "stutters")
+				verb = pick("заикается", "бормочет")
 			if(prob(braindam))
 				message = uppertext(message)
-				verb = pick("yells like an idiot","says rather loudly")
+				verb = pick("орёт как идиот", "говорит довольно громко")
 
 	returns[1] = message
 	returns[2] = verb

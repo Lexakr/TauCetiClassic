@@ -1,5 +1,5 @@
 /atom/movable/screen/close
-	name = "close"
+	name = "закрыть"
 	icon_state = "x"
 
 /atom/movable/screen/close/action()
@@ -8,7 +8,7 @@
 		S.close(usr)
 
 /atom/movable/screen/storage
-	name = "storage"
+	name = "хранилище"
 	var/obj/item/last_outlined // for removing outline from item
 
 /atom/movable/screen/storage/Destroy()

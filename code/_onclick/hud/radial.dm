@@ -38,7 +38,7 @@ var/global/list/radial_menus = list()
 			parent.element_chosen(choice,usr)
 
 /atom/movable/screen/radial/center
-	name = "Close Menu"
+	name = "Закрыть меню"
 	icon_state = "radial_center"
 
 /atom/movable/screen/radial/center/MouseEntered(location, control, params)
@@ -192,7 +192,7 @@ var/global/list/radial_menus = list()
 /datum/radial_menu/proc/HideElement(atom/movable/screen/radial/slice/E)
 	E.cut_overlays()
 	E.alpha = 0
-	E.name = "None"
+	E.name = "Нет"
 	E.maptext = null
 	E.mouse_opacity = MOUSE_OPACITY_TRANSPARENT
 	E.choice = null
@@ -218,7 +218,7 @@ var/global/list/radial_menus = list()
 	E.mouse_opacity = MOUSE_OPACITY_ICON
 	E.cut_overlays()
 	if(choice_id == NEXT_PAGE_ID)
-		E.name = "Next Page"
+		E.name = "Следующая страница"
 		E.next_page = TRUE
 		E.add_overlay("radial_next")
 	else
