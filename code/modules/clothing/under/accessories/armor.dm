@@ -1,6 +1,8 @@
 /obj/item/clothing/accessory/armor
 	name = "armor plate"
-	desc = "Time for some serious protection."
+	cases = list("бронепластина", "бронепластины", "бронепластине", "бронепластину", "бронепластиной", "бронепластине")
+	gender = FEMALE
+	desc = "Время серьёзной защиты."
 	icon_state = "armor"
 	slot = "armor"
 	armor = list(melee = 50, bullet = 45, laser = 40, energy = 25, bomb = 35, bio = 0, rad = 0)
@@ -28,7 +30,9 @@
 
 /obj/item/clothing/accessory/armor/dermal
 	name = "dermal armour patch"
-	desc = "You're not quite sure how you manage to take it on and off, but it implants nicely in your head. And now you can hide it in some hats!"
+	cases = list("подкожная бронепластина", "подкожной бронепластины", "подкожной бронепластине", "подкожную бронепластину", "подкожной бронепластиной", "подкожной бронепластине")
+	gender = FEMALE
+	desc = "Вы не совсем уверены, как умудряетесь снимать и надевать её, но она отлично вживляется в голову. А теперь её ещё и можно спрятать под некоторыми головными уборами!"
 	icon_state = "dermal"
 	siemens_coefficient = 0.3
 	pierce_protection = HEAD

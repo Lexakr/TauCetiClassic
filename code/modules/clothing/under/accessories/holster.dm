@@ -1,6 +1,8 @@
 /obj/item/clothing/accessory/holster
 	name = "shoulder holster"
-	desc = "A handgun holster."
+	cases = list("наплечная кобура", "наплечной кобуры", "наплечной кобуре", "наплечную кобуру", "наплечной кобурой", "наплечной кобуре")
+	gender = FEMALE
+	desc = "Кобура для пистолета."
 	icon_state = "holster"
 	slot = "utility"
 	var/obj/item/weapon/gun/holstered = null
@@ -121,7 +123,9 @@
 
 /obj/item/clothing/accessory/holster/armpit
 	name = "shoulder holster"
-	desc = "A worn-out handgun holster. Perfect for concealed carry."
+	cases = list("наплечная кобура", "наплечной кобуры", "наплечной кобуре", "наплечную кобуру", "наплечной кобурой", "наплечной кобуре")
+	gender = FEMALE
+	desc = "Потёртая кобура для пистолета. Идеальна для скрытого ношения."
 	icon_state = "holster"
 
 /obj/item/clothing/accessory/holster/armpit/update_icon()
@@ -132,5 +136,7 @@
 
 /obj/item/clothing/accessory/holster/mafia
 	name = "gun holster"
-	desc = "When you just HAVE to show off your guns."
+	cases = list("кобура для пистолета", "кобуры для пистолета", "кобуре для пистолета", "кобуру для пистолета", "кобурой для пистолета", "кобуре для пистолета")
+	gender = FEMALE
+	desc = "Когда вам просто НЕОБХОДИМО покрасоваться своими стволами."
 	icon_state = "mafia_holster"

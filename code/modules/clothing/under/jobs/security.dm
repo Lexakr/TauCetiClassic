@@ -9,8 +9,10 @@
  * Security
  */
 /obj/item/clothing/under/rank/warden
-	desc = "It's made of a slightly sturdier material than standard jumpsuits, to allow for more robust protection. It has the word \"Warden\" written on the shoulders."
+	desc = "Сшит из чуть более прочного материала, чем стандартные комбинезоны, для лучшей защиты. На плечах нашивка «Смотритель»."
 	name = "warden's jumpsuit"
+	cases = list("комбинезон смотрителя", "комбинезона смотрителя", "комбинезону смотрителя", "комбинезон смотрителя", "комбинезоном смотрителя", "комбинезоне смотрителя")
+	gender = MALE
 	icon_state = "warden"
 	item_state = "warden"
 	armor = list(melee = 10, bullet = 0, laser = 0,energy = 0, bomb = 0, bio = 0, rad = 0)
@@ -19,7 +21,9 @@
 
 /obj/item/clothing/under/rank/security
 	name = "security officer's jumpsuit"
-	desc = "It's made of a slightly sturdier material than standard jumpsuits, to allow for robust protection."
+	cases = list("комбинезон офицера службы безопасности", "комбинезона офицера службы безопасности", "комбинезону офицера службы безопасности", "комбинезон офицера службы безопасности", "комбинезоном офицера службы безопасности", "комбинезоне офицера службы безопасности")
+	gender = MALE
+	desc = "Сшит из чуть более прочного материала, чем стандартные комбинезоны, для надёжной защиты."
 	icon_state = "security"
 	item_state = "secred"
 	armor = list(melee = 10, bullet = 0, laser = 0,energy = 0, bomb = 0, bio = 0, rad = 0)
@@ -28,13 +32,17 @@
 
 /obj/item/clothing/under/rank/security/skirt
 	name = "security officer's jumpskirt"
+	cases = list("юбка-комбинезон офицера службы безопасности", "юбки-комбинезона офицера службы безопасности", "юбке-комбинезону офицера службы безопасности", "юбку-комбинезон офицера службы безопасности", "юбкой-комбинезоном офицера службы безопасности", "юбке-комбинезоне офицера службы безопасности")
+	gender = FEMALE
 	icon_state = "skirt_security"
 	item_state = "secskirtred"
 	flags = NONE // there is no sprite for this in uniform_fat.dmi yet
 
 /obj/item/clothing/under/tactical
 	name = "tactical jumpsuit"
-	desc = "It's made of a slightly sturdier material than standard jumpsuits, to allow for robust protection."
+	cases = list("тактический комбинезон", "тактического комбинезона", "тактическому комбинезону", "тактический комбинезон", "тактическим комбинезоном", "тактическом комбинезоне")
+	gender = MALE
+	desc = "Сшит из чуть более прочного материала, чем стандартные комбинезоны, для надёжной защиты."
 	icon_state = "swatunder"
 	item_state = "swatunder"
 	armor = list(melee = 10, bullet = 5, laser = 5,energy = 0, bomb = 0, bio = 0, rad = 0)
@@ -42,7 +50,9 @@
 
 /obj/item/clothing/under/tactical/marinad
 	name = "marine jumpsuit"
-	desc = "Boots and Utes"
+	cases = list("комбинезон морпеха", "комбинезона морпеха", "комбинезону морпеха", "комбинезон морпеха", "комбинезоном морпеха", "комбинезоне морпеха")
+	gender = MALE
+	desc = "Берцы и полевая форма."
 	icon_state = "marinad"
 	item_state = "marinad"
 	armor = list(melee = 10, bullet = 5, laser = 5,energy = 0, bomb = 0, bio = 0, rad = 0)
@@ -50,7 +60,9 @@
 
 /obj/item/clothing/under/tactical/skrell
 	name = "raskinta uniform"
-	desc = "It's a traditional skrellian warrior-caste blue and black uniform. Skintight, sturdy and slightly wet."
+	cases = list("униформа раскинта", "униформы раскинта", "униформе раскинта", "униформу раскинта", "униформой раскинта", "униформе раскинта")
+	gender = FEMALE
+	desc = "Традиционная сине-чёрная форма скрелльской касты воинов. Облегающая, прочная и слегка влажная."
 	icon_state = "raskinta"
 	item_state = "raskinta"
 /*
@@ -58,7 +70,9 @@
  */
 /obj/item/clothing/under/det
 	name = "white hard-worn suit with brown pants"
-	desc = "Someone who wears this means business."
+	cases = list("потёртый белый костюм с коричневыми брюками", "потёртого белого костюма с коричневыми брюками", "потёртому белому костюму с коричневыми брюками", "потёртый белый костюм с коричневыми брюками", "потёртым белым костюмом с коричневыми брюками", "потёртом белом костюме с коричневыми брюками")
+	gender = MALE
+	desc = "Тот, кто это носит, явно настроен серьёзно."
 	icon_state = "detective"
 	item_state = "detective"
 	armor = list(melee = 10, bullet = 0, laser = 0,energy = 0, bomb = 0, bio = 0, rad = 0)
@@ -67,19 +81,25 @@
 
 /obj/item/clothing/under/det/max_payne
 	name = "white hard-worn suit with blue jeans"
-	desc = "Style suit for those who want vengence."
+	cases = list("потёртый белый костюм с синими джинсами", "потёртого белого костюма с синими джинсами", "потёртому белому костюму с синими джинсами", "потёртый белый костюм с синими джинсами", "потёртым белым костюмом с синими джинсами", "потёртом белом костюме с синими джинсами")
+	gender = MALE
+	desc = "Стильный костюм для тех, кто жаждет мести."
 	icon_state = "max"
 	item_state = "max"
 	flags = ONESIZEFITSALL|HEAR_TALK
 
 /obj/item/clothing/under/det/black
 	name = "black hard-worn suit"
+	cases = list("потёртый чёрный костюм", "потёртого чёрного костюма", "потёртому чёрному костюму", "потёртый чёрный костюм", "потёртым чёрным костюмом", "потёртом чёрном костюме")
+	gender = MALE
 	icon_state = "detective2"
 	item_state = "detective2"
 	flags = ONESIZEFITSALL|HEAR_TALK
 
 /obj/item/clothing/under/det/slob
 	name = "white hard-worn suit with grey pants"
+	cases = list("потёртый белый костюм с серыми брюками", "потёртого белого костюма с серыми брюками", "потёртому белому костюму с серыми брюками", "потёртый белый костюм с серыми брюками", "потёртым белым костюмом с серыми брюками", "потёртом белом костюме с серыми брюками")
+	gender = MALE
 	icon_state = "polsuit"
 	item_state = "polsuit"
 	flags = ONESIZEFITSALL|HEAR_TALK
@@ -97,8 +117,10 @@
 
 //Forensics
 /obj/item/clothing/under/rank/forensic_technician
-	desc = "A very business suit, as for someone who is engaged in autopsy and inspection of crime scenes."
+	desc = "Очень деловой костюм, подходящий для тех, кто занимается вскрытиями и осмотром мест преступлений."
 	name = "forensics suit"
+	cases = list("костюм криминалиста", "костюма криминалиста", "костюму криминалиста", "костюм криминалиста", "костюмом криминалиста", "костюме криминалиста")
+	gender = MALE
 	icon_state = "forensicsred"
 	item_state = "forensicsred"
 	armor = list(melee = 10, bullet = 0, laser = 0,energy = 0, bomb = 0, bio = 0, rad = 0)
@@ -116,8 +138,10 @@
  * Head of Security
  */
 /obj/item/clothing/under/rank/head_of_security
-	desc = "It's a jumpsuit worn by those few with the dedication to achieve the position of \"Head of Security\". It has additional armor to protect the wearer."
+	desc = "Комбинезон тех немногих, кто проявил достаточно упорства, чтобы занять должность «Глава Службы Безопасности». Усилен дополнительной бронёй."
 	name = "head of security's jumpsuit"
+	cases = list("комбинезон главы службы безопасности", "комбинезона главы службы безопасности", "комбинезону главы службы безопасности", "комбинезон главы службы безопасности", "комбинезоном главы службы безопасности", "комбинезоне главы службы безопасности")
+	gender = MALE
 	icon_state = "hos"
 	item_state = "hosred"
 	armor = list(melee = 10, bullet = 0, laser = 0,energy = 0, bomb = 0, bio = 0, rad = 0)
@@ -126,14 +150,18 @@
 
 /obj/item/clothing/under/rank/head_of_security/turtleneck
 	name = "head of security's turtleneck"
+	cases = list("водолазка главы службы безопасности", "водолазки главы службы безопасности", "водолазке главы службы безопасности", "водолазку главы службы безопасности", "водолазкой главы службы безопасности", "водолазке главы службы безопасности")
+	gender = FEMALE
 	icon_state = "hos_turtleneck"
 	item_state = "hos_turtleneck"
 	flags = NONE // there is no sprite for this in uniform_fat.dmi yet
 
 //Jensen cosplay gear
 /obj/item/clothing/under/rank/head_of_security/jensen
-	desc = "You never asked for anything that stylish."
+	desc = "Вы никогда не просили ничего настолько стильного."
 	name = "head of security's jumpsuit"
+	cases = list("комбинезон главы службы безопасности", "комбинезона главы службы безопасности", "комбинезону главы службы безопасности", "комбинезон главы службы безопасности", "комбинезоном главы службы безопасности", "комбинезоне главы службы безопасности")
+	gender = MALE
 	icon_state = "jensen"
 	item_state = "jensen"
 	siemens_coefficient = 0.6
@@ -142,7 +170,7 @@
 	name = "armored trenchcoat"
 	cases = list("армированный плащ", "армированного плаща", "армированному плащу", "армированный плащ", "армированным плащом", "армированном плаще")
 	gender = MALE
-	desc = "A trenchcoat augmented with a special alloy for some protection and style."
+	desc = "Плащ, усиленный особым сплавом ради защиты и стиля."
 	icon_state = "jensencoat"
 	item_state = "jensencoat"
 	flags_inv = 0
@@ -154,19 +182,25 @@
  */
 /obj/item/clothing/under/rank/security/beatcop
 	name = "NanoTrasen uniform"
-	desc = "A NanoTrasen uniform often found in the lines at donut shops."
+	cases = list("униформа НаноТрейзен", "униформы НаноТрейзен", "униформе НаноТрейзен", "униформу НаноТрейзен", "униформой НаноТрейзен", "униформе НаноТрейзен")
+	gender = FEMALE
+	desc = "Униформа НаноТрейзен, которую часто можно встретить в очередях у пончиковых."
 	icon_state = "spacepolice_families"
 	item_state = "spacepolice_families"
 
 /obj/item/clothing/under/rank/clownpolice
 	name = "police uniform"
-	desc = "A police uniform often found in the lines at donut shops."
+	cases = list("полицейская униформа", "полицейской униформы", "полицейской униформе", "полицейскую униформу", "полицейской униформой", "полицейской униформе")
+	gender = FEMALE
+	desc = "Полицейская униформа, которую часто можно встретить в очередях у пончиковых."
 	icon_state = "spacepolice_families"
 	item_state = "spacepolice_families"
 
 /obj/item/clothing/under/rank/blueshield
 	name = "blueshield uniform"
-	desc = "It's made of a slightly sturdier material, to allow for robust protection."
+	cases = list("униформа офицера Blueshield", "униформы офицера Blueshield", "униформе офицера Blueshield", "униформу офицера Blueshield", "униформой офицера Blueshield", "униформе офицера Blueshield")
+	gender = FEMALE
+	desc = "Сшита из чуть более прочного материала для надёжной защиты."
 	icon_state = "blueshield"
 	item_state = "blueshield"
 	armor = list(melee = 10, bullet = 0, laser = 0,energy = 0, bomb = 0, bio = 0, rad = 0)

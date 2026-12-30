@@ -1,37 +1,51 @@
 //Armbands
 /obj/item/clothing/accessory/armband
 	name = "red armband"
-	desc = "A fancy red armband!"
+	cases = list("красная повязка", "красной повязки", "красной повязке", "красную повязку", "красной повязкой", "красной повязке")
+	gender = FEMALE
+	desc = "Яркая красная нарукавная повязка!"
 	icon_state = "red"
 	layer_priority = 0.1
 	slot = "armband"
 
 /obj/item/clothing/accessory/armband/cargo
 	name = "cargo bay guard armband"
-	desc = "An armband, worn by the station's security forces to display which department they're assigned to. This one is brown."
+	cases = list("повязка охраны карго", "повязки охраны карго", "повязке охраны карго", "повязку охраны карго", "повязкой охраны карго", "повязке охраны карго")
+	gender = FEMALE
+	desc = "Повязка, которую носят сотрудники службы безопасности, чтобы показать, к какому отделу они прикреплены. Эта — коричневая."
 	icon_state = "cargo"
 
 /obj/item/clothing/accessory/armband/engine
 	name = "engineering guard armband"
-	desc = "An armband, worn by the station's security forces to display which department they're assigned to. This one is orange with a reflective strip!"
+	cases = list("повязка охраны инженерии", "повязки охраны инженерии", "повязке охраны инженерии", "повязку охраны инженерии", "повязкой охраны инженерии", "повязке охраны инженерии")
+	gender = FEMALE
+	desc = "Повязка, которую носят сотрудники службы безопасности, чтобы показать, к какому отделу они прикреплены. Эта — оранжевая со светоотражающей полосой!"
 	icon_state = "engie"
 
 /obj/item/clothing/accessory/armband/science
 	name = "science guard armband"
-	desc = "An armband, worn by the station's security forces to display which department they're assigned to. This one is purple."
+	cases = list("повязка охраны научного отдела", "повязки охраны научного отдела", "повязке охраны научного отдела", "повязку охраны научного отдела", "повязкой охраны научного отдела", "повязке охраны научного отдела")
+	gender = FEMALE
+	desc = "Повязка, которую носят сотрудники службы безопасности, чтобы показать, к какому отделу они прикреплены. Эта — фиолетовая."
 	icon_state = "rnd"
 
 /obj/item/clothing/accessory/armband/hydro
 	name = "hydroponics guard armband"
-	desc = "An armband, worn by the station's security forces to display which department they're assigned to. This one is green and blue."
+	cases = list("повязка охраны гидропоники", "повязки охраны гидропоники", "повязке охраны гидропоники", "повязку охраны гидропоники", "повязкой охраны гидропоники", "повязке охраны гидропоники")
+	gender = FEMALE
+	desc = "Повязка, которую носят сотрудники службы безопасности, чтобы показать, к какому отделу они прикреплены. Эта — зелёно-синяя."
 	icon_state = "hydro"
 
 /obj/item/clothing/accessory/armband/med
 	name = "medical guard armband"
-	desc = "An armband, worn by the station's security forces to display which department they're assigned to. This one is white."
+	cases = list("повязка охраны медотсека", "повязки охраны медотсека", "повязке охраны медотсека", "повязку охраны медотсека", "повязкой охраны медотсека", "повязке охраны медотсека")
+	gender = FEMALE
+	desc = "Повязка, которую носят сотрудники службы безопасности, чтобы показать, к какому отделу они прикреплены. Эта — белая."
 	icon_state = "med"
 
 /obj/item/clothing/accessory/armband/medgreen
 	name = "medical guard armband"
-	desc = "An armband, worn by the station's security forces to display which department they're assigned to. This one is white and green."
+	cases = list("повязка охраны медотсека", "повязки охраны медотсека", "повязке охраны медотсека", "повязку охраны медотсека", "повязкой охраны медотсека", "повязке охраны медотсека")
+	gender = FEMALE
+	desc = "Повязка, которую носят сотрудники службы безопасности, чтобы показать, к какому отделу они прикреплены. Эта — бело-зелёная."
 	icon_state = "medgreen"

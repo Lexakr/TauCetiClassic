@@ -1,6 +1,8 @@
 /obj/item/clothing/accessory/storage
 	name = "load bearing equipment"
-	desc = "Used to hold things when you don't have enough hands."
+	cases = list("разгрузочная система", "разгрузочной системы", "разгрузочной системе", "разгрузочную систему", "разгрузочной системой", "разгрузочной системе")
+	gender = FEMALE
+	desc = "Используется для переноски вещей, когда рук не хватает."
 	icon_state = "webbing"
 	slot = "utility"
 	flags = HEAR_TALK
@@ -50,30 +52,40 @@
 
 /obj/item/clothing/accessory/storage/webbing
 	name = "webbing"
-	desc = "Strudy mess of synthcotton belts and buckles, ready to share your burden."
+	cases = list("разгрузка", "разгрузки", "разгрузке", "разгрузку", "разгрузкой", "разгрузке")
+	gender = FEMALE
+	desc = "Прочное переплетение ремней и пряжек из синтетического хлопка, готовое разделить вашу ношу."
 	icon_state = "webbing"
 
 /obj/item/clothing/accessory/storage/black_vest
 	name = "black webbing vest"
-	desc = "Robust black synthcotton vest with lots of pockets to hold whatever you need, but cannot hold in hands."
+	cases = list("чёрный разгрузочный жилет", "чёрного разгрузочного жилета", "чёрному разгрузочному жилету", "чёрный разгрузочный жилет", "чёрным разгрузочным жилетом", "чёрном разгрузочном жилете")
+	gender = MALE
+	desc = "Прочный чёрный жилет из синтетического хлопка с множеством карманов для всего, что не помещается в руки."
 	icon_state = "vest_black"
 	slots = 5
 
 /obj/item/clothing/accessory/storage/brown_vest
 	name = "brown webbing vest"
-	desc = "Worn brownish synthcotton vest with lots of pockets to unload your hands."
+	cases = list("коричневый разгрузочный жилет", "коричневого разгрузочного жилета", "коричневому разгрузочному жилету", "коричневый разгрузочный жилет", "коричневым разгрузочным жилетом", "коричневом разгрузочном жилете")
+	gender = MALE
+	desc = "Поношенный коричневый жилет из синтетического хлопка с множеством карманов, чтобы освободить руки."
 	icon_state = "vest_brown"
 	slots = 5
 
 /obj/item/clothing/accessory/storage/syndi_vest
 	name = "suspicious webbing vest"
-	desc = "A villainous red synthcotton vest with lots of pockets to unload your hands."
+	cases = list("подозрительный разгрузочный жилет", "подозрительного разгрузочного жилета", "подозрительному разгрузочному жилету", "подозрительный разгрузочный жилет", "подозрительным разгрузочным жилетом", "подозрительном разгрузочном жилете")
+	gender = MALE
+	desc = "Зловещий красный жилет из синтетического хлопка с множеством карманов, чтобы освободить руки."
 	icon_state = "syndi_vest"
 	slots = 5
 
 /obj/item/clothing/accessory/storage/knifeharness
 	name = "decorated harness"
-	desc = "A heavily decorated harness of sinew and leather with two knife-loops."
+	cases = list("украшенная перевязь", "украшенной перевязи", "украшенной перевязи", "украшенную перевязь", "украшенной перевязью", "украшенной перевязи")
+	gender = FEMALE
+	desc = "Богато украшенная перевязь из жил и кожи с двумя петлями для ножей."
 	icon_state = "unathiharness2"
 	slots = 2
 	max_w_class = SIZE_SMALL //for knives
@@ -91,5 +103,7 @@
 
 /obj/item/clothing/accessory/storage/black_vest/mauser_belt
 	name = "Mauser holster"
-	desc = "A gun holster."
+	cases = list("кобура для «Маузера»", "кобуры для «Маузера»", "кобуре для «Маузера»", "кобуру для «Маузера»", "кобурой для «Маузера»", "кобуре для «Маузера»")
+	gender = FEMALE
+	desc = "Кобура для пистолета."
 	icon_state = "Leather_belt_Mauser"

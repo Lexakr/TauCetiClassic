@@ -67,6 +67,8 @@
 
 /obj/item/clothing/accessory/custom
 	name = "Custom accessory"
+	cases = list("особый аксессуар", "особого аксессуара", "особому аксессуару", "особый аксессуар", "особым аксессуаром", "особом аксессуаре")
+	gender = MALE
 
 /obj/item/clothing/suit/storage/labcoat/custom
 	name = "Custom labcoat"

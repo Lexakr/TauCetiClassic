@@ -1,6 +1,8 @@
 /obj/item/clothing/accessory
 	name = "tie"
-	desc = "A neosilk clip-on tie."
+	cases = list("галстук", "галстука", "галстуку", "галстук", "галстуком", "галстуке")
+	gender = MALE
+	desc = "Галстук из неошёлка на клипсе."
 	icon = 'icons/obj/clothing/accessory.dmi'
 	icon_state = "bluetie"
 	slot_flags = SLOT_FLAGS_TIE
@@ -57,30 +59,42 @@
 
 /obj/item/clothing/accessory/tie/blue
 	name = "blue tie"
+	cases = list("синий галстук", "синего галстука", "синему галстуку", "синий галстук", "синим галстуком", "синем галстуке")
+	gender = MALE
 	icon_state = "bluetie"
 
 /obj/item/clothing/accessory/tie/red
 	name = "red tie"
+	cases = list("красный галстук", "красного галстука", "красному галстуку", "красный галстук", "красным галстуком", "красном галстуке")
+	gender = MALE
 	icon_state = "redtie"
 
 /obj/item/clothing/accessory/tie/black
 	name = "black tie"
+	cases = list("чёрный галстук", "чёрного галстука", "чёрному галстуку", "чёрный галстук", "чёрным галстуком", "чёрном галстуке")
+	gender = MALE
 	icon_state = "blacktie"
 
 /obj/item/clothing/accessory/tie/horrible
 	name = "horrible tie"
-	desc = "A neosilk clip-on tie. This one is disgusting."
+	cases = list("ужасный галстук", "ужасного галстука", "ужасному галстуку", "ужасный галстук", "ужасным галстуком", "ужасном галстуке")
+	gender = MALE
+	desc = "Галстук из неошёлка на клипсе. Этот — просто отвратителен."
 	icon_state = "horribletie"
 
 /obj/item/clothing/accessory/tie/waistcoat
 	name = "waistcoat"
-	desc = "For some classy, murderous fun."
+	cases = list("жилет", "жилета", "жилету", "жилет", "жилетом", "жилете")
+	gender = MALE
+	desc = "Для изысканного, убийственного веселья."
 	icon_state = "waistcoat"
 	slot_flags = SLOT_FLAGS_TIE
 
 /obj/item/clothing/accessory/stethoscope
 	name = "stethoscope"
-	desc = "An outdated medical apparatus for listening to the sounds of the human body. It also makes you look like you know what you're doing."
+	cases = list("стетоскоп", "стетоскопа", "стетоскопу", "стетоскоп", "стетоскопом", "стетоскопе")
+	gender = MALE
+	desc = "Устаревший медицинский прибор для прослушивания звуков человеческого тела. А ещё он придаёт вам вид человека, который понимает, что делает."
 	icon_state = "stethoscope"
 	layer_priority = 0.1
 	m_amt = 150
@@ -160,13 +174,17 @@
 
 /obj/item/clothing/accessory/bronze_cross
 	name = "bronze cross"
-	desc = "That's a little bronze cross for wearing under the clothes."
+	cases = list("бронзовый крестик", "бронзового крестика", "бронзовому крестику", "бронзовый крестик", "бронзовым крестиком", "бронзовом крестике")
+	gender = MALE
+	desc = "Маленький бронзовый крестик для ношения под одеждой."
 	icon_state = "bronze_cross"
 	slot_flags = SLOT_FLAGS_NECK | SLOT_FLAGS_TIE
 
 /obj/item/clothing/accessory/metal_cross
 	name = "metal cross"
-	desc = "That's a little metal cross for wearing under the clothes."
+	cases = list("металлический крестик", "металлического крестика", "металлическому крестику", "металлический крестик", "металлическим крестиком", "металлическом крестике")
+	gender = MALE
+	desc = "Маленький металлический крестик для ношения под одеждой."
 	icon_state = "metal_cross"
 	slot_flags = SLOT_FLAGS_NECK | SLOT_FLAGS_TIE
 
@@ -196,7 +214,9 @@
 
 /obj/item/clothing/accessory/medal
 	name = "bronze medal"
-	desc = "A bronze medal."
+	cases = list("бронзовая медаль", "бронзовой медали", "бронзовой медали", "бронзовую медаль", "бронзовой медалью", "бронзовой медали")
+	gender = FEMALE
+	desc = "Бронзовая медаль."
 	icon_state = "bronze"
 	layer_priority = 0.1
 	m_amt = 1000
@@ -235,7 +255,7 @@
 					"<span class='notice'>You pin \the [src] on [H]'s chest.</span>")
 				if(input)
 					commended = TRUE
-					desc += "<br>The inscription reads: [input] - [user.real_name]"
+					desc += "<br>Надпись гласит: [input] — [user.real_name]"
 					log_game("<b>[key_name(H)]</b> was given the following commendation by <b>[key_name(user)]</b>: [input]")
 					message_admins("<b>[key_name_admin(H)]</b> was given the following commendation by <b>[key_name_admin(user)]</b>: [input]")
 					if(awarded_name)
@@ -249,50 +269,70 @@
 
 /obj/item/clothing/accessory/medal/conduct
 	name = "distinguished conduct medal"
-	desc = "A bronze medal awarded for distinguished conduct. Whilst a great honor, this is the most basic award given by Nanotrasen. It is often awarded by a captain to a member of his crew."
+	cases = list("медаль за безупречную службу", "медали за безупречную службу", "медали за безупречную службу", "медаль за безупречную службу", "медалью за безупречную службу", "медали за безупречную службу")
+	gender = FEMALE
+	desc = "Бронзовая медаль за безупречную службу. Хотя это и большая честь, она является самой базовой наградой НаноТрейзен. Часто вручается капитаном членам экипажа."
 
 /obj/item/clothing/accessory/medal/bronze_heart
 	name = "bronze heart medal"
-	desc = "A bronze heart-shaped medal awarded for sacrifice. It is often awarded posthumously or for severe injury in the line of duty."
+	cases = list("медаль «Бронзовое сердце»", "медали «Бронзовое сердце»", "медали «Бронзовое сердце»", "медаль «Бронзовое сердце»", "медалью «Бронзовое сердце»", "медали «Бронзовое сердце»")
+	gender = FEMALE
+	desc = "Бронзовая медаль в форме сердца, вручаемая за самопожертвование. Часто присуждается посмертно или за тяжёлые ранения при исполнении долга."
 	icon_state = "bronze_heart"
 
 /obj/item/clothing/accessory/medal/cargo
 	name = "\"cargo tech of the shift\" award"
-	desc = "An award bestowed only upon those cargotechs who have exhibited devotion to their duty in keeping with the highest traditions of Cargonia."
+	cases = list("награда «Грузчик смены»", "награды «Грузчик смены»", "награде «Грузчик смены»", "награду «Грузчик смены»", "наградой «Грузчик смены»", "награде «Грузчик смены»")
+	gender = FEMALE
+	desc = "Награда, присуждаемая лишь тем грузчикам, которые проявили преданность своему делу в лучших традициях Каргонии."
 	icon_state = "ribbon_cargo"
 
 /obj/item/clothing/accessory/medal/silver
 	name = "silver medal"
-	desc = "A silver medal."
+	cases = list("серебряная медаль", "серебряной медали", "серебряной медали", "серебряную медаль", "серебряной медалью", "серебряной медали")
+	gender = FEMALE
+	desc = "Серебряная медаль."
 	icon_state = "silver"
 	medaltype = "medal-silver"
 	m_amt = 0
 
 /obj/item/clothing/accessory/medal/silver/valor
 	name = "medal of valor"
-	desc = "A silver medal awarded for acts of exceptional valor."
+	cases = list("медаль за отвагу", "медали за отвагу", "медали за отвагу", "медаль за отвагу", "медалью за отвагу", "медали за отвагу")
+	gender = FEMALE
+	desc = "Серебряная медаль, вручаемая за проявление исключительной отваги."
 
 /obj/item/clothing/accessory/medal/silver/security
 	name = "robust security award"
-	desc = "An award for distinguished combat and sacrifice in defence of Nanotrasen's commercial interests. Often awarded to security staff."
+	cases = list("награда за стойкую службу безопасности", "награды за стойкую службу безопасности", "награде за стойкую службу безопасности", "награду за стойкую службу безопасности", "наградой за стойкую службу безопасности", "награде за стойкую службу безопасности")
+	gender = FEMALE
+	desc = "Награда за выдающийся бой и самопожертвование при защите коммерческих интересов НаноТрейзен. Часто вручается сотрудникам службы безопасности."
 
 /obj/item/clothing/accessory/medal/silver/excellence
 	name = "\proper the head of personnel award for outstanding achievement in the field of excellence"
-	desc = "Nanotrasen's dictionary defines excellence as \"the quality or condition of being excellent\". This is awarded to those rare crewmembers who fit that definition."
+	cases = list("награда главы персонала за выдающиеся достижения в области превосходства", "награды главы персонала за выдающиеся достижения в области превосходства", "награде главы персонала за выдающиеся достижения в области превосходства", "награду главы персонала за выдающиеся достижения в области превосходства", "наградой главы персонала за выдающиеся достижения в области превосходства", "награде главы персонала за выдающиеся достижения в области превосходства")
+	gender = FEMALE
+	desc = "Словарь НаноТрейзен определяет превосходство как «качество или состояние быть превосходным». Эта награда вручается тем редким членам экипажа, кто соответствует этому определению."
 
 /obj/item/clothing/accessory/medal/silver/med_medal
 	name = "exemplary performance medal"
-	desc = "A medal awarded to those who have shown distinguished conduct, performance, and initiative within the medical department."
+	cases = list("медаль за образцовую работу", "медали за образцовую работу", "медали за образцовую работу", "медаль за образцовую работу", "медалью за образцовую работу", "медали за образцовую работу")
+	gender = FEMALE
+	desc = "Медаль, вручаемая тем, кто проявил образцовое поведение, результативность и инициативу в медицинском отделе."
 	icon_state = "med_medal"
 
 /obj/item/clothing/accessory/medal/silver/med_medal2
 	name = "excellence in medicine medal"
-	desc = "A medal awarded to those who have shown legendary performance, competence, and initiative beyond all expectations within the medical department."
+	cases = list("медаль за превосходство в медицине", "медали за превосходство в медицине", "медали за превосходство в медицине", "медаль за превосходство в медицине", "медалью за превосходство в медицине", "медали за превосходство в медицине")
+	gender = FEMALE
+	desc = "Медаль, вручаемая тем, кто продемонстрировал легендарную результативность, компетентность и инициативу сверх всяких ожиданий в медицинском отделе."
 	icon_state = "med_medal2"
 
 /obj/item/clothing/accessory/medal/gold
 	name = "gold medal"
-	desc = "A prestigious golden medal."
+	cases = list("золотая медаль", "золотой медали", "золотой медали", "золотую медаль", "золотой медалью", "золотой медали")
+	gender = FEMALE
+	desc = "Престижная золотая медаль."
 	icon_state = "gold"
 	medaltype = "medal-gold"
 	m_amt = 0
@@ -300,31 +340,43 @@
 
 /obj/item/clothing/accessory/medal/gold/captain
 	name = "medal of captaincy"
-	desc = "A golden medal awarded exclusively to those promoted to the rank of captain. It signifies the codified responsibilities of a captain to Nanotrasen, and their undisputable authority over their crew."
+	cases = list("медаль капитанства", "медали капитанства", "медали капитанства", "медаль капитанства", "медалью капитанства", "медали капитанства")
+	gender = FEMALE
+	desc = "Золотая медаль, вручаемая исключительно тем, кто получил звание капитана. Олицетворяет ответственность капитана перед НаноТрейзен и его неоспоримую власть над экипажем."
 
 /obj/item/clothing/accessory/medal/gold/heroism
 	name = "medal of exceptional heroism"
-	desc = "An extremely rare golden medal awarded only by CentCom. To receive such a medal is the highest honor and as such, very few exist. This medal is almost never awarded to anybody but commanders."
+	cases = list("медаль за исключительный героизм", "медали за исключительный героизм", "медали за исключительный героизм", "медаль за исключительный героизм", "медалью за исключительный героизм", "медали за исключительный героизм")
+	gender = FEMALE
+	desc = "Крайне редкая золотая медаль, вручаемая только Центкомом. Получение такой медали — высшая честь, поэтому их существует совсем немного. Почти никогда не вручается никому, кроме командиров."
 
 /obj/item/clothing/accessory/medal/gold/bureaucracy
 	name = "\improper Excellence in Bureaucracy Medal"
-	desc = "Awarded for exemplary managerial services rendered while under contract with Nanotrasen."
+	cases = list("медаль за выдающуюся бюрократию", "медали за выдающуюся бюрократию", "медали за выдающуюся бюрократию", "медаль за выдающуюся бюрократию", "медалью за выдающуюся бюрократию", "медали за выдающуюся бюрократию")
+	gender = FEMALE
+	desc = "Вручается за образцовые управленческие услуги, оказанные по контракту с НаноТрейзен."
 	icon_state = "medal_paperwork"
 
 /obj/item/clothing/accessory/medal/gold/nanotrasen
 	name = "NanoTrasen Exclusive award"
-	desc = "The most rare golden medal ever awarded only by highest NanoTrasen officers. There aren't any specific instructions how to get this award, because it hasn't been received by anyone before. If you received this one, you are most likely the most helpful person at NanoTrasen."
+	cases = list("эксклюзивная награда НаноТрейзен", "эксклюзивной награды НаноТрейзен", "эксклюзивной награде НаноТрейзен", "эксклюзивную награду НаноТрейзен", "эксклюзивной наградой НаноТрейзен", "эксклюзивной награде НаноТрейзен")
+	gender = FEMALE
+	desc = "Самая редкая золотая медаль, вручаемая лишь высшими офицерами НаноТрейзен. Особых инструкций по её получению нет, ведь раньше её никто не удостаивался. Если вы её получили, вы, скорее всего, самый полезный человек в НаноТрейзен."
 	icon_state = "gold_nt"
 
 /obj/item/clothing/accessory/medal/plasma
 	name = "plasma medal"
-	desc = "An eccentric medal made of plasma."
+	cases = list("фороновая медаль", "фороновой медали", "фороновой медали", "фороновую медаль", "фороновой медалью", "фороновой медали")
+	gender = FEMALE
+	desc = "Эксцентричная медаль из форона."
 	icon_state = "plasma"
 	medaltype = "medal-plasma"
 
 /obj/item/clothing/accessory/medal/plasma/nobel_science
 	name = "nobel sciences award"
-	desc = "A plasma medal which represents significant contributions to the field of science or engineering."
+	cases = list("нобелевская премия по науке", "нобелевской премии по науке", "нобелевской премии по науке", "нобелевскую премию по науке", "нобелевской премией по науке", "нобелевской премии по науке")
+	gender = FEMALE
+	desc = "Фороновая медаль, отмечающая значительный вклад в науку или инженерию."
 
 /*
 	Holobadges are worn on the belt or neck, and can be used to show that the holder is an authorized
@@ -334,7 +386,9 @@
 
 /obj/item/clothing/accessory/holobadge
 	name = "holobadge"
-	desc = "This glowing blue badge marks the holder as THE LAW. Also has an in-built camera."
+	cases = list("голозначок", "голозначка", "голозначку", "голозначок", "голозначком", "голозначке")
+	gender = MALE
+	desc = "Этот светящийся синий значок обозначает, что его владелец — ЗАКОН. Также оснащён встроенной камерой."
 	icon_state = "holobadge"
 	slot_flags = SLOT_FLAGS_BELT | SLOT_FLAGS_TIE
 
@@ -370,7 +424,8 @@
 			to_chat(user, "You imprint your ID details onto the badge.")
 			stored_name = id_card.registered_name
 			name = "holobadge ([stored_name])"
-			desc = "This glowing blue badge marks [stored_name] as THE LAW. Also has an in-built camera."
+			set_ru_cases(list("голозначок ([stored_name])", "голозначка ([stored_name])", "голозначку ([stored_name])", "голозначок ([stored_name])", "голозначком ([stored_name])", "голозначке ([stored_name])"))
+			desc = "Этот светящийся синий значок обозначает, что [stored_name] — ЗАКОН. Также оснащён встроенной камерой."
 
 			if(stored_name && !camera)
 				camera = new /obj/machinery/camera(src)
@@ -424,6 +479,8 @@
 
 /obj/item/clothing/accessory/newbiebadge
 	name = "newbie badge"
+	cases = list("бейдж новичка", "бейджа новичка", "бейджу новичка", "бейдж новичка", "бейджем новичка", "бейдже новичка")
+	gender = MALE
 	desc = "Бейджик с надписью: \"Я здесь новенький!\"."
 	icon_state = "newbieBadge"
 	item_state_world = "newbieBadge_world"
