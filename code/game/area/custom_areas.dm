@@ -7,7 +7,7 @@
 //VELOCITY
 /area/velocity
 	name = "Velocity Dock 42"
-	cases = list("Велосити док 42", "Велосити док 42", "Велосити док 42", "Велосити док 42", "Велосити док 42", "Велосити док 42")
+	cases = list("док 42 НТС Велосити", "дока 42 НТС Велосити", "доку 42 НТС Велосити", "док 42 НТС Велосити", "доком 42 НТС Велосити", "доке 42 НТС Велосити")
 	gender = MALE
 	icon_state = "velocity"
 	requires_power = 0
@@ -50,7 +50,7 @@
 //Alien base
 /area/custom/alien
 	name = "Alien base"
-	cases = list("база чужих", "базы чужих", "базу чужих", "базу чужих", "базой чужих", "базе чужих")
+	cases = list("база чужих", "базы чужих", "базе чужих", "базу чужих", "базой чужих", "базе чужих")
 	gender = FEMALE
 	icon_state = "yellow"
 	requires_power = 0

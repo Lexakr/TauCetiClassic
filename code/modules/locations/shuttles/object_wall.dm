@@ -2,6 +2,8 @@
 /obj/structure/object_wall
 	layer = 2
 	name = "shuttle wall"
+	cases = list("стена шаттла", "стены шаттла", "стене шаттла", "стену шаттла", "стеной шаттла", "стене шаттла")
+	gender = FEMALE
 	desc = "Огромный кусок металла и электроники, использованный для постройки шаттла."
 	density = TRUE
 	anchored = TRUE
@@ -50,6 +52,8 @@
 
 /obj/structure/object_wall/vox
 	name = "skipjack wall"
+	cases = list("стена шаттла Скипджек", "стены шаттла Скипджек", "стене шаттла Скипджек", "стену шаттла Скипджек", "стеной шаттла Скипджек", "стене шаттла Скипджек")
+	gender = FEMALE
 	desc = "Стены шаттла, покрытые граффити."
 	icon = 'icons/locations/shuttles/vox_shuttle.dmi'
 	icon_state = "14,11"

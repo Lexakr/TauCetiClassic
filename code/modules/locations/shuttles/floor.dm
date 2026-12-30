@@ -62,6 +62,8 @@
 	icon_state = "floorengeva"
 
 /turf/simulated/shuttle/floor4/evac
+	cases = list("пол брига", "пола брига", "полу брига", "пол брига", "полом брига", "поле брига")
+	gender = MALE
 	icon = 'icons/locations/shuttles/evac_shuttle.dmi'
 	icon_state = "floor"
 

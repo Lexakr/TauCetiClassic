@@ -134,7 +134,7 @@
 
 | Пакет | Статус | Путь и объём | Примечания / деление |
 | --- | --- | --- | --- |
-| `WP-2.1` | `[~]` | `code/game/area/` (`awaymission_areas.dm`, `space_structures_areas.dm`, добивка остальных `10` файлов), `code/datums/space_structures.dm`, `code/modules/locations/` | Следить за аббревиатурами (`КПП`, `КСН`, `НТС`), не допустить shadowing |
+| `WP-2.1` | `[x]` | `code/game/area/` (`awaymission_areas.dm`, `space_structures_areas.dm`, добивка остальных `10` файлов), `code/datums/space_structures.dm`, `code/modules/locations/` | Следить за аббревиатурами (`КПП`, `КСН`, `НТС`), не допустить shadowing |
 | `WP-2.2a` | `[ ]` | `reagent_types/Chemistry-Core.dm` (`51`) + `Chemistry-Medicine.dm` (`107`) | **Не трогать `id` и `name`!** Заполнять `cases`, `gender`, `description`, `taste_message` |
 | `WP-2.2b` | `[ ]` | `reagent_types/Chemistry-Toxic.dm` (`96`) + `Chemistry-Miscellaneous.dm` (`81`) | Аналогично |
 | `WP-2.2c` | `[~]` | `reagent_types/Chemistry-Drinks.dm` (`197`) + `Chemistry-Foods.dm` (`50`) | Аналогично |

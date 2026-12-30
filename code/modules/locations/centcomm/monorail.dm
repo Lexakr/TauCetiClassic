@@ -1,6 +1,8 @@
 /obj/structure/rail_centcomm
 	name = "monorail"
-	desc = "A monorail is a rail-based transportation system based on a single rail."
+	cases = list("монорельс", "монорельса", "монорельсу", "монорельс", "монорельсом", "монорельсе")
+	gender = MALE
+	desc = "Монорельс — рельсовая транспортная система, основанная на одном рельсе."
 	icon = 'icons/locations/centcomm/centcomm.dmi'
 	density = FALSE
 	anchored = TRUE
@@ -8,12 +10,16 @@
 
 /obj/structure/stool/bed/chair/schair/monorail_chair
 	name = "monorail chair"
-	desc = "You sit in this. Either by will or force."
+	cases = list("кресло монорельса", "кресла монорельса", "креслу монорельса", "кресло монорельса", "креслом монорельса", "кресле монорельса")
+	gender = NEUTER
+	desc = "Вы сидите в этом. Либо по своей воле, либо по принуждению."
 	icon = 'icons/locations/centcomm/monorail_chair.dmi'
 	icon_state = "s01"
 
 /obj/structure/sign/monorail_map
 	name = "Velocity monorail map"
-	desc = "A monorail plan. You are in there somewhere."
+	cases = list("схема монорельса Велосити", "схемы монорельса Велосити", "схеме монорельса Велосити", "схему монорельса Велосити", "схемой монорельса Велосити", "схеме монорельса Велосити")
+	gender = FEMALE
+	desc = "Схема монорельса. Вы находитесь где-то здесь."
 	icon = 'icons/locations/centcomm/velocity_signs.dmi'
 	icon_state = "map"

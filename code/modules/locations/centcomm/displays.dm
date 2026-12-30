@@ -1,11 +1,15 @@
 //TODO: разложить все по полочкам
 /obj/structure/sign/directions/velocity
 	name = "Direction sign"
+	cases = list("указатель", "указателя", "указателю", "указатель", "указателем", "указателе")
+	gender = MALE
 	icon = 'icons/locations/centcomm/tablo.dmi'
 	icon_state = "tablo01"
 
 /obj/structure/sign/directions/dock_tablo
 	name = "LED Display"
+	cases = list("светодиодное табло", "светодиодного табло", "светодиодному табло", "светодиодное табло", "светодиодным табло", "светодиодном табло")
+	gender = NEUTER
 	icon = 'icons/locations/centcomm/tablo.dmi'
 	icon_state = "dock1"
 
@@ -26,7 +30,9 @@
 
 /obj/structure/sign/velocity_tablo
 	name = "Velocity LED Display"
-	desc = "A display, sometimes shows you useful information."
+	cases = list("светодиодное табло Велосити", "светодиодного табло Велосити", "светодиодному табло Велосити", "светодиодное табло Велосити", "светодиодным табло Велосити", "светодиодном табло Велосити")
+	gender = NEUTER
+	desc = "Табло, на котором иногда отображается полезная информация."
 	icon = 'icons/locations/centcomm/monitor_90.dmi'
 
 /*/obj/structure/sign/tablo/display
@@ -44,6 +50,8 @@
 	var/mode = 1//1 - on
 				//2 - off
 	name = "Information display"
+	cases = list("информационный дисплей", "информационного дисплея", "информационному дисплею", "информационный дисплей", "информационным дисплеем", "информационном дисплее")
+	gender = MALE
 
 	icon = 'icons/locations/centcomm/monitor_90.dmi'
 	var/icon_state_on

@@ -1,6 +1,8 @@
 /obj/structure/stool/bed/chair/schair/monorail_chair
 	name = "monorail chair"
-	desc = "You sit in this. Either by will or force."
+	cases = list("кресло монорельса", "кресла монорельса", "креслу монорельса", "кресло монорельса", "креслом монорельса", "кресле монорельса")
+	gender = NEUTER
+	desc = "Вы сидите в этом. Либо по своей воле, либо по принуждению."
 	icon = 'icons/locations/centcomm/monorail_chair.dmi'
 	icon_state = "s01"
 
@@ -9,7 +11,9 @@
 
 /obj/structure/rail_centcomm
 	name = "monorail"
-	desc = "A monorail is a rail-based transportation system based on a single rail."
+	cases = list("монорельс", "монорельса", "монорельсу", "монорельс", "монорельсом", "монорельсе")
+	gender = MALE
+	desc = "Монорельс — рельсовая транспортная система, основанная на одном рельсе."
 	icon = 'icons/locations/centcomm/centcomm.dmi'
 	density = FALSE
 	anchored = TRUE
@@ -17,13 +21,17 @@
 
 /obj/structure/sign/monorail_map
 	name = "Velocity monorail map"
-	desc = "A monorail plan. You are in there somewhere."
+	cases = list("схема монорельса Велосити", "схемы монорельса Велосити", "схеме монорельса Велосити", "схему монорельса Велосити", "схемой монорельса Велосити", "схеме монорельса Велосити")
+	gender = FEMALE
+	desc = "Схема монорельса. Вы находитесь где-то здесь."
 	icon = 'icons/locations/centcomm/velocity_signs.dmi'
 	icon_state = "map"
 
 /obj/structure/sign/tablo
 	name = "Velocity LED Display"
-	desc = "A display, sometimes shows you useful information."
+	cases = list("светодиодное табло Велосити", "светодиодного табло Велосити", "светодиодному табло Велосити", "светодиодное табло Велосити", "светодиодным табло Велосити", "светодиодном табло Велосити")
+	gender = NEUTER
+	desc = "Табло, на котором иногда отображается полезная информация."
 	icon = 'icons/locations/centcomm/tablo.dmi'
 	icon_state = "tablo01"
 
@@ -35,13 +43,17 @@
 
 /obj/structure/sign/velocity_shuttle
 	name = "Velocity Shuttle"
-	desc = "Velocity Shuttle."
+	cases = list("шаттл Велосити", "шаттла Велосити", "шаттлу Велосити", "шаттл Велосити", "шаттлом Велосити", "шаттле Велосити")
+	gender = MALE
+	desc = "Шаттл Велосити."
 	icon = 'icons/locations/centcomm/velocity_signs.dmi'
 	icon_state = "vel_s01"
 
 /obj/structure/stool/bed/chair/schair/velocity_s_chair
 	name = "monorail chair"
-	desc = "You sit in this. Either by will or force."
+	cases = list("кресло монорельса", "кресла монорельса", "креслу монорельса", "кресло монорельса", "креслом монорельса", "кресле монорельса")
+	gender = NEUTER
+	desc = "Вы сидите в этом. Либо по своей воле, либо по принуждению."
 	icon = 'icons/locations/centcomm/monorail_chair.dmi'
 	icon_state = "vel_s"
 
@@ -49,27 +61,35 @@
 	layer = 2
 	icon = 'icons/locations/centcomm/overlay_velocity.dmi'
 	name = "Object"
-	desc = "Just object."
+	cases = list("объект", "объекта", "объекту", "объект", "объектом", "объекте")
+	gender = MALE
+	desc = "Просто объект."
 	icon_state = "tool"
 
 /obj/structure/sign/velocity_overlay/car_impala
 	layer = 4
 	icon = 'icons/locations/centcomm/car_impala.dmi'
 	name = "Chevrolet Impala"
-	desc = "WoW! It's 1981 Chevrolet Impala Velocity!"
+	cases = list("Chevrolet Impala", "Chevrolet Impala", "Chevrolet Impala", "Chevrolet Impala", "Chevrolet Impala", "Chevrolet Impala")
+	gender = MALE
+	desc = "Ого! Это Chevrolet Impala Velocity 1981 года!"
 	icon_state = "1981 Chevrolet Impala Velocity"
 
 /obj/structure/sign/velocity_overlay/car_carmageddon
 	layer = 4
 	icon = 'icons/locations/centcomm/car_carmageddon.dmi'
 	name = "CGR <<CARMAGEDDON>>"
-	desc = "A very big car!"
+	cases = list("CGR «CARMAGEDDON»", "CGR «CARMAGEDDON»", "CGR «CARMAGEDDON»", "CGR «CARMAGEDDON»", "CGR «CARMAGEDDON»", "CGR «CARMAGEDDON»")
+	gender = MALE
+	desc = "Очень большая машина!"
 	icon_state = "carmageddon"
 
 /obj/structure/sign/velocity_overlay/car_ferrari
 	layer = 4
 	icon = 'icons/locations/centcomm/car_ferrari.dmi'
 	name = "Ferrari Daytona"
+	cases = list("Ferrari Daytona", "Ferrari Daytona", "Ferrari Daytona", "Ferrari Daytona", "Ferrari Daytona", "Ferrari Daytona")
+	gender = MALE
 	desc = "Ferrari Daytona."
 	icon_state = "Ferrari Daytona"
 
@@ -77,6 +97,8 @@
 	layer = 4
 	icon = 'icons/locations/centcomm/car_m105.dmi'
 	name = "M105"
+	cases = list("M105", "M105", "M105", "M105", "M105", "M105")
+	gender = MALE
 	desc = "M105."
 	icon_state = "M105"
 
@@ -84,11 +106,15 @@
 	layer = 4
 	icon = 'icons/locations/centcomm/reklama.dmi'
 	name = "Object"
-	desc = "Just object."
+	cases = list("объект", "объекта", "объекту", "объект", "объектом", "объекте")
+	gender = MALE
+	desc = "Просто объект."
 	icon_state = "SpaceBeer_Anim"
 
 /obj/structure/closet/secure_closet/velocity_security
 	name = "Velocity Security Officer's Locker"
+	cases = list("шкафчик офицера безопасности Велосити", "шкафчика офицера безопасности Велосити", "шкафчику офицера безопасности Велосити", "шкафчик офицера безопасности Велосити", "шкафчиком офицера безопасности Велосити", "шкафчике офицера безопасности Велосити")
+	gender = MALE
 	req_access = list(101)
 	icon_state = "securevel"
 	icon_closed = "securevel"
@@ -127,30 +153,40 @@
 
 /obj/structure/sign/velocity_overlay/reklama/soda_ad
 	name = "Space Cola Advertisement"
-	desc = "Buy Space Cola! Or die of dehydration in space, because there is no soda cooler than Space Cola within a radius of 3 million kilometers!"
+	cases = list("реклама «Космо-Колы»", "рекламы «Космо-Колы»", "рекламе «Космо-Колы»", "рекламу «Космо-Колы»", "рекламой «Космо-Колы»", "рекламе «Космо-Колы»")
+	gender = FEMALE
+	desc = "Покупайте «Космо-Колу»! Или умрите от обезвоживания в космосе, ведь в радиусе 3 миллионов километров нет газировки круче «Космо-Колы»!"
 	icon = 'icons/locations/centcomm/soda_ad.dmi'
 	icon_state = "soda"
 
 /obj/structure/sign/velocity_overlay/reklama/pda_x
 	name = "PDA X Advertisement"
-	desc = "Buy your brand new PDA X today!"
+	cases = list("реклама КПК X", "рекламы КПК X", "рекламе КПК X", "рекламу КПК X", "рекламой КПК X", "рекламе КПК X")
+	gender = FEMALE
+	desc = "Купите свой новенький КПК X уже сегодня!"
 	icon = 'icons/locations/centcomm/monitor.dmi'
 	icon_state = "PDA_X_on"
 
 /obj/item/clothing/suit/storage/det_suit/velocity
 	name = "velocity officer's coat"
-	desc = "A clean, black nylon windbreaker with the words \"OFFICER OF THE LAW\" embroidered in gold-dyed thread on the back. \"VELOCITY\" is tastefully embroidered below in a smaller font."
+	cases = list("куртка офицера Велосити", "куртки офицера Велосити", "куртке офицера Велосити", "куртку офицера Велосити", "курткой офицера Велосити", "куртке офицера Велосити")
+	gender = FEMALE
+	desc = "Чистая чёрная нейлоновая ветровка с вышитой золотыми нитями надписью «ОФИЦЕР ЗАКОНА» на спине. Ниже более мелким шрифтом со вкусом вышито «ВЕЛОСИТИ»."
 	icon_state = "velocitycoat"
 	item_state = "velocitycoat"
 
 /obj/item/clothing/head/det_hat/velocity
 	name = "velocity officer's cap"
-	desc = "A clean and properly creased velocity officer's cap. The badge is shined and polished, the word \"VELOCITY\" engraved professionally under the words \"OFFICER OF THE LAW.\""
+	cases = list("фуражка офицера Велосити", "фуражки офицера Велосити", "фуражке офицера Велосити", "фуражку офицера Велосити", "фуражкой офицера Велосити", "фуражке офицера Велосити")
+	gender = FEMALE
+	desc = "Чистая, аккуратно выглаженная фуражка офицера Велосити. Значок начищен до блеска, а под надписью «ОФИЦЕР ЗАКОНА» профессионально выгравировано слово «ВЕЛОСИТИ»."
 	icon_state = "velocitycap"
 
 /obj/item/clothing/under/det/velocity
 	name = "velocity officer's uniform"
-	desc = "A meticulously clean guard uniform belonging to Dock-42, CITS Velocity. The word \"OFFICER OF THE LAW\" is engraved tastefully and professionally in the badge below the number, 42."
+	cases = list("униформа офицера Велосити", "униформы офицера Велосити", "униформе офицера Велосити", "униформу офицера Велосити", "униформой офицера Велосити", "униформе офицера Велосити")
+	gender = FEMALE
+	desc = "Безупречно чистая униформа охранника из дока 42 НТС «Велосити». На значке под номером 42 со вкусом и профессионализмом выгравирована надпись «ОФИЦЕР ЗАКОНА»."
 	icon_state = "velocityuniform"
 	item_state = "velocityuniform"
 
@@ -158,6 +194,6 @@
 	name = "CITS armored vest"
 	cases = list("бронежилет CITS", "бронежилета CITS", "бронежилету CITS", "бронежилет CITS", "бронежилетом CITS", "бронежилете CITS")
 	gender = MALE
-	desc = "An armored vest with the badge of a Blue Shield squadron of CITS \"Velocity\"'s Security lieutenant."
+	desc = "Бронежилет со значком отряда «Синий щит» лейтенанта службы безопасности CITS «Велосити»."
 	icon_state = "velocityarmor"
 	item_state = "velocityarmor"

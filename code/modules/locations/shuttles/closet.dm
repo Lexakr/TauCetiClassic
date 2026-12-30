@@ -72,7 +72,7 @@
 	name = "Engine ventilation"
 	cases = list("вентиляция двигателя", "вентиляции двигателя", "вентиляции двигателя", "вентиляцию двигателя", "вентиляцией двигателя", "вентиляции двигателя")
 	gender = FEMALE
-	desc = "Похоже, вы можете залезть в эту небольшую вентиляционную шахту двигателя"
+	desc = "Похоже, вы можете залезть в эту небольшую вентиляционную шахту двигателя."
 	icon = 'icons/locations/shuttles/closet.dmi'
 	icon_state = "shuttle"
 	icon_closed = "shuttle"
@@ -83,7 +83,7 @@
 
 /obj/structure/closet/trader_stash
 	name = "shuttle wall"
-	cases = list("стена шаттла", "стене шаттла", "стене шаттла", "стену шаттла", "стеной шаттла", "стене шаттла")
+	cases = list("стена шаттла", "стены шаттла", "стене шаттла", "стену шаттла", "стеной шаттла", "стене шаттла")
 	gender = FEMALE
 	desc = "Это просто стена."
 	icon = 'icons/locations/shuttles/closet.dmi'

@@ -16,6 +16,8 @@
 
 /area/awaymission/jungle
 	name = "jungle"
+	cases = list("джунгли", "джунглей", "джунглям", "джунгли", "джунглями", "джунглях")
+	gender = PLURAL
 	icon = 'icons/misc/jungle.dmi'
 	icon_state = "area"
 	dynamic_lighting = FALSE

@@ -1,5 +1,7 @@
 /area/station/ai_monitored
 	name = "AI Monitored Area"
+	cases = list("зона наблюдения ИИ", "зоны наблюдения ИИ", "зоне наблюдения ИИ", "зону наблюдения ИИ", "зоной наблюдения ИИ", "зоне наблюдения ИИ")
+	gender = FEMALE
 	var/obj/machinery/camera/motioncamera = null
 
 

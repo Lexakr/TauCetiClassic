@@ -38,19 +38,19 @@ ADD_TO_GLOBAL_LIST(/area/station, the_station_areas)
 
 /area/station/engineering/singularity
 	name = "Singularity Area"
-	cases = list("зона двигателя", "зоны двигателя", "зоне двигателя", "зона двигателя", "зоной двигателя", "зоне двигателя")
+	cases = list("зона двигателя", "зоны двигателя", "зоне двигателя", "зону двигателя", "зоной двигателя", "зоне двигателя")
 	gender = FEMALE
 	looped_ambience = 'sound/ambience/loop_space.ogg'
 
 /area/station/engineering/break_room
 	name = "Engineering Break Room"
-	cases = list("комната отдыха инженерного отдела", "комнаты отдыха инженерного отдела", "комнате отдыха инженерного отдела", "комната отдыха инженерного отдела", "комнатой отдыха инженерного отдела", "комнате отдыха инженерного отдела")
+	cases = list("комната отдыха инженерного отдела", "комнаты отдыха инженерного отдела", "комнате отдыха инженерного отдела", "комнату отдыха инженерного отдела", "комнатой отдыха инженерного отдела", "комнате отдыха инженерного отдела")
 	gender = FEMALE
 	sound_environment = SOUND_AREA_DEFAULT
 
 /area/station/engineering/chiefs_office
 	name = "Chief Engineer's office"
-	cases = list("кабинет старшего инженера", "кабинета старшего инженера", "кабинету старшего инженера", "кабинет старшего инженера", "кабинетом старшего инженера", "кабинете старшего инженера")
+	cases = list("кабинет главного инженера", "кабинета главного инженера", "кабинету главного инженера", "кабинет главного инженера", "кабинетом главного инженера", "кабинете главного инженера")
 	gender = MALE
 	icon_state = "engine_control"
 	sound_environment = SOUND_AREA_DEFAULT
@@ -90,7 +90,7 @@ ADD_TO_GLOBAL_LIST(/area/station, the_station_areas)
 
 /area/station/maintenance/dormitory
 	name = "Dormitory Maintenance"
-	cases = list ("техтоннель дормиторий", "техтоннеля дормиторий", "техтоннелю дормиторий", "техтоннель дормиторий", "техтоннелем дормиторий", "техтоннеле дормиторий")
+	cases = list ("техтоннель дормитория", "техтоннеля дормитория", "техтоннелю дормитория", "техтоннель дормитория", "техтоннелем дормитория", "техтоннеле дормитория")
 	gender = MALE
 	icon_state = "fsmaint"
 
@@ -153,7 +153,7 @@ ADD_TO_GLOBAL_LIST(/area/station, the_station_areas)
 
 /area/station/construction
 	name = "Construction Area"
-	cases = list("строительная площадка", "строительной площадки", "строительной площадке", "строительная площадка", "строительной площадке", "строительной площадке")
+	cases = list("строительная площадка", "строительной площадки", "строительной площадке", "строительную площадку", "строительной площадкой", "строительной площадке")
 	gender = FEMALE
 	icon_state = "yellow"
 
@@ -216,7 +216,7 @@ ADD_TO_GLOBAL_LIST(/area/station, the_station_areas)
 
 /area/station/maintenance/portsolar
 	name = "Aft Port Solar Maintenance"
-	cases = list("юго-западные солнечные техтоннели", "юго-западных техтоннелей", "юго-западным техтоннелям", "юго-западные техтоннели", "юго-западными техтоннелями", "юго-западных техтоннелях")
+	cases = list("юго-западные техтоннели", "юго-западных техтоннелей", "юго-западным техтоннелям", "юго-западные техтоннели", "юго-западными техтоннелями", "юго-западных техтоннелях")
 	gender = PLURAL
 	icon_state = "SolarcontrolP"
 
@@ -232,7 +232,7 @@ ADD_TO_GLOBAL_LIST(/area/station, the_station_areas)
 	sound_environment = SOUND_AREA_STATION_HALLWAY
 
 /area/station/hallway/primary
-	cases = list("главные коридоры", " главных коридоров", "главным коридорам", "главные коридоры", "главными коридорами", "главных коридорах")
+	cases = list("главные коридоры", "главных коридоров", "главным коридорам", "главные коридоры", "главными коридорами", "главных коридорах")
 	gender = PLURAL
 
 /area/station/hallway/primary/fore
@@ -292,6 +292,8 @@ ADD_TO_GLOBAL_LIST(/area/station, the_station_areas)
 //not used
 /area/station/hallway/secondary/Podbay
 	name = "Pod bay"
+	cases = list("отсек спасательных капсул", "отсека спасательных капсул", "отсеку спасательных капсул", "отсек спасательных капсул", "отсеком спасательных капсул", "отсеке спасательных капсул")
+	gender = MALE
 	icon_state = "escape"
 
 //Command
@@ -310,13 +312,13 @@ ADD_TO_GLOBAL_LIST(/area/station, the_station_areas)
 
 /area/station/bridge/captain_quarters
 	name = "Captain's Office"
-	cases = list("капитанская рубка", "капитанской рубки", "капитанской рубке", "капитанская рубка", "капитанской рубкой", "капитанской рубке")
+	cases = list("капитанская рубка", "капитанской рубки", "капитанской рубке", "капитанскую рубку", "капитанской рубкой", "капитанской рубке")
 	gender = FEMALE
 	icon_state = "captain"
 
 /area/station/bridge/hop_office
 	name = "Head of Personnel's Office"
-	cases = list("кабинет отдела кадров", "кабинета отдела кадров", "кабинетом отдела кадров", "кабинет отдела кадров", "кабинетом отдела кадров", "кабинете отдела кадров")
+	cases = list("кабинет главы персонала", "кабинета главы персонала", "кабинету главы персонала", "кабинет главы персонала", "кабинетом главы персонала", "кабинете главы персонала")
 	gender = MALE
 	icon_state = "head_quarters"
 
@@ -328,7 +330,7 @@ ADD_TO_GLOBAL_LIST(/area/station, the_station_areas)
 
 /area/station/bridge/ai_upload
 	name = "AI Upload Chamber"
-	cases = list("комната загрузки законов ИИ", "комнаты смены законов ИИ", "комнате смены законов ИИ", "комната смены законов ИИ", "комнатой смены законов ИИ", "комнате смены законов ИИ")
+	cases = list("комната загрузки законов ИИ", "комнаты загрузки законов ИИ", "комнате загрузки законов ИИ", "комнату загрузки законов ИИ", "комнатой загрузки законов ИИ", "комнате загрузки законов ИИ")
 	gender = FEMALE
 	icon_state = "ai_upload"
 	ambience = null
@@ -337,7 +339,7 @@ ADD_TO_GLOBAL_LIST(/area/station, the_station_areas)
 
 /area/station/bridge/comms
 	name = "Communications Relay"
-	cases = list("коммуникационное отделанное реле", "коммуникационного отделанного реле", "коммуникационному отделанному реле", "коммуникационное отделанное реле", "коммуникационным отделанным реле", "коммуникационном отделанном реле")
+	cases = list("коммуникационное реле", "коммуникационного реле", "коммуникационному реле", "коммуникационное реле", "коммуникационным реле", "коммуникационном реле")
 	gender = NEUTER
 	icon_state = "tcomsatcham"
 	sound_environment = SOUND_AREA_SMALL_METALLIC
@@ -353,7 +355,7 @@ ADD_TO_GLOBAL_LIST(/area/station, the_station_areas)
 
 /area/station/bridge/nuke_storage
 	name = "Vault"
-	cases = list("хранилище", "хранилища", "хранилище", "хранилище", "хранилищем", "хранилище")
+	cases = list("хранилище", "хранилища", "хранилищу", "хранилище", "хранилищем", "хранилище")
 	gender = NEUTER
 	icon_state = "nuke_storage"
 	is_force_ambience = TRUE
@@ -362,7 +364,7 @@ ADD_TO_GLOBAL_LIST(/area/station, the_station_areas)
 
 /area/station/bridge/cmf_room
 	name = "CMF altering room"
-	cases = list("КМФ комната", "КМФ комнаты", "КМФ комнате", "КМФ комнату", "КМФ комнатой", "КМФ комнате")
+	cases = list("комната КМФ", "комнаты КМФ", "комнате КМФ", "комнату КМФ", "комнатой КМФ", "комнате КМФ")
 	gender = FEMALE
 	icon_state = "cmf"
 	is_force_ambience = TRUE
@@ -379,14 +381,14 @@ ADD_TO_GLOBAL_LIST(/area/station, the_station_areas)
 
 /area/station/civilian/toilet
 	name = "Dormitory Toilets"
-	cases = list("туалеты дормиторий", "туалетов дормитория", "туалетам дормитория", "туалеты дормиторий", "туалетами дормиториев", "туалетах дормитория")
+	cases = list("туалеты дормитория", "туалетов дормитория", "туалетам дормитория", "туалеты дормитория", "туалетами дормитория", "туалетах дормитория")
 	gender = PLURAL
 	icon_state = "toilet"
 	sound_environment = SOUND_AREA_SMALL_METALLIC
 
 /area/station/civilian/dormitories/security
 	name = "Security Wing Dormitories"
-	cases = list("охранное крыло дормиторий", "охранного крыла дормиторий", "охранному крылу дормиторий", "охранное крыло дормиторий", "охранным крылом дормиторий", "охранном крыле дормиторий")
+	cases = list("охранное крыло дормитория", "охранного крыла дормитория", "охранному крылу дормитория", "охранное крыло дормитория", "охранным крылом дормитория", "охранном крыле дормитория")
 	gender = NEUTER
 
 /area/station/civilian/dormitories/male
@@ -408,14 +410,14 @@ ADD_TO_GLOBAL_LIST(/area/station, the_station_areas)
 
 /area/station/civilian/locker/locker_toilet
 	name = "Locker Toilets"
-	cases = list("раздевалка туалетов", "раздевалки туалетов", "раздевалке туалетов", "раздевалку туалетов", "раздевалкой туалетов", "раздевалке туалетов")
-	gender = FEMALE
+	cases = list("туалеты раздевалки", "туалетов раздевалки", "туалетам раздевалки", "туалеты раздевалки", "туалетами раздевалки", "туалетах раздевалки")
+	gender = PLURAL
 	icon_state = "toilet"
 	sound_environment = SOUND_AREA_SMALL_METALLIC
 
 /area/station/civilian/fitness
 	name = "Fitness Room"
-	cases = list("фитнес зал", "фитнес зала", "фитнес залу", "фитнес зал", "фитнес залом", "фитнес зале")
+	cases = list("фитнес-зал", "фитнес-зала", "фитнес-залу", "фитнес-зал", "фитнес-залом", "фитнес-зале")
 	gender = MALE
 	icon_state = "fitness"
 
@@ -443,7 +445,7 @@ ADD_TO_GLOBAL_LIST(/area/station, the_station_areas)
 
 /area/station/civilian/cold_room
 	name = "Cold Room"
-	cases = list("холодильная камера", "холодильной камеры", "холодильной камере", "холодильная камера", "холодильной камерой","холодильной камере")
+	cases = list("холодильная камера", "холодильной камеры", "холодильной камере", "холодильную камеру", "холодильной камерой","холодильной камере")
 	gender = FEMALE
 	icon_state = "coldroom"
 	sound_environment = SOUND_AREA_LARGE_METALLIC
@@ -462,7 +464,7 @@ ADD_TO_GLOBAL_LIST(/area/station, the_station_areas)
 
 /area/station/civilian/playroom
 	name = "Play Room"
-	cases = list("игровая комната", "игровой комнаты", "игровой комнате", "игровая комната", "игровой комнатой", "игровой комнате")
+	cases = list("игровая комната", "игровой комнаты", "игровой комнате", "игровую комнату", "игровой комнатой", "игровой комнате")
 	gender = FEMALE
 	icon_state = "fitness"
 
@@ -474,7 +476,7 @@ ADD_TO_GLOBAL_LIST(/area/station, the_station_areas)
 
 /area/station/civilian/library
 	name = "Library"
-	cases = list("библиотека", "библиотеки", "библиотеке", "библиотека", "библиотекой", "библиотеке")
+	cases = list("библиотека", "библиотеки", "библиотеке", "библиотеку", "библиотекой", "библиотеке")
 	gender = FEMALE
 	icon_state = "library"
 
@@ -495,7 +497,7 @@ ADD_TO_GLOBAL_LIST(/area/station, the_station_areas)
 
 /area/station/civilian/chapel/altar
 	name = "Altar"
-	cases = list("алтарь", "алтаря", "алтарю", "влтарь", "алтарём", "алтаре")
+	cases = list("алтарь", "алтаря", "алтарю", "алтарь", "алтарём", "алтаре")
 	gender = MALE
 	icon_state = "altar"
 	sound_environment = SOUND_AREA_DEFAULT
@@ -509,7 +511,7 @@ ADD_TO_GLOBAL_LIST(/area/station, the_station_areas)
 
 /area/station/civilian/chapel/mass_driver
 	name = "Chapel Mass Driver"
-	cases = list("электромагнитная катапульта церкви", "электромагнитной катапульты церкви", "электромагнитной катапульте церкви", "электромагнитная катапульта церкви", "электромагнитной катапультой церкви", "электромагнитной катапульте церкви")
+	cases = list("электромагнитная катапульта церкви", "электромагнитной катапульты церкви", "электромагнитной катапульте церкви", "электромагнитную катапульту церкви", "электромагнитной катапультой церкви", "электромагнитной катапульте церкви")
 	gender = FEMALE
 	icon_state = "massdriver"
 
@@ -523,14 +525,14 @@ ADD_TO_GLOBAL_LIST(/area/station, the_station_areas)
 
 /area/station/civilian/janitor
 	name = "Custodial Closet"
-	cases = list("коморка уборщика", "коморки уборщика", "коморке уборщика", "коморка уборщика", "коморкой уборщика", "коморке уборщика")
+	cases = list("каморка уборщика", "каморки уборщика", "каморке уборщика", "каморку уборщика", "каморкой уборщика", "каморке уборщика")
 	gender = FEMALE
 	icon_state = "janitor"
 
 /area/station/civilian/hydroponics
 	name = "Hydroponics"
-	cases = list("гидропоники", "гидропоник", "гидропоникам", "гидропоник", "гидропониками","гидропониках")
-	gender = PLURAL
+	cases = list("гидропоника", "гидропоники", "гидропонике", "гидропонику", "гидропоникой", "гидропонике")
+	gender = FEMALE
 	icon_state = "hydro"
 
 //Holodeck
@@ -675,7 +677,7 @@ ADD_TO_GLOBAL_LIST(/area/station, the_station_areas)
 
 /area/station/medical/medbreak
 	name = "Medbay Breaktime Room"
-	cases = list("комната отдыха медблока", "комнаты отдыха медблока", "комнате отдыха медблока", "комната отдыха медблока", "комнатой отдыха медблока", "комнате отдыха медблока")
+	cases = list("комната отдыха медблока", "комнаты отдыха медблока", "комнате отдыха медблока", "комнату отдыха медблока", "комнатой отдыха медблока", "комнате отдыха медблока")
 	gender = FEMALE
 	icon_state = "medbay3"
 
@@ -687,31 +689,31 @@ ADD_TO_GLOBAL_LIST(/area/station, the_station_areas)
 
 /area/station/medical/patients_rooms
 	name = "Patient's Rooms"
-	cases = list("палаты пациентов", "палат пацицентов", "палатам пациентов", "палаты пациентов", "палатами пациентов", "палатах пациентов")
+	cases = list("палаты пациентов", "палат пациентов", "палатам пациентов", "палаты пациентов", "палатами пациентов", "палатах пациентов")
 	gender = PLURAL
 	icon_state = "patients"
 
 /area/station/medical/patient_a
 	name = "Patient Room One"
-	cases = list("палата пациента №1", "палаты пациента №1", "палате пациента №1", "палата пациента №1", "палатой пациента №1", "палате пациента №1")
+	cases = list("палата пациента №1", "палаты пациента №1", "палате пациента №1", "палату пациента №1", "палатой пациента №1", "палате пациента №1")
 	gender = FEMALE
 	icon_state = "patients"
 
 /area/station/medical/patient_b
 	name = "Patient Room Two"
-	cases = list("палата пациента №2", "палаты пациента №2", "палате пациента №2", "палата пациента №2", "палатой пациента №2", "палате пациента №2")
+	cases = list("палата пациента №2", "палаты пациента №2", "палате пациента №2", "палату пациента №2", "палатой пациента №2", "палате пациента №2")
 	gender = FEMALE
 	icon_state = "patients"
 
 /area/station/medical/cmo
 	name = "Chief Medical Officer's office"
-	cases = list("кабинет главврача", "кабинету главврача", "кабинетом главврача", "кабинет главврача", "кабинетом главврача", "кабинете главврача")
+	cases = list("кабинет главного врача", "кабинета главного врача", "кабинету главного врача", "кабинет главного врача", "кабинетом главного врача", "кабинете главного врача")
 	gender = MALE
 	icon_state = "CMO"
 
 /area/station/medical/virology
 	name = "Virology"
-	cases = list("вирусология", "вирусологии", "вирусологии", "вирусология", "вирусологией", "вирусологии")
+	cases = list("вирусология", "вирусологии", "вирусологии", "вирусологию", "вирусологией", "вирусологии")
 	gender = FEMALE
 	icon_state = "virology"
 
@@ -725,27 +727,27 @@ ADD_TO_GLOBAL_LIST(/area/station, the_station_areas)
 
 /area/station/medical/chemistry
 	name = "Chemistry"
-	cases = list("химия", "химии", "химии", "химия", "химией", "химии")
+	cases = list("химия", "химии", "химии", "химию", "химией", "химии")
 	gender = FEMALE
 	icon_state = "chem"
 	ambience = list('sound/ambience/chemistry_1.ogg', 'sound/ambience/chemistry_2.ogg')
 
 /area/station/medical/surgery
 	name = "Operating Theatre 1"
-	cases = list("операционная №1", "операционной №1", "операционной №1", "операционная №1", "операционной №1", "операционной №1")
+	cases = list("операционная №1", "операционной №1", "операционной №1", "операционную №1", "операционной №1", "операционной №1")
 	gender = FEMALE
 	icon_state = "surgery"
 	ambience = list('sound/ambience/surgery_1.ogg', 'sound/ambience/surgery_2.ogg')
 
 /area/station/medical/surgery2
 	name = "Operating Theatre 2"
-	cases = list("операционная №2", "операционной №2", "операционной №2", "операционная №2", "операционной №2", "операционной №2")
+	cases = list("операционная №2", "операционной №2", "операционной №2", "операционную №2", "операционной №2", "операционной №2")
 	gender = FEMALE
 	icon_state = "surgery"
 
 /area/station/medical/surgeryobs
 	name = "Operation Observation Room"
-	cases = list("комната наблюдения за операциями", "комнаты наблюдения за операциями", "комнате наблюдения за операциями", "комната наблюдения за операциями", "комнатой наблюдения за операцией", "комнате наблюдения за операциями")
+	cases = list("комната наблюдения за операциями", "комнаты наблюдения за операциями", "комнате наблюдения за операциями", "комнату наблюдения за операциями", "комнатой наблюдения за операциями", "комнате наблюдения за операциями")
 	gender = FEMALE
 	icon_state = "surgery"
 
@@ -757,7 +759,7 @@ ADD_TO_GLOBAL_LIST(/area/station, the_station_areas)
 
 /area/station/medical/genetics
 	name = "Genetics Lab"
-	cases = list("генетика", "генетики", "генетике", "генетика", "генетикой", "генетике")
+	cases = list("генетика", "генетики", "генетике", "генетику", "генетикой", "генетике")
 	gender = FEMALE
 	icon_state = "genetics"
 
@@ -804,14 +806,14 @@ ADD_TO_GLOBAL_LIST(/area/station, the_station_areas)
 
 /area/station/security/interrogation
 	name = "Interrogation"
-	cases = list("допросная", "допросной", "допросной", "допросная", "допросной", "допросной")
+	cases = list("допросная", "допросной", "допросной", "допросную", "допросной", "допросной")
 	gender = FEMALE
 	icon_state = "interrogation"
 	looped_ambience = 'sound/ambience/loop_interrogation.ogg'
 
 /area/station/security/execution
 	name = "Execution"
-	cases = list("комната казни", "комнаты казни", "комнате казни", "комната казни", "комнатой казни", "комнате казни")
+	cases = list("комната казни", "комнаты казни", "комнате казни", "комнату казни", "комнатой казни", "комнате казни")
 	gender = FEMALE
 	icon_state = "execution_room"
 	sound_environment = SOUND_AREA_SMALL_METALLIC
@@ -856,7 +858,7 @@ ADD_TO_GLOBAL_LIST(/area/station, the_station_areas)
 
 /area/station/security/forensic_office
 	name = "Forensic's Office"
-	cases = list("кабинет криминалистики", "кабинета криминалистики", "кабинету  криминалистики", "кабинет  криминалистики", "кабинетом  криминалистики", "кабинете  криминалистики")
+	cases = list("кабинет криминалистики", "кабинета криминалистики", "кабинету криминалистики", "кабинет криминалистики", "кабинетом криминалистики", "кабинете криминалистики")
 	gender = MALE
 	icon_state = "detective"
 	ambience = list('sound/ambience/detective_1.ogg')
@@ -939,7 +941,7 @@ ADD_TO_GLOBAL_LIST(/area/station, the_station_areas)
 
 /area/station/cargo/qm
 	name = "Quartermaster's Office"
-	cases = list("кабинет завхоза", "кабинета завхоза", "кабинету завхоза", "кабинет завхоза", "кабинетом завхоза", "кабинете завхоза")
+	cases = list("кабинет квартирмейстера", "кабинета квартирмейстера", "кабинету квартирмейстера", "кабинет квартирмейстера", "кабинетом квартирмейстера", "кабинете квартирмейстера")
 	gender = MALE
 	icon_state = "quart"
 
@@ -958,7 +960,7 @@ ADD_TO_GLOBAL_LIST(/area/station, the_station_areas)
 
 /area/station/cargo/miningbreaktime
 	name = "Cargo Breaktime Room"
-	cases = list("комната отдыха ОС", "комнаты отдыха ОС", "комнате отдыха ОС", "комната отдыха ОС", "комнатой отдыха ОС", "комнате отдыха ОС")
+	cases = list("комната отдыха ОС", "комнаты отдыха ОС", "комнате отдыха ОС", "комнату отдыха ОС", "комнатой отдыха ОС", "комнате отдыха ОС")
 	gender = FEMALE
 	icon_state = "miningbreaktime"
 
@@ -1027,25 +1029,25 @@ ADD_TO_GLOBAL_LIST(/area/station, the_station_areas)
 
 /area/station/rnd/tox_launch
 	name = "Toxins Launch Roon"
-	cases = list("комната запуска бомб", "комнаты запуска бомб", "комнате запуска бомб", "комната запуска бомб", "комнатой запуска бомб", "комнате запуска бомб")
+	cases = list("комната запуска бомб", "комнаты запуска бомб", "комнате запуска бомб", "комнату запуска бомб", "комнатой запуска бомб", "комнате запуска бомб")
 	gender = FEMALE
 	icon_state = "toxlaunch"
 
 /area/station/rnd/scibreak
 	name = "Science Breaktime Room"
-	cases = list("комната отдыха ОИР", "комнаты отдыха ОИР", "комнате отдыха ОИР", "комната отдыха ОИР", "комнатой отдыха ОИР", "комнате отдыха ОИР")
+	cases = list("комната отдыха ОИР", "комнаты отдыха ОИР", "комнате отдыха ОИР", "комнату отдыха ОИР", "комнатой отдыха ОИР", "комнате отдыха ОИР")
 	gender = FEMALE
 	icon_state = "scirest"
 
 /area/station/rnd/hor
 	name = "Research Director's Office"
-	cases = list("кабинет научрука", "кабинета научрука", "кабинету научрука", "кабинет научрука", "кабинетом научрука", "кабинете научрука")
+	cases = list("кабинет научного руководителя", "кабинета научного руководителя", "кабинету научного руководителя", "кабинет научного руководителя", "кабинетом научного руководителя", "кабинете научного руководителя")
 	gender = MALE
 	icon_state = "head_quarters"
 
 /area/station/rnd/server
 	name = "Server Room"
-	cases = list("серверная ОИР", "серверной ОИР", "серверной ОИР", "серверная ОИР", "серверной ОИР", "серверной ОИР")
+	cases = list("серверная ОИР", "серверной ОИР", "серверной ОИР", "серверную ОИР", "серверной ОИР", "серверной ОИР")
 	gender = FEMALE
 	icon_state = "server"
 	is_force_ambience = TRUE
@@ -1075,13 +1077,13 @@ ADD_TO_GLOBAL_LIST(/area/station, the_station_areas)
 
 /area/station/ai_monitored/eva
 	name = "EVA Storage"
-	cases = list("хранилище ВКД", "хранилища ВКД", "хранилище ВКД", "хранилище ВКД", "хранилищем ВКД", "хранилище ВКД")
+	cases = list("хранилище ВКД", "хранилища ВКД", "хранилищу ВКД", "хранилище ВКД", "хранилищем ВКД", "хранилище ВКД")
 	gender = NEUTER
 	icon_state = "eva"
 
 /area/station/storage/tools
 	name = "Auxiliary Tool Storage"
-	cases = list("вспомогательный склад инструментов", "вспомогательного склада инструментов", "вспомогательну складу инструментов", "вспомогательный склад инструментов", "вспомогательным складом инструментов", "вспомогательном складе инструментов")
+	cases = list("вспомогательный склад инструментов", "вспомогательного склада инструментов", "вспомогательному складу инструментов", "вспомогательный склад инструментов", "вспомогательным складом инструментов", "вспомогательном складе инструментов")
 	gender = MALE
 	icon_state = "storage"
 
@@ -1100,7 +1102,7 @@ ADD_TO_GLOBAL_LIST(/area/station, the_station_areas)
 
 /area/station/storage/emergency2
 	name = "Port Emergency Storage"
-	cases = list("портовое экстренное хранилище", "портового экстренного хранилища", "портовому экстренному хранилищу", "портовое экстренное хранилище", "портовым экстренным хранилищем", "портовом экстренном хранилище")
+	cases = list("экстренное хранилище по левому борту", "экстренного хранилища по левому борту", "экстренному хранилищу по левому борту", "экстренное хранилище по левому борту", "экстренным хранилищем по левому борту", "экстренном хранилище по левому борту")
 	gender = NEUTER
 	icon_state = "emergencystorage"
 	sound_environment = SOUND_AREA_SMALL_METALLIC
@@ -1163,7 +1165,7 @@ ADD_TO_GLOBAL_LIST(/area/station, the_station_areas)
 
 /area/station/aisat/teleport
 	name = "AI Satellite Teleporter Room"
-	cases = list("телепортер спутника ИИ", "телепортера спутника ИИ", "телепортеру спутнику ИИ", "телепортер спутник ИИ", "телепортером спутником ИИ", "телепортере спутника ИИ")
+	cases = list("телепортер спутника ИИ", "телепортера спутника ИИ", "телепортеру спутника ИИ", "телепортер спутника ИИ", "телепортером спутника ИИ", "телепортере спутника ИИ")
 	gender = MALE
 	icon_state = "teleporter"
 	sound_environment = SOUND_AREA_SMALL_METALLIC
